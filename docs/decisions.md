@@ -1,6 +1,6 @@
 # Implementation decisions and limitations
 
-1. Use the supplied 15 experiments as the initial baseline, preserving their numerical examples and plot scripts. A separate script covers each additional scoped claim, even where mechanisms overlap. Only experiments 01–15 currently have plot scripts.
+1. Use the supplied 15 experiments as the initial baseline, preserving their numerical examples and plot scripts. A separate script covers each additional scoped claim, even where mechanisms overlap. All 28 experiments have plot scripts; experiments 16–28 plot synthetic, one-period or finite-grid examples.
 2. Treat 300 lines as a practical maximum, not a 200-line minimum. Reusable functions belong in `core/`; short scripts remain short rather than being padded. This applies to Python files, not data or documentation.
 3. Use Python with NumPy and SciPy, explicit seeds, independent command-line entry points, and text `.dat` outputs compatible with gnuplot. Record runtime dependency versions; dependency ranges are not an environment lock.
 4. Start the economic extension with an enumerated one-period wind-only baseline and zero battery dispatch. SOC limits upward capability but does not evolve. The 0.5 MW grid approximates feasible choices; it cannot establish continuous optimality. Physical shortfall is an obligation shortfall, never physically impossible generation.

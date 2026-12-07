@@ -57,3 +57,35 @@ In the frontier plots, the vertical dotted line marks the gain at the target ala
 Error bars show one standard error across independent monthly replications.
 The budget plot represents the fixed-policy illustration, not the Appendix C equilibrium.
 The cone-comparison plot evaluates both tests at the same feasible deviation; the data also record the infeasible unrestricted reference direction.
+
+
+## Plots for experiments 16–28
+
+The new plots use the same `make` workflow as 01–15. For example, to use a particular Slurm output:
+
+```sh
+make results/figures/16-compliance-opportunity.pdf \
+  DATA-16-compliance-opportunity=results/16-compliance-opportunity-32141529.dat
+```
+
+To build plots 16–28 from one job-ID-suffixed file per experiment, even when the repository's default data files are present, run this in Bash from the project root:
+
+```bash
+for number in {16..28}; do
+  matches=(results/"$number"-*-[0-9]*.dat)
+  if [ "${#matches[@]}" -ne 1 ] || [ ! -f "${matches[0]}" ]; then
+    printf 'Expected one Slurm data file for experiment %s; select it explicitly.\n' "$number" >&2
+    continue
+  fi
+  data=${matches[0]}
+  base=${data##*/}
+  stem=${base%-*}
+  make "results/figures/$stem.pdf" "DATA-$stem=$data" || break
+done
+```
+
+If an experiment has more than one Slurm output, the loop skips it; select the desired file with the single-figure command above. The output name has no job ID, so making the same plot again replaces its earlier PDF.
+
+The plot for 19 selects wind margin 3 and charge 6, comparing compensation of 0 and 3. The plot for 20 compares state of charge 1 and 5 MWh. The plot for 22 compares line capacities 15 and 20 MW, and 25 selects 12 remaining windows. These are specific slices of the annotated data, not all of the rows. For 21, symbols are offset horizontally within each case so coincident values remain visible. Plot 27 uses its left axis for gain and right axis for probabilities. In plot 28, price cases are shown as points because their rows are interleaved.
+
+All of these are synthetic examples; 16–20 and 27–28 use the one-period plant model. Plot 24 is based on a finite-grid optimization with a numerical residual check, and 25 compares fixed policies rather than solving the full monitor policy problem. See `docs/claims.md` for the model boundaries.

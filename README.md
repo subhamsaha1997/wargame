@@ -8,7 +8,7 @@ A reproducible set of synthetic experiments for the wind–storage reporting and
 - `experiments/`: one named Python script for each experiment.
 - `results/`: generated data and example outputs included with this repository.
 - `tests/`: physical, economic, statistical, optimization, and budget checks.
-- `plots/`: existing gnuplot scripts for experiments 01–15; see [plot instructions](PLOTTING.md).
+- `plots/`: gnuplot scripts for all 28 experiments; see [plot instructions](PLOTTING.md).
 - `experiments.toml`: example Slurm job definitions for `slurm-tui`.
 - `docs/`: claim map, implementation decisions, and known gaps.
 
