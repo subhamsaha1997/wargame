@@ -1,132 +1,135 @@
 schema_version = 1
 
 [project]
-name = "wargame claim experiments"
+name = "Generator-monitor surveillance experiments"
 
 [defaults]
 directory = "."
+# MIT Engaging example: adjust partition, account and QoS for your site.
 partition = "mit_normal"
+# account = "YOUR_ACCOUNT"
+# qos = "YOUR_QOS"
 nodes = 1
 tasks = 1
 cpus = 1
 memory = "2G"
 time = "01:00:00"
 requeue = false
-env_type = "venv"
+env_type = "module"
 env_module = "miniforge"
-env_target = "./.venv"
 
-# Adjust partition, account, QoS and resource limits for your cluster.
-# Jobs use the existing .venv; set it up before submission.
+# The module-provided Python must have NumPy and SciPy installed.
+# Default run: 30 days, 100 replications, seed 20261207.
+# Each output includes the Slurm job ID to preserve earlier runs.
 
-[experiments.01-physical-capability]
-description = "Claim experiment 01-physical-capability"
-command = ".venv/bin/python experiments/01-physical-capability.py --days 30 --runs 100 --seed 20261207 --output results/01-physical-capability-${SLURM_JOB_ID}.dat"
+[experiments.physical-capability]
+description = "Wind-storage state of charge and reserve capability."
+command = "python experiments/01-physical-capability.py --days 30 --runs 100 --seed 20261207 --output results/01-physical-capability-${SLURM_JOB_ID}.dat"
 
-[experiments.02-proportional-allocation]
-description = "Claim experiment 02-proportional-allocation"
-command = ".venv/bin/python experiments/02-proportional-allocation.py --days 30 --runs 100 --seed 20261207 --output results/02-proportional-allocation-${SLURM_JOB_ID}.dat"
+[experiments.proportional-allocation]
+description = "Exact directional gains and boundary slopes."
+command = "python experiments/02-proportional-allocation.py --days 30 --runs 100 --seed 20261207 --output results/02-proportional-allocation-${SLURM_JOB_ID}.dat"
 
-[experiments.03-evasion-frontier]
-description = "Claim experiment 03-evasion-frontier"
-command = ".venv/bin/python experiments/03-evasion-frontier.py --days 30 --runs 100 --seed 20261207 --output results/03-evasion-frontier-${SLURM_JOB_ID}.dat"
+[experiments.evasion-frontier]
+description = "Power along the payoff-aligned least-favorable direction."
+command = "python experiments/03-evasion-frontier.py --days 30 --runs 100 --seed 20261207 --output results/03-evasion-frontier-${SLURM_JOB_ID}.dat"
 
-[experiments.04-cone-frontier]
-description = "Claim experiment 04-cone-frontier"
-command = ".venv/bin/python experiments/04-cone-frontier.py --days 30 --runs 100 --seed 20261207 --output results/04-cone-frontier-${SLURM_JOB_ID}.dat"
+[experiments.cone-frontier]
+description = "Cone-constrained frontier under negative correlation."
+command = "python experiments/04-cone-frontier.py --days 30 --runs 100 --seed 20261207 --output results/04-cone-frontier-${SLURM_JOB_ID}.dat"
 
-[experiments.05-tolerance-safe-harbor]
-description = "Claim experiment 05-tolerance-safe-harbor"
-command = ".venv/bin/python experiments/05-tolerance-safe-harbor.py --days 30 --runs 100 --seed 20261207 --output results/05-tolerance-safe-harbor-${SLURM_JOB_ID}.dat"
+[experiments.tolerance-safe-harbor]
+description = "Tolerance and equivalent zero-tolerance screening."
+command = "python experiments/05-tolerance-safe-harbor.py --days 30 --runs 100 --seed 20261207 --output results/05-tolerance-safe-harbor-${SLURM_JOB_ID}.dat"
 
-[experiments.06-omnibus-comparison]
-description = "Claim experiment 06-omnibus-comparison"
-command = ".venv/bin/python experiments/06-omnibus-comparison.py --days 30 --runs 100 --seed 20261207 --output results/06-omnibus-comparison-${SLURM_JOB_ID}.dat"
+[experiments.omnibus-comparison]
+description = "Chi-square versus payoff-aligned screening."
+command = "python experiments/06-omnibus-comparison.py --days 30 --runs 100 --seed 20261207 --output results/06-omnibus-comparison-${SLURM_JOB_ID}.dat"
 
-[experiments.07-penalty-design]
-description = "Claim experiment 07-penalty-design"
-command = ".venv/bin/python experiments/07-penalty-design.py --days 30 --runs 100 --seed 20261207 --output results/07-penalty-design-${SLURM_JOB_ID}.dat"
+[experiments.penalty-design]
+description = "Expected utility and fines for a one-window audit."
+command = "python experiments/07-penalty-design.py --days 30 --runs 100 --seed 20261207 --output results/07-penalty-design-${SLURM_JOB_ID}.dat"
 
-[experiments.08-stealth-substitution]
-description = "Claim experiment 08-stealth-substitution"
-command = ".venv/bin/python experiments/08-stealth-substitution.py --days 30 --runs 100 --seed 20261207 --output results/08-stealth-substitution-${SLURM_JOB_ID}.dat"
+[experiments.stealth-substitution]
+description = "Conditional violating best response to audit intensity."
+command = "python experiments/08-stealth-substitution.py --days 30 --runs 100 --seed 20261207 --output results/08-stealth-substitution-${SLURM_JOB_ID}.dat"
 
-[experiments.09-mixed-sign-masking]
-description = "Claim experiment 09-mixed-sign-masking"
-command = ".venv/bin/python experiments/09-mixed-sign-masking.py --days 30 --runs 100 --seed 20261207 --output results/09-mixed-sign-masking-${SLURM_JOB_ID}.dat"
+[experiments.mixed-sign-masking]
+description = "Masking through offsetting reporting deviations."
+command = "python experiments/09-mixed-sign-masking.py --days 30 --runs 100 --seed 20261207 --output results/09-mixed-sign-masking-${SLURM_JOB_ID}.dat"
 
-[experiments.10-gain-calibration-error]
-description = "Claim experiment 10-gain-calibration-error"
-command = ".venv/bin/python experiments/10-gain-calibration-error.py --days 30 --runs 100 --seed 20261207 --output results/10-gain-calibration-error-${SLURM_JOB_ID}.dat"
+[experiments.gain-calibration-error]
+description = "Bounded error between modeled and true gain."
+command = "python experiments/10-gain-calibration-error.py --days 30 --runs 100 --seed 20261207 --output results/10-gain-calibration-error-${SLURM_JOB_ID}.dat"
 
-[experiments.11-audit-budget]
-description = "Claim experiment 11-audit-budget"
-command = ".venv/bin/python experiments/11-audit-budget.py --days 30 --runs 100 --seed 20261207 --output results/11-audit-budget-${SLURM_JOB_ID}.dat"
+[experiments.audit-budget]
+description = "Fixed-policy finite-budget audit illustration."
+command = "python experiments/11-audit-budget.py --days 30 --runs 100 --seed 20261207 --output results/11-audit-budget-${SLURM_JOB_ID}.dat"
 
-[experiments.12-signed-aligned]
-description = "Claim experiment 12-signed-aligned"
-command = ".venv/bin/python experiments/12-signed-aligned.py --days 30 --runs 100 --seed 20261207 --output results/12-signed-aligned-${SLURM_JOB_ID}.dat"
+[experiments.signed-aligned]
+description = "Signed payoff-aligned test for a smooth gain."
+command = "python experiments/12-signed-aligned.py --days 30 --runs 100 --seed 20261207 --output results/12-signed-aligned-${SLURM_JOB_ID}.dat"
 
-[experiments.13-reserve-report]
-description = "Claim experiment 13-reserve-report"
-command = ".venv/bin/python experiments/13-reserve-report.py --days 30 --runs 100 --seed 20261207 --output results/13-reserve-report-${SLURM_JOB_ID}.dat"
+[experiments.reserve-report]
+description = "Reserve reporting and automatic deficiency charges."
+command = "python experiments/13-reserve-report.py --days 30 --runs 100 --seed 20261207 --output results/13-reserve-report-${SLURM_JOB_ID}.dat"
 
-[experiments.14-score-calibration]
-description = "Claim experiment 14-score-calibration"
-command = ".venv/bin/python experiments/14-score-calibration.py --days 30 --runs 100 --seed 20261207 --output results/14-score-calibration-${SLURM_JOB_ID}.dat"
+[experiments.score-calibration]
+description = "False alarms under score bias and variance errors."
+command = "python experiments/14-score-calibration.py --days 30 --runs 100 --seed 20261207 --output results/14-score-calibration-${SLURM_JOB_ID}.dat"
 
-[experiments.15-cone-comparison]
-description = "Claim experiment 15-cone-comparison"
-command = ".venv/bin/python experiments/15-cone-comparison.py --days 30 --runs 100 --seed 20261207 --output results/15-cone-comparison-${SLURM_JOB_ID}.dat"
+[experiments.cone-comparison]
+description = "Compare gain-aligned and cone-aligned screens."
+command = "python experiments/15-cone-comparison.py --days 30 --runs 100 --seed 20261207 --output results/15-cone-comparison-${SLURM_JOB_ID}.dat"
 
-[experiments.16-compliance-opportunity]
-description = "Claim experiment 16-compliance-opportunity"
-command = ".venv/bin/python experiments/16-compliance-opportunity.py --days 30 --runs 100 --seed 20261207 --output results/16-compliance-opportunity-${SLURM_JOB_ID}.dat"
+[experiments.compliance-opportunity]
+description = "Opportunity cost of a fixed reserve commitment."
+command = "python experiments/16-compliance-opportunity.py --days 30 --runs 100 --seed 20261207 --output results/16-compliance-opportunity-${SLURM_JOB_ID}.dat"
 
-[experiments.17-participation]
-description = "Claim experiment 17-participation"
-command = ".venv/bin/python experiments/17-participation.py --days 30 --runs 100 --seed 20261207 --output results/17-participation-${SLURM_JOB_ID}.dat"
+[experiments.participation]
+description = "Forced versus flexible reserve participation."
+command = "python experiments/17-participation.py --days 30 --runs 100 --seed 20261207 --output results/17-participation-${SLURM_JOB_ID}.dat"
 
-[experiments.18-award-stage]
-description = "Claim experiment 18-award-stage"
-command = ".venv/bin/python experiments/18-award-stage.py --days 30 --runs 100 --seed 20261207 --output results/18-award-stage-${SLURM_JOB_ID}.dat"
+[experiments.award-stage]
+description = "Compare flexible and binding reserve awards."
+command = "python experiments/18-award-stage.py --days 30 --runs 100 --seed 20261207 --output results/18-award-stage-${SLURM_JOB_ID}.dat"
 
-[experiments.19-shared-control]
-description = "Claim experiment 19-shared-control"
-command = ".venv/bin/python experiments/19-shared-control.py --days 30 --runs 100 --seed 20261207 --output results/19-shared-control-${SLURM_JOB_ID}.dat"
+[experiments.shared-control]
+description = "Shared control, liability and compensation."
+command = "python experiments/19-shared-control.py --days 30 --runs 100 --seed 20261207 --output results/19-shared-control-${SLURM_JOB_ID}.dat"
 
-[experiments.20-unavoidable-deficiency]
-description = "Claim experiment 20-unavoidable-deficiency"
-command = ".venv/bin/python experiments/20-unavoidable-deficiency.py --days 30 --runs 100 --seed 20261207 --output results/20-unavoidable-deficiency-${SLURM_JOB_ID}.dat"
+[experiments.unavoidable-deficiency]
+description = "Separate unavoidable and discretionary shortages."
+command = "python experiments/20-unavoidable-deficiency.py --days 30 --runs 100 --seed 20261207 --output results/20-unavoidable-deficiency-${SLURM_JOB_ID}.dat"
 
-[experiments.21-report-delivery]
-description = "Claim experiment 21-report-delivery"
-command = ".venv/bin/python experiments/21-report-delivery.py --days 30 --runs 100 --seed 20261207 --output results/21-report-delivery-${SLURM_JOB_ID}.dat"
+[experiments.report-delivery]
+description = "Distinguish reporting, capability and delivery."
+command = "python experiments/21-report-delivery.py --days 30 --runs 100 --seed 20261207 --output results/21-report-delivery-${SLURM_JOB_ID}.dat"
 
-[experiments.22-exact-gain]
-description = "Claim experiment 22-exact-gain"
-command = ".venv/bin/python experiments/22-exact-gain.py --days 30 --runs 100 --seed 20261207 --output results/22-exact-gain-${SLURM_JOB_ID}.dat"
+[experiments.exact-gain]
+description = "Exact reporting gains and local approximations."
+command = "python experiments/22-exact-gain.py --days 30 --runs 100 --seed 20261207 --output results/22-exact-gain-${SLURM_JOB_ID}.dat"
 
-[experiments.23-closest-means]
-description = "Claim experiment 23-closest-means"
-command = ".venv/bin/python experiments/23-closest-means.py --days 30 --runs 100 --seed 20261207 --output results/23-closest-means-${SLURM_JOB_ID}.dat"
+[experiments.closest-means]
+description = "Closest feasible means for a convex Gaussian test."
+command = "python experiments/23-closest-means.py --days 30 --runs 100 --seed 20261207 --output results/23-closest-means-${SLURM_JOB_ID}.dat"
 
-[experiments.24-audit-policy]
-description = "Claim experiment 24-audit-policy"
-command = ".venv/bin/python experiments/24-audit-policy.py --days 30 --runs 100 --seed 20261207 --output results/24-audit-policy-${SLURM_JOB_ID}.dat"
+[experiments.audit-policy]
+description = "Expected-budget audit policy for deterrence."
+command = "python experiments/24-audit-policy.py --days 30 --runs 100 --seed 20261207 --output results/24-audit-policy-${SLURM_JOB_ID}.dat"
 
-[experiments.25-sequential-budget]
-description = "Claim experiment 25-sequential-budget"
-command = ".venv/bin/python experiments/25-sequential-budget.py --days 30 --runs 100 --seed 20261207 --output results/25-sequential-budget-${SLURM_JOB_ID}.dat"
+[experiments.sequential-budget]
+description = "Operator response under a hard sequential audit budget."
+command = "python experiments/25-sequential-budget.py --days 30 --runs 100 --seed 20261207 --output results/25-sequential-budget-${SLURM_JOB_ID}.dat"
 
-[experiments.26-commitment]
-description = "Claim experiment 26-commitment"
-command = ".venv/bin/python experiments/26-commitment.py --days 30 --runs 100 --seed 20261207 --output results/26-commitment-${SLURM_JOB_ID}.dat"
+[experiments.commitment]
+description = "Committed audits and one-window incentives."
+command = "python experiments/26-commitment.py --days 30 --runs 100 --seed 20261207 --output results/26-commitment-${SLURM_JOB_ID}.dat"
 
-[experiments.27-integrated-pipeline]
-description = "Claim experiment 27-integrated-pipeline"
-command = ".venv/bin/python experiments/27-integrated-pipeline.py --days 30 --runs 100 --seed 20261207 --output results/27-integrated-pipeline-${SLURM_JOB_ID}.dat"
+[experiments.integrated-pipeline]
+description = "Connect physical capability, reporting and monitoring."
+command = "python experiments/27-integrated-pipeline.py --days 30 --runs 100 --seed 20261207 --output results/27-integrated-pipeline-${SLURM_JOB_ID}.dat"
 
-[experiments.28-scarcity]
-description = "Claim experiment 28-scarcity"
-command = ".venv/bin/python experiments/28-scarcity.py --days 30 --runs 100 --seed 20261207 --output results/28-scarcity-${SLURM_JOB_ID}.dat"
+[experiments.scarcity]
+description = "Effect of shared-line scarcity on opportunity cost."
+command = "python experiments/28-scarcity.py --days 30 --runs 100 --seed 20261207 --output results/28-scarcity-${SLURM_JOB_ID}.dat"

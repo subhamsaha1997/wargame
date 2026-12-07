@@ -52,16 +52,27 @@ Each data file includes the script name, library versions, run settings, model-s
 
 ## Cluster execution
 
-Edit `experiments.toml` for your site's partition, account, QoS, memory, and time. Its examples load the `miniforge` module and activate the existing `.venv`; the jobs do not install packages. The paths and output directory assume commands are run from the repository root. With `slurm-tui` installed:
+The `experiments.toml` file follows the [slurm-tui](https://github.com/subhamsaha1997/slurm-tui) project format and defines one job for each experiment. Edit its partition, account, QoS, memory and time for your site. It loads `miniforge` on the compute node and runs `python`; jobs do not activate the `.venv` created above or install dependencies.
+
+Before submission, check that the Python supplied by the module can import the required packages. On a suitable node:
+
+```sh
+module load miniforge
+python -c 'import sys, numpy, scipy; print(sys.executable, numpy.__version__, scipy.__version__)'
+```
+
+If imports fail, arrange NumPy and SciPy in that module-provided Python using your site's supported installation method, or configure a separate environment in `experiments.toml`. For the project `.venv` described above, set `env_type = "venv"`, add `env_target = "./.venv"`, and retain `env_module = "miniforge"`; the commands can still use `python` because slurm-tui activates the environment. Verify the environment is available on compute nodes.
+
+From the project root, with slurm-tui installed:
 
 ```sh
 slurm-tui project register .
-slurm-tui project plan 03-evasion-frontier
-slurm-tui project run 03-evasion-frontier --yes
+slurm-tui project plan evasion-frontier
+slurm-tui project run evasion-frontier --yes
 slurm-tui project status --refresh
 ```
 
-The plan command previews a job; the run command submits it. Slurm jobs write job-ID-suffixed data files to avoid overwriting a different job's results.
+The plan command previews without submitting; the run command submits. The 28 experiments are independent and can also be previewed together with `slurm-tui project plan`. The names follow the descriptive script names without their numeric prefixes; for example, `03-evasion-frontier.py` is registered as `evasion-frontier`. This replaces the older numbered experiment names. The job-ID suffix in each output name avoids overwriting results from a different Slurm job.
 
 ## Interpretation
 
