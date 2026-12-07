@@ -12,3 +12,5 @@
 10. Keep generated `.dat` outputs in version control as reproducible examples; experiment 01 uses one replication to reduce file size, and the other examples use the defaults. Re-running with the same output path replaces them. Pinning versions, independent real-world data sources, full intertemporal optimization, historical replay, separate calibration, and policy equilibrium remain future work.
 
 11. Experiments 29–35 use a pinned separate upstream checkout. The default cached mode replays committed upstream results; optional recomputation runs upstream scripts in a temporary copy. Simulated SOC concealment and Gaussian references are post-processing assumptions, and fixed audits do not change upstream dispatch.
+
+12. Experiments 36–46 evaluate finite strategic report choices under committed screens and audit policies. The availability payoff uses an explicitly counterfactual proportional allocation with historical-input scenario proxies. The upstream dispatch remains fixed; neither a real-world market calibration nor a noncommitment equilibrium is asserted. True local weights appear only as an oracle benchmark; lagged weights are a toy proxy.

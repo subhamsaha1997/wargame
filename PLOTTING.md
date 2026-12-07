@@ -22,7 +22,7 @@ The Makefile runs the plot recipes sequentially.
 
 ## Make figures
 
-After generating datasets, from the project root. `make` requires data for every plot, including 29–35; use individual targets if you have only some datasets:
+After generating datasets, from the project root. `make` requires data for every plot, including 29–47; use individual targets if you have only some datasets:
 
 ```sh
 make list
@@ -94,3 +94,8 @@ All of these are synthetic examples; 16–20 and 27–28 use the one-period plan
 ## Historical-input plots 29–35
 
 Prepare and run the historical experiments first; their data are not included in this repository. Use the same `make` workflow and select a job-ID file explicitly when needed. Plot 29 compares paired net settlements, 30–32 visualize simulated reporting and monitoring, and 33–35 show the upstream dispatch and information comparisons. See `docs/historical.md` for the assumptions and input provenance.
+
+
+## Generator–monitor plots 36–47
+
+Prepare upstream data and run the corresponding experiments first. Figure 36 shows one SOC trajectory and simulated report/monitor events. Figures 37–45 cover payoff sensitivity, screens, strategic responses, budgets, masking, learning, robustness and policy choice. Figure 46 illustrates a terminal-neutral affine masking example; Figure 47 compares the cone-constrained frontier under synthetic negative correlation. The physical and informational assumptions differ across experiments; see `docs/generator-monitor.md`.

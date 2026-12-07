@@ -32,7 +32,6 @@ This map uses the 7 December 2026 synthesis, *Wind, storage, and shared transmis
 | `26-commitment.py` | Contrast committed auditing with the incentive to stop costly audits when compliance is certain. | §7.4 |
 | `27-integrated-pipeline.py` | Connect report, physical capability, exact one-period gain, noisy reference, screening and audit. | §8.2 |
 | `28-scarcity.py` | Illustrate the effect of the shared-line limit under constant one-period prices. | §3.1 |
-
 | `29-historical-reserve-economics.py` | Paired focal, peer, fleet settlement and SOC shortfall in the upstream reserve-floor counterfactual. | Upstream strategic violations |
 | `30-historical-soc-screen.py` | Screen simulated honest and concealment reports on matched upstream SOC trajectories. | Upstream reserve trajectories; modeled reference |
 | `31-historical-reference-sensitivity.py` | Sensitivity to simulated SOC reference error; compare Monte Carlo with conditional Gaussian power. | Upstream reserve trajectories; modeled reference |
@@ -41,6 +40,19 @@ This map uses the 7 December 2026 synthesis, *Wind, storage, and shared transmis
 | `34-historical-rival-information.py` | Compare upstream rival-information regimes on matched days. | Upstream information study |
 | `35-historical-opponent-learning.py` | Compare upstream belief updating to frozen and persistence baselines. | Upstream learning study |
 
+| `36-strategic-soc-trajectory.py` | Visualize SOC, floor, chosen report, reference, alarm and audit for one day. | Reporting trajectory illustration |
+| `37-historical-gain-weights.py` | Compare exact reporting payoff with local true and lagged proxy weights. | Lemma 1 and Assumption 1 |
+| `38-historical-screen-comparison.py` | Compare aligned, proxy and omnibus screens on a common finite report grid. | Corollary 1, Proposition 1 |
+| `39-historical-strategic-response.py` | Generator response to committed audits under exact finite-report gains. | Proposition 3, strategic response |
+| `40-historical-mixed-masking.py` | Search mixed signs under two shared-reference one-sided tests. | Section 5 |
+| `41-historical-sequential-budget.py` | Backward-induct generator responses to fixed policies under a hard daily budget. | Proposition 4 and Appendix C benchmark |
+| `42-historical-component-masking.py` | Compare aggregate and component-observation masking on assumed component claims. | Theorem 1, Corollary 3 |
+| `43-historical-learning-weights.py` | Learn lagged availability proxy from past randomized audits. | Predictable weight calibration |
+| `44-historical-weight-robustness.py` | Check a conservative weight envelope and missed profitable coordinate. | Proposition 2 |
+| `45-historical-monitor-design.py` | Select among fixed budgeted audit policies against generator responses. | Committed leader policy benchmark |
+| `46-terminal-neutral-masking.py` | Illustrate aggregate-null reports with a terminal-neutral affine constraint. | Corollary 3 |
+| `47-historical-cone-geometry.py` | Compare unrestricted and cone-constrained frontiers for scenario weights and synthetic negative correlation. | Theorem 2 |
+
 ## Boundaries and missing evidence
 
 - Experiments 29–35 replay or recompute selected upstream historical-input counterfactuals. They do not reproduce all empirical facility records, historical claims, market cases or other results in §§1–4. See `historical.md` for sources and limits.
@@ -48,4 +60,5 @@ This map uses the 7 December 2026 synthesis, *Wind, storage, and shared transmis
 - Experiment 27 has a fixed truthful baseline, a simple charge and a stochastic screen. It does not optimize the full dynamic game, enforce a sequential audit budget, or infer an operator equilibrium.
 - Experiment 23 illustrates the convex closest-mean result. A nonconvex physical feasible-set gap and the kinked mixed-sign minimax problem remain open.
 - Experiment 24's continuous check is numerical, not a mathematical certification. Experiment 25 solves the operator response for stated policies; monitor optimization, verification failures, false adjudication, welfare, participation, and equilibrium selection need additional models.
+- Experiments 36–47 add finite-grid report incentives and policy responses on fixed retrospective scenarios. They do not re-solve physical dispatch for each report, identify actual report-time information, or compute a noncommitment equilibrium; see `generator-monitor.md`.
 - Calibration against held-out independent real reference data, heavy tails, conditional dependence, historical event reconstructions and actual market-rule adapters require data and specifications not present here. Do not treat simulated probabilities as empirical detection rates.

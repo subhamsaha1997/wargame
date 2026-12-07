@@ -29,7 +29,8 @@ def make_source(root):
             for hour in range(24):
                 focal=farm==2 and case=='floor_removed'
                 rows.append(dict(day='2025-04-11',case=case,farm=f'ANCHOR_WIND{farm}',
-                                 hour=hour,soc=4,net=11 if focal else 10,
+                                 hour=hour,soc=4,net=11 if focal else 10,wind=100 if farm==2 else 20,
+                                 request=100 if farm==2 else 20,price=30,charge=0,discharge=0,
                                  deficit=1 if focal and hour==3 else 0,converged=True))
     table(root/'results/strategic_violations/hourly.csv',list(rows[0]),rows)
     cells=['C_P','D_P_EQ_NONE','D_P_EQ_PRICE','D_P_EQ_FULL']
@@ -69,6 +70,12 @@ class HistoricalTest(unittest.TestCase):
                     for budget,prob,used,detected,cleared,*rest in data:
                         self.assertLessEqual(used,budget)
                         self.assertAlmostEqual(used,detected+cleared)
+            for n in range(36,48):
+                script=next((ROOT/'experiments').glob(f'{n}-*.py'))
+                target=base/f'{n}.dat'
+                run(script,'--input-dir',out,'--runs','2','--output',target)
+                lines=target.read_text().splitlines()
+                self.assertTrue(any(line and not line.startswith('#') for line in lines))
             with (out/'hourly.csv').open('a') as f:f.write('tamper\n')
             script=ROOT/'experiments/29-historical-reserve-economics.py'
             failure=run(script,'--input-dir',out,'--output',base/'bad.dat',check=False)

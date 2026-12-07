@@ -34,8 +34,12 @@ def args(title):
     parser.add_argument('--tolerance', type=float, default=1e-5)
     parser.add_argument('--fine', type=float, default=50.)
     parser.add_argument('--audit-cost', type=float, default=1.)
+    parser.add_argument('--day', default=None, help='ISO date for the trajectory figure')
+    parser.add_argument('--audit-p', type=float, default=.5)
+    parser.add_argument('--report-reward', type=float, default=2.)
+    parser.add_argument('--target-power', type=float, default=.8)
     a = parser.parse_args()
-    if a.runs < 1 or a.sigma <= 0 or not 0 < a.alpha < 1 or a.tolerance < 0 or a.fine < 0 or a.audit_cost < 0:
+    if a.runs < 1 or a.sigma <= 0 or not 0 < a.alpha < 1 or a.tolerance < 0 or a.fine < 0 or a.audit_cost < 0 or not 0 <= a.audit_p <= 1 or a.report_reward < 0 or not a.alpha < a.target_power < 1:
         parser.error('runs and sigma must be positive, alpha in (0,1), tolerance nonnegative')
     a.rng = np.random.default_rng(a.seed)
     return a
@@ -85,6 +89,7 @@ def load(input_dir, tolerance):
             if good[2] > tolerance:
                 raise ValueError(f'Compliant reference has reserve shortfall at {day} {hour}')
             focal.append((day, hour, good[0], bad[0], bad[2], bad[1]-good[1]))
+    meta['day_index_mapping'] = days
     return pairs, days, farms, focal, meta
 
 
@@ -94,9 +99,11 @@ def output(a, title, columns, rows, meta, notes=()):
         f.write(f'# {title}\n# script={Path(sys.argv[0]).name} numpy={np.__version__} scipy={scipy.__version__}\n')
         f.write(f'# upstream_commit={meta["upstream_commit"]} mode={meta["mode"]} verified={meta["verified"]}\n')
         f.write(f'# upstream_dirty={json.dumps(meta["dirty"])} hourly_sha256={meta["hourly_sha256"]}\n')
+        if meta.get('day_index_mapping'):
+            f.write('# day-index: '+', '.join(f'{i}={d}' for i,d in enumerate(meta['day_index_mapping'],1))+'\n')
         for name, digest in sorted(meta.get('files', {}).items()):
             f.write(f'# input={name} sha256={digest}\n')
-        f.write(f'# seed={a.seed} runs={a.runs} sigma_MWh={a.sigma} alpha={a.alpha} tolerance_MWh={a.tolerance} fine={a.fine} audit_cost={a.audit_cost}\n')
+        f.write(f'# seed={a.seed} runs={a.runs} sigma_{getattr(a, 'sigma_unit', 'MWh')}={a.sigma} alpha={a.alpha} tolerance_MWh={a.tolerance} fine={a.fine} audit_cost={a.audit_cost}\n')
         f.write('# Historical-input counterfactual; no real misconduct or measured detection rate is inferred.\n')
         for note in notes:
             f.write('# '+note+'\n')

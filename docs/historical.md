@@ -49,7 +49,7 @@ python experiments/31-historical-reference-sensitivity.py \
   --output results/31-historical-reference-sensitivity.dat
 ```
 
-The input defaults to `results/historical/baseline`; the environment variable `WARGAME_HISTORICAL_INPUT` or `--input-dir` selects another prepared directory. `--runs` is the number of independently generated measurement-noise/audit replications, not the number of operating days. `--sigma`, `--alpha`, `--tolerance`, `--fine`, and `--audit-cost` control the synthetic monitoring examples. Experiment 31 varies `sigma` internally. Setting `--historical-input` on `run_all.py` runs all 35 experiments; without it `run_all.py` runs 01–28.
+The input defaults to `results/historical/baseline`; the environment variable `WARGAME_HISTORICAL_INPUT` or `--input-dir` selects another prepared directory. `--runs` is the number of independently generated measurement-noise/audit replications, not the number of operating days. `--sigma`, `--alpha`, `--tolerance`, `--fine`, and `--audit-cost` control the synthetic monitoring examples. Experiment 31 varies `sigma` internally. Setting `--historical-input` on `run_all.py` runs all 47 experiments; without it `run_all.py` runs 01–28.
 
 For Slurm, export `WARGAME_UPSTREAM` in the shell before using `slurm-tui`. The seven historical experiments depend on `historical-prepare`, which prepares or reuses the cached baseline. The commands preserve job-ID-suffixed result files. Set `WARGAME_HISTORICAL_INPUT` before submission if you want them to read a separately prepared directory; preparation still checks the baseline checkout.
 
@@ -60,7 +60,7 @@ slurm-tui project run historical-reserve-economics --yes
 slurm-tui project status --refresh
 ```
 
-Use a unique output path or job ID for new data. The `make` plotting workflow accepts the generated `.dat` files as described in `PLOTTING.md`; all 35 plots require their corresponding data to exist before `make` can build every figure.
+Use a unique output path or job ID for new data. The `make` plotting workflow accepts the generated `.dat` files as described in `PLOTTING.md`; all 47 plots require their corresponding data to exist before `make` can build every figure.
 
 ## What the experiments show
 
@@ -77,3 +77,5 @@ Use a unique output path or job ID for new data. The `make` plotting workflow ac
 For 30–32, the simulated report is the modeled end-of-hour SOC, with concealment adding the amount of modeled reserve-floor deficit. The independent reference is modeled SOC plus independent zero-mean Gaussian noise; the one-sided threshold is calibrated at the point null. Ground-truth shortfall is obtained from the upstream counterfactual state. Perfect verification and a per-hour fine are additional assumptions in 32. The upstream optimizer does not choose reports in response to this monitor, the noise is not calibrated from independent measurements, and the audit policy is not optimized. These experiments do not claim real-world detection rates, intent, or deterrence.
 
 The upstream models assume perfect foresight in several dispatch comparisons. The `D_P_EQ_PRICE` cell exposes aggregate rival requests; its name should not be read as a price forecast. The learning comparison against persistence changes the forecast as well as the updating rule. The full strategy-dependent gain-weight, mixed-sign minimax, actual reporting, calibrated reference and endogenous strategic monitoring games remain outside this integration. No public gain weight `c` is assumed by experiments 29–35.
+
+Experiments 36–47 build on the prepared data and add strategic reporting and monitoring; see `generator-monitor.md`.

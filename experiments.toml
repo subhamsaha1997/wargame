@@ -175,3 +175,62 @@ description = "Historical-input experiment historical-opponent-learning."
 depends_on = ["historical-prepare"]
 command = "python experiments/35-historical-opponent-learning.py --runs 100 --seed 20261207 --output results/35-historical-opponent-learning-${SLURM_JOB_ID}.dat"
 
+[experiments.strategic-soc-trajectory]
+description = "Generator-monitor experiment strategic-soc-trajectory."
+depends_on = ["historical-prepare"]
+command = "python experiments/36-strategic-soc-trajectory.py --runs 100 --seed 20261207 --output results/36-strategic-soc-trajectory-${SLURM_JOB_ID}.dat"
+
+[experiments.historical-gain-weights]
+description = "Generator-monitor experiment historical-gain-weights."
+depends_on = ["historical-prepare"]
+command = "python experiments/37-historical-gain-weights.py --runs 100 --seed 20261207 --output results/37-historical-gain-weights-${SLURM_JOB_ID}.dat"
+
+[experiments.historical-screen-comparison]
+description = "Generator-monitor experiment historical-screen-comparison."
+depends_on = ["historical-prepare"]
+command = "python experiments/38-historical-screen-comparison.py --runs 100 --seed 20261207 --output results/38-historical-screen-comparison-${SLURM_JOB_ID}.dat"
+
+[experiments.historical-strategic-response]
+description = "Generator-monitor experiment historical-strategic-response."
+depends_on = ["historical-prepare"]
+command = "python experiments/39-historical-strategic-response.py --runs 100 --seed 20261207 --output results/39-historical-strategic-response-${SLURM_JOB_ID}.dat"
+
+[experiments.historical-mixed-masking]
+description = "Generator-monitor experiment historical-mixed-masking."
+depends_on = ["historical-prepare"]
+command = "python experiments/40-historical-mixed-masking.py --runs 100 --seed 20261207 --output results/40-historical-mixed-masking-${SLURM_JOB_ID}.dat"
+
+[experiments.historical-sequential-budget]
+description = "Generator-monitor experiment historical-sequential-budget."
+depends_on = ["historical-prepare"]
+command = "python experiments/41-historical-sequential-budget.py --runs 100 --seed 20261207 --output results/41-historical-sequential-budget-${SLURM_JOB_ID}.dat"
+
+[experiments.historical-component-masking]
+description = "Generator-monitor experiment historical-component-masking."
+depends_on = ["historical-prepare"]
+command = "python experiments/42-historical-component-masking.py --runs 100 --seed 20261207 --output results/42-historical-component-masking-${SLURM_JOB_ID}.dat"
+
+[experiments.historical-learning-weights]
+description = "Generator-monitor experiment historical-learning-weights."
+depends_on = ["historical-prepare"]
+command = "python experiments/43-historical-learning-weights.py --runs 100 --seed 20261207 --output results/43-historical-learning-weights-${SLURM_JOB_ID}.dat"
+
+[experiments.historical-weight-robustness]
+description = "Generator-monitor experiment historical-weight-robustness."
+depends_on = ["historical-prepare"]
+command = "python experiments/44-historical-weight-robustness.py --runs 100 --seed 20261207 --output results/44-historical-weight-robustness-${SLURM_JOB_ID}.dat"
+
+[experiments.historical-monitor-design]
+description = "Generator-monitor experiment historical-monitor-design."
+depends_on = ["historical-prepare"]
+command = "python experiments/45-historical-monitor-design.py --runs 100 --seed 20261207 --output results/45-historical-monitor-design-${SLURM_JOB_ID}.dat"
+
+[experiments.terminal-neutral-masking]
+description = "Generator-monitor experiment terminal-neutral-masking."
+depends_on = ["historical-prepare"]
+command = "python experiments/46-terminal-neutral-masking.py --runs 100 --seed 20261207 --output results/46-terminal-neutral-masking-${SLURM_JOB_ID}.dat"
+
+[experiments.historical-cone-geometry]
+description = "Cone-constrained test with historical-input gain weights."
+depends_on = ["historical-prepare"]
+command = "python experiments/47-historical-cone-geometry.py --runs 100 --seed 20261207 --output results/47-historical-cone-geometry-${SLURM_JOB_ID}.dat"

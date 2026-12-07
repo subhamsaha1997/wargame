@@ -15,7 +15,7 @@ def main():
     parser.add_argument('--hours-per-day', type=int, default=24)
     parser.add_argument('--window-hours', type=int, default=4)
     parser.add_argument('--output-dir', type=Path, default=ROOT/'results')
-    parser.add_argument('--historical-input', type=Path, help='prepared upstream dataset; enables experiments 29–35')
+    parser.add_argument('--historical-input', type=Path, help='prepared upstream dataset; enables experiments 29–47')
     args = parser.parse_args()
     scripts = sorted((ROOT/'experiments').glob('[0-9][0-9]-*.py'))
     if not scripts:
