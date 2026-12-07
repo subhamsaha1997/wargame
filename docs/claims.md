@@ -33,11 +33,19 @@ This map uses the 7 December 2026 synthesis, *Wind, storage, and shared transmis
 | `27-integrated-pipeline.py` | Connect report, physical capability, exact one-period gain, noisy reference, screening and audit. | §8.2 |
 | `28-scarcity.py` | Illustrate the effect of the shared-line limit under constant one-period prices. | §3.1 |
 
+| `29-historical-reserve-economics.py` | Paired focal, peer, fleet settlement and SOC shortfall in the upstream reserve-floor counterfactual. | Upstream strategic violations |
+| `30-historical-soc-screen.py` | Screen simulated honest and concealment reports on matched upstream SOC trajectories. | Upstream reserve trajectories; modeled reference |
+| `31-historical-reference-sensitivity.py` | Sensitivity to simulated SOC reference error; compare Monte Carlo with conditional Gaussian power. | Upstream reserve trajectories; modeled reference |
+| `32-historical-audit-budget.py` | Fixed daily budgets and hypothetical sanctions on the same simulated reports. | Upstream reserve trajectories; fixed policy |
+| `33-historical-coordination.py` | Compare central and decentralized operating margin using upstream matched historical-input days. | Upstream coordination study |
+| `34-historical-rival-information.py` | Compare upstream rival-information regimes on matched days. | Upstream information study |
+| `35-historical-opponent-learning.py` | Compare upstream belief updating to frozen and persistence baselines. | Upstream learning study |
+
 ## Boundaries and missing evidence
 
-- The empirical facility records, historical claims, market cases, historical-input optimizations, and population statements in §§1–4 need the original datasets, source scripts and manifests. They are **not reproduced or validated** by these synthetic results.
+- Experiments 29–35 replay or recompute selected upstream historical-input counterfactuals. They do not reproduce all empirical facility records, historical claims, market cases or other results in §§1–4. See `historical.md` for sources and limits.
 - Experiments 16–20 and 27–28 use a one-hour finite grid, not the paper's multi-hour state-of-charge optimization, forecast/recourse model, or observed awards. They do not reproduce historical numerical values.
-- The connected example has a fixed truthful baseline, a simple charge and a stochastic screen. It does not optimize the full dynamic game, enforce a sequential audit budget, or infer an operator equilibrium.
+- Experiment 27 has a fixed truthful baseline, a simple charge and a stochastic screen. It does not optimize the full dynamic game, enforce a sequential audit budget, or infer an operator equilibrium.
 - Experiment 23 illustrates the convex closest-mean result. A nonconvex physical feasible-set gap and the kinked mixed-sign minimax problem remain open.
 - Experiment 24's continuous check is numerical, not a mathematical certification. Experiment 25 solves the operator response for stated policies; monitor optimization, verification failures, false adjudication, welfare, participation, and equilibrium selection need additional models.
 - Calibration against held-out independent real reference data, heavy tails, conditional dependence, historical event reconstructions and actual market-rule adapters require data and specifications not present here. Do not treat simulated probabilities as empirical detection rates.

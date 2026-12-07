@@ -1,4 +1,4 @@
-# Run from the toy-surveillance project root.
+# Run from the wargame project root.
 # Fish must be able to autoload gnuplot2luapdf (see PLOTTING.md).
 DATA_DIR ?= results
 FIGURE_DIR ?= results/figures

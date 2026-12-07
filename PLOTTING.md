@@ -22,7 +22,7 @@ The Makefile runs the plot recipes sequentially.
 
 ## Make figures
 
-After generating datasets, from the project root:
+After generating datasets, from the project root. `make` requires data for every plot, including 29–35; use individual targets if you have only some datasets:
 
 ```sh
 make list
@@ -89,3 +89,8 @@ If an experiment has more than one Slurm output, the loop skips it; select the d
 The plot for 19 selects wind margin 3 and charge 6, comparing compensation of 0 and 3. The plot for 20 compares state of charge 1 and 5 MWh. The plot for 22 compares line capacities 15 and 20 MW, and 25 selects 12 remaining windows. These are specific slices of the annotated data, not all of the rows. For 21, symbols are offset horizontally within each case so coincident values remain visible. Plot 27 uses its left axis for gain and right axis for probabilities. In plot 28, price cases are shown as points because their rows are interleaved.
 
 All of these are synthetic examples; 16–20 and 27–28 use the one-period plant model. Plot 24 is based on a finite-grid optimization with a numerical residual check, and 25 compares fixed policies rather than solving the full monitor policy problem. See `docs/claims.md` for the model boundaries.
+
+
+## Historical-input plots 29–35
+
+Prepare and run the historical experiments first; their data are not included in this repository. Use the same `make` workflow and select a job-ID file explicitly when needed. Plot 29 compares paired net settlements, 30–32 visualize simulated reporting and monitoring, and 33–35 show the upstream dispatch and information comparisons. See `docs/historical.md` for the assumptions and input provenance.

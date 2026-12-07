@@ -3,3 +3,6 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 results/figures/
+
+# Prepared upstream trajectories and manifests may be large and run-specific.
+results/historical/

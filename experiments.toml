@@ -133,3 +133,45 @@ command = "python experiments/27-integrated-pipeline.py --days 30 --runs 100 --s
 [experiments.scarcity]
 description = "Effect of shared-line scarcity on opportunity cost."
 command = "python experiments/28-scarcity.py --days 30 --runs 100 --seed 20261207 --output results/28-scarcity-${SLURM_JOB_ID}.dat"
+
+# Set WARGAME_UPSTREAM to the pinned upstream checkout on shared storage.
+# Preparation copies the committed upstream trajectory; see docs/historical.md.
+[experiments.historical-prepare]
+description = "Prepare paired historical-input dispatch trajectories."
+command = "python historical/prepare.py --mode cached"
+
+[experiments.historical-reserve-economics]
+description = "Historical-input experiment historical-reserve-economics."
+depends_on = ["historical-prepare"]
+command = "python experiments/29-historical-reserve-economics.py --runs 100 --seed 20261207 --output results/29-historical-reserve-economics-${SLURM_JOB_ID}.dat"
+
+[experiments.historical-soc-screen]
+description = "Historical-input experiment historical-soc-screen."
+depends_on = ["historical-prepare"]
+command = "python experiments/30-historical-soc-screen.py --runs 100 --seed 20261207 --output results/30-historical-soc-screen-${SLURM_JOB_ID}.dat"
+
+[experiments.historical-reference-sensitivity]
+description = "Historical-input experiment historical-reference-sensitivity."
+depends_on = ["historical-prepare"]
+command = "python experiments/31-historical-reference-sensitivity.py --runs 100 --seed 20261207 --output results/31-historical-reference-sensitivity-${SLURM_JOB_ID}.dat"
+
+[experiments.historical-audit-budget]
+description = "Historical-input experiment historical-audit-budget."
+depends_on = ["historical-prepare"]
+command = "python experiments/32-historical-audit-budget.py --runs 100 --seed 20261207 --output results/32-historical-audit-budget-${SLURM_JOB_ID}.dat"
+
+[experiments.historical-coordination]
+description = "Historical-input experiment historical-coordination."
+depends_on = ["historical-prepare"]
+command = "python experiments/33-historical-coordination.py --runs 100 --seed 20261207 --output results/33-historical-coordination-${SLURM_JOB_ID}.dat"
+
+[experiments.historical-rival-information]
+description = "Historical-input experiment historical-rival-information."
+depends_on = ["historical-prepare"]
+command = "python experiments/34-historical-rival-information.py --runs 100 --seed 20261207 --output results/34-historical-rival-information-${SLURM_JOB_ID}.dat"
+
+[experiments.historical-opponent-learning]
+description = "Historical-input experiment historical-opponent-learning."
+depends_on = ["historical-prepare"]
+command = "python experiments/35-historical-opponent-learning.py --runs 100 --seed 20261207 --output results/35-historical-opponent-learning-${SLURM_JOB_ID}.dat"
+
