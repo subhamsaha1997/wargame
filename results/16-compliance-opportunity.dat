@@ -1,0 +1,23 @@
+# Fixed-award compliance opportunity
+# script=16-compliance-opportunity.py numpy=2.3.5 scipy=1.17.0
+# synthetic example unless explicitly identified otherwise; see docs/claims.md for scope.
+# seed=20261207 runs=100 days=30 hours-per-day=24 window-hours=4 windows-per-run=180
+# One hour, fixed award 4 MW, zero baseline battery output, 0.5 MW grid, no deficiency charge; no infeasible physical delivery.
+# Single-period synthetic example; flat price does not represent a daily dispatch optimization.
+# column 1: line-MW
+# column 2: energy-price-per-MWh
+# column 3: legal-profit
+# column 4: relaxed-profit
+# column 5: increment
+# column 6: legal-wind-MW
+# column 7: relaxed-wind-MW
+# column 8: relaxed-shortage-MW
+7 0 8 8 0 3 3 0
+7 1 11 15 4 3 7 4
+7 3 17 29 12 3 7 4
+10 0 8 8 0 6 6 0
+10 1 14 18 4 6 10 4
+10 3 26 38 12 6 10 4
+15 0 8 8 0 10 10 0
+15 1 18 18 0 10 10 0
+15 3 38 38 0 10 10 0

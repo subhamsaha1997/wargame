@@ -1,0 +1,37 @@
+# Flexible and binding awards
+# script=18-award-stage.py numpy=2.3.5 scipy=1.17.0
+# synthetic example unless explicitly identified otherwise; see docs/claims.md for scope.
+# seed=20261207 runs=100 days=30 hours-per-day=24 window-hours=4 windows-per-run=180
+# Fixed award 4 MW; energy price 3, reserve payment 2; tie breaking favors zero shortage.
+# Charges are independently assessed and are hypothetical.
+# column 1: charge-per-MW
+# column 2: free-award-MW
+# column 3: free-shortage-MW
+# column 4: free-profit
+# column 5: binding-shortage-MW
+# column 6: binding-profit-over-legal
+0 5 5 40 4 12
+0.25 5 5 38.75 4 11
+0.5 5 5 37.5 4 10
+0.75 5 5 36.25 4 9
+1 5 5 35 4 8
+1.25 5 5 33.75 4 7
+1.5 5 5 32.5 4 6
+1.75 5 5 31.25 4 5
+2 0 0 30 4 4
+2.25 0 0 30 4 3
+2.5 0 0 30 4 2
+2.75 0 0 30 4 1
+3 0 0 30 0 0
+3.25 0 0 30 0 0
+3.5 0 0 30 0 0
+3.75 0 0 30 0 0
+4 0 0 30 0 0
+4.25 0 0 30 0 0
+4.5 0 0 30 0 0
+4.75 0 0 30 0 0
+5 0 0 30 0 0
+5.25 0 0 30 0 0
+5.5 0 0 30 0 0
+5.75 0 0 30 0 0
+6 0 0 30 0 0

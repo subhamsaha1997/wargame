@@ -1,0 +1,69 @@
+# Shared-control game
+# script=19-shared-control.py numpy=2.3.5 scipy=1.17.0
+# synthetic example unless explicitly identified otherwise; see docs/claims.md for scope.
+# seed=20261207 runs=100 days=30 hours-per-day=24 window-hours=4 windows-per-run=180
+# One interval, headroom 2 MW, cap 5 MW, sufficient battery energy; wind controls curtailment.
+# Wind honors when compensation plus its charge share covers margin; ties honor. Storage selects an award on a 0.05 MW grid.
+# column 1: wind-margin
+# column 2: charge
+# column 3: wind-liability-share
+# column 4: compensation
+# column 5: award-MW
+# column 6: shortage-MW
+# column 7: storage-profit
+# column 8: wind-honors
+# column 9: needed-curtailment-MW
+1 0 0 0 5 3 10 0 3
+1 0 0 1 5 0 7 1 3
+1 0 0.5 0 5 3 10 0 3
+1 0 0.5 1 5 0 7 1 3
+1 0 1 0 5 3 10 0 3
+1 0 1 1 5 0 7 1 3
+1 2 0 0 2 0 4 0 0
+1 2 0 1 5 0 7 1 3
+1 2 0.5 0 5 0 10 1 3
+1 2 0.5 1 5 0 7 1 3
+1 2 1 0 5 0 10 1 3
+1 2 1 1 5 0 7 1 3
+1 6 0 0 2 0 4 0 0
+1 6 0 1 5 0 7 1 3
+1 6 0.5 0 5 0 10 1 3
+1 6 0.5 1 5 0 7 1 3
+1 6 1 0 5 0 10 1 3
+1 6 1 1 5 0 7 1 3
+3 0 0 0 5 3 10 0 3
+3 0 0 3 2 0 4 1 0
+3 0 0.5 0 5 3 10 0 3
+3 0 0.5 3 2 0 4 1 0
+3 0 1 0 5 3 10 0 3
+3 0 1 3 2 0 4 1 0
+3 2 0 0 2 0 4 0 0
+3 2 0 3 2 0 4 1 0
+3 2 0.5 0 5 3 7 0 3
+3 2 0.5 3 2 0 4 1 0
+3 2 1 0 5 3 10 0 3
+3 2 1 3 2 0 4 1 0
+3 6 0 0 2 0 4 0 0
+3 6 0 3 2 0 4 1 0
+3 6 0.5 0 5 0 10 1 3
+3 6 0.5 3 2 0 4 1 0
+3 6 1 0 5 0 10 1 3
+3 6 1 3 2 0 4 1 0
+5 0 0 0 5 3 10 0 3
+5 0 0 5 2 0 4 1 0
+5 0 0.5 0 5 3 10 0 3
+5 0 0.5 5 2 0 4 1 0
+5 0 1 0 5 3 10 0 3
+5 0 1 5 2 0 4 1 0
+5 2 0 0 2 0 4 0 0
+5 2 0 5 2 0 4 1 0
+5 2 0.5 0 5 3 7 0 3
+5 2 0.5 5 2 0 4 1 0
+5 2 1 0 5 3 10 0 3
+5 2 1 5 2 0 4 1 0
+5 6 0 0 2 0 4 0 0
+5 6 0 5 2 0 4 1 0
+5 6 0.5 0 2 0 4 0 0
+5 6 0.5 5 2 0 4 1 0
+5 6 1 0 5 0 10 1 3
+5 6 1 5 2 0 4 1 0

@@ -1,0 +1,17 @@
+# Expected-budget deterrence LP
+# script=24-audit-policy.py numpy=2.3.5 scipy=1.17.0
+# synthetic example unless explicitly identified otherwise; see docs/claims.md for scope.
+# seed=20261207 runs=100 days=30 hours-per-day=24 window-hours=4 windows-per-run=180
+# Gain=2*mu, mu in [.05,6]; alpha=.05, perfect verification, theta=0; LP uses 1201 grid points.
+# Residual uses dense scan and local optimization: numerical evidence, not a rigorous continuum certificate.
+# Budget is expected under compliance; it is not a pathwise cap.
+# column 1: fixed-fine
+# column 2: alarm-audit-prob
+# column 3: nonalarm-audit-prob
+# column 4: honest-audit-rate
+# column 5: uniform-audit-rate
+# column 6: max-continuous-residual
+4 1 0.1082089453 0.1527984981 0.75 4.7086867e-06
+7 0.9929571016 0 0.04964785508 0.6315789474 5.439286526e-06
+10 0.7246590597 0 0.03623295298 0.5454545455 1.444077329e-07
+20 0.3823530251 0 0.01911765125 0.375 2.090048319e-07
