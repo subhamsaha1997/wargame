@@ -95,7 +95,10 @@ We assume the error remains centered and Gaussian conditional on both parties' p
 The generator need not know $\M{\Sigma}$.
 This timing avoids conditioning on an error already determined by the two parties' information.
 
-Let $\alpha$ be the permissible false-alarm probability and $\bar q>\alpha$ the target rejection probability.
+Let $\bar\alpha$ be the system-level false-alarm budget and $\alpha$ the level of a selected directional test.
+For two tails, Bonferroni allocation requires $\alpha_++\alpha_-\le\bar\alpha$.
+The main-text directional frontier uses the single-tail benchmark $\alpha=0.05$; the two-tail masking example uses $\bar\alpha=0.05$ with $\alpha_+=\alpha_-=0.025$.
+Let $\bar q>\alpha$ be the target rejection probability for a single tail.
 A feasible deviation is \emph{blind} to a test if its rejection probability is at most $\bar q$.
 The evasion value is the greatest gain among such deviations.
 The monitor seeks a level-$\alpha$ test that minimizes this worst-case value.
@@ -116,7 +119,7 @@ If the least-favorable deviation is infeasible, the expression is an upper bound
 A cone-constrained refinement handles nonnegative deviations when correlation makes the unrestricted direction infeasible (\cref{thm:cone}).
 
 \textbf{Numerical benchmark.} We simulate a 168-hour operating week with the same line capacity, a 60 MW report cap, reference-error standard deviation 5 MW and adjacent-hour AR(1) correlation 0.7.
-We set $\alpha=0.05$, $\bar q=0.8$, and use zero tolerance.
+We use a single-tail level $\alpha=0.05$, target $\bar q=0.8$, and zero tolerance.
 The seed is 20261207.
 Positive overstatement and withholding weights occur in 33 and 49 hours, respectively.
 For the overstatement tail, $\sigma_c=629.33$ monetary units.
@@ -125,8 +128,8 @@ For the overstatement tail, $\sigma_c=629.33$ monetary units.
 \begin{figure}[H]
 	\centering
 	\reportfigure{58-canonical-monitor-comparison}{2.05in}
-	\caption{Aligned, single Bonferroni-tail and omnibus power; the dimension penalty; and sensitivity to reference precision.
-	The Bonferroni curve is one tail at level 0.025, not the joint alarm.}
+	\caption{Power, dimension penalty and reference precision for the aligned single-tail and omnibus screens (level $0.05$).
+	The Bonferroni curve uses one tail at level $0.025$, not the joint alarm.}
 	\label{fig:report-monitor}
 \end{figure}
 
@@ -144,7 +147,9 @@ For the overstatement tail, $\sigma_c=629.33$ monetary units.
 	Omnibus gain-extreme & 7.141 & 4494.33 & 1573.85\\
 	Omitted hour 56 at report cap & -- & 771.26 & 31.26\\\bottomrule\end{tabular}
 \end{table}
-The omnibus screen allows 2.87 times the worst-case \emph{linear} gain of the aligned screen.
+At level $0.05$ each, the omnibus screen allows 2.87 times the worst-case \emph{linear} gain of the aligned single-tail screen.
+At equal system-level false-alarm budgets (two aligned tails at $0.025$ each versus one omnibus test at $0.05$), the directional comparison is $7.141/2.802=2.55$.
+This is a conservative comparison for single-direction deviations, not an exact joint-system frontier.
 Under the feasibility conditions of \cref{prop:chi2}, the ratio grows as $T^{1/4}$.
 The reason is that the omnibus detector spends sensitivity on all residual directions.
 The exact-payoff column also exposes a limitation: proportional allocation saturates, and negative marginal gains are truncated in the surrogate.
@@ -168,8 +173,10 @@ A successful audit verifies honest availability and recovers the excess gain, to
 In the calibrated scalar benchmark, gain $G=\sigma_c\mu$ produces alarm probability $\beta(\mu)=\Phi(\mu-z_{1-\alpha})$, where $\Phi$ is the normal cdf.
 Deterrence requires nonpositive expected excess payoff.
 For a fixed normalized feasible range, the minimum fixed fine is $f_0=\sigma_c\kappa$, where $\kappa$ depends on the audit and sanction policy (\cref{prop:penalty}).
-With $p_A=1$, $p_N=0$, $\theta=0$ and $0<\mu\le6$, the benchmark gives $\kappa=3.472$.
-The binding violation has $\mu\simeq0.537$, with only about 13\% alarm probability.
+With $p_A=1$, $p_N=0$, and $0<\mu\le6$, the single-tail level $0.05$ gives $\kappa=3.472$ at $\theta=0$ and proportional-only threshold $\underline\theta=19$.
+The binding violation has $\mu\simeq0.537$ and about 13\% alarm probability.
+For Bonferroni tails at $0.025$ each, the corresponding single-tail thresholds are $\underline\theta=39$ and $\kappa\simeq6.433$ (at $\mu\simeq0.485$).\todo{RERUN in benchmark.py}
+These are sufficient for single-direction violations if either alarm triggers the audit, not sharp joint-system thresholds.
 At $p_A=0.6$, $\theta=1$, increasing $p_N$ from zero to 0.1 reduces $\kappa$ from 5.610 to 2.413.
 
 Stronger enforcement can also shift \emph{remaining} violations toward lower alarm probabilities (\cref{prop:stealth}).
@@ -185,7 +192,7 @@ Disclosure or repeated feedback may reveal the scale; an incomplete-information 
 \textbf{Correct directional weights do not rule out cancellation.} In two uncongested hours with margins $-20$ and $-10$, withholding 2 MW in the first saves 40 monetary units.
 A payoff-neutral overstatement of 4 MW in the second cancels the withholding score; the overstatement score also has zero mean.
 The pair in our week has margins of approximately $-8.9$ and $-17.6$ (hours 20 and 21).\todo{verify margins from benchmark.py}
-The exact gain reaches 88.07 while the joint flag probability remains 0.0497.
+At system budget $\bar\alpha=0.05$ ($0.025$ per tail), exact gain reaches 88.07 while joint flag probability remains 0.0497.
 Omnibus power reaches 0.279, so it helps but does not eliminate evasion.
 This construction depends on a settlement that does not charge for the offsetting shortfall (\cref{rem:mask}; \cref{fig:report-masking}).
 
@@ -262,7 +269,7 @@ They provide the operating trajectory, geometric interpretation, weight sensitiv
 \begin{figure}[H]
 	\centering
 	\reportfigure{60-canonical-enforcement}{2.3in}
-	\caption{Normalized deterrent fines and conditional response.
+	\caption{Single-tail ($\alpha=0.05$) normalized deterrent fines and conditional response.
 	The six policy bars are ordered $(p_A,p_N,\theta)=(1,0,0),(0.6,0,0),(0.6,0.1,0),(0.6,0,1),(0.6,0.1,1),(1,0,19)$.}
 	\label{fig:report-enforcement}
 \end{figure}
