@@ -154,7 +154,9 @@ five experiments are the same physical trajectory.
 
 All seven independent scripts were executed locally at seed 20261207 with
 20,000 draws; three new unit tests passed at seed 42, including output
-reproducibility, analytical/numerical agreement and feasibility. The committed
+reproducibility, analytical/numerical agreement and feasibility. The
+--paper-only runner and all seven job commands with a simulated SLURM_JOB_ID
+were smoke-tested at 100 draws. The committed
 Python blobs match those tested locally. Original regression tests and
 historical-input jobs were not rerun because the local environment could not
 clone the repository or access upstream data. The gnuplot/LuaTeX scripts

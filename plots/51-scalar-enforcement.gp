@@ -13,9 +13,11 @@ p(k) = k==0 ? 0.2 : (k==1 ? 0.5 : (k==2 ? 0.8 : 1.0))
 plot for [k=0:3] datafile index 0 using (abs($1-p(k))<1e-9 && $2==8?$3:1/0):4 with lines lw 1.5 title sprintf("p=%.1f",p(k))
 set xlabel 'Audit probability'
 set ylabel 'Best violation intensity'
+set title 'Solid: conditional; dashed: unrestricted' font ',7'
 set key top right
-plot for [k=0:3] datafile index 1 using ($2==4*k?$1:1/0):3 with linespoints pt (k+4) lc (k+1) title sprintf("F=%d",4*k), \
-     for [k=0:3] datafile index 1 using ($2==4*k?$1:1/0):5 with linespoints dt 2 pt 2 lc (k+1) notitle
+plot for [k=0:3] datafile index 1 every 4::k using 1:3 with linespoints pt (k+4) lc (k+1) title sprintf("F=%d",4*k), \
+     for [k=0:3] datafile index 1 every 4::k using 1:5 with linespoints dt 2 pt 2 lc (k+1) notitle
+unset title
 set xlabel 'Gain-score uncertainty'
 set ylabel 'Deterrent fixed fine'
 set key top left

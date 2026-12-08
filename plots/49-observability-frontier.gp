@@ -18,11 +18,11 @@ set autoscale y
 set xlabel 'Reference SD multiplier'
 set ylabel 'Evasion value'
 set key top left
-plot datafile index 0 using ($2==20?$1:1/0):3 with lines dt 2 lc rgb '#000000' title 'Aligned formula', \
-     '' index 0 using ($2==20?$1:1/0):4 with linespoints pt 7 title 'Aligned, cap 20', \
-     '' index 0 using ($2==20?$1:1/0):5 with linespoints pt 5 title 'Omnibus, cap 20', \
-     '' index 0 using ($2==2?$1:1/0):4 with linespoints dt 2 pt 7 title 'Aligned, cap 2', \
-     '' index 0 using ($2==2?$1:1/0):5 with linespoints dt 2 pt 5 title 'Omnibus, cap 2'
+plot datafile index 0 every 2::1 using 1:3 with lines dt 2 lc rgb '#000000' title 'Aligned formula', \
+     '' index 0 every 2::1 using 1:4 with linespoints pt 7 title 'Aligned, cap 20', \
+     '' index 0 every 2::1 using 1:5 with linespoints pt 5 title 'Omnibus, cap 20', \
+     '' index 0 every 2::0 using 1:4 with linespoints dt 2 pt 7 title 'Aligned, cap 2', \
+     '' index 0 every 2::0 using 1:5 with linespoints dt 2 pt 5 title 'Omnibus, cap 2'
 set xlabel 'Deviation 1'
 set ylabel 'Deviation 2'
 set xrange [-.2:3]

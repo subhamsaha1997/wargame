@@ -52,7 +52,6 @@ This map uses the 7 December 2026 synthesis, *Wind, storage, and shared transmis
 | `45-historical-monitor-design.py` | Select among fixed budgeted audit policies against generator responses. | Committed leader policy benchmark |
 | `46-terminal-neutral-masking.py` | Illustrate aggregate-null reports with a terminal-neutral affine constraint. | Corollary 3 |
 | `47-historical-cone-geometry.py` | Compare unrestricted and cone-constrained frontiers for scenario weights and synthetic negative correlation. | Theorem 2 |
-
 | `48-reporting-incentives.py` | Exact and local reporting incentives. | Manuscript numerical section figure 1 |
 | `49-observability-frontier.py` | Bounded aligned, omnibus and cone frontiers. | Manuscript numerical section figure 2 |
 | `50-predictable-weight-comparison.py` | True-gain evasion with predictable weights. | Manuscript numerical section figure 3 |
