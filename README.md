@@ -165,3 +165,7 @@ The existing analytical-power experiments sometimes sample binomial counts from 
 ## Finite-horizon fleet testbed (71–78)
 
 See [fleet design and limits](docs/fleet.md). Run `python run_all.py --fleet-only` (add `--runs 1000` for extended Monte Carlo) or any individual Python entry point with `--runs 100 --seed 20261210`. Node.js 18+ is required. Use `make fleet PLOTTER=tools/gnuplot2luapdf.sh` for the manuscript figures. The eight jobs are independent and use Slurm job-ID suffixes. `make final-report` compiles the separate course report source.
+
+### Figure-driven course report
+
+Run `make final-report PLOTTER=tools/gnuplot2luapdf.sh` to generate the five composite LuaTikZ plots and compile the course report with the tracked detection figure. `make report-figures` regenerates just the report plots. See [manuscript instructions](manuscript/README.md).

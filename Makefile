@@ -85,5 +85,31 @@ FLEET_PLOTS := $(filter 71-% 72-% 73-% 74-% 75-% 76-% 77-% 78-%,$(PLOTS))
 .PHONY: fleet final-report
 fleet:
 	$(MAKE) FIGURE_DIR="$(PAPER_FIGURE_DIR)" $(addprefix $(PAPER_FIGURE_DIR)/,$(addsuffix .pdf,$(FLEET_PLOTS)))
-final-report:
+final-report: report-figures
 	cd manuscript && $(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error final_report.tex
+
+# Report uses baseline data by default; no ambiguity with scheduler outputs.
+REPORT_DATA_DIR ?= results
+REPORT_STEMS := 02-strategic-learning 03-emergent-behavior 04-resource-allocation 05-certified-adaptation 06-resilience-tradeoff
+REPORT_PDFS := $(addprefix manuscript/figures/report/,$(addsuffix .pdf,$(REPORT_STEMS)))
+.PHONY: report-figures
+report-figures: $(REPORT_PDFS)
+
+manuscript/figures/report/%.pdf: plots/report/%.gp FORCE
+	@set -eu; \
+	root="$(abspath $(REPORT_DATA_DIR))"; \
+	test -d "$$root"; \
+	plot="$(abspath plots/report/$*.gp)"; \
+	mkdir -p manuscript/figures/report; \
+	out="$(abspath manuscript/figures/report/$*.pdf)"; \
+	work=$$(mktemp -d); \
+	trap 'rm -r -- "$$work"' EXIT HUP INT TERM; \
+	cd "$$work"; \
+	if [ -n "$(PLOTTER)" ]; then \
+	  DATAFILE="$$root/71-fleet-strategies.dat" REPORT_DATA_DIR="$$root" "$(abspath $(PLOTTER))" "$$plot" "$$work/figure.pdf"; \
+	else \
+	  DATAFILE="$$root/71-fleet-strategies.dat" REPORT_DATA_DIR="$$root" $(FISH) -c 'gnuplot2luapdf "$$argv[1]" "$$argv[2]"' "$$plot" "$$work/figure.pdf"; \
+	fi; \
+	test -s "$$work/figure.pdf"; \
+	mv "$$work/figure.pdf" "$$out"; \
+	printf 'Wrote %s\n' "$$out"

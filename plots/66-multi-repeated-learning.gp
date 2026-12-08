@@ -23,14 +23,6 @@ set ylabel 'Fraction of runs'
 set boxwidth .18
 set key top right
 plot datafile using ($1-.2):4 with boxes lc rgb '#0072B2' title 'Both above Nash', \
-     '' using 1:5 with boxes lc rgb '#E69F00' title 'On-path gap $\leq 1, \
-     '' using ($1+.2):6 with boxes lc rgb '#009E73' title 'All-state gap $\leq 1
-unset multiplot
-, \
-     '' using ($1+.2):6 with boxes lc rgb '#009E73' title 'All-state gap <= 1'
-unset multiplot
-
-unset multiplot
-, \
+     '' using 1:5 with boxes lc rgb '#E69F00' title 'On-path gap <= 1', \
      '' using ($1+.2):6 with boxes lc rgb '#009E73' title 'All-state gap <= 1'
 unset multiplot
