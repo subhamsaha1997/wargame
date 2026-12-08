@@ -2,9 +2,7 @@
 
 The main text is the four-page research progress report, using a running wind-generator example and a co-located battery extension. The appendix starts on page 5. The previous longer manuscript is retained in Git history (commit 955e863). The original formal model, theorem statements, proofs, numerical
 protocol, sequential audit game and notation are retained in appendix.tex.
-The main text contains three figure environments, and the supplementary appendix contains four more that load your simulation-produced gnuplot PDFs when available; a source-only build shows a small pending-file notice instead. A dedicated GitHub Actions
-workflow builds and, on main when the source revision is current, publishes
-main.pdf alongside the source. LaTeX auxiliaries and local plot outputs are ignored.
+The main text contains three figure environments, and the supplementary appendix contains four more that load your simulation-produced gnuplot PDFs when available; a source-only build shows a small pending-file notice instead. The manuscript is compiled locally by the author; GitHub Actions does not compile or publish main.pdf. LaTeX auxiliaries and local plot outputs are ignored.
 
 ## Build
 
@@ -85,8 +83,7 @@ No LaTeX edits are required. If you already have the PDFs, copy them into
 `manuscript/figures/` using the exact experiment filenames, such as
 `56-canonical-directional-weights.pdf`. A missing PDF produces a pending-file
 notice, not a generated plot. Do not compare runs with different seeds as
-if they shared one operating trajectory. The repository CI can compile
-without local figure files; the tracked PDF may therefore have pending notices.
+if they shared one operating trajectory. Compile locally after generating or copying the figure PDFs. Commit main.pdf manually if you want to update the tracked PDF.
 
 ## Interpretation and validation
 
