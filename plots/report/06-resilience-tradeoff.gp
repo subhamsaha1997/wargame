@@ -16,19 +16,17 @@ set style line 5 lc rgb '#666666' lw 1.7 pt 13
 a=root."/74-fleet-resilience.dat"
 b=root."/78-fleet-tradeoff.dat"
 # Join nominal and stationary arms by the common (budget, defense) index.
-array xx[18]
-array yy[18]
-do for [j=0:17] {
-    stats b index 0 using ($1==4*j?$6:1/0) nooutput
-    xx[j+1]=STATS_mean
-    stats b index 0 using ($1==4*j+1?$2/1000:1/0) nooutput
-    yy[j+1]=STATS_mean
+# Read matched nominal audit counts and stationary losses in one pass.
+# No dependency on STATS_* variables or plot ranges during preprocessing.
+trade_text = system("LC_ALL=C awk '/^# block 1/ {exit} $1 ~ /^[0-9]+$/ && NF >= 21 && $1<72 {j=int($1/4); if ($1%4==0) x[j]=$6; if ($1%4==1) y[j]=$2/1000} END {for (j=0;j<18;j++) if (!(j in x) || !(j in y)) exit 1; for (j=0;j<18;j++) printf \"%.17g %.17g \", x[j], y[j]}' \"${REPORT_DATA_DIR:-results}/78-fleet-tradeoff.dat\"")
+if (GPVAL_SYSTEM_ERRNO != 0 || words(trade_text)!=36) {
+    exit error "Cannot read matched nominal and contested arms from experiment 78; check REPORT_DATA_DIR."
 }
 set print $trade
 do for [j=0:5] {
     do for [k=0:2] {
         p=1+j+6*k
-        print sprintf("%d %.12g %.12g",j,xx[p],yy[p])
+        print sprintf("%d %.12g %.12g",j,real(word(trade_text,2*p-1)),real(word(trade_text,2*p)))
     }
 }
 unset print
@@ -48,5 +46,5 @@ set xtics (25,50,75,100) rotate by 0
 set ylabel 'Unrecovered gain (kUSD)'
 set yrange [0:70]
 set key top right
-plot $trade using ($1==0?$2:1/0):3 with linespoints ls 5 title 'D0', $trade using ($1==2?$2:1/0):3 with linespoints ls 1 title 'D2', $trade using ($1==4?$2:1/0):3 with linespoints ls 2 title 'Opt. omni', $trade using ($1==5?$2:1/0):3 with linespoints ls 3 title 'Opt. weighted'
+plot $trade every ::0::2 using 2:3 with linespoints ls 5 title 'D0', $trade every ::6::8 using 2:3 with linespoints ls 1 title 'D2', $trade every ::12::14 using 2:3 with linespoints ls 2 title 'Opt. omni', $trade every ::15::17 using 2:3 with linespoints ls 3 title 'Opt. weighted'
 unset multiplot
