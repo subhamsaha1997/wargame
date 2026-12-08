@@ -1,0 +1,22 @@
+# update fixed cycle
+0 11 38
+1 49 0
+
+
+# exploration mean_regret final_policy_regret
+0 425 425
+0.02 25.67089826839826 0
+0.1 47.67307467532473 0
+
+
+# algorithm joint_profit nash_fraction both_above_fraction onpath_fraction allstate_fraction
+0 1485.6 0 0.96 0 0
+1 1405.2 0 0.96 0 0
+2 1354.43 0.01 0.62 0.03 0
+3 1425.6 0 0.98 0.42 0
+4 1261.2 0.96 0 0 0
+
+
+# screen raw_gain unrecovered_gain mean_alarm
+0 0 0 0.024999930009096217
+1 300 292.5000209972713 0.024999930009096217

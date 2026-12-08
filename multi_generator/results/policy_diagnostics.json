@@ -1,0 +1,72 @@
+[
+  {
+    "method": "memoryless",
+    "runs": 100,
+    "meanJoint": 1485.6,
+    "fixed": 100,
+    "nash": 0,
+    "bothAbove": 96,
+    "onPathCandidate": 0,
+    "allStateCandidate": 0,
+    "meanAllGap": 29.303296702938113,
+    "meanOnGap": 29.303296702938113,
+    "meanOneStepGap": 1.4651648356203617,
+    "minVisitsMedian": 3212
+  },
+  {
+    "method": "memory_one_myopic",
+    "runs": 100,
+    "meanJoint": 1405.2,
+    "fixed": 32,
+    "nash": 0,
+    "bothAbove": 96,
+    "onPathCandidate": 0,
+    "allStateCandidate": 0,
+    "meanAllGap": 31.393939393939345,
+    "meanOnGap": 25.687445887445847,
+    "meanOneStepGap": 25.687445887445847,
+    "minVisitsMedian": 31
+  },
+  {
+    "method": "memory_one",
+    "runs": 100,
+    "meanJoint": 1354.43,
+    "fixed": 38,
+    "nash": 1,
+    "bothAbove": 62,
+    "onPathCandidate": 3,
+    "allStateCandidate": 0,
+    "meanAllGap": 86.58541908221957,
+    "meanOnGap": 59.485660347708134,
+    "meanOneStepGap": 4.670504246731802,
+    "minVisitsMedian": 23
+  },
+  {
+    "method": "memory_one_long",
+    "runs": 50,
+    "meanJoint": 1425.6,
+    "fixed": 38,
+    "nash": 0,
+    "bothAbove": 49,
+    "onPathCandidate": 21,
+    "allStateCandidate": 0,
+    "meanAllGap": 24.51585609088037,
+    "meanOnGap": 9.748600537569345,
+    "meanOneStepGap": 0.4216451926075282,
+    "minVisitsMedian": 115
+  },
+  {
+    "method": "memoryless_sample_average",
+    "runs": 100,
+    "meanJoint": 1261.2,
+    "fixed": 100,
+    "nash": 96,
+    "bothAbove": 0,
+    "onPathCandidate": 0,
+    "allStateCandidate": 0,
+    "meanAllGap": 0.2685314685314677,
+    "meanOnGap": 0.2685314685314677,
+    "meanOneStepGap": 0.2685314685314677,
+    "minVisitsMedian": 2093
+  }
+]
