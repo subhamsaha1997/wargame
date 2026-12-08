@@ -2,48 +2,299 @@
 % The corresponding statements and labels are defined in course_theory.tex.
 
 \newcommand{\coursegainproof}{%
-Fix one interval and suppress $t$. The realized export is $x(\ell)=\min\{q,\ell,K\ell/(\ell+S)\}$, with zero export at zero report. For $q+S>K$, the proportional term is active in a neighborhood of $q$ and its derivative is $KS/(q+S)^2$ (zero if $S=0$). For $q+S<K$, $x(\ell)=\ell$ immediately to the left of $q$ and $x(\ell)=q$ immediately to the right. At equality, the same one-sided derivatives hold: the left is one and the right zero. The positive parts of $M x'_+(q)$ and $-M x'_-(q)$ give the two expressions.
+Fix an interval and suppress the subscript $t$. Keep the other generators' aggregate report $S\geq 0$, physical availability $q>0$, capacity $K>0$ and margin $M$ fixed. We study a unilateral change in the report $\ell$, not a change in physical availability. The realized export and incremental operating gain are
+\begin{equation*}
+ x(\ell)=\min\left\{q,\ell,\frac{K\ell}{\ell+S}\right\},
+ \qquad G(\ell)=M\bigl(x(\ell)-x(q)\bigr),
+\end{equation*}
+with zero export at zero report. The two reporting directions must be treated separately because the physical cap makes $x$ potentially nondifferentiable at the truthful report. For $h>0$, define the positive marginal gains by
+\begin{equation*}
+ g^+=\max\left\{0,\lim_{h\downarrow0}\frac{G(q+h)}{h}\right\},
+ \qquad
+ g^-=\max\left\{0,\lim_{h\downarrow0}\frac{G(q-h)}{h}\right\}.
+\end{equation*}
+In particular, the withholding gain uses the negative of the left derivative of export.
+
+\medskip\noindent\textbf{Congested truthful allocation ($q+S>K$).}
+At truth the proportional award is strictly below $q$. By continuity, it remains below both the report and the physical cap for all reports sufficiently close to $q$. Therefore, in a neighborhood of truth,
+\begin{equation*}
+ x(\ell)=\frac{K\ell}{\ell+S},\qquad
+ \frac{\mathrm{d}x}{\mathrm{d}\ell}=\frac{KS}{(\ell+S)^2}.
+\end{equation*}
+Both one-sided derivatives at $q$ are $KS/(q+S)^2$. Increasing the report increases export, whereas decreasing it reduces export. Taking the positive parts of the corresponding changes in operating gain gives
+\begin{equation*}
+ g^+=M^+\frac{KS}{(q+S)^2},\qquad
+ g^-=M^-\frac{KS}{(q+S)^2}.
+\end{equation*}
+Thus the same marginal allocation sensitivity enters both gains; the sign of the margin determines which direction is profitable.
+
+\medskip\noindent\textbf{Uncongested truthful allocation ($q+S<K$).}
+For reports sufficiently close to $q$, the connection has enough capacity to accept the entire report. Hence $x(\ell)=\min\{q,\ell\}$. An overstatement cannot increase realized export beyond $q$, while withholding by $h$ reduces export by exactly $h$. It follows that
+\begin{equation*}
+ \lim_{h\downarrow0}\frac{G(q+h)}{h}=0,\qquad
+ \lim_{h\downarrow0}\frac{G(q-h)}{h}=-M.
+\end{equation*}
+Consequently, $g^+=0$ and $g^-=M^-$.
+
+\medskip\noindent\textbf{Congestion boundary ($q+S=K$).}
+A small withholding makes total reported availability less than $K$, so $x(q-h)=q-h$. For an overstatement, the proportional award is at least $q$: indeed,
+\begin{equation*}
+ \frac{K(q+h)}{q+h+S}-q=\frac{Sh}{K+h}\geq0.
+\end{equation*}
+The physical cap then gives $x(q+h)=q$. The same one-sided limits as in the uncongested case apply, including when $S=0$. This establishes both expressions in the lemma after restoring $t$.
+
+These are local marginal gains at fixed rival reports, not exact gains for finite deviations. In the game, the marginal weights depend on the realized capability, rivals' reports and congestion, even if the operating margin is public.
 }
 
 \newcommand{\courseminimaxproof}{%
-Write $g_0=\V{c}^\top\V{\delta}_0$. Since $\M{\Sigma}_y\succ0$, $\ker\M{F}=\ker\M{H}$ and $\operatorname{range}(\M{F})=\operatorname{range}(\M{H}^\top)$. If $\V{c}$ is not in this range, its orthogonal projection $\V{d}$ onto $\ker\M{H}$ is nonzero and $\V{c}^\top\V{d}=\|\V{d}\|_2^2$. The observations at $\V{\delta}_0+s\V{d}$ have exactly the compliant law, so their alarm probability is at most $\alpha$. This claim requires the point to be feasible and violating; it does not assert that the ray is feasible for all $s$.
+Write $g_0=\V{c}^\top\V{\delta}_0$ for the largest compliant linear gain and let $\Phi$ denote the standard normal cumulative distribution function. The proof has two parts: first we establish when the gain can be identified from the observations; then, in the identified case, we construct a level-$\alpha$ test and show that no other test can improve its worst-case evasion value. Throughout, the gain is the linear benchmark $\V{c}^\top\V{\delta}$ and the covariance is fixed.
 
-If $\V{c}\in\operatorname{range}(\M{F})$, the pseudoinverse identities give
+\medskip\noindent\textbf{Step 1: Identify the unobservable directions.}
+By positive definiteness of $\M{\Sigma}_y$, for any vector $\V{u}$ of the deviation dimension,
 \begin{equation*}
- \E_{\V{\delta}}\widehat G=\V{c}^\top\M{F}^+\M{F}\V{\delta}=\V{c}^\top\V{\delta},\qquad
- \operatorname{Var}(\widehat G)=\V{c}^\top\M{F}^+\M{F}\M{F}^+\V{c}=\sigma_c^2.
+ \V{u}^\top\M{F}\V{u}
+ = (\M{H}\V{u})^\top\M{\Sigma}_y^{-1}(\M{H}\V{u})
+ =0\quad\Longleftrightarrow\quad \M{H}\V{u}=\V{0}.
 \end{equation*}
-The statistic is Gaussian with positive variance. Thresholding at $g_0+\sigma_c z_{1-\alpha}$ has level $\alpha$ since every compliant gain is at most $g_0$. Its power is $\Phi((\V{c}^\top\V{\delta}-g_0)/\sigma_c-z_{1-\alpha})$; thus its evasion value is at most $g_0+\sigma_c\mu^\star$.
-
-For the reverse inequality, set $\V{\delta}_1=\V{\delta}_0+\mu^\star\M{F}^+\V{c}/\sigma_c$. The Mahalanobis separation of the observed means is exactly $\mu^\star$, because $\M{F}^+\M{F}\M{F}^+=\M{F}^+$. The Neyman--Pearson lemma bounds the power of every level-$\alpha$ test at this alternative by $\Phi(\mu^\star-z_{1-\alpha})=\bar q$. Feasibility makes this a violating point of gain $g_0+\sigma_c\mu^\star$, giving equality.
-
-If $\M{F}'\succeq\M{F}\succeq0$, then $\ker\M{F}'\subseteq\ker\M{F}$, so identification persists. For $\V{c}$ in the range of a positive-semidefinite $\M{A}$,
+Since $\M{F}$ is symmetric positive semidefinite, this gives
 \begin{equation*}
- \V{c}^\top\M{A}^+\V{c}=\sup_{\V{a}}\{2\V{c}^\top\V{a}-\V{a}^\top\M{A}\V{a}\}.
+ \ker\M{F}=\ker\M{H},\qquad
+ \operatorname{range}(\M{F})=(\ker\M{H})^\perp
+ =\operatorname{range}(\M{H}^\top).
 \end{equation*}
-Completing the square on the range of $\M{A}$ proves the identity; replacing $\M{F}$ with $\M{F}'$ decreases the objective pointwise. This proves monotonicity of $\sigma_c$.
+Suppose $\V{c}\notin\operatorname{range}(\M{H}^\top)$. Decompose the gain vector orthogonally as $\V{c}=\V{c}_{\mathrm{obs}}+\V{d}$, where $\V{c}_{\mathrm{obs}}\in\operatorname{range}(\M{H}^\top)$ and $\V{d}\in\ker\M{H}$. Then $\V{d}\neq\V{0}$ and
+\begin{equation*}
+ \V{c}^\top\V{d}=\V{c}_{\mathrm{obs}}^\top\V{d}+\|\V{d}\|_2^2
+ =\|\V{d}\|_2^2>0.
+\end{equation*}
+For $s\geq0$, consider the point $\V{\delta}_s=\V{\delta}_0+s\V{d}$. Its gain increases by $s\|\V{d}\|_2^2$ relative to the compliant point, but its observation mean does not change:
+\begin{equation*}
+ \M{H}\V{\delta}_s=\M{H}\V{\delta}_0+s\M{H}\V{d}=\M{H}\V{\delta}_0.
+\end{equation*}
+The covariance also remains unchanged. The two observation laws are therefore identical, so every level-$\alpha$ test satisfies
+\begin{equation*}
+ \E_{\V{\delta}_s}\phi=\E_{\V{\delta}_0}\phi\leq\alpha<\bar q.
+\end{equation*}
+Any such point in $\Set{D}_1$ is an evasive violation. Feasibility is essential: we have not shown that the ray lies in the admissible set or that the evasion value is unbounded. The result identifies a structural obstruction that more precise measurements of the same observed components cannot resolve.
+
+\medskip\noindent\textbf{Step 2: Construct an identified gain statistic.}
+Now suppose $\V{c}\in\operatorname{range}(\M{F})$. The pseudoinverse $\M{F}^+$ is symmetric; $\M{F}^+\M{F}$ is the orthogonal projector onto $\operatorname{range}(\M{F})$, and $\M{F}^+\M{F}\M{F}^+=\M{F}^+$. Consider the linear statistic
+\begin{equation*}
+ \widehat G=\V{c}^\top\M{F}^+\M{H}^\top\M{\Sigma}_y^{-1}\V{y}.
+\end{equation*}
+Using the observation mean $\M{H}\V{\delta}$, its expectation is
+\begin{align*}
+ \E_{\V{\delta}}\widehat G
+ &=\V{c}^\top\M{F}^+\M{H}^\top\M{\Sigma}_y^{-1}\M{H}\V{\delta}\\
+ &=\V{c}^\top\M{F}^+\M{F}\V{\delta}
+ =\V{c}^\top\V{\delta}.
+\end{align*}
+The last equality uses the range assumption on $\V{c}$; it is not valid for arbitrary gain vectors. Its variance is
+\begin{align*}
+ \operatorname{Var}(\widehat G)
+ &=\V{c}^\top\M{F}^+\M{H}^\top\M{\Sigma}_y^{-1}
+       \M{\Sigma}_y\M{\Sigma}_y^{-1}\M{H}\M{F}^+\V{c}\\
+ &=\V{c}^\top\M{F}^+\M{F}\M{F}^+\V{c}
+ =\V{c}^\top\M{F}^+\V{c}=\sigma_c^2.
+\end{align*}
+The variance is positive because $\V{c}\neq\V{0}$ belongs to the range of $\M{F}$. A linear function of Gaussian observations is Gaussian, so $\widehat G\sim\mathcal N(\V{c}^\top\V{\delta},\sigma_c^2)$. The monitor can thus reduce the observation vector to a scalar estimate of economic gain, even if the entire deviation vector is not identifiable.
+
+\medskip\noindent\textbf{Step 3: Establish the upper bound on evasion.}
+Define the aligned test by rejecting compliance when $\widehat G>g_0+\sigma_c z_{1-\alpha}$. Its rejection probability at an arbitrary deviation is
+\begin{equation*}
+ \E_{\V{\delta}}\phi_c
+ =\Phi\left(\frac{\V{c}^\top\V{\delta}-g_0}{\sigma_c}-z_{1-\alpha}\right).
+\end{equation*}
+Every compliant deviation has gain at most $g_0$. Hence its rejection probability is at most $\Phi(-z_{1-\alpha})=\alpha$, with equality at $\V{\delta}_0$. This establishes the level constraint over the entire composite compliant set, not only at a single null point.
+
+An evasive violation has rejection probability at most $\bar q$. By the strict monotonicity of $\Phi$, this is equivalent, for this test, to
+\begin{align*}
+ \frac{\V{c}^\top\V{\delta}-g_0}{\sigma_c}-z_{1-\alpha}
+ &\leq z_{\bar q},\\
+ \V{c}^\top\V{\delta}&\leq g_0+\sigma_c\mu^\star.
+\end{align*}
+Taking the supremum over feasible evasive violations gives $\mathcal E(\phi_c;\bar q)\leq g_0+\sigma_c\mu^\star$. This upper bound does not require feasibility of the particular least-favorable alternative.
+
+\medskip\noindent\textbf{Step 4: Prove a matching lower bound for every test.}
+To establish minimax optimality, it remains to construct a violation that no level-$\alpha$ test can reject with probability greater than $\bar q$. Since $\bar q>\alpha$, we have $\mu^\star>0$. Consider the candidate
+\begin{equation*}
+ \V{\delta}_1=\V{\delta}_0+\frac{\mu^\star}{\sigma_c}\M{F}^+\V{c}.
+\end{equation*}
+Its gain is $g_0+\mu^\star\V{c}^\top\M{F}^+\V{c}/\sigma_c=g_0+\sigma_c\mu^\star$. The squared Mahalanobis distance between the two observation means is
+\begin{align*}
+ D^2&=(\V{\delta}_1-\V{\delta}_0)^\top\M{F}(\V{\delta}_1-\V{\delta}_0)\\
+ &=\frac{(\mu^\star)^2}{\sigma_c^2}\V{c}^\top\M{F}^+\M{F}\M{F}^+\V{c}
+ =(\mu^\star)^2.
+\end{align*}
+To see why this distance determines the best attainable power, let $\V{m}_j=\M{H}\V{\delta}_j$ for $j=0,1$. The log likelihood ratio between the two Gaussian laws is affine in
+\begin{equation*}
+ L=\frac{(\V{m}_1-\V{m}_0)^\top\M{\Sigma}_y^{-1}(\V{y}-\V{m}_0)}{D}.
+\end{equation*}
+Under $\V{\delta}_0$, $L\sim\mathcal N(0,1)$, whereas under $\V{\delta}_1$, $L\sim\mathcal N(D,1)$. The Neyman--Pearson lemma gives the maximum level-$\alpha$ power for these two simple hypotheses as $\Phi(D-z_{1-\alpha})=\bar q$.
+
+Every test feasible for the composite null is in particular level $\alpha$ at $\V{\delta}_0$, so the same power bound applies to it. By the theorem's feasibility assumption, $\V{\delta}_1\in\Set{D}_1$; it is therefore an evasive violation for every admissible test. Consequently,
+\begin{equation*}
+ \mathcal E(\phi;\bar q)\geq g_0+\sigma_c\mu^\star
+ \quad\text{for every level-$\alpha$ test }\phi.
+\end{equation*}
+Combining this lower bound with Step 3 proves equality and attainment by the aligned test. If the candidate violates the action constraints, the upper bound still holds, but this argument does not establish equality for the constrained game.
+
+\medskip\noindent\textbf{Step 5: Show how additional information changes the frontier.}
+Suppose $\M{F}'\succeq\M{F}\succeq0$. If $\V{u}\in\ker\M{F}'$, then $0\leq\V{u}^\top\M{F}\V{u}\leq\V{u}^\top\M{F}'\V{u}=0$. For a positive-semidefinite matrix, a zero quadratic form implies membership in its kernel. Thus $\ker\M{F}'\subseteq\ker\M{F}$, which preserves identification of $\V{c}$.
+
+For any symmetric positive-semidefinite $\M{A}$ and $\V{c}\in\operatorname{range}(\M{A})$, set $\V{w}=\M{A}^+\V{c}$ so that $\M{A}\V{w}=\V{c}$. Completing the square gives
+\begin{align*}
+ 2\V{c}^\top\V{a}-\V{a}^\top\M{A}\V{a}
+ &=\V{c}^\top\M{A}^+\V{c}
+ -(\V{a}-\V{w})^\top\M{A}(\V{a}-\V{w}).
+\end{align*}
+The last term is nonnegative before subtraction and vanishes at $\V{a}=\V{w}$. Taking the supremum therefore yields
+\begin{equation*}
+ \V{c}^\top\M{A}^+\V{c}
+ =\sup_{\V{a}}\{2\V{c}^\top\V{a}-\V{a}^\top\M{A}\V{a}\}.
+\end{equation*}
+Increasing $\M{A}$ in the positive-semidefinite order can only decrease the objective for every $\V{a}$. Applying this identity to $\M{F}$ and $\M{F}'$ proves $\V{c}^\top(\M{F}')^+\V{c}\leq\V{c}^\top\M{F}^+\V{c}$ and hence the claimed monotonicity of $\sigma_c$. In the game, information that resolves a profitable direction may remove a structural limitation; additional information about an already identified gain reduces its estimation uncertainty. Neither conclusion requires the monitor to identify every component of the deviation.
 }
 
 \newcommand{\courseomnibusproof}{%
-Under the full-observation model, $\V{y}^\top\M{\Sigma}^{-1}\V{y}$ is noncentral chi-square with noncentrality $\V{\delta}^\top\M{\Sigma}^{-1}\V{\delta}$. Its power increases continuously and strictly with noncentrality. The set with power at most $\bar q$ therefore lies in the ellipsoid of squared radius $\bar\lambda_T$. Cauchy--Schwarz gives
+The omnibus test rejects large squared Mahalanobis residuals, irrespective of the economic direction of the deviation. In the full-observation benchmark define
 \begin{equation*}
- \V{c}^\top\V{\delta}\le\sqrt{\V{c}^\top\M{\Sigma}\V{c}}\sqrt{\V{\delta}^\top\M{\Sigma}^{-1}\V{\delta}},
+ Q=\V{y}^\top\M{\Sigma}^{-1}\V{y},\qquad
+ \lambda(\V{\delta})=\V{\delta}^\top\M{\Sigma}^{-1}\V{\delta}.
 \end{equation*}
-with equality at the assumed feasible point $\sqrt{\bar\lambda_T}\M{\Sigma}\V{c}/\sigma_c$. At this point the omnibus power is $\bar q$, so the Neyman--Pearson bound implies $\sqrt{\bar\lambda_T}\ge\mu^\star$. The nonnegative box contains the smaller aligned alternative; Theorem~\ref{thm:course-minimax} therefore yields $\mathcal E^*=\sigma_c\mu^\star$.
+Whitening the observations gives a standard Gaussian vector shifted by $\M{\Sigma}^{-1/2}\V{\delta}$. Consequently $Q\sim\chi_T^2(\lambda(\V{\delta}))$. At the zero-tolerance null, $\lambda=0$, so rejecting for $Q>\chi^2_{T,1-\alpha}$ has level $\alpha$.
 
-For the asymptotic formula, the central chi-square quantile is $T+\sqrt{2T}(z_{1-\alpha}+o(1))$ by the central limit theorem. For any fixed $a\ge0$, choose $\lambda=a\sqrt{2T}$. A noncentral chi-square can be represented as $\sum_{j=1}^T Z_j^2+2\sqrt\lambda Z_1+\lambda$ for independent standard normals $Z_j$. Centering by $T$ and scaling by $\sqrt{2T}$ gives a limit $N(a,1)$, since the cross term vanishes in probability. The limiting power is $\Phi(a-z_{1-\alpha})$. Strict monotonicity sandwiches $\bar\lambda_T/\sqrt{2T}$ between $\mu^\star-\eta$ and $\mu^\star+\eta$ for every sufficiently small fixed $\eta>0$ and all large $T$. Hence $\bar\lambda_T/\sqrt{2T}\to\mu^\star$, proving the ratio.
+\medskip\noindent\textbf{Step 1: Characterize evasive deviations geometrically.}
+For fixed $T$ and threshold, the noncentral chi-square rejection probability is continuous and strictly increasing in $\lambda$. One way to see the monotonicity is the Poisson-mixture representation: $\chi_T^2(\lambda)$ is a central chi-square with $T+2J$ degrees of freedom conditional on $J\sim\operatorname{Poisson}(\lambda/2)$. Increasing $\lambda$ increases $J$ stochastically, and adding independent chi-square degrees of freedom increases the tail probability. Thus an evasive deviation satisfies precisely the ellipsoid constraint
+\begin{equation*}
+ \V{\delta}^\top\M{\Sigma}^{-1}\V{\delta}\leq\bar\lambda_T.
+\end{equation*}
+The violation set may further restrict this ellipsoid. To bound the linear gain over it, write the inner product using the symmetric covariance square root and apply Cauchy--Schwarz:
+\begin{align*}
+ \V{c}^\top\V{\delta}
+ &=(\M{\Sigma}^{1/2}\V{c})^\top(\M{\Sigma}^{-1/2}\V{\delta})\\
+ &\leq\sqrt{\V{c}^\top\M{\Sigma}\V{c}}
+          \sqrt{\V{\delta}^\top\M{\Sigma}^{-1}\V{\delta}}
+ \leq\sigma_c\sqrt{\bar\lambda_T}.
+\end{align*}
+Equality in both inequalities holds at $\V{\delta}_\chi=\sqrt{\bar\lambda_T}\M{\Sigma}\V{c}/\sigma_c$. The proposition assumes that this point is feasible. Its noncentrality is exactly $\bar\lambda_T$, so its rejection probability is $\bar q$. Therefore the omnibus evasion value is exactly $\sigma_c\sqrt{\bar\lambda_T}$, not merely an upper bound.
+
+\medskip\noindent\textbf{Step 2: Compare with the aligned optimum.}
+At $\V{\delta}_\chi$, the Mahalanobis separation from the zero null is $\sqrt{\bar\lambda_T}$. The Neyman--Pearson power bound from the proof of Theorem~\ref{thm:course-minimax} implies
+\begin{equation*}
+ \bar q\leq\Phi(\sqrt{\bar\lambda_T}-z_{1-\alpha}),
+ \qquad \sqrt{\bar\lambda_T}\geq\mu^\star.
+\end{equation*}
+The aligned least-favorable point is $\V{\delta}_c=\mu^\star\M{\Sigma}\V{c}/\sigma_c$. Because $\M{\Sigma}\V{c}\geq\V{0}$ and the nonnegative box contains $\V{\delta}_\chi$, it also contains the nonzero, componentwise no larger $\V{\delta}_c$. Theorem~\ref{thm:course-minimax} with $g_0=0$ then gives $\mathcal E^*=\sigma_c\mu^\star$. Dividing the two values yields the exact ratio and the inequality in the proposition.
+
+\medskip\noindent\textbf{Step 3: Derive the dimension dependence.}
+Fix $\alpha$ and $\bar q$ while increasing $T$. The central limit theorem and continuity of the standard normal quantile imply
+\begin{equation*}
+ \chi^2_{T,1-\alpha}=T+\sqrt{2T}\bigl(z_{1-\alpha}+o(1)\bigr).
+\end{equation*}
+To find the scale of the noncentrality needed for a fixed power, take $\lambda=a\sqrt{2T}$ for fixed $a\geq0$. If $Z_1,\ldots,Z_T$ are independent standard normals, the noncentral chi-square has the representation
+\begin{equation*}
+ Q_T=(Z_1+\sqrt\lambda)^2+\sum_{j=2}^T Z_j^2.
+\end{equation*}
+After centering by $T$ and scaling by $\sqrt{2T}$,
+\begin{equation*}
+ \frac{Q_T-T}{\sqrt{2T}}
+ =\frac{\sum_{j=1}^T(Z_j^2-1)}{\sqrt{2T}}
+  +\frac{2\sqrt\lambda Z_1}{\sqrt{2T}}+a.
+\end{equation*}
+The first term converges in distribution to $\mathcal N(0,1)$. The second has variance $2\lambda/T=O(T^{-1/2})$ and converges in probability to zero. By Slutsky's theorem, the entire expression converges in distribution to $\mathcal N(a,1)$. The limiting rejection probability is therefore $\Phi(a-z_{1-\alpha})$.
+
+At $a=\mu^\star$ this limiting power is $\bar q$. For any fixed $0<\eta<\mu^\star$, the limiting powers at $a=\mu^\star-\eta$ and $a=\mu^\star+\eta$ are strictly below and above $\bar q$, respectively. For all sufficiently large $T$ the finite-dimensional powers have the same ordering. By monotonicity in noncentrality,
+\begin{equation*}
+ \mu^\star-\eta<\frac{\bar\lambda_T}{\sqrt{2T}}<\mu^\star+\eta.
+\end{equation*}
+As $\eta$ is arbitrary, $\bar\lambda_T/\sqrt{2T}\to\mu^\star$. Taking square roots and substituting in the exact ratio gives
+\begin{equation*}
+ \frac{\mathcal E(\phi_\chi;\bar q)}{\mathcal E^*}
+ =\frac{\sqrt{\bar\lambda_T}}{\mu^\star}
+ \sim\frac{(2T)^{1/4}}{\sqrt{\mu^\star}}.
+\end{equation*}
+The omnibus statistic must distinguish deviations from noise in all $T$ coordinates, whereas alignment concentrates on the scalar economic gain. The comparison holds along dimensions where the stated feasibility assumptions remain valid; it does not imply that a fixed finite action box necessarily permits arbitrarily large gain, or that omnibus audit ranking must perform worse in the repeated fleet game.
 }
 
 \newcommand{\courseweightsproof}{%
-Conditional on the predictable weights, $\widehat{\V{c}}^\top\V{y}$ is Gaussian with mean $\widehat{\V{c}}^\top\V{\delta}$ and variance $\sigma_{\widehat c}^2=\widehat{\V{c}}^\top\M{\Sigma}\widehat{\V{c}}$. The test thresholds this score at $\sigma_{\widehat c}z_{1-\alpha}$, giving level $\alpha$ at the zero-tolerance null. Evasive deviations satisfy $\widehat{\V{c}}^\top\V{\delta}\le\sigma_{\widehat c}\mu^\star$. The multiplicative lower bound and nonnegative deviations imply $\V{c}^\top\V{\delta}\le(1+\varepsilon)\widehat{\V{c}}^\top\V{\delta}$. The upper bound and entrywise nonnegative covariance give $\sigma_{\widehat c}\le(1+\varepsilon)\sigma_c$. Combining them yields the first inequality. For a missed coordinate, the feasible deviation $\bar\delta_t\V{e}_t$ leaves the scalar score's mean unchanged; its power equals $\alpha$ and its true gain is $c_t\bar\delta_t$. This remains true for every positive-definite reference covariance, independently of its scale.
+The monitor may not know the true gain vector $\V{c}$ before reporting. The proposition separates statistical calibration from economic effectiveness: using imperfect but predictable weights need not change the false-alarm level, yet it can change the gains that evade detection.
+
+\medskip\noindent\textbf{Step 1: Verify the level with predictable weights.}
+Condition on the information determining $\widehat{\V{c}}$. Under the assumed conditional Gaussian law, the scalar score $\widehat{\V{c}}^\top\V{y}$ is Gaussian with mean $\widehat{\V{c}}^\top\V{\delta}$ and variance
+\begin{equation*}
+ \sigma_{\widehat c}^2=\widehat{\V{c}}^\top\M{\Sigma}\widehat{\V{c}}>0.
+\end{equation*}
+The monitor rejects if this score exceeds $\sigma_{\widehat c}z_{1-\alpha}$. At truth the conditional mean is zero, so the conditional rejection probability is $\alpha$. Averaging over the predictable weights preserves this level. This step would not follow merely from the marginal Gaussian law if the weights were chosen using the current verification error.
+
+\medskip\noindent\textbf{Step 2: Bound the economic effect of multiplicative errors.}
+For fixed predictable weights, the power at $\V{\delta}$ is
+\begin{equation*}
+ \Phi\left(\frac{\widehat{\V{c}}^\top\V{\delta}}{\sigma_{\widehat c}}-z_{1-\alpha}\right).
+\end{equation*}
+Every violation with power at most $\bar q$ thus satisfies $\widehat{\V{c}}^\top\V{\delta}\leq\sigma_{\widehat c}\mu^\star$. Set $r=1+\varepsilon\geq1$. Since $\V{\delta}\geq\V{0}$ and $\widehat{\V{c}}\geq\V{c}/r$ componentwise,
+\begin{equation*}
+ \V{c}^\top\V{\delta}\leq r\widehat{\V{c}}^\top\V{\delta}.
+\end{equation*}
+This converts the estimated gain to a true gain bound. Separately, the upper componentwise bound and entrywise nonnegativity of the covariance give
+\begin{align*}
+ \sigma_{\widehat c}^2
+ &=\sum_{j=1}^{T}\sum_{t=1}^{T}\widehat c_j\Sigma_{jt}\widehat c_t\\
+ &\leq r^2\sum_{j=1}^{T}\sum_{t=1}^{T}c_j\Sigma_{jt}c_t
+ =r^2\sigma_c^2.
+\end{align*}
+The sign assumptions are used explicitly in these inequalities: nonnegative deviations permit the first componentwise comparison and nonnegative covariance entries permit the second. Combining them,
+\begin{equation*}
+ \V{c}^\top\V{\delta}\leq r\widehat{\V{c}}^\top\V{\delta}
+ \leq r\sigma_{\widehat c}\mu^\star\leq r^2\sigma_c\mu^\star.
+\end{equation*}
+Taking the supremum over feasible evasive violations proves the first bound. When the aligned least-favorable point is feasible, $\sigma_c\mu^\star$ equals the minimax value; otherwise the proposition compares with the aligned analytical upper bound, not necessarily the exact optimum.
+
+\medskip\noindent\textbf{Step 3: Show the effect of missing a profitable coordinate.}
+Now consider the separate case in which $c_t>0$ but $\widehat c_t=0$. The multiplicative approximation assumption cannot hold on this coordinate. Let $\V{e}_t$ denote the $t$th coordinate basis vector and consider the assumed feasible deviation $\V{\delta}=\bar\delta_t\V{e}_t$. Its true gain is $c_t\bar\delta_t>0$, but the mean of the monitor's score is
+\begin{equation*}
+ \widehat{\V{c}}^\top\V{\delta}=\widehat c_t\bar\delta_t=0.
+\end{equation*}
+The scalar score has exactly the same distribution as at truth, including its variance. Its rejection probability is $\alpha$, independently of the size of the covariance (as long as the score variance is positive). Since $\alpha<\bar q$, this deviation is evasive and $\mathcal E_c\geq c_t\bar\delta_t$. Along any positive-definite covariance sequence approaching zero, the same lower bound holds. Thus reducing verification noise cannot repair a direction that the chosen scalar statistic ignores. This motivates learning the support of the economic weights, although the proposition does not itself guarantee convergence of the learning algorithm.
 }
 
 \newcommand{\coursedeterrenceproof}{%
-Fix the public state, the other owners' reports and a unilateral nonzero deviation. With conditional inclusion probability $\Lambda_i\ge\underline\Lambda_i$, the stage payoff difference relative to truth is
-\begin{equation*}
- G_i-\Lambda_i(G_i^++f_0).
-\end{equation*}
-For $G_i>0$, this is at most $(1-\underline\Lambda_i)\bar G_i-\underline\Lambda_i f_0<0$ by the stated condition. For $G_i\le0$, it is at most $-\underline\Lambda_i f_0<0$. Thus the pointwise inequality survives expectation over unobserved rivals and other stage uncertainty; it makes truth a strict best response in the stage game.
+Fix a public history, the physical availability of owner $i$, and the contemporaneous reports of the other owners. Compare a feasible nonzero unilateral deviation with truthful reporting, holding these quantities fixed. Write $G_i$ for its incremental operating gain and $\Lambda_i$ for its conditional probability of audit. Truth incurs no sanction, whether or not an audit takes place. The deviation earns $G_i$ when unaudited and earns $G_i-G_i^+-f_0$ relative to truth when audited. Hence its expected incremental stage payoff is
+\begin{align*}
+ \Delta U_i
+ &=(1-\Lambda_i)G_i+\Lambda_i(G_i-G_i^+-f_0)\\
+ &=G_i-\Lambda_i(G_i^++f_0).
+\end{align*}
+Notice that the sanction recovers only positive gains. A negative incremental gain is not reimbursed by an audit.
 
-Conditional on a quota $m_k$, the uniform branch selects a given owner with probability $m_k/N$. The independent uniform-subset mixture therefore contributes $\rho_k\E[m_k]/N=\rho_k b_k/N$ to inclusion regardless of the reports and residuals. The ranked branch adds a nonnegative probability, yielding the lower bound. The pointwise argument is for fixed public history, so it does not bound changes in continuation value or guarantee that an exploratory learner follows its best response.
+\medskip\noindent\textbf{Step 1: Bound the payoff of any deviation.}
+If $G_i>0$, use $G_i\leq\bar G_i$ and $\Lambda_i\geq\underline\Lambda_i$. As inclusion probabilities lie in $[0,1]$,
+\begin{align*}
+ \Delta U_i&=(1-\Lambda_i)G_i-\Lambda_i f_0\\
+ &\leq(1-\underline\Lambda_i)G_i-\underline\Lambda_i f_0\\
+ &\leq\bar G_i-\underline\Lambda_i(\bar G_i+f_0).
+\end{align*}
+This upper bound is strictly negative whenever $\underline\Lambda_i>\bar G_i/(\bar G_i+f_0)$. The strict inequality avoids an indifferent deviation at the worst-case bound.
+
+If $G_i\leq0$, then $G_i^+=0$ and
+\begin{equation*}
+ \Delta U_i=G_i-\Lambda_i f_0\leq-\underline\Lambda_i f_0<0.
+\end{equation*}
+The last strict inequality follows because the stipulated audit floor is positive and $f_0>0$. Thus every nonzero feasible deviation yields strictly lower expected stage payoff than truth. The comparison holds pointwise for all rival reports under the stipulated uniform bounds. Taking expectations over unobserved rivals and other stage uncertainty preserves strict preference for truth; any mixed reporting policy assigning positive probability to a nonzero deviation is also strictly worse. This establishes the stated stage best response.
+
+\medskip\noindent\textbf{Step 2: Obtain a report-independent audit floor.}
+Under the forced randomized audit rule, let $m_k$ be the integer quota at window $k$, with conditional mean $b_k$ given the pre-report history. A uniform subset of size $m_k$ among $N$ owners contains each particular owner with probability $m_k/N$ (also valid for $m_k=0$). The uniform branch is selected with probability $\rho_k$; its draw is independent of the current risk ranking, and the quota and mixture are determined before the reports. Integrating over the quota gives the uniform branch contribution
+\begin{equation*}
+ \rho_k\E[m_k/N]=\frac{\rho_k b_k}{N}.
+\end{equation*}
+The ranked branch contributes a nonnegative probability, which can depend on the reports and verification residuals. Dropping that contribution produces the lower bound $\underline\Lambda_i=\rho_k b_k/N$ for every owner and every deviation. In particular, competition from other alarming owners cannot eliminate the uniform component of inclusion.
+
+\medskip\noindent\textbf{Step 3: Interpret the resource requirement.}
+Combining the two steps gives the sufficient condition
+\begin{equation*}
+ \frac{\rho_k b_k}{N}>\frac{\bar G_i}{\bar G_i+f_0}.
+\end{equation*}
+If $\rho_k b_k>0$, it is equivalent to $f_0>\bar G_i(N/(\rho_k b_k)-1)$. For fixed gain bound and audit resources, the sufficient sanction grows with fleet size. Conversely, even entirely uniform auditing cannot satisfy this particular certificate when $b_k/N\leq\bar G_i/(\bar G_i+f_0)$. This is a limitation of the sufficient bound, not a proof that all other enforcement designs fail.
+
+The argument concerns stage incentives conditional on the current history. A report may change future beliefs, audit opportunities or competitors' behavior. A dynamic deterrence result would additionally need to bound the deviation's continuation payoff; the present certificate does not do so, nor does it guarantee that an exploratory or misspecified learner plays its strict stage best response.
 }
