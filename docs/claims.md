@@ -79,3 +79,17 @@ This map uses the 7 December 2026 synthesis, *Wind, storage, and shared transmis
 - Experiment 24's continuous check is numerical, not a mathematical certification. Experiment 25 solves the operator response for stated policies; monitor optimization, verification failures, false adjudication, welfare, participation, and equilibrium selection need additional models.
 - Experiments 36–47 add finite-grid report incentives and policy responses on fixed retrospective scenarios. They do not re-solve physical dispatch for each report, identify actual report-time information, or compute a noncommitment equilibrium; see `generator-monitor.md`.
 - Calibration against held-out independent real reference data, heavy tails, conditional dependence, historical event reconstructions and actual market-rule adapters require data and specifications not present here. Do not treat simulated probabilities as empirical detection rates.
+
+## Multi-generator learning extension (64–70)
+
+| Experiment | Claim and scope |
+| --- | --- |
+| 64 | Stage game equilibria and exact best-response cycles under simultaneous updates; convergence under sequential updates in the congestion-charge benchmark. |
+| 65 | Censored feedback permits a self-confirming wrong belief; persistent random exploration identifies the stationary two-type model. |
+| 66 | Frozen repeated-game policies require unilateral deviation checks; above-Nash profits alone do not establish collusion. |
+| 67 | Missing coverage permits reporting gain despite unchanged nominal alarms. |
+| 68 | Audit selection biases naive label averages; inverse-probability estimating equations correct the population target. |
+| 69 | Coupled myopic learning can reduce economic gain with adaptive scores but does not establish asymptotic convergence. |
+| 70 | Safety-constrained predictable screening preserves uniform stagewise deterrence, not dynamic truthfulness. |
+
+See Appendices M–N and [the learning protocol](../multi_generator/coupled.md). These controlled experiments do not establish historical misconduct or a dynamic incomplete-information equilibrium.

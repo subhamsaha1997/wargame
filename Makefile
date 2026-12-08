@@ -13,9 +13,10 @@ PLOTTER ?=
 LATEXMK ?= latexmk
 PLOTS := $(sort $(notdir $(basename $(wildcard plots/*.gp))))
 FIGURES := $(addprefix $(FIGURE_DIR)/,$(addsuffix .pdf,$(PLOTS)))
+MULTI_PLOTS := $(filter 64-% 65-% 66-% 67-% 68-% 69-% 70-%,$(PLOTS))
 PAPER_PLOTS := $(filter 56-% 57-% 58-% 59-% 60-% 61-% 62-%,$(PLOTS))
 
-.PHONY: all list paper paper-copy five-farm supplementary manuscript FORCE
+.PHONY: all list paper paper-copy five-farm multi-generator supplementary manuscript FORCE
 all: $(FIGURES)
 
 # Only require data for the requested suite.
@@ -24,6 +25,9 @@ paper:
 
 five-farm:
 	$(MAKE) FIGURE_DIR="$(PAPER_FIGURE_DIR)" $(PAPER_FIGURE_DIR)/63-five-farm-application.pdf
+
+multi-generator:
+	$(MAKE) FIGURE_DIR="$(PAPER_FIGURE_DIR)" $(addprefix $(PAPER_FIGURE_DIR)/,$(addsuffix .pdf,$(MULTI_PLOTS)))
 
 # Reuse existing simulation PDFs without rerunning simulations or gnuplot.
 paper-copy:

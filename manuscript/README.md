@@ -1,8 +1,8 @@
 # Generator–monitor manuscript
 
-The main text is the four-page research progress report, using a running wind-generator example and a co-located battery extension. The appendix starts on page 5. The previous longer manuscript is retained in Git history (commit 955e863). The original formal model, theorem statements, proofs, numerical
+The main text is the research progress report, using a running wind-generator example, a co-located battery extension, a fixed-rival five-farm case study and a controlled multi-generator learning extension. Appendices A–L retain the single-generator results and fixed-rival application; M–N develop the multi-generator theory and numerical study; O contains supplementary controlled figures. Pagination changes with the added material. The previous longer manuscript is retained in Git history (commit 955e863). The original formal model, theorem statements, proofs, numerical
 protocol, sequential audit game and notation are retained in appendix.tex.
-The main text contains three figure environments, and the supplementary appendix contains four more that load your simulation-produced gnuplot PDFs when available; a source-only build shows a small pending-file notice instead. The manuscript is compiled locally by the author; GitHub Actions does not compile or publish main.pdf. LaTeX auxiliaries and intermediate simulation outputs are ignored. The seven final manuscript figure PDFs belong in manuscript/figures/ and are tracked when added to Git.
+The original single-generator main text contains three figure environments, and the supplementary appendix contains four more that load your simulation-produced gnuplot PDFs when available; a source-only build shows a small pending-file notice instead. The manuscript is compiled locally by the author; GitHub Actions does not compile or publish main.pdf. LaTeX auxiliaries and intermediate simulation outputs are ignored. The final manuscript figure PDFs belong in manuscript/figures/ and are tracked when added to Git.
 
 ## Build
 
@@ -119,3 +119,37 @@ make five-farm DATA-63-five-farm-application=results/63-five-farm-application.da
 ```
 
 The last command generates the revised six-panel application figure in `manuscript/figures/`. The plot requires the extended blocks 2–6; the checked-in dataset already includes them. Re-run experiment 63 if using an older job-ID dataset. The six panels examine operating conditions, directional incentives, equal-budget screening, proxy-weight uncertainty, tail status and monetary fines. If you use a job-ID dataset instead, specify that exact path. The manuscript remains locally compiled.
+
+## Multi-generator learning extension (experiments 64–70)
+
+The seven jobs are independent of each other and of historical preparation. They reuse the tested JavaScript learning kernels through Python entry points, so Node.js 18+ must be on PATH in the Miniforge job environment (for example, install nodejs into the active environment using your site's supported package workflow). No Node package install is needed. Check `node --version` before submitting. Existing experiments 01–63 do not need Node.js.
+
+```sh
+slurm-tui project plan multi-stage-games multi-censored-learning multi-repeated-learning multi-monitor-coverage multi-audit-selection multi-coupled-learning multi-safe-screen
+slurm-tui project run multi-stage-games multi-censored-learning multi-repeated-learning multi-monitor-coverage multi-audit-selection multi-coupled-learning multi-safe-screen --yes
+# Local alternative, reproducing the manuscript's per-experiment seeds and run counts:
+python run_all.py --multi-only
+# Quick smoke check:
+python run_all.py --multi-only --runs 1 --seed 42 --output-dir results/quick-multi
+```
+
+Each job writes a job-ID-suffixed .dat and a matching .json sidecar containing the seed-level records, parameters and summary. Experiments 64–67 use seed 20261208 and 100 runs where applicable (66 uses 50 for its longer budget); experiments 68–70 use seed 20261209 and 60 runs per treatment. The 69/70 arms share the same random-number convention but are disjoint. The checked-in baseline data are formatted from the existing recorded runs; the new split scripts execute only the matching protocols.
+
+| Job | Figure label | Data blocks |
+| --- | --- | --- |
+| 64-multi-stage-games | fig:multi-stage | 0: update counts; 1: best response |
+| 65-multi-censored-learning | fig:multi-censored | 0: regret and posterior success |
+| 66-multi-repeated-learning | fig:multi-repeated | 0: frozen-policy outcomes and gaps |
+| 67-multi-monitor-coverage | fig:multi-coverage | 0: coverage and gain |
+| 68-multi-audit-selection | fig:multi-audit | 0: audit estimator comparison |
+| 69-multi-coupled-learning | fig:multi-coupled | 0: moderate-fine adaptive learning |
+| 70-multi-safe-screen | fig:multi-safe | 0: high-fine policies; 1: fine certificates |
+
+```sh
+# Uses the committed data unless you have other matching job files:
+make multi-generator
+# Choose a particular output when both baseline and job-ID files exist:
+make manuscript/figures/70-multi-safe-screen.pdf FIGURE_DIR=manuscript/figures DATA-70-multi-safe-screen=results/70-multi-safe-screen-12345.dat
+```
+
+The new PDFs are expected in manuscript/figures/. The original make paper and make five-farm targets remain separate. The manuscript uses pending-file notices until you generate the new PDFs; compile main.tex locally as before. See [initial benchmark](../multi_generator/README.md) and [coupled experiments](../multi_generator/coupled.md) for the full protocols.

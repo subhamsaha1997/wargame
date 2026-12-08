@@ -302,3 +302,32 @@ command = "python experiments/62-canonical-hybrid-observability.py --runs 20000 
 description = "Five Anchor owners, continuous exact and linear overstatement frontiers, predictable weights and strategic union enforcement."
 depends_on = ["historical-prepare"]
 command = "python experiments/63-five-farm-application.py --runs 100 --seed 20261207 --output results/63-five-farm-application-${SLURM_JOB_ID}.dat"
+
+# Synthetic multi-generator extension; independent jobs, Python wrapper invokes Node.js >=18.
+[experiments.multi-stage-games]
+description = "Finite reporting games and exhaustive best-response dynamics."
+command = "python experiments/64-multi-stage-games.py --runs 100 --seed 20261208 --output results/64-multi-stage-games-${SLURM_JOB_ID}.dat"
+
+[experiments.multi-censored-learning]
+description = "Censored settlement feedback and Bayesian learning."
+command = "python experiments/65-multi-censored-learning.py --runs 100 --seed 20261208 --output results/65-multi-censored-learning-${SLURM_JOB_ID}.dat"
+
+[experiments.multi-repeated-learning]
+description = "Independent repeated-game learning and frozen-policy diagnostics."
+command = "python experiments/66-multi-repeated-learning.py --runs 100 --seed 20261208 --output results/66-multi-repeated-learning-${SLURM_JOB_ID}.dat"
+
+[experiments.multi-monitor-coverage]
+description = "Monitoring coverage ablation with sampled audits."
+command = "python experiments/67-multi-monitor-coverage.py --runs 100 --seed 20261208 --output results/67-multi-monitor-coverage-${SLURM_JOB_ID}.dat"
+
+[experiments.multi-audit-selection]
+description = "Audit selection bias and inverse-probability weighting."
+command = "python experiments/68-multi-audit-selection.py --runs 60 --seed 20261209 --output results/68-multi-audit-selection-${SLURM_JOB_ID}.dat"
+
+[experiments.multi-coupled-learning]
+description = "Simultaneous opponent learning and adaptive surveillance."
+command = "python experiments/69-multi-coupled-learning.py --runs 60 --seed 20261209 --output results/69-multi-coupled-learning-${SLURM_JOB_ID}.dat"
+
+[experiments.multi-safe-screen]
+description = "Uniform fine certificates and safety-constrained adaptive screening."
+command = "python experiments/70-multi-safe-screen.py --runs 60 --seed 20261209 --output results/70-multi-safe-screen-${SLURM_JOB_ID}.dat"

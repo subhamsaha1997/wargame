@@ -9,3 +9,7 @@ results/historical/
 
 # Run-specific scheduler outputs; existing tracked baseline data remain intact.
 results/*-[0-9]*.dat
+
+# Per-run learning diagnostics (baseline numeric data are tracked).
+results/6[4-9]-multi-*.json
+results/70-multi-*.json

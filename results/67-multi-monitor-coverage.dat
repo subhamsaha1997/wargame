@@ -1,0 +1,12 @@
+# experiment 67-multi-monitor-coverage
+# seed 20261208
+# runs 100
+# summary {"seed":20261208,"parameters":{"K":30,"q":20,"M":50,"A":[20,25,30,35,40],"B":[10,15,20,25,30,35,40],"reportCharge":12,"overflowCharge":100,"alphaOwner":0.025,"referenceSD":5,"fine":600},"monitor":{"matrices":{"both_hours":{"profiles":[[20,20],[20,30],[30,20],[30,30]],"actions":[0,1,2,3],"payoffs":[[1500,1350,1350,1200],[1430.5359574996328,1280.5359574996328,1280.5359574996328,1130.5359574996328],[1430.5359574996328,1280.5359574996328,1280.5359574996328,1130.5359574996328],[1073.3133383589743,923.3133383589743,923.3133383589743,773.3133383589743]],"br":[0,0,0,0],"ne":[[0,0]],"joint":3000,"jointProfiles":[[0,0]],"maxViolationUtility":-69.46404250036721},"missing_hour":{"profiles":[[20,20],[20,30],[30,20],[30,30]],"actions":[0,1,2,3],"payoffs":[[1500,1350,1350,1200],[1631.2500524931777,1481.2500524931777,1481.2500524931777,1331.2500524931777],[1263.0241078375334,1113.0241078375334,1113.0241078375334,963.0241078375335],[1335.6289294050403,1185.6289294050403,1185.6289294050403,1035.6289294050403]],"br":[1,1,1,1],"ne":[[1,1]],"joint":3000,"jointProfiles":[[0,0]],"maxViolationUtility":131.2500524931777}},"summary":[{"mode":"both_hours","runs":100,"bothTruth":100,"bothSecond":0,"meanRawGain":0,"meanUnrecovered":0,"meanAlarm":0.024999930009096217,"meanGap":0},{"mode":"missing_hour","runs":100,"bothTruth":0,"bothSecond":100,"meanRawGain":300,"meanUnrecovered":292.5000209972713,"meanAlarm":0.024999930009096217,"meanGap":0}]},"fine":{"discrete":{"report":25,"rival":20,"required":411.11893076787993},"continuousEnvelope":603.055399858125}}
+# block 0: coverage
+# column 1: screen
+# column 2: raw_gain
+# column 3: unrecovered_gain
+# column 4: alarm
+# column 5: truth_fraction
+0 0 0 0.024999930009096217 1
+1 300 292.5000209972713 0.024999930009096217 0

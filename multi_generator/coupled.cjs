@@ -1,8 +1,9 @@
 'use strict';
 // Coupled Bayesian learning and predictable audit-estimated screens.
-function coupled(){
- const seed=20261209,N=60,T=4000,tail=1000,K=30,M=50,sd=5,pN=.05,alpha=.025,z=1.959963984540054,eta=.02,hazard=.02;
- const arms=[["equal",250,.03],["equal",600,.03],["naive",250,.03],["naive",600,.03],["ipw",250,.03],["ipw",600,.03],["ipw",1400,.03],["ipw",250,0],["guard",600,.03],["guard",600,0]];
+function coupled(experiment=0,N=60,seed=20261209){
+ const T=4000,tail=1000,K=30,M=50,sd=5,pN=.05,alpha=.025,z=1.959963984540054,eta=.02,hazard=.02;
+ const allArms=[["equal",250,.03],["equal",600,.03],["naive",250,.03],["naive",600,.03],["ipw",250,.03],["ipw",600,.03],["ipw",1400,.03],["ipw",250,0],["guard",600,.03],["guard",600,0]];
+ const arms=allArms.filter(([mode,f])=>experiment===0||experiment===69&&f===250||experiment===70&&f>=600);
  const types=[[10,10],[10,20],[20,10],[20,20]],acts=[[0,0],[0,10],[10,0],[10,10]],R=[10,20,30],probs=[[.8,.2],[.2,.8]];
  const avg=a=>a.reduce((s,v)=>s+v,0)/a.length;
  const rng=s=>{let x=s>>>0||1;return ()=>{x^=x<<13;x^=x>>>17;x^=x<<5;return (x>>>0)/4294967296}};
@@ -42,7 +43,7 @@ function coupled(){
  // Enumerate deterministic pure Bayesian equilibrium policies for each public context and fixed monitor.
  const allPolicies=Array.from({length:256},(_,k)=>Array.from({length:4},(_,j)=>(k>>2*j)&3));
  const fixedNE=[];
- for(let f of [250,600,1400])for(let ctx=0;ctx<2;ctx++){
+ for(let f of (experiment===0||experiment===69?[250,600,1400]:[]))for(let ctx=0;ctx<2;ctx++){
    const ds=allPolicies.map(p=>distribution(p,ctx)),br=ds.map(d=>types.map((_,k)=>acts.map((_,a)=>utility(k,a,d,.5,f))));
    const best=br.map(v=>v.map(a=>Math.max(...a)));
    const isBR=(p,j)=>p.every((a,k)=>br[j][k][a]>=best[j][k]-1e-8);
@@ -53,7 +54,7 @@ function coupled(){
  // Separate fixed-population estimator experiment: audit-selective labels vs IPW.
  // Generate observations with q type independent, rival truth/overstatement policy fixed; use actual selection.
  const validation=[];
- for(let rep=0;rep<N;rep++){
+ if(experiment===0||experiment===68)for(let rep=0;rep<N;rep++){
    let random=rng(seed+rep*1973+900001),sum=[0,0],na=[0,0],ip=[0,0],n=0,den=0;
    for(let t=0;t<10000;t++){let q=[random()<.8?20:10,random()<.2?20:10],s=[random()<.8?20:10,random()<.2?20:10],a=[q[0]===20?10:0,0],l=lambda(a,.5),aud=random()<l;
      for(let h=0;h<2;h++){let g=c(q[h],s[h]);sum[h]+=g;if(aud){na[h]+=g;ip[h]+=g/l}}
@@ -62,7 +63,7 @@ function coupled(){
    validation.push({seed:rep,target0:sum[0]/10000,target1:sum[1]/10000,naive0:na[0]/n,naive1:na[1]/n,ipw0:ip[0]/den,ipw1:ip[1]/den,ht0:ip[0]/10000,ht1:ip[1]/10000,auditRate:n/10000});
  }
  const validationSummary={};
- for(let k of ["target0","target1","naive0","naive1","ipw0","ipw1","ht0","ht1","auditRate"])validationSummary[k]=avg(validation.map(r=>r[k]));
+ if(validation.length)for(let k of ["target0","target1","naive0","naive1","ipw0","ipw1","ht0","ht1","auditRate"])validationSummary[k]=avg(validation.map(r=>r[k]));
  for(let [mode,f,explore] of arms){
    const id=mode+"_"+f+"_"+explore;
    for(let rep=0;rep<N;rep++){
@@ -105,9 +106,12 @@ function coupled(){
    out.finalGapBelow1=a.filter(r=>r.finalGap<=1).length;out.stablePolicy=a.filter(r=>r.policyChanges===0).length;out.finalTruth=a.filter(r=>r.finalGreedyViolation===0).length;
    summary.push(out);
  }
- check(summary.find(r=>r.arm==="ipw_1400_0.03").finalTruth===N,"robust truth");
- check(summary.find(r=>r.arm==="equal_600_0.03").finalTruth===N,"equal truth");
- check(summary.filter(r=>r.mode==="guard").every(r=>r.finalTruth===N&&r.tailGreedyViolation===0),"guard truth");
+ if(experiment===0||experiment===70)check(summary.find(r=>r.arm==="ipw_1400_0.03").finalTruth===N,"robust truth");
+ if(experiment===0||experiment===70)check(summary.find(r=>r.arm==="equal_600_0.03").finalTruth===N,"equal truth");
+ if(experiment===0||experiment===70)check(summary.filter(r=>r.mode==="guard").every(r=>r.finalTruth===N&&r.tailGreedyViolation===0),"guard truth");
  return {summary:{seed,N,T,tail,K,M,sd,pN,pA:1,alpha,eta,hazard,weightBounds:[.2,.8],guardBounds:[.36,.64],guardThreshold,worst,thresholds,robust,fixedNE,validation:validationSummary,arms:summary,checks},tables:{coupled_runs:rows,coupled_trace:traces,audit_validation:validation}};
 }
+module.exports={coupled};
+if(require.main===module){
 const fs=require('node:fs'),path=require('node:path');const out=process.argv[2]||path.join(__dirname,'results');fs.mkdirSync(out,{recursive:true});const {summary,tables}=coupled();fs.writeFileSync(path.join(out,'coupled_summary.json'),JSON.stringify(summary,null,2)+'\n');for(const [name,rows] of Object.entries(tables)){const keys=Object.keys(rows[0]);fs.writeFileSync(path.join(out,name+'.csv'),keys.join(',')+'\n'+rows.map(r=>keys.map(k=>r[k]).join(',')).join('\n')+'\n');}console.log(JSON.stringify(summary,null,2));
+}

@@ -51,10 +51,11 @@
 
 \begin{document}
 \maketitle
-\noindent\textbf{Research question.} How should an electricity-market monitor detect and deter profitable availability misreporting when it cannot directly observe the generator's true capability?
+\noindent\textbf{Research question.} How should an electricity-market monitor detect and deter profitable availability misreporting when it cannot directly observe generators' true capabilities and when the generators themselves learn their competitors' behavior?
 The central idea is that surveillance should estimate the \emph{economic gain} from a deviation, rather than treat every reporting error equally.
 We establish a statistical benchmark, connect it to enforcement, and identify circumstances in which even accurate measurements cannot reveal profitable misreporting.
-The proofs and controlled numerical benchmarks follow in the appendices; a separate historical-input case study examines how the mechanisms vary across owners and operating conditions.
+We first isolate a single reporting decision at fixed rival claims, then examine heterogeneity using historical inputs and finally remove the fixed-rival information assumption in a controlled multi-generator learning game.
+The formal results, proofs and numerical protocols follow in the appendices.
 
 \noindent\textbf{Key findings (theory and controlled benchmarks).}
 \begin{enumerate}[label=(\arabic*)]
@@ -62,6 +63,8 @@ The proofs and controlled numerical benchmarks follow in the appendices; a separ
 	\item Over-weighting costs a bounded factor ($1.214$ in the benchmark), whereas a missed profitable hour opens a channel whose gain does not shrink to zero with better measurement.
 	\item For a fixed normalized gain domain, the deterrent fixed fine scales as $\sigma_c\kappa$, where $\kappa$ is the normalized fine, and the binding single-tail violation is stealthy (about $13\%$ alarm probability).
 	\item Correct directional weights still permit cross-tail cancellation ($88.07$ monetary units at the null alarm rate), and aggregate-only metering cannot identify component reallocation gains ($70.27$ monetary units); a generator meter restores a finite frontier that falls from $45.40$ to $27.49$ as precision improves.
+	\item When rivals adapt, settlement feedback can sustain incorrect beliefs or simultaneous best-response cycles; learning the gain weights can also weaken deterrence.
+	A predictable screen constrained by a uniform fine certificate preserves stagewise deterrence independently of the operators' learning rules.
 \end{enumerate}
 
 \section{A running example: why a generator misreports}
@@ -94,7 +97,7 @@ We initially study the linear benchmark $G_{\mathrm{lin}}=\V{c}^\top\V{\delta}$ 
 This is a stipulated local, truncated payoff surrogate, not necessarily the exact settlement gain.
 
 \section{What can the monitor detect?}
-The generator knows its availability and gain weights before reporting.
+In the fixed-rival benchmark the generator knows its availability and gain weights before reporting; the multi-generator extension in \cref{sec:report-multi} relaxes knowledge of contemporaneous rival claims.
 The monitor knows its own statistical calibration and can select screening weights from public operating information, but need not know the true gain.
 After the report is fixed, the monitor obtains a noisy verification reference $q^{\mathrm{ref}}=\hat q+e$.
 Subtract the verification reference from the report for overstatement, or reverse the sign for withholding.
@@ -288,21 +291,60 @@ At a common nominal alarm budget per window, mean exact overstatement evasion fa
 A screening-weight proxy based on the previous hour's availability misses $159$ of $906$ profitable owner-hours.
 The case study illustrates heterogeneous reporting incentives and enforcement burdens; the numerical values are not directly comparable to the controlled $168$-hour, correlated-error benchmark.
 
+\clearpage
+\section{Beyond fixed rivals: learning and adaptive surveillance}\label{sec:report-multi}
+The five-farm case study varies the focal owner but holds the other reports fixed.
+When generators submit simultaneously, the aggregate rival report $S_{i,t}=\sum_{j\ne i}\ell_{j,t}$ need not be known to owner $i$ before reporting, and the gain weights themselves become uncertain and endogenous.
+Under proportional allocation, a positive curtailed schedule reveals the previous rival aggregate exactly, whereas full acceptance reveals only an upper bound.
+The amount of information thus depends on the chosen report (\cref{prop:multi-feedback}).
+
+\textbf{Convergence is not equilibrium.}
+In a two-generator synthetic game with a shared congestion charge, all $49$ initial report profiles reach an equilibrium under sequential best responses, but $38$ of them enter exact two-cycles under simultaneous updates.
+With private settlement feedback, a wrong prior can persist indefinitely when the chosen report yields the same observation under two rival models.
+Random exploration resolves this ambiguity in the stationary example, at a cost to immediate earnings.
+For a repeated report-charge game, memory-one Q-learning after $200000$ rounds produces above-Nash earnings for both owners in $49$ of $50$ runs; only $21$ also satisfy an approximate on-path best-response test, and none satisfy the corresponding all-state test.
+Since prices are exogenous and coordination can reduce wasteful reporting charges, these are not established collusive equilibria.
+The controlled experiments and their limitations are detailed in \cref{app:multi-numerics}.
+
+\textbf{Learning the economic weights is not sufficient for deterrence.}
+We let two owners update probabilistic rival models from their private settlement histories while the monitor estimates the local gain weights from selectively audited availability.
+Inverse audit-probability weighting corrects the population estimating equation (\cref{prop:multi-ipw}), but does not guarantee superior closed-loop decisions.
+With a fixed fine of $250$ monetary units, adaptive inverse-probability weights reduce mean unrecovered reporting gain from $93.32$ to $13.24$ per two-hour fleet window, relative to equal weights.
+At a fine of $600$, however, unrestricted adaptation sometimes creates profitable deviations even though equal weights already deter uniformly.
+The nominal honest-point alarm level remains calibrated because the screen is selected before reporting.
+
+\textbf{Constrain learning by an enforcement certificate.}
+For an owner with exact incremental gain $G_i(\V{u}_i,\V{S}_i)$, let $\Lambda_i(\V{u}_i,\V{\omega}_i)$ denote the audit probability induced by a predictable score vector $\V{\omega}_i$.
+With exact disgorgement and a fixed fine $f_{0,i}$, define the worst-case fine requirement
+\begin{equation*}
+	F_i(\V{\omega}_i)=\sup_{(\hat{\V{q}}_i,\V{S}_i,\V{u}_i)\in\Set{D}_i^{\mathrm{unc}}}G_i(\V{u}_i,\V{S}_i)\left(\frac{1}{\Lambda_i(\V{u}_i,\V{\omega}_i)}-1\right),
+\end{equation*}
+where $\Set{D}_i^{\mathrm{unc}}$ contains the admissible private capabilities, rival claims and nonzero overstatement profiles.
+Every predictable score satisfying $F_i(\V{\omega}_i)\le f_{0,i}$ preserves weak stagewise deterrence, even when the owners' beliefs and policies change (\cref{prop:multi-safe}).
+For the two-hour synthetic example, the uniform fine required over weights $(w,1-w)$ with $w\in[0.2,0.8]$ is $1136.29$; restricting the learned weights to $[0.36,0.64]$ reduces the requirement to $579.94$.
+At fine $600$, all $60$ constrained runs have truthful greedy policies, compared with $54$ unconstrained runs.
+The constrained runs without random exploration have no violations.
+This is a stagewise certificate, not a dynamic equilibrium result: present reports can change future beliefs, screening policies and audit availability.
+
 \section{Discussion and scope of the report}
 Our framework builds on strategic data verification and inspection games \cite{avenhausbattenberg1991,avenhaus2005playing,canty2001timely,avenhaus2002inspection}, which connect testing, deterrence and inspection timing.
 It also relates to strategic Neyman--Pearson detection and adversarial testing \cite{hu2025np,tondi2019detection}, and to strategic misreporting in electricity markets \cite{shan2015attestation}.
-The contribution is the unified gain-oriented interpretation and the resulting design implications, rather than a new general Neyman--Pearson theorem.
+The contribution is the unified gain-oriented interpretation, its exact-payoff and observability bounds, and the resulting enforcement implications under uncertain and learned incentives, rather than a new general Neyman--Pearson theorem.
+The multi-generator extension further distinguishes payoff convergence from equilibrium and separates economic weight estimation from the certification of admissible screens.
 The monitor should first identify profitable reporting directions, then choose observations that reveal those directions, and finally calibrate enforcement to the remaining uncertainty.
 
-Both numerical studies use a stylized, price-taking reporting mechanism with fixed rival claims and conditionally Gaussian post-report verification; enforcement assumes perfect audits.
+The single-generator benchmarks and five-farm case study use fixed rival claims, whereas the additional synthetic two-generator experiments allow simultaneous reporting and learning.
+All use a stylized price-taking mechanism; the surveillance experiments assume conditionally Gaussian post-report verification and perfect audits.
 The controlled battery example isolates component observability, whereas the five-farm application conditions on upstream wind-storage trajectories and does not simulate report-dependent dispatch or actual settlement gains.
 The historical wind and price inputs do not establish actual misreporting or calibrate verification errors.
-Natural extensions are joint report-dependent redispatch with intertemporal battery constraints, congestion fees and endogenous prices and gain weights, simultaneous or coordinated reporting, learning and independent reference calibration, component telemetry design, and fleet-wide alarm and audit allocation.
-Exact nonlinear minimax optimization, a joint mixed-sign detector, and a dynamic incomplete-information equilibrium also remain open.
+Natural extensions are joint report-dependent redispatch with intertemporal battery constraints, endogenous prices, learning with actual forecast and reference calibration, component telemetry design, and fleet-wide sequential alarm and audit allocation.
+The synthetic multi-generator game does not model the historical farms' joint learning, intertemporal dispatch or price effects.
+Exact nonlinear minimax optimization, a joint mixed-sign detector, a full dynamic incomplete-information equilibrium and learning-independent dynamic deterrence remain open.
 
 \clearpage
 \label{report:appendix-start}
 \input{appendix}
+\input{multi_generator}
 
 \clearpage
 \section{Supplementary figures for the controlled benchmarks}\label{app:report-figures}

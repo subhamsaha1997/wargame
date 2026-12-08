@@ -93,3 +93,7 @@ The experiments are intentionally small and symmetric. They do not establish a g
 ## Follow-up: coupled opponent learning and adaptive surveillance
 
 See [coupled.md](coupled.md) for the ten-arm synthetic study and reproducible commands, and [coupled_theory.md](coupled_theory.md) for conditional calibration, audit-selection correction, decision regret and safety-constrained screen design. This follow-up keeps the original benchmark and its results intact.
+
+## Numbered experiments and manuscript integration
+
+The original standalone commands above remain available. The same kernels are now exposed as seven independent Python/Slurm jobs (64–70) with `.dat` and JSON sidecar output. See [manuscript/README.md](../manuscript/README.md#multi-generator-learning-extension-experiments-6470) for the exact commands, plot mapping and environment requirements. Appendices M–N contain the formal multi-generator results and numerical analysis. No historical inputs are required.

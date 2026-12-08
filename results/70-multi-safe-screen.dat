@@ -1,0 +1,28 @@
+# experiment 70-multi-safe-screen
+# seed 20261209
+# runs 60
+# summary {"seed":20261209,"N":60,"T":4000,"tail":1000,"K":30,"M":50,"sd":5,"pN":0.05,"pA":1,"alpha":0.025,"eta":0.02,"hazard":0.02,"weightBounds":[0.2,0.8],"guardBounds":[0.36,0.64],"guardThreshold":579.9380556739857,"worst":[0,150,150,300],"thresholds":[1136.2873448147452,307.3341016614285,1136.2873448147452],"robust":1136.2873448147452,"fixedNE":[],"validation":{},"arms":[{"arm":"equal_600_0.03","mode":"equal","fine":600,"explore":0.03,"runs":60,"violation":0.021766666666666653,"rawGain":2.9441666666666673,"unrecovered":1.263333333333333,"alarm":0.03410833333333333,"audit":0.08380833333333332,"honestAlarm":0.024925354166318373,"net":2641.778333333334,"decisionRegret":5.734387402331378,"brier":0.36198030120565433,"exactFeedback":0.35035,"tailGreedyViolation":0,"tailGap":0,"finalGap":0,"finalGreedyViolation":0,"policyChanges":0,"uniquePolicies":1,"weightRMSE":2.456839920036858,"weightError":0.3000000000000003,"finalGapBelow1":60,"stablePolicy":60,"finalTruth":60},{"arm":"naive_600_0.03","mode":"naive","fine":600,"explore":0.03,"runs":60,"violation":0.032775000000000006,"rawGain":3.6970833333333335,"unrecovered":1.797083333333333,"alarm":0.03386666666666667,"audit":0.08365000000000002,"honestAlarm":0.02494378380869248,"net":2638.6354166666665,"decisionRegret":5.590805915699046,"brier":0.3710404114659499,"exactFeedback":0.35896666666666655,"tailGreedyViolation":0.011375000000000003,"tailGap":1.7176836752021643,"finalGap":0.7244542452735051,"finalGreedyViolation":0.0075000000000000015,"policyChanges":6.083333333333333,"uniquePolicies":3.6666666666666665,"weightRMSE":2.506508809031629,"weightError":0.016719273081249795,"finalGapBelow1":55,"stablePolicy":3,"finalTruth":54},{"arm":"ipw_600_0.03","mode":"ipw","fine":600,"explore":0.03,"runs":60,"violation":0.033125,"rawGain":3.746666666666667,"unrecovered":1.8441666666666663,"alarm":0.03389166666666667,"audit":0.083675,"honestAlarm":0.024945109151097593,"net":2638.5375,"decisionRegret":5.604771544593187,"brier":0.3710680740895107,"exactFeedback":0.3591583333333333,"tailGreedyViolation":0.012000000000000002,"tailGap":1.7876607745191138,"finalGap":0.7244542452735051,"finalGreedyViolation":0.0075000000000000015,"policyChanges":6.35,"uniquePolicies":3.8,"weightRMSE":2.610524868460181,"weightError":0.01797568833828561,"finalGapBelow1":55,"stablePolicy":2,"finalTruth":54},{"arm":"ipw_1400_0.03","mode":"ipw","fine":1400,"explore":0.03,"runs":60,"violation":0.021766666666666653,"rawGain":2.9441666666666673,"unrecovered":1.145833333333333,"alarm":0.03342500000000001,"audit":0.08324166666666666,"honestAlarm":0.024925354166318373,"net":2626.7274999999995,"decisionRegret":12.81634906029962,"brier":0.36198030120565433,"exactFeedback":0.35035,"tailGreedyViolation":0,"tailGap":0,"finalGap":0,"finalGreedyViolation":0,"policyChanges":0,"uniquePolicies":1,"weightRMSE":2.4651410949772106,"weightError":0.010219365116393606,"finalGapBelow1":60,"stablePolicy":60,"finalTruth":60},{"arm":"guard_600_0.03","mode":"guard","fine":600,"explore":0.03,"runs":60,"violation":0.021766666666666653,"rawGain":2.9441666666666673,"unrecovered":1.113333333333333,"alarm":0.03406666666666667,"audit":0.08380833333333333,"honestAlarm":0.024925354166318373,"net":2641.6283333333345,"decisionRegret":5.616719139945349,"brier":0.36198030120565433,"exactFeedback":0.35035,"tailGreedyViolation":0,"tailGap":0,"finalGap":0,"finalGreedyViolation":0,"policyChanges":0,"uniquePolicies":1,"weightRMSE":2.4583369922742953,"weightError":0.16144543517959012,"finalGapBelow1":60,"stablePolicy":60,"finalTruth":60},{"arm":"guard_600_0","mode":"guard","fine":600,"explore":0,"runs":60,"violation":0,"rawGain":0,"unrecovered":0,"alarm":0.024958333333333336,"audit":0.07513333333333333,"honestAlarm":0.024958333333333336,"net":2659.258333333333,"decisionRegret":0,"brier":0.33115087841135454,"exactFeedback":0.34114166666666657,"tailGreedyViolation":0,"tailGap":0,"finalGap":0,"finalGreedyViolation":0,"policyChanges":0,"uniquePolicies":1,"weightRMSE":2.4630863014492497,"weightError":0.16155704882818697,"finalGapBelow1":60,"stablePolicy":60,"finalTruth":60}],"checks":8}
+# block 0: arms
+# column 1: arm
+# column 2: raw_gain
+# column 3: unrecovered_gain
+# column 4: greedy_violation
+# column 5: actual_violation
+# column 6: final_truth
+# column 7: stage_gap
+# column 8: weight_rmse
+# column 9: policy_changes
+0 2.9441666666666673 1.263333333333333 0 0.021766666666666653 1 0 2.456839920036858 0
+1 3.6970833333333335 1.797083333333333 0.011375000000000003 0.032775000000000006 0.9 1.7176836752021643 2.506508809031629 6.083333333333333
+2 3.746666666666667 1.8441666666666663 0.012000000000000002 0.033125 0.9 1.7876607745191138 2.610524868460181 6.35
+3 2.9441666666666673 1.145833333333333 0 0.021766666666666653 1 0 2.4651410949772106 0
+4 2.9441666666666673 1.113333333333333 0 0.021766666666666653 1 0 2.4583369922742953 0
+5 0 0 0 0 1 0 2.4630863014492497 0
+
+
+# block 1: certificate
+# column 1: min_weight
+# column 2: fine
+0.2 1136.2873448147452
+0.36 579.9380556739857
+0.5 307.3341016614285

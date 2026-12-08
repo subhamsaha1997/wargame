@@ -23,6 +23,9 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - run: python -m pip install -r requirements.txt
       - name: Check repository layout
         run: python tools/check_repository.py
@@ -34,6 +37,7 @@ jobs:
         run: |
           python run_all.py --paper-only --paper-runs 20000 --output-dir "$RUNNER_TEMP/manuscript"
           python run_all.py --supplementary-only --paper-runs 20000 --output-dir "$RUNNER_TEMP/manuscript"
+          python run_all.py --multi-only --output-dir "$RUNNER_TEMP/manuscript"
           python tools/check_manuscript_convergence.py
       - uses: actions/upload-artifact@v4
         with:
@@ -48,6 +52,9 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - run: python -m pip install -r requirements.txt
       - uses: actions/checkout@v4
         with:
@@ -67,6 +74,7 @@ jobs:
           slurm-tui project plan predictable-weight-comparison
           slurm-tui project plan reporting-incentives observability-frontier predictable-weight-comparison scalar-enforcement feasible-storage-masking tolerance-sensitivity costly-mixed-sign-masking
           slurm-tui project plan canonical-directional-weights canonical-blind-geometry canonical-monitor-comparison canonical-weight-misspecification canonical-enforcement canonical-mixed-masking canonical-hybrid-observability
+          slurm-tui project plan multi-stage-games multi-censored-learning multi-repeated-learning multi-monitor-coverage multi-audit-selection multi-coupled-learning multi-safe-screen
           slurm-tui project plan historical-cone-geometry
   figures:
     runs-on: ubuntu-24.04
@@ -82,19 +90,19 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends gnuplot-nox gnuplot-data texlive-luatex texlive-latex-extra texlive-pictures texlive-fonts-recommended
-      - name: Build canonical and supplementary PDFs through Makefile
+      - name: Build canonical, supplementary and multi-generator PDFs through Makefile
         shell: bash
         run: |
           gnuplot --version
           lualatex --version
           # Try every plot even if an earlier one fails; preserve useful diagnostics.
           failed=0
-          for plot in plots/4[89]-*.gp plots/5[0-4]-*.gp plots/5[6-9]-*.gp plots/6[0-2]-*.gp; do
+          for plot in plots/4[89]-*.gp plots/5[0-4]-*.gp plots/5[6-9]-*.gp plots/6[0-2]-*.gp plots/6[4-9]-*.gp plots/70-*.gp; do
             stem=$(basename "$plot" .gp)
             make "results/figures/$stem.pdf" DATA_DIR="$RUNNER_TEMP/manuscript" PLOTTER=tools/gnuplot2luapdf.sh || failed=1
           done
           test "$failed" -eq 0
-          test "$(find results/figures -name '*.pdf' | wc -l)" -eq 14
+          test "$(find results/figures -name '*.pdf' | wc -l)" -eq 21
       - uses: actions/upload-artifact@v4
         if: always()
         with:

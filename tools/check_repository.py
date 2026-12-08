@@ -16,7 +16,7 @@ def main():
     assert stems == plots, (stems-plots, plots-stems)
     ids = [int(p.name[:2]) for p in scripts]
     assert len(ids) == len(set(ids)), 'duplicate experiment IDs'
-    assert set(ids) == set(range(1,55)) | set(range(56,64)), ids
+    assert set(ids) == set(range(1,55)) | set(range(56,71)), ids
     names = {p.stem[3:] for p in scripts}
     assert set(jobs) == names | {'historical-prepare'}, 'orphan/missing job'
     for path in scripts:
@@ -27,6 +27,9 @@ def main():
         assert tokens[tokens.index('--output')+1] == expected_output, name
         deps = ['historical-prepare'] if 29 <= number <= 47 or number == 63 else []
         assert job.get('depends_on', []) == deps, name
+        if number >= 64:
+            assert tokens[tokens.index('--runs')+1] == ('60' if number >= 68 else '100'), name
+            assert tokens[tokens.index('--seed')+1] == ('20261209' if number >= 68 else '20261208'), name
         if 56 <= number <= 62:
             assert tokens[tokens.index('--runs')+1] == '20000', name
             assert tokens[tokens.index('--seed')+1] == '20261207', name

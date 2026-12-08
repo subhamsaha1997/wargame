@@ -146,3 +146,7 @@ Track the final PDFs with Git so the LaTeX manuscript can travel independently.
 Missing files are marked pending in source-only builds. No replacement
 graphics are generated.
 `make supplementary` builds only the older 48–54 figures.
+
+## Multi-generator figures (64–70)
+
+Use `make multi-generator` to build all seven new Lua–TikZ PDFs into `manuscript/figures/`, or individual existing Makefile targets with explicit `DATA-<stem>` paths. These figures use the same job-ID selection rule as the earlier plots. The `.dat` baseline files are checked in; per-run JSON sidecars are not needed for plotting. The separate legacy `multi_generator/*.gp` plots remain optional.

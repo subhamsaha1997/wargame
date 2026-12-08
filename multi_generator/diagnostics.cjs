@@ -1,9 +1,9 @@
 'use strict';
-function diagnostics(){
- const A=[20,25,30,35,40],n=A.length,m=n*n,seed=20261208,U=A.map(l=>A.map(s=>50*Math.min(20,l,30*l/(l+s))-12*(l-20))),avg=x=>x.reduce((a,b)=>a+b,0)/x.length;
+function diagnostics(N=100,seed=20261208){
+ const A=[20,25,30,35,40],n=A.length,m=n*n,U=A.map(l=>A.map(s=>50*Math.min(20,l,30*l/(l+s))-12*(l-20))),avg=x=>x.reduce((a,b)=>a+b,0)/x.length;
  const rng=s=>{let x=s>>>0||1;return ()=>{x^=x<<13;x^=x>>>17;x^=x<<5;return (x>>>0)/4294967296}};
  const cyc=(f,s)=>{let p=[],seen=new Map;while(!seen.has(s)){seen.set(s,p.length);p.push(s);s=f(s)}return p.slice(seen.get(s))};
- const configs=[["memoryless",false,.95,50000,100,false],["memory_one_myopic",true,0,50000,100,false],["memory_one",true,.95,50000,100,false],["memory_one_long",true,.95,200000,50,false],["memoryless_sample_average",false,0,50000,100,true]];
+ const configs=[["memoryless",false,.95,50000,N,false],["memory_one_myopic",true,0,50000,N,false],["memory_one",true,.95,50000,N,false],["memory_one_long",true,.95,200000,Math.min(50,N),false],["memoryless_sample_average",false,0,50000,N,true]];
  let rows=[];
  for(const [method,memory,gamma,T,N,sample] of configs)for(let rep=0;rep<N;rep++){
    let r=rng(seed+rep*1009+71011),Q=[new Float64Array(m*n),new Float64Array(m*n)],counts=[new Uint32Array(m*n),new Uint32Array(m*n)],st=0;
@@ -17,7 +17,10 @@ function diagnostics(){
    rows.push({method,seed:rep,period:c.length,joint:mean[0]+mean[1],both_above:mean.every(x=>x>630+1e-8),on_path_gap:gap,all_state_gap:all,one_step_gap:one,nash:c.every(s=>f(s)===12),min_visits:Math.min(...counts[0].slice(0,memory?m*n:n),...counts[1].slice(0,memory?m*n:n))});
  }
  const summary=configs.map(([method])=>{let r=rows.filter(x=>x.method===method);return {method,runs:r.length,meanJoint:avg(r.map(x=>x.joint)),fixed:r.filter(x=>x.period===1).length,nash:r.filter(x=>x.nash).length,bothAbove:r.filter(x=>x.both_above).length,onPathCandidate:r.filter(x=>x.both_above&&x.on_path_gap<=1).length,allStateCandidate:r.filter(x=>x.both_above&&x.all_state_gap<=1).length,meanAllGap:avg(r.map(x=>x.all_state_gap)),meanOnGap:avg(r.map(x=>x.on_path_gap)),meanOneStepGap:avg(r.map(x=>x.one_step_gap)),minVisitsMedian:r.map(x=>x.min_visits).sort((a,b)=>a-b)[Math.floor(r.length/2)]}});
- if(summary[0].meanJoint!==1485.6||summary[2].onPathCandidate!==3||summary[3].onPathCandidate!==21)throw Error("primary run mismatch");
+ if(N===100&&seed===20261208&&(summary[0].meanJoint!==1485.6||summary[2].onPathCandidate!==3||summary[3].onPathCandidate!==21))throw Error("primary run mismatch");
  return {rows,summary};
 }
+module.exports={diagnostics};
+if(require.main===module){
 const fs=require('node:fs'),path=require('node:path');const out=process.argv[2]||path.join(__dirname,'results');fs.mkdirSync(out,{recursive:true});const {rows,summary}=diagnostics();const keys=Object.keys(rows[0]);fs.writeFileSync(path.join(out,'policy_diagnostics.csv'),keys.join(',')+'\n'+rows.map(r=>keys.map(k=>r[k]).join(',')).join('\n')+'\n');fs.writeFileSync(path.join(out,'policy_diagnostics.json'),JSON.stringify(summary,null,2)+'\n');console.log(JSON.stringify(summary,null,2));
+}

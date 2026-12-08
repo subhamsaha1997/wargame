@@ -1,0 +1,12 @@
+# experiment 65-multi-censored-learning
+# seed 20261208
+# runs 100
+# summary {"seed":20261208,"parameters":{"K":30,"q":20,"M":50,"A":[20,25,30,35,40],"B":[10,15,20,25,30,35,40],"reportCharge":12,"overflowCharge":100,"alphaOwner":0.025,"referenceSD":5,"fine":600},"learning":{"trueOpt":925,"summary":[{"exploration":0,"runs":100,"correct":0,"meanWrong":0.9500000000000017,"meanInformative":0,"meanRegret":425,"tailRegret":425,"finalPolicyRegret":425},{"exploration":0.02,"runs":100,"correct":100,"meanWrong":0,"meanInformative":1914.71,"meanRegret":25.67089826839826,"tailRegret":9.016060606060604,"finalPolicyRegret":0},{"exploration":0.1,"runs":100,"correct":100,"meanWrong":0,"meanInformative":1956.05,"meanRegret":47.67307467532473,"tailRegret":44.50892099567096,"finalPolicyRegret":0}]}}
+# block 0: regret
+# column 1: exploration
+# column 2: mean_regret
+# column 3: final_policy_regret
+# column 4: correct_fraction
+0 425 425 0
+0.02 25.67089826839826 0 1
+0.1 47.67307467532473 0 1

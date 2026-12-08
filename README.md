@@ -8,14 +8,14 @@ A reproducible set of synthetic and historical-input experiments for the wind–
 - `experiments/`: one named Python script for each experiment.
 - `results/`: generated data and example outputs included with this repository.
 - `tests/`: physical, economic, statistical, optimization, and budget checks.
-- `plots/`: gnuplot scripts for all 61 experiments; see [plot instructions](PLOTTING.md).
+- `plots/`: gnuplot scripts for all 69 experiments; see [plot instructions](PLOTTING.md).
 - `experiments.toml`: example Slurm job definitions for `slurm-tui`.
 - `docs/`: claim map, implementation decisions, and known gaps.
 - `historical/`: adapter for a separately pinned upstream dispatch repository.
 
 ## Install
 
-Use Python 3.9 or later, NumPy and SciPy. On a cluster where Miniforge is a module, run:
+Use Python 3.9 or later, NumPy and SciPy. Experiments 64–70 additionally require Node.js 18+ on PATH; the original experiments do not. On a cluster where Miniforge is a module, run:
 
 ```sh
 module load miniforge
@@ -27,7 +27,7 @@ On a machine without environment modules, omit the `module load` line. Install r
 
 ## Run
 
-From the repository root, run the 42 standalone synthetic experiments (01–28, 48–54 and 56–62):
+From the repository root, run the 49 standalone synthetic experiments (01–28, 48–54, 56–62 and 64–70):
 
 ```sh
 .venv/bin/python run_all.py
@@ -49,7 +49,7 @@ A quick execution check uses fewer samples:
 
 Arguments shared across the original synthetic scripts: `--days`, `--hours-per-day`, `--window-hours`, `--runs`, `--seed`, `--output`. The window size must divide the number of hours in a day. Some deterministic experiments accept these options for consistency but do not use random samples or window counts. Defaults are 30 days, 24 hours per day, four-hour windows, 100 replications, and seed 20261207. Output filenames default to `results/<experiment>.dat`, so running the default command **overwrites** those files. Use a different output path or directory to retain runs.
 
-Each data file includes the script name, library versions, run settings, model-specific assumptions, and numbered column names. Included synthetic examples use the default settings except experiment 01, which uses one replication to keep its hourly trajectory compact. Experiments 01–28, 48–54 and 56–62 are synthetic. Experiments 29–47 use modeled historical-input trajectories or scenario inputs, with synthetic reporting and reference noise where stated. Values have the units in the column name or are normalized synthetic units. In sampled results, a standard error of `nan` indicates a single replication.
+Each data file includes the script name, library versions, run settings, model-specific assumptions, and numbered column names. Included synthetic examples use the default settings except experiment 01, which uses one replication to keep its hourly trajectory compact. Experiments 01–28, 48–54, 56–62 and 64–70 are synthetic. Experiments 29–47 use modeled historical-input trajectories or scenario inputs, with synthetic reporting and reference noise where stated. Values have the units in the column name or are normalized synthetic units. In sampled results, a standard error of `nan` indicates a single replication.
 
 ## Cluster execution
 
@@ -75,7 +75,7 @@ slurm-tui project status --refresh
 
 The plan command previews without submitting; the run command submits. The standalone experiments are independent; historical experiments depend on a cached-data preparation job. Jobs can be previewed together with `slurm-tui project plan`. The names follow the descriptive script names without their numeric prefixes; for example, `03-evasion-frontier.py` is registered as `evasion-frontier`. This replaces the older numbered experiment names. The job-ID suffix in each output name avoids overwriting results from a different Slurm job.
 
-For historical-input experiments 29–35, see [historical integration](docs/historical.md). Experiments 36–47 implement the reporting and monitoring games described in [generator–monitor experiments](docs/generator-monitor.md). Their Slurm jobs require `WARGAME_UPSTREAM`; planning or running all jobs includes the historical preparation step. To run all 61 locally, prepare the input and pass `--historical-input results/historical/baseline` to `run_all.py`.
+For historical-input experiments 29–35, see [historical integration](docs/historical.md). Experiments 36–47 implement the reporting and monitoring games described in [generator–monitor experiments](docs/generator-monitor.md). Their Slurm jobs require `WARGAME_UPSTREAM`; planning or running all jobs includes the historical preparation step. To run all 69 locally, prepare the input and pass `--historical-input results/historical/baseline` to `run_all.py`.
 
 ## Supplementary numerical experiments (48–54)
 
@@ -122,6 +122,41 @@ figure mapping, selecting job-ID outputs, and PDF publication.
 
 `python tools/check_repository.py` checks the job/script/plot/output mapping
 (Python 3.11+ for TOML parsing).
+
+
+## Multi-generator learning extension (experiments 64–70)
+
+The seven jobs are independent of each other and of historical preparation. They reuse the tested JavaScript learning kernels through Python entry points, so Node.js 18+ must be on PATH in the Miniforge job environment (for example, install nodejs into the active environment using your site's supported package workflow). No Node package install is needed. Check `node --version` before submitting. Existing experiments 01–63 do not need Node.js.
+
+```sh
+slurm-tui project plan multi-stage-games multi-censored-learning multi-repeated-learning multi-monitor-coverage multi-audit-selection multi-coupled-learning multi-safe-screen
+slurm-tui project run multi-stage-games multi-censored-learning multi-repeated-learning multi-monitor-coverage multi-audit-selection multi-coupled-learning multi-safe-screen --yes
+# Local alternative, reproducing the manuscript's per-experiment seeds and run counts:
+python run_all.py --multi-only
+# Quick smoke check:
+python run_all.py --multi-only --runs 1 --seed 42 --output-dir results/quick-multi
+```
+
+Each job writes a job-ID-suffixed .dat and a matching .json sidecar containing the seed-level records, parameters and summary. Experiments 64–67 use seed 20261208 and 100 runs where applicable (66 uses 50 for its longer budget); experiments 68–70 use seed 20261209 and 60 runs per treatment. The 69/70 arms share the same random-number convention but are disjoint. The checked-in baseline data are formatted from the existing recorded runs; the new split scripts execute only the matching protocols.
+
+| Job | Figure label | Data blocks |
+| --- | --- | --- |
+| 64-multi-stage-games | fig:multi-stage | 0: update counts; 1: best response |
+| 65-multi-censored-learning | fig:multi-censored | 0: regret and posterior success |
+| 66-multi-repeated-learning | fig:multi-repeated | 0: frozen-policy outcomes and gaps |
+| 67-multi-monitor-coverage | fig:multi-coverage | 0: coverage and gain |
+| 68-multi-audit-selection | fig:multi-audit | 0: audit estimator comparison |
+| 69-multi-coupled-learning | fig:multi-coupled | 0: moderate-fine adaptive learning |
+| 70-multi-safe-screen | fig:multi-safe | 0: high-fine policies; 1: fine certificates |
+
+```sh
+# Uses the committed data unless you have other matching job files:
+make multi-generator
+# Choose a particular output when both baseline and job-ID files exist:
+make manuscript/figures/70-multi-safe-screen.pdf FIGURE_DIR=manuscript/figures DATA-70-multi-safe-screen=results/70-multi-safe-screen-12345.dat
+```
+
+The new PDFs are expected in manuscript/figures/. The original make paper and make five-farm targets remain separate. The manuscript uses pending-file notices until you generate the new PDFs; compile main.tex locally as before. See [initial benchmark](multi_generator/README.md) and [coupled experiments](multi_generator/coupled.md) for the full protocols.
 
 ## Interpretation
 

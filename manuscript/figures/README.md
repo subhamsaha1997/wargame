@@ -16,3 +16,15 @@ Commit the PDFs with `git add manuscript/figures/*.pdf`.
 The LaTeX source reads only this directory.
 
 The separate historical-input application uses `63-five-farm-application.pdf` (Appendix L). Generate it with `make five-farm DATA-63-five-farm-application=results/63-five-farm-application.dat`. The canonical figure list and `make paper` remain unchanged.
+
+Appendix N adds seven synthetic multi-generator figures:
+
+- 64-multi-stage-games.pdf
+- 65-multi-censored-learning.pdf
+- 66-multi-repeated-learning.pdf
+- 67-multi-monitor-coverage.pdf
+- 68-multi-audit-selection.pdf
+- 69-multi-coupled-learning.pdf
+- 70-multi-safe-screen.pdf
+
+Generate these from the repository root with `make multi-generator`. Select job-ID datasets explicitly if multiple runs exist. The existing canonical and historical PDFs are unchanged.

@@ -1,0 +1,556 @@
+\clearpage
+\section{Multi-generator reporting and adaptive surveillance}\label{app:multi-theory}
+The single-generator analysis in \cref{app:model,sec:obs,sec:scalar} conditions on the realized rival claims.
+We now allow $n$ owners to choose their reports simultaneously, with private capabilities and separate information histories.
+The original allocation, exact incremental gain and statistical verification model are retained, but the rival claims and their induced gain weights need not be known before reporting.
+
+\subsection{Simultaneous reporting and the value of rival information}
+Index a monitoring window by $k$ and an interval within the window by $t$.
+Let $\hat q_{i,t}$, $\ell_{i,t}$ and $M_{i,t}$ denote the availability, report and margin of owner $i$, suppressing $k$ when unambiguous.
+For the overstatement class considered here, $\ell_{i,t}=\hat q_{i,t}+u_{i,t}$ with $u_{i,t}\geq0$.
+The market clears according to
+\begin{equation*}
+	\begin{aligned}
+		S_{i,t}&=\sum_{j\ne i}\ell_{j,t},\\
+		k_{i,t}&=\min\left\{\ell_{i,t},\frac{K\ell_{i,t}}{\ell_{i,t}+S_{i,t}}\right\},\\
+		x_{i,t}&=\min\{\hat q_{i,t},k_{i,t}\}.
+	\end{aligned}
+\end{equation*}
+A zero aggregate claim gives zero allocations.
+The exact incremental gain is
+\begin{equation*}
+	G_i(\V{u}_i,\V{S}_i)=\sum_{t=1}^T M_{i,t}
+	\left[x_{i,t}(\hat q_{i,t}+u_{i,t};S_{i,t})-x_{i,t}(\hat q_{i,t};S_{i,t})\right].
+\end{equation*}
+In this section $G_i$ is evaluated at the realized private capability and margin even when those arguments are suppressed.
+Additional report charges, congestion charges and audit sanctions enter utility separately.
+The two deterministic games below use one-hour intervals; their congestion-charge variant also permits withholding.
+
+\begin{proposition}\label{prop:multi-aggregate}
+	For a one-interval price-taking payoff whose charges depend on rivals only through $S_i$, any two rival report profiles with the same aggregate $S_i$ induce the same accepted schedule and payoff.
+	In the absence of report-dependent costs or sanctions, a maximal report is weakly dominant for $M_i\geq0$, and a minimal report is weakly dominant for $M_i\leq0$.
+\end{proposition}
+\begin{proof}
+	The schedule and payoff factor through $S_i$ by construction.
+	The realized export is nondecreasing in the owner's own report by \cref{lem:surrogate-direction}.
+	Multiplication by the margin yields the stated dominance relations.
+\end{proof}
+The sufficiency statement concerns immediate payoffs and schedules, not the conditional distribution of future rival reports.
+A learning problem requires a trade-off beyond unpenalized positive-margin overstatement, or an intertemporal consequence of today's report.
+
+\begin{proposition}\label{prop:multi-dynamics}
+	Consider two identical owners with $K=30$, $\hat q_i=20$ and $M_i=50$, and let $B(s)$ denote the best response to the rival report $s$.
+	\begin{enumerate}[label=(\roman*)]
+		\item For reports in $[20,40]$ and a charge of $12(\ell_i-20)$ per owner, the simultaneous best-response map is a contraction with sup-norm factor at most $1/4$, with unique fixed point $(31.25,31.25)$.
+		\item For reports in $[10,40]$ and an equal-share congestion charge of $50(\ell_i+\ell_j-30)^+$ per owner, the unique best response is $B(s)=\min\{20,\max\{10,30-s\}\}$.
+		After one simultaneous update the reports lie in $[10,20]^2$.
+		Every point of this square with $\ell_1+\ell_2=30$ is an equilibrium and every other point belongs to a period-two orbit.
+		Sequential best responses, updating owner 1 before owner 2, reach an equilibrium in one sweep.
+	\end{enumerate}
+\end{proposition}
+\begin{proof}
+	For (i), on the specified domain the realized export is $30\ell_i/(\ell_i+s)$.
+	The derivative of net revenue is $1500s/(\ell_i+s)^2-12$, and the second derivative is strictly negative.
+	Thus $B(s)=\min\{40,\max\{20,\sqrt{125s}-s\}\}$.
+	The derivative of the unclipped response is $\sqrt{125}/(2\sqrt{s})-1$, whose absolute value is at most $1/4$ on $[20,40]$.
+	Clipping is nonexpansive, so the simultaneous map is a contraction.
+	The symmetric interior solution satisfies $\ell=1500/(4\cdot12)=31.25$.
+
+	For (ii), when the sum of claims is below $30$, net payoff increases with the report until its physical cap.
+	Above $30$, the marginal export revenue is strictly less than $50$, whereas the marginal congestion charge is $50$.
+	The optimum is therefore the stated clipped congestion boundary.
+	On $[10,20]^2$, the simultaneous map is $F(a,b)=(30-b,30-a)$ and satisfies $F(F(a,b))=(a,b)$.
+	A fixed point satisfies $a+b=30$; all other points on the square have period two.
+	In a sequential sweep the first response $a'=B(b)$ lies in $[10,20]$ and the second is $b'=30-a'$, so the resulting sum is $30$.
+\end{proof}
+These are exact best-response dynamics with observed previous reports, not convergence results for partially informed reinforcement learners.
+
+\subsection{Censored settlement observations and opponent learning}
+Let $\Set{I}_{i,k}$ be owner $i$'s information before choosing its reports in window $k$, including own availability, announced market and enforcement rules, and its past private feedback.
+The current $\V{S}_i$ need not be $\Set{I}_{i,k}$-measurable.
+Let $\Set{G}_k$ be the monitor's pre-report information and $\Set{J}_k=\Set{G}_k\vee(\bigvee_i\Set{I}_{i,k})$ the joint information.
+The owners choose simultaneously, and no owner observes another owner's current report before choosing its own.
+We distinguish an accepted schedule from realized export because the physical cap creates additional censoring.
+
+\begin{proposition}\label{prop:multi-feedback}
+	Fix a positive report $\ell$ and suppose the owner observes its accepted schedule $k_i$.
+	If $0<k_i<\ell$, the rival aggregate is $S=K\ell/k_i-\ell$; if $k_i=\ell$, the feedback identifies only $S\leq K-\ell$.
+	A zero report provides no information from this channel.
+	If only realized export $x$ is observed and $a=\min\{\hat q,\ell\}>0$, then $0<x<a$ identifies $S=K\ell/x-\ell$, whereas $x=a$ identifies only $S\leq K\ell/a-\ell$.
+\end{proposition}
+\begin{proof}
+	For the accepted schedule, invert the proportional allocation when the limit binds; full acceptance is equivalent to $\ell+S\leq K$.
+	For realized export, $x=\min\{a,K\ell/(\ell+S)\}$, so the corresponding conditions follow by the same inversion and inequality.
+	When $\hat q=0$ or $\ell=0$, realized export is identically zero.
+\end{proof}
+Additional settlement components, published aggregate requests or noisy schedules can change this observation model.
+The synthetic learning experiments assume that the accepted schedule is observed without error.
+
+For a finite hypothesis library $\Set{P}_i$ of rival request laws, let $b_{i,k}^{(m)}$ denote the belief assigned to hypothesis $m$ and let $L_m(y_{i,k}\mid\V{\ell}_i)$ denote the likelihood of the observed feedback.
+A Bayesian update uses
+\begin{equation*}
+	b_{i,k+1}^{(m)}=\frac{L_m(y_{i,k}\mid\V{\ell}_i)\tilde b_{i,k}^{(m)}}{\sum_{r\in\Set{P}_i} L_r(y_{i,k}\mid\V{\ell}_i)\tilde b_{i,k}^{(r)}}.
+\end{equation*}
+The prior $\tilde b_{i,k}^{(m)}$ equals the current belief for a stationary model, or mixes it with a small uniform mass in the adaptive tracking experiment.
+For discrete rival reports, a censored observation uses the probability of the compatible set, not the probability of an unobserved individual report.
+
+\begin{proposition}\label{prop:multi-self-confirm}
+	In the congestion-charge benchmark of \cref{prop:multi-dynamics}(ii), restrict reports to $\{10,15,\ldots,40\}$.
+	Suppose the rival reports $10$ with probability $0.9$ and $20$ with probability $0.1$, independently across rounds.
+	The alternative hypothesis reverses these probabilities.
+	A learner starting with probability $0.95$ on the alternative and maximizing its posterior expected stage payoff without exploration retains its incorrect belief indefinitely and incurs expected regret of $425$ per round.
+	If instead independent exploration selects uniformly from the report grid with constant positive probability, the posterior probability of the true hypothesis converges to one almost surely.
+\end{proposition}
+\begin{proof}
+	The initial predictive probability of rival report $20$ is $0.1+0.8(0.95)=0.86$.
+	Direct comparison of the seven expected payoffs gives the unique best action $10$, which is fully accepted under both rival reports.
+	Both hypotheses assign probability one to this observation, so the posterior is unchanged and induction proves persistence.
+	Under the true law, the best action is $20$, with expected payoff $0.9(1000)+0.1(250)=925$ rather than $500$.
+
+	Every report of at least $15$ separates the two possible rival reports through the observation in \cref{prop:multi-feedback}.
+	Independent uniform exploration therefore yields infinitely many informative rounds almost surely.
+	The actions are chosen before the independent rival draws, so the informative rival observations have the true distribution.
+	The log likelihood ratio in favor of the true hypothesis has positive mean equal to the Kullback--Leibler divergence of the two distinct laws.
+	The strong law of large numbers implies that the log posterior odds diverge to positive infinity.
+\end{proof}
+This result isolates a self-confirming belief under stationary opponents.
+It does not assert consistency of the regularized tracking heuristic against simultaneously adapting opponents.
+
+\subsection{Repeated policies and equilibrium diagnostics}
+The discrete report-charge game uses $\ell_i\in\{20,25,30,35,40\}$.
+Payoff enumeration gives the strictly dominant action $30$, so the stage Nash outcome $(30,30)$ earns $630$ per owner; the joint optimum $(20,20)$ earns $750$ per owner.
+A unilateral stage deviation against report $20$ earns at most $780$.
+In the infinitely repeated fully observed game, reversion to the stage Nash outcome after any deviation can support the joint optimum when the discount factor $\gamma_{\mathrm R}$ satisfies
+\begin{equation*}
+	\frac{750}{1-\gamma_{\mathrm R}}\geq780+\frac{630\gamma_{\mathrm R}}{1-\gamma_{\mathrm R}},
+	\qquad \gamma_{\mathrm R}\geq0.2.
+\end{equation*}
+Reversion is credible because the punishment action is a stage Nash equilibrium.
+This calculation establishes feasibility of repeated-game coordination, not that independent learning finds such an equilibrium or that coordination is unlawful.
+
+For a frozen deterministic memory-one policy profile $(\pi_i,\pi_j)$, let $s$ denote the previous report pair and let $s'_a$ denote the next pair after unilateral action $a$ against $\pi_j(s)$.
+The value under the learned policy and optimal unilateral value against the frozen rival satisfy
+\begin{equation*}
+	\begin{aligned}
+		V_i(s)&=\Pi_i(\pi_i(s),\pi_j(s))+\gamma_{\mathrm R} V_i(s'_{\pi_i(s)}),\\
+		W_i(s)&=\max_{a}\{\Pi_i(a,\pi_j(s))+\gamma_{\mathrm R}W_i(s'_a)\}.
+	\end{aligned}
+\end{equation*}
+Here $\Pi_i$ includes the report charge.
+For $0\leq\gamma_{\mathrm R}<1$, both Bellman operators are contractions.
+Consequently, the normalized difference $(1-\gamma_{\mathrm R})(W_i-V_i)$ is the unilateral discounted policy-deviation gain, in monetary units per round.
+A zero gap at every state certifies optimality against the rival's frozen policy, whereas a zero gap only on the realized recurrent orbit does not establish sequential rationality at other states.
+The diagnostics below use a one-unit approximate gap, not an exact equilibrium certification or a convergence theorem.
+
+\subsection{Learning economic weights from audits}
+For the surveillance extension, the monitor observes submitted reports after clearing but obtains true availability labels only through audits.
+Let $\Set{J}_k^+$ contain $\Set{J}_k$ and the reports and any randomization used to choose them, but not the new verification errors.
+Assume that the conditional verification error law in \cref{ass:ref} holds given $\Set{J}_k^+$, with covariance $\M{\Sigma}_i\succ\M{0}$ known to the monitor before the reports.
+A nonnegative nonzero screening vector $\V{\omega}_{i,k}$ is $\Set{G}_k$-measurable.
+At zero tolerance, the overstatement score is
+\begin{equation*}
+	y_i=\frac{\V{\omega}_{i,k}^\top(\V{\ell}_i-\V{q}_i^{\mathrm{ref}})}
+	{\sqrt{\V{\omega}_{i,k}^\top\M{\Sigma}_i\V{\omega}_{i,k}}}.
+\end{equation*}
+Its alarm probability and audit inclusion probability are
+\begin{equation*}
+	\begin{aligned}
+		\beta_i(\V{u}_i,\V{\omega}_{i,k})
+		&=\Phi\left(\frac{\V{\omega}_{i,k}^\top\V{u}_i}{\sqrt{\V{\omega}_{i,k}^\top\M{\Sigma}_i\V{\omega}_{i,k}}}-z_{1-\alpha_i}\right),\\
+		\Lambda_i(\V{u}_i,\V{\omega}_{i,k})
+		&=p_{N,i}+(p_{A,i}-p_{N,i})\beta_i(\V{u}_i,\V{\omega}_{i,k}).
+	\end{aligned}
+\end{equation*}
+
+\begin{proposition}\label{prop:multi-calibration}
+	For every truthful owner the conditional alarm probability is $\alpha_i$ at each window, regardless of the past learning and contemporaneous rival reports.
+	If $\sum_i\alpha_i\leq\bar\alpha$, the conditional probability of at least one false alarm among truthful owners is at most $\bar\alpha$.
+\end{proposition}
+\begin{proof}
+	Conditional on $\Set{J}_k^+$, the standardized score of a truthful owner has the standard normal law by the stated Gaussian assumption and predictability of its weights.
+	Apply the union bound over the truthful owners, then take conditional expectations over the submitted reports.
+\end{proof}
+This is a per-window fleet guarantee; controlling false alarms over an indefinite sequence requires a separate sequential error allocation.
+
+Let $D_{i,k}$ denote the audit indicator and $\V{c}_{+,i,k}$ the realized vector of local overstatement gains at truth with contemporaneous rivals held fixed.
+An audit identifies $\V{c}_{+,i,k}$ using the reconstructed availability and the known submitted reports.
+The audit probability $\Lambda_i$ can also be reconstructed on an audited record.
+
+\begin{proposition}\label{prop:multi-ipw}
+	Suppose $\Lambda_i\geq p_{N,i}>0$.
+	Then
+	\begin{equation*}
+		\begin{aligned}
+			\E\left[\frac{D_{i,k}\V{c}_{+,i,k}}{\Lambda_i}\mathrel{\bigg|}\Set{J}_k^+\right]&=\V{c}_{+,i,k},\\
+			\E\left[\frac{D_{i,k}}{\Lambda_i}\mathrel{\bigg|}\Set{J}_k^+\right]&=1.
+		\end{aligned}
+	\end{equation*}
+	The naive audited-label mean estimates $\E[\Lambda_i\V{c}_{+,i,k}]/\E[\Lambda_i]$, rather than $\E[\V{c}_{+,i,k}]$, with expectations taken over the target population.
+	For bounded gain labels, the conditional second moment of the inverse-probability weighted label is $\|\V{c}_{+,i,k}\|_2^2/\Lambda_i$, which is at most $\|\V{c}_{+,i,k}\|_2^2/p_{N,i}$.
+\end{proposition}
+\begin{proof}
+	The gain label and inclusion probability are $\Set{J}_k^+$-measurable, and $\E[D_{i,k}\mid\Set{J}_k^+]=\Lambda_i$.
+	Dividing and applying the tower property yields the first two identities and the population target.
+	The naive target follows by conditioning on $D_{i,k}=1$.
+	The second-moment calculation uses $D_{i,k}^2=D_{i,k}$.
+\end{proof}
+The stabilized ratio of discounted weighted sums used in the experiment is not itself exactly unbiased.
+The result establishes an estimating equation, not superiority of the estimated screen or convergence to a stationary target when the owners adapt.
+
+\subsection{Decision loss under uncertain rival reports}
+For the additive exact settlement gain, let $d_{i,t}$ and $\hat d_{i,t}$ denote the true and predicted marginal laws of $S_{i,t}$ conditional on the owner's pre-report information.
+At a fixed private capability and announced screen, the expected incremental utility of a nonzero report is
+\begin{equation*}
+	U_i(\V{u}_i;d_i)=(1-\Lambda_i)\sum_{t=1}^T\E_{d_{i,t}}g_{i,t}(u_{i,t},S_{i,t})-\Lambda_i f_{0,i},
+\end{equation*}
+where $g_{i,t}$ is the interval summand of $G_i$, and $U_i(\V{0};d_i)=0$.
+The audit probability depends on the action and score but not on the contemporaneous rival reports once those quantities and the covariance are fixed.
+Marginal laws therefore suffice for this one-stage expectation; this does not extend automatically to nonlinear window payoffs or continuation values.
+
+\begin{proposition}\label{prop:multi-regret}
+	For each action let $B_{i,t}(\V{u}_i)$ bound the range of $g_{i,t}(u_{i,t},S_{i,t})$ over feasible rival reports.
+	Then
+	\begin{equation*}
+		|U_i(\V{u}_i;d_i)-U_i(\V{u}_i;\hat d_i)|
+		\leq(1-\Lambda_i)\sum_{t=1}^T B_{i,t}(\V{u}_i)\operatorname{TV}(d_{i,t},\hat d_{i,t}),
+	\end{equation*}
+	where $\operatorname{TV}$ is total variation distance.
+	If $\V{u}_i^\star$ maximizes true expected utility and $\hat{\V{u}}_i$ maximizes predicted utility, the decision regret is bounded by twice the maximum over actions of the right-hand side.
+\end{proposition}
+\begin{proof}
+	The difference of expectations of a bounded function is at most its range times total variation distance.
+	The fixed-fine term cancels because the audit probability is independent of the rival law for a given action and screen.
+	For regret, add and subtract the predicted utility at the two maximizing actions and use the optimality of $\hat{\V{u}}_i$ for the predicted problem.
+\end{proof}
+The result motivates decision-focused learning, rather than selecting a predictor by request RMSE alone.
+It also explains why a modest forecasting error can change an almost indifferent action without incurring a large expected payoff loss.
+
+\subsection{Learning-independent enforcement}
+Assume nonnegative margins, nonnegative deviations, bounded feasible gains, perfect audits and exact disgorgement.
+Define $\Set{D}_i^{\mathrm{unc}}$ to be the admissible set of private availability, rival report and nonzero overstatement triples, conditional on the monitor's pre-report information.
+We allow conservative outer sets, so the guarantee need not require precise beliefs about the rivals.
+For a given score $\V{\omega}_i$ and positive audit probability, define
+\begin{equation*}
+	\begin{aligned}
+		F_i(\V{\omega}_i)&=\sup_{(\hat{\V{q}}_i,\V{S}_i,\V{u}_i)\in\Set{D}_i^{\mathrm{unc}}}
+		G_i(\V{u}_i,\V{S}_i)\left(\frac{1}{\Lambda_i(\V{u}_i,\V{\omega}_i)}-1\right),\\
+		\Set{W}_i(f_{0,i})&=\{\V{\omega}_i\geq\V{0}:\V{1}^\top\V{\omega}_i=1,\ F_i(\V{\omega}_i)\leq f_{0,i}\}.
+	\end{aligned}
+\end{equation*}
+The normalization removes the arbitrary positive scaling of a score.
+The set $\Set{W}_i(f_{0,i})$ may be empty if the allowed fine and audit probabilities are too small.
+
+\begin{proposition}\label{prop:multi-safe}
+	If each predictable score belongs to $\Set{W}_i(f_{0,i})$ at every window, truthful reporting is a weak stage best response for each owner against every admissible contemporaneous rival report profile, independently of their learning rules.
+	If $f_{0,i}>F_i(\V{\omega}_i)$, truth is a strict stage best response.
+\end{proposition}
+\begin{proof}
+	The conditional expected incremental payoff is
+	\begin{equation*}
+		G_i(\V{u}_i,\V{S}_i)-\Lambda_i(\V{u}_i,\V{\omega}_i)
+		\left[G_i(\V{u}_i,\V{S}_i)+f_{0,i}\right].
+	\end{equation*}
+	Since $\Lambda_i>0$, the expression is nonpositive exactly when $f_{0,i}$ exceeds or equals the deviation-specific fine requirement.
+	Taking the supremum over the admissible set proves sufficiency and necessity for the stated pointwise stage guarantee.
+	Strict inequality makes the payoff strictly negative for every nonzero feasible deviation.
+	Taking conditional expectations over rival reports and histories preserves the inequality.
+\end{proof}
+The guarantee neither constrains exogenously prescribed exploration nor implies convergence of beliefs.
+The one-hour gain bound from \cref{lem:surrogate-direction} also yields a convenient conservative certificate.
+For $\hat q_i>0$ and fixed positive margin, $c_{+,i}(S_i)\leq M_iK/(4\hat q_i)$ because $S_i/(\hat q_i+S_i)^2\leq1/(4\hat q_i)$.
+If $p_A=1$, $p_N=0$ and the report cap is fixed, the one-hour linear envelope in \cref{prop:penalty} with that upper weight provides a sufficient exact-payoff fixed fine.
+
+\begin{corollary}\label{cor:multi-safe-convex}
+	For a fixed positive fine, a fixed covariance, $p_{A,i}>p_{N,i}$ and nonnegative deviations and weights, the safe-screen set is convex.
+	For a finite uncertainty set it is representable by second-order cone constraints, or is empty.
+\end{corollary}
+\begin{proof}
+	For a particular feasible deviation with gain $G_i$, define $\lambda_\star=G_i/(G_i+f_{0,i})$.
+	The constraint is $\Lambda_i\geq\lambda_\star$.
+	If $\lambda_\star\leq p_{N,i}+(p_{A,i}-p_{N,i})\alpha_i$, it is automatic by nonnegativity of the score signal.
+	If $\lambda_\star\geq p_{A,i}$, no finite standardized signal can satisfy it, so the safe set is empty.
+	Otherwise it is equivalent to
+	\begin{equation*}
+		\V{\omega}_i^\top\V{u}_i\geq
+		\left[z_{1-\alpha_i}+\Phi^{-1}\left(\frac{\lambda_\star-p_{N,i}}{p_{A,i}-p_{N,i}}\right)\right]
+		\|\M{\Sigma}_i^{1/2}\V{\omega}_i\|_2.
+	\end{equation*}
+	The bracket is positive in the remaining case, so each such inequality defines a convex second-order cone constraint.
+	Intersecting these constraints over admissible deviations with the normalized nonnegative simplex proves the result, including convexity for an infinite uncertainty set.
+\end{proof}
+This characterization is specific to the single overstatement tail and the stipulated audit law.
+A general mixed-sign or joint union detector is not covered.
+
+\begin{proposition}\label{prop:multi-safe-interval}
+	Consider the two-hour symmetric synthetic benchmark with $\hat q_{i,t}\in\{10,20\}$, $S_{i,t}\in\{10,20,30\}$, $u_{i,t}\in\{0,10\}$, $K=30$, $M_{i,t}=50$ and $\M{\Sigma}_i=s_e^2\M{I}$.
+	For $\V{\omega}_i=(w,1-w)^\top$, the exact finite-domain requirement is
+	\begin{equation*}
+		\begin{aligned}
+			F_i(\V{\omega}_i)=\max\bigg\{&
+			150\left(\frac{1}{\Lambda_i((10,0)^\top,\V{\omega}_i)}-1\right),\\
+			&150\left(\frac{1}{\Lambda_i((0,10)^\top,\V{\omega}_i)}-1\right),\\
+			&300\left(\frac{1}{\Lambda_i((10,10)^\top,\V{\omega}_i)}-1\right)\bigg\}.
+		\end{aligned}
+	\end{equation*}
+	It is symmetric about $w=1/2$ and nonincreasing on $[0,1/2]$.
+	Equal weights minimize the uniform fine among these normalized nonnegative linear scores.
+\end{proposition}
+\begin{proof}
+	Enumerating the four private capability profiles, nine rival profiles and three nonzero increment profiles gives exact maximal gains of $150$, $150$ and $300$, respectively.
+	Each maximum is attained for the corresponding action, and the audit probability does not otherwise depend on the private state or rivals.
+	For $w\leq1/2$, the first normalized coordinate $w/\sqrt{w^2+(1-w)^2}$ is increasing and no greater than the second.
+	The first single-coordinate requirement therefore dominates the second.
+	The joint signal $10/(s_e\sqrt{w^2+(1-w)^2})$ is also increasing on this interval.
+	Monotonicity of $\Lambda_i$ implies that both binding candidates decrease, and symmetry proves the claim.
+\end{proof}
+When $\Set{W}_i(f_{0,i})$ is nonempty, the monitor can first estimate a candidate weight and then project it onto this set.
+The certificate separates the statistical learning objective from the admissibility of a screen.
+It does not establish that the projected score minimizes expected audit expenditure or maximizes expected economic protection.
+
+\paragraph{Dynamic limitation.}
+A present report can alter future rival beliefs, monitoring weights and available audit budgets.
+If $B_i\geq0$ uniformly bounds the conditional expected continuation advantage of a current deviation relative to truth, a sufficient stage-plus-continuation condition replaces the fine requirement by
+\begin{equation*}
+	f_{0,i}\geq\sup_{(\hat{\V{q}}_i,\V{S}_i,\V{u}_i)\in\Set{D}_i^{\mathrm{unc}}}
+	\max\left\{0,\frac{G_i(\V{u}_i,\V{S}_i)+B_i}{\Lambda_i(\V{u}_i,\V{\omega}_i)}-G_i(\V{u}_i,\V{S}_i)\right\}.
+\end{equation*}
+The inequality follows by adding $B_i$ to the one-stage expected incremental payoff before dividing by $\Lambda_i$.
+A useful bound at every history could support a finite-horizon one-deviation argument; such a bound for adaptive competitors and scarce audits is not derived here.
+
+\subsection{Additional notation}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.62\textwidth}@{}}
+	\toprule Symbol & Meaning\\ \midrule \endfirsthead
+	\toprule Symbol & Meaning\\ \midrule \endhead
+	\bottomrule \endfoot
+	$n,k,t,i,j$ & Owners, monitoring window, interval and owner indices.\\
+	$S_{i,t},\V{S}_i,G_i,g_{i,t}$ & Rival aggregate, its trajectory, exact gain and interval gain.\\
+	$\Set{I}_{i,k},\Set{G}_k,\Set{J}_k,\Set{J}_k^+$ & Owner, monitor, joint pre-report and joint post-decision information.\\
+	$\Set{P}_i,b_{i,k}^{(m)},\tilde b_{i,k}^{(m)},L_m$ & Rival hypotheses, beliefs, regularized prior and feedback likelihood.\\
+	$\pi_i,\gamma_{\mathrm R},V_i,W_i$ & Frozen policy, repeated-game discount and learned and optimal unilateral values.\\
+	$\V{\omega}_{i,k},\beta_i,\Lambda_i,D_{i,k}$ & Predictable score vector, alarm and audit probabilities, audit indicator.\\
+	$d_{i,t},\hat d_{i,t},B_{i,t},\operatorname{TV}$ & Rival laws, predicted laws, gain ranges and total variation distance.\\
+	$\Set{D}_i^{\mathrm{unc}},F_i,\Set{W}_i(f_{0,i})$ & Admissible uncertainty set, uniform fine requirement and safe-screen set.\\
+	$B_i$ & Bound on the expected continuation advantage of a current deviation.\\
+\end{longtable}
+
+\clearpage
+\section{Controlled multi-generator numerical experiments}\label{app:multi-numerics}
+The following experiments isolate simultaneous decisions, partial feedback, repeated policies and adaptive surveillance in two-owner synthetic games.
+They are distinct from the fixed-rival synthetic week in \cref{app:numerics} and the historical-input five-farm study in \cref{app:five-farm}.
+We do not model storage, endogenous market prices or actual strategic behavior of the historical owners.
+All prices and fines are illustrative monetary parameters; the one-hour dispatch intervals express margins in monetary units per MWh.
+
+\subsection{Stage games and update order (experiment 64)}
+Both owners have $20$ MW availability, share $K=30$ MW and face margin $50$.
+The unpenalized and report-charge games use the report grid $\{20,25,30,35,40\}$ MW; the congestion-charge game adds $10$ and $15$ MW.
+We enumerate every pure profile and every best-response trajectory until a recurrent state is reached.
+In the unpenalized grid game, $(40,40)$ is the unique Nash profile and every profile has the same joint payoff $1500$.
+The charge $12$ per MW of overstatement gives the unique Nash profile $(30,30)$ and joint payoff $1260$; $(20,20)$ maximizes the joint payoff at $1500$.
+The congestion charge of $100$ per MW of attempted overflow, split equally, gives the three equilibria $(10,20)$, $(15,15)$ and $(20,10)$.
+Of the $49$ starting profiles, simultaneous updates reach a fixed point from $11$ and a two-cycle from $38$; sequential updates reach a fixed point from all $49$ (\cref{fig:multi-stage}).
+The counts enumerate initial profiles, not Monte Carlo seeds.
+
+\begin{figure}[H]
+	\centering
+	\reportfigure{64-multi-stage-games}{2.6in}
+	\caption{Exhaustive best-response dynamics in the congestion-charge benchmark and the discrete best-response function.}
+	\label{fig:multi-stage}
+\end{figure}
+
+\subsection{Censored Bayesian learning (experiment 65)}
+We use the stationary two-type model of \cref{prop:multi-self-confirm} over $2000$ rounds per run, with $100$ seeds per exploration level and base seed $20261208$.
+The learner observes only its accepted schedule and uses exact or censored likelihoods.
+Its initial probability on the wrong type is $0.95$.
+Uniform exploration probabilities $0$, $0.02$ and $0.10$ give mean expected regret $425.00$, $25.67$ and $47.67$ per round, respectively.
+All $100$ runs at each positive exploration probability end with wrong-type posterior below $0.05$ and zero final greedy-policy regret; no unforced run does.
+The regret comparator is the true expected optimal action rather than a clairvoyant choice after observing the rival draw.
+This isolates the cost of information acquisition, not learning against a moving target.
+
+\begin{figure}[H]
+	\centering
+	\reportfigure{65-multi-censored-learning}{2.5in}
+	\caption{Expected regret during Bayesian learning and of the final greedy policy under censored settlement feedback.}
+	\label{fig:multi-censored}
+\end{figure}
+
+\subsection{Independent repeated-game learning (experiment 66)}
+The report-charge game is repeated with memoryless or memory-one independent tabular Q-learning.
+Every report pair in this game is congested, so previous rival reports are identifiable from accepted schedules.
+Rewards are individual stage payoffs scaled by $1000$ during training, initial Q values are zero and ties use the lowest action index.
+The learning rate is $0.1$ and the exploration probability at round $k$ is $0.02+0.98\exp(-5k/N_{\mathrm{train}})$.
+We compare discount factors $0$ and $0.95$, $50000$ rounds for $100$ seeds, and $200000$ rounds for $50$ seeds for the longer memory-one treatment.
+A memoryless myopic sample-average learner uses a diminishing step size as a sanity baseline.
+The longer and shorter treatments share their first $50$ seeds.
+After training we freeze the greedy policies, evaluate the recurrent orbit from previous reports $(20,20)$, and compute the maximum normalized unilateral policy-deviation gain by Bellman iteration.
+We distinguish recurrent-state and all-state tests, as discussed in \cref{app:multi-theory}.
+
+\begin{table}[H]
+	\centering
+	\small
+	\caption{Frozen repeated-game policies; counts of runs with both recurrent-average payoffs above $630$ and approximate equilibrium gaps at most one monetary unit.}
+	\label{tab:multi-repeated}
+	\begin{tabular}{@{}lrrrr@{}}
+		\toprule
+		Learner & Runs & Both above Nash & On-path & All-state\\
+		\midrule
+		Memoryless Q & 100 & 96 & 0 & 0\\
+		Myopic memory-one & 100 & 96 & 0 & 0\\
+		Memory-one, $50000$ & 100 & 62 & 3 & 0\\
+		Memory-one, $200000$ & 50 & 49 & 21 & 0\\
+		Myopic sample-average & 100 & 0 & 0 & 0\\
+		\bottomrule
+	\end{tabular}
+\end{table}
+The last two columns count only above-Nash runs.
+Although the memoryless Q learners obtain a mean joint payoff of $1485.60$, none of their frozen policies reaches the stage Nash outcome.
+The sample-average baseline reaches it in $96$ of $100$ runs, with mean joint payoff $1261.20$.
+The two algorithms differ in both discount and step size, so the comparison does not identify a single causal hyperparameter effect.
+The longer memory-one budget yields $21$ approximate on-path candidates, but no above-Nash run passes the all-state test (\cref{tab:multi-repeated,fig:multi-repeated}).
+These are finite-budget frozen-policy diagnostics, not proof of convergence of online learning or tacit price collusion.
+
+\begin{figure}[H]
+	\centering
+	\reportfigure{66-multi-repeated-learning}{2.6in}
+	\caption{Recurrent joint payoff and equilibrium diagnostics.
+	Q0: memoryless Q; Q1M: myopic memory-one; Q1: memory-one with $50000$ rounds; Q1L: memory-one with $200000$ rounds; SA: myopic sample-average.}
+	\label{fig:multi-repeated}
+\end{figure}
+
+\subsection{Fixed surveillance coverage (experiment 67)}
+Each owner has $20$ MW capability in both hours and chooses increments in $\{0,10\}^2$.
+There are no report or congestion charges.
+Independent Gaussian verification errors have SD $5$ MW, each owner has alarm level $0.025$, and every alarm triggers a perfect audit with exact disgorgement and fixed fine $600$.
+Nonalarms are not audited in this ablation.
+Both equal-hour coverage and a deliberately omitted second-hour score are tested for $100$ seeds, $30000$ rounds per seed, using independent myopic action-value learners with sampled audits and step size proportional to the visit count to power $-0.65$.
+Finite payoff enumeration gives strict stage dominance of truth for full coverage and of the second-hour overstatement profile for the omitted-hour treatment.
+All $100$ frozen greedy runs in each treatment reproduce the corresponding unique Nash outcome.
+The omitted-hour treatment has aggregate unilateral raw incremental gain $300$ and expected unrecovered gain $292.50$ per fleet window, although both treatments have per-owner alarm probability $0.025$.
+The summed individual counterfactual gains are not social loss or net earnings after fines.
+The omission is an intentional model ablation, not an empirical vulnerability discovery.
+
+\begin{figure}[H]
+	\centering
+	\reportfigure{67-multi-monitor-coverage}{2.5in}
+	\caption{Individual counterfactual gains summed over owners under full and deliberately incomplete monitoring coverage; both have the same nominal honest-point alarm level.}
+	\label{fig:multi-coverage}
+\end{figure}
+
+\subsection{Selective audit labels (experiment 68)}
+We next introduce a two-hour context-dependent availability law.
+Each public context is selected independently with probability $1/2$; conditional high-availability probabilities are $(0.8,0.2)$ or $(0.2,0.8)$, with capability $20$ when high and $10$ otherwise.
+Current capabilities are conditionally independent across owners and hours.
+We hold the population fixed for the audit-selection validation in the first context, let the rival report truth and let the focal owner overstate the first hour by $10$ MW only when its capability is high.
+The audit policy has $p_A=1$, $p_N=0.05$, $s_e=5$ MW, $\alpha_i=0.025$ and equal score weights.
+The population gain slopes are $(12,0.75)$, because the true slope is $18.75$ only when both reports at truth are $20$.
+Over $60$ runs of $10000$ windows, with base seed $20261209$, the population sample mean is $(11.994,0.748)$, the naive audited mean is $(14.222,0.741)$ and the stabilized inverse-probability mean is $(12.045,0.746)$.
+The Horvitz--Thompson mean is $(11.973,0.742)$.
+The naive first-hour estimate is biased upward by selective inclusion, consistent with \cref{prop:multi-ipw}.
+
+\begin{figure}[H]
+	\centering
+	\reportfigure{68-multi-audit-selection}{2.5in}
+	\caption{Population, naive audit-only, stabilized inverse-probability weighted (IPW), and Horvitz--Thompson (HT) gain-slope estimates in the fixed-population validation.}
+	\label{fig:multi-audit}
+\end{figure}
+
+\subsection{Simultaneous learning and adaptive surveillance (experiment 69)}
+We retain the context law and audit parameters from experiment 68, but both owners now learn and choose the reporting increments simultaneously.
+The monitor selects its weights before the current reports, separately for each owner and context.
+Each owner maintains nine marginal hypotheses per context and hour, corresponding to conditional overstatement probabilities in $\{0,0.5,1\}$ for each capability type.
+Beliefs are updated using the exact or censored observation likelihood after adding $2\%$ uniform prior mass.
+A myopic best response to the predictive rival marginals uses the announced monitor score and exact expected settlement payoff.
+Except for an explicit no-exploration control, owners select a uniformly random action from the four increment profiles with probability $0.03$.
+
+The monitor estimates gain slopes from the completed audit records using either naive inclusion weighting or inverse inclusion probability weighting.
+The numerator and denominator of the stabilized estimator are exponentially discounted at rate $0.02$ per occurrence of the context.
+The learned first-hour normalized weight is clipped to $[0.2,0.8]$.
+Equal-weight controls run the estimator only for diagnostics and do not use it to screen.
+All owners and monitors update after clearing and verification.
+We use $60$ paired seeds, $4000$ windows per seed, and the last $1000$ windows for summary statistics.
+The same random draws are aligned across the compared treatments.
+The monitor's honest-point alarm calibration is conditional and the fleet per-window budget is at most $0.05$.
+
+For fixed fine $250$, the equal-weight game has one deterministic pure Bayesian stage equilibrium in each context, at truthful reporting, by exhaustive enumeration of $4^4=256$ policies per owner.
+This does not exclude mixed equilibria.
+Nevertheless, the equal-weight learner has mean greedy violation rate $57.89\%$ and mean maximum expected stage deviation gap $1.12$ during the assessed tail.
+The frozen greedy policies change at $14.67$ of the $19$ sampled transitions on average.
+These observations indicate near-indifference and finite-horizon policy nonstationarity, not an established deterministic cycle.
+
+\begin{table}[H]
+	\centering
+	\small
+	\caption{Moderate-fine coupled learning; mean per-window gains sum the individual unilateral counterfactual gains holding contemporaneous rivals fixed.
+	Greedy violation rates exclude random exploration.}
+	\label{tab:multi-coupled}
+	\begin{tabular}{@{}lrrr@{}}
+		\toprule
+		Screen & Greedy violation & Raw gain & Unrecovered gain\\
+		\midrule
+		Equal & $57.89\%$ & 139.64 & 93.32\\
+		Naive & $13.27\%$ & 13.90 & 10.05\\
+		IPW & $15.25\%$ & 18.30 & 13.24\\
+		IPW, no exploration & $15.01\%$ & 14.62 & 11.68\\
+		\bottomrule
+	\end{tabular}
+\end{table}
+The IPW-to-equal-weight raw-gain difference is $-121.34$, with paired seed-bootstrap interval $[-123.49,-118.99]$ from $5000$ resamples.
+The analogous unrecovered-gain difference is $-80.08$, with interval $[-81.78,-78.33]$.
+These are descriptive Monte Carlo intervals for the synthetic design, not confidence intervals for actual markets.
+Naive learning has lower unrecovered gain in this design despite the selection bias in the fixed-population experiment.
+The result demonstrates a distinction between estimation accuracy and regulatory performance, rather than dominance of one estimator.
+
+\begin{figure}[H]
+	\centering
+	\reportfigure{69-multi-coupled-learning}{2.6in}
+	\caption{Reporting gains and greedy violation fractions at fixed fine $250$.
+	IPW0 denotes the no-exploration treatment; the other arms explore with probability $0.03$.}
+	\label{fig:multi-coupled}
+\end{figure}
+
+\subsection{Safety-constrained surveillance (experiment 70)}
+We keep the coupled learning protocol but increase the fixed fine.
+The exact finite-domain thresholds of \cref{prop:multi-safe-interval} give $F_i((0.5,0.5)^\top)=307.33$, the worst requirement over $[0.2,0.8]$ equal to $1136.29$, and that over $[0.36,0.64]$ equal to $579.94$.
+At $f_0=600$ the exact safe interval is approximately $[0.352666,0.647334]$.
+We project the learned first-hour score weight onto the narrower interval $[0.36,0.64]$ to preserve strict stage deterrence.
+The unconstrained adaptive control at fine $1400$ provides a comparison with a larger uniform sanction.
+
+\begin{table}[H]
+	\centering
+	\small
+	\caption{Fine and monitoring policy in the coupled experiment, $60$ paired seeds per treatment.
+	The greedy violation column averages frozen policy snapshots during the assessed tail.}
+	\label{tab:multi-safe}
+	\begin{tabular}{@{}lrrrr@{}}
+		\toprule
+		Screen & Fine & Exploration & Greedy violation & Truthful final runs\\
+		\midrule
+		Equal & 600 & $3\%$ & $0\%$ & 60\\
+		Naive & 600 & $3\%$ & $1.14\%$ & 54\\
+		IPW & 600 & $3\%$ & $1.20\%$ & 54\\
+		IPW & 1400 & $3\%$ & $0\%$ & 60\\
+		Constrained IPW & 600 & $3\%$ & $0\%$ & 60\\
+		Constrained IPW & 600 & $0\%$ & $0\%$ & 60\\
+		\bottomrule
+	\end{tabular}
+\end{table}
+Unconstrained adaptation at fine $600$ produces occasional profitable deviations even though equal weights already guarantee truth.
+Constrained weights preserve truth as the greedy policy in every sampled snapshot; without exploration no violations occur in any of the $60$ runs.
+With exploration, a truthful greedy policy still induces theoretical random violation probability $0.03(3/4)=0.0225$.
+The constrained learner's mean unrecovered gain differs from unconstrained IPW at $600$ by $-0.73$ monetary units per window, with paired seed interval $[-0.87,-0.60]$.
+Compared with equal weights at $600$, its raw incremental gain is identical and the difference in unrecovered gain is entirely due to the random exploration deviations.
+The result certifies safe adaptation rather than superiority over equal weights in this symmetric domain.
+
+\begin{figure}[H]
+	\centering
+	\reportfigure{70-multi-safe-screen}{2.6in}
+	\caption{Uniform fine certificates at the three evaluated weight constraints and truthful final greedy policies.
+	E600, N600 and I600 denote equal, naive and IPW screens at fine $600$; I1400 uses fine $1400$; G600 and G0 denote constrained IPW with and without exploration at fine $600$.}
+	\label{fig:multi-safe}
+\end{figure}
+
+\subsection{Scope of the learning extension}
+The experiments distinguish exact convergence and cycling of a known best-response map, censored belief persistence, recurrent policy behavior, above-Nash coordination candidates and robustness of adaptive statistical enforcement.
+The coupled experiments use myopic agents and do not resolve collusion or optimal manipulation of future learning states.
+The gain estimators assume known audit inclusion probabilities and do not learn a private verification law.
+A more complete dynamic game requires correlated weather and prices, storage, simultaneous report-dependent redispatch, private and potentially endogenous gain weights, limited sequential audits and information-constrained policy best responses.
+The empirical relevance and literature-wide novelty of these extensions remain to be evaluated.
