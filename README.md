@@ -173,3 +173,19 @@ Run `make final-report PLOTTER=tools/gnuplot2luapdf.sh` to generate the five com
 ### Python-only learning validation
 
 Run `python multi_generator/python_checks.py` to check the archived-kernel numerical fingerprints of all 15 numbered learning experiments (one run, seed 42), and audit-propensity Monte Carlo invariants. The port preserves the xorshift32 stream, original decision and observation models, hyperparameters, DAT column order, JSON fields and Slurm command lines. For extended runs, write to a separate output directory to avoid overwriting the checked-in baselines. No Node.js executable is needed.
+
+
+To reproduce and compare every numeric row of the original default-run
+datasets (including the fleet's per-window paths), keep the original seed and
+run counts:
+
+```sh
+python run_all.py --multi-only --output-dir results/python-baseline
+python run_all.py --fleet-only --output-dir results/python-baseline
+python multi_generator/check_baselines.py results/python-baseline
+```
+
+The comparison fingerprints numeric rows after rounding to 1e-5; it ignores
+comments and text formatting. A comparison failure should be investigated
+before replacing baseline figures. The long learning jobs retain their original
+round counts; native Python execution may take longer than the archived kernels.
