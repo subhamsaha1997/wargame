@@ -234,3 +234,15 @@ command = "python experiments/46-terminal-neutral-masking.py --runs 100 --seed 2
 description = "Cone-constrained test with historical-input gain weights."
 depends_on = ["historical-prepare"]
 command = "python experiments/47-historical-cone-geometry.py --runs 100 --seed 20261207 --output results/47-historical-cone-geometry-${SLURM_JOB_ID}.dat"
+
+# Independent manuscript suite; no historical preparation or upstream checkout.
+# The module-provided Python also needs Matplotlib for the figure previews.
+[experiments.paper-numerical]
+description = "Manuscript numerical suite: five figures, tolerance and mixed-sign masking, Gaussian Monte Carlo."
+command = '''
+python -c 'import numpy, scipy, matplotlib'
+run_dir="results/paper/${SLURM_JOB_ID:?SLURM_JOB_ID is required}"
+python paper/numerical.py --seed 20261207 --draws 20000 --output-dir "$run_dir"
+python paper/figures.py --data "$run_dir" --output-dir "$run_dir/figures"
+printf 'Paper numerical results: %s\n' "$run_dir"
+'''

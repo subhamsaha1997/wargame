@@ -19,6 +19,50 @@ The CSV files are also directly usable in gnuplot (set datafile separator ",").
 The default seed and library version are in metadata.json. All scenarios are
 synthetic, and monetary quantities are modeled, not estimated settlements.
 
+## Run on Slurm with slurm-tui
+
+The root `experiments.toml` registers the entire suite as one independent
+experiment, `paper-numerical`. It inherits the existing partition, one CPU,
+2G memory, one-hour time limit and Miniforge module; adjust for your site.
+It does not depend on historical preparation or `WARGAME_UPSTREAM`.
+
+Before submitting, make NumPy, SciPy and Matplotlib available in the Python
+environment used by the job. Install `paper/requirements.txt` in that
+environment on a node with package access (do not install during the batch
+job). For the default module environment, verify:
+
+```sh
+module load miniforge
+python -c 'import numpy, scipy, matplotlib'
+```
+
+If you use a project virtual environment instead, set `env_type = "venv"`
+and `env_target = "./.venv"` in the paper-numerical table and keep
+`env_module = "miniforge"`.
+
+From the repository root:
+
+```sh
+slurm-tui project register .
+slurm-tui project plan paper-numerical
+slurm-tui project run paper-numerical --yes
+slurm-tui project status --refresh
+```
+
+In the TUI, select `paper-numerical` and review the selected submission
+(`ss`) before confirming. Do not submit again via the CLI if already
+submitted. The job uses seed 20261207 and 20,000 reference-noise draws.
+Edit its command to change these parameters and preview before submitting.
+
+Each run stores all 14 CSVs, metadata.json and five PNG previews under
+`results/paper/<SLURM_JOB_ID>/`, with figures in its `figures/` subdirectory.
+The job performs a dependency import check before computation, runs the
+numerical suite and then renders the figures from that same run's data.
+No latest-run pointer or shared output directory is used, so concurrent
+submissions do not overwrite each other's results. The older 47 experiments
+and their plotting workflow are unchanged. Selecting all project jobs also
+selects historical experiments, so use the named job for a synthetic-only run.
+
 ## Shared setup and scope
 
 The 168 hourly operating states have a deterministic availability forecast,

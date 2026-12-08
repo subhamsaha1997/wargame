@@ -84,3 +84,9 @@ The existing analytical-power experiments sometimes sample binomial counts from 
 ## Manuscript-focused numerical section
 
 See [the five-figure paper suite](paper/README.md) for a self-contained synthetic week, bounded statistical frontiers, predictable weights, scalar enforcement, feasible fixed-mode storage masking, and independent Gaussian Monte Carlo checks. The original 47 experiment scripts remain unchanged.
+
+To submit just the manuscript suite through `slurm-tui`, use
+`slurm-tui project plan paper-numerical` and
+`slurm-tui project run paper-numerical --yes`. Each run writes its own CSVs,
+metadata and PNG previews under `results/paper/<SLURM_JOB_ID>/`. The job also
+requires Matplotlib in the selected Python environment; see the paper README.
