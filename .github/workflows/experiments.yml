@@ -61,7 +61,7 @@ jobs:
           export SLURM_TUI_STATE_DIR="$RUNNER_TEMP/slurm-state"
           export SLURM_TUI_CONFIG_DIR="$RUNNER_TEMP/slurm-config"
           slurm-tui project plan predictable-weight-comparison
-          slurm-tui project plan reporting-incentives observability-frontier predictable-weight-comparison scalar-enforcement feasible-storage-masking tolerance-sensitivity costly-mixed-sign-masking
+          slurm-tui project plan reporting-incentives observability-frontier predictable-weight-comparison scalar-enforcement feasible-storage-masking tolerance-sensitivity costly-mixed-sign-masking operational-storage-masking
           slurm-tui project plan historical-cone-geometry
   figures:
     runs-on: ubuntu-24.04
@@ -94,11 +94,11 @@ jobs:
             test -n "$style"
             export TEXINPUTS="$(dirname "$style")//:"
           fi
-          for plot in plots/4[89]-*.gp plots/5[0-4]-*.gp; do
+          for plot in plots/4[89]-*.gp plots/5[0-5]-*.gp; do
             stem=$(basename "$plot" .gp)
             make "results/figures/$stem.pdf" DATA_DIR="$RUNNER_TEMP/manuscript"
           done
-          test "$(find results/figures -name '*.pdf' | wc -l)" -eq 7
+          test "$(find results/figures -name '*.pdf' | wc -l)" -eq 8
       - uses: actions/upload-artifact@v4
         with:
           name: manuscript-figures

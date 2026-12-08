@@ -120,3 +120,15 @@ make results/figures/50-predictable-weight-comparison.pdf \
 See docs/manuscript-numerical.md for the block map and modeling scope.
 The uncertainty bars in 48–54, where present, are pointwise 1.96 Bernoulli
 standard errors of raw-noise Monte Carlo estimates, not monthly replications.
+
+## Operational plot 55
+
+The plot uses all H hours of the first simulated trajectory, independently of
+the monitoring window T, with a data-driven x range. The final panel reports
+mean per-window power across independent operating trajectories with pointwise
+1.96 SE bars. See docs/operational-storage.md. Example:
+
+```sh
+make results/figures/55-operational-storage-masking.pdf \
+  DATA-55-operational-storage-masking=results/55-operational-storage-masking-12345.dat
+```

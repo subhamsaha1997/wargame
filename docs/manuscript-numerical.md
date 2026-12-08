@@ -181,3 +181,10 @@ cluster submission and real upstream historical-input experiments require
 external access. The local execution environment could not clone the full
 repository or run gnuplot/fish; PDF visual review remains pending until
 rendered output is available.
+
+## Long-horizon extension
+
+Experiment 55 retains the same structural question as 52 but separates the
+operational horizon H from the monitoring window T, adds time-varying
+synthetic operating states, charging/discharging cycles, daily SOC equality,
+and independent scenario replications. See [operational benchmark](operational-storage.md).

@@ -265,3 +265,8 @@ command = "python experiments/53-tolerance-sensitivity.py --runs 20000 --seed 20
 [experiments.costly-mixed-sign-masking]
 description = "Mixed-sign masking with costly offset."
 command = "python experiments/54-costly-mixed-sign-masking.py --runs 20000 --seed 20261207 --output results/54-costly-mixed-sign-masking-${SLURM_JOB_ID}.dat"
+
+# Long-horizon operational benchmark: independent trajectories and Gaussian draws.
+[experiments.operational-storage-masking]
+description = "Feasible multi-day generator-storage masking with configurable surveillance windows."
+command = "python experiments/55-operational-storage-masking.py --horizon 168 --window-hours 4 --runs 100 --draws 100 --sigma 1 --seed 20261207 --output results/55-operational-storage-masking-${SLURM_JOB_ID}.dat"
