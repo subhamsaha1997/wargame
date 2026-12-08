@@ -1,0 +1,44 @@
+name: Manuscript
+on:
+  push:
+    branches: [main]
+    paths: ['manuscript/**', '.github/workflows/manuscript.yml']
+  pull_request:
+    paths: ['manuscript/**', '.github/workflows/manuscript.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  manuscript:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Reproduce canonical benchmark
+        run: |
+          python -m pip install -r requirements.txt
+          python manuscript/benchmark.py --seed 20261207 --draws 20000
+      - name: Install LaTeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends latexmk texlive-latex-base texlive-latex-recommended texlive-latex-extra
+      - name: Compile manuscript without figures
+        working-directory: manuscript
+        run: |
+          latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+          if grep -E 'There were undefined (references|citations)|multiply defined|Reference .* undefined|Citation .* undefined' main.log; then
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: manuscript-benchmark
+          path: |
+            manuscript/main.pdf
+            manuscript/results/*.dat
+            manuscript/results/summary.json
