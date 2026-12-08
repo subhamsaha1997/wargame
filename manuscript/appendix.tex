@@ -840,7 +840,7 @@ Friction thus erodes deterrence through two channels: it reduces the effective f
 	$R_T,\V{r}_c$                                                    & Omnibus blind radius and gain-aligned direction normalized in the Mahalanobis norm.    \\
 	$d_t,Q_t$                                                        & Total honest claims and exact-gain numerator coefficient in the numerical protocol.    \\
 	$\bar u_t,\nu_L$                                                 & Overstatement limit from the report and saturation constraints, and score-budget Lagrange multiplier. \\
-	$\varkappa_t$                                                    & Hour-specific conservative screening-weight multiplier.                               \\
+	$m_t$                                                    & Hour-specific conservative screening-weight multiplier.                               \\
 \end{longtable}
 
 
@@ -887,16 +887,16 @@ Across the full-window power grid, the largest absolute Monte Carlo discrepancy 
 
 \subsection{Predictable-weight robustness}
 We next isolate the two cases in \cref{prop:misspec} using the same overstatement weights and report box.
-The conservative benchmark multiplies each true weight by an hour-specific factor $\varkappa_t\in[1.15,1.60]$, since a common positive factor would leave the normalized test unchanged.
-The factors are deterministic, not randomly drawn: the protocol sets $\varkappa_t=1.15+0.45(1+\sin(2\pi t/T))/2$ with $T=168$.
+The conservative benchmark multiplies each true weight by an hour-specific factor $m_t\in[1.15,1.60]$, since a common positive factor would leave the normalized test unchanged.
+The factors are deterministic, not randomly drawn: the protocol sets $m_t=1.15+0.45(1+\sin(2\pi t/T))/2$ with $T=168$.
 The missed-regime benchmark instead sets the weight at hour 56 ($t=55$) to zero and leaves the others unchanged.
 These are controlled weight-error scenarios, not estimators of private availability; the screen weights are held fixed as reference noise varies.
 True-gain evasion values are obtained by maximizing over the corresponding blind half-space and the report box.
-At zero tolerance, write $\widehat c_t=\varkappa_tc_t$ and $\sigma_{\widehat c}=(\widehat{\V{c}}^\top\M{\Sigma}\widehat{\V{c}})^{1/2}$.
+At zero tolerance, write $\widehat c_t=m_tc_t$ and $\sigma_{\widehat c}=(\widehat{\V{c}}^\top\M{\Sigma}\widehat{\V{c}})^{1/2}$.
 When the report box does not bind the gain-maximizing profiles, the ratio of the misspecified and calibrated evasion values is
 \begin{equation*}
 	\frac{\mathcal E_c(\phi_{\widehat c};\bar q)}{\mathcal E(\phi_c;\bar q)}
-	=\frac{\sigma_{\widehat c}}{\sigma_c\min_{t:c_t>0}\varkappa_t}.
+	=\frac{\sigma_{\widehat c}}{\sigma_c\min_{t:c_t>0}m_t}.
 \end{equation*}
 Indeed, the misspecified blind half-space has budget $\mu^\star\sigma_{\widehat c}$, and concentrating it in an hour with the smallest multiplier among positive-gain hours maximizes true gain; the calibrated budget is $\mu^\star\sigma_c$.
 At $s_e=10^{-3}$, the minimum active multiplier is $1.150157$ (hour 126), and the ratio from this expression and the bounded linear program is $1.213734$, below the sharper one-sided bound $1.60$ (the general two-sided bound is $2.56$).
