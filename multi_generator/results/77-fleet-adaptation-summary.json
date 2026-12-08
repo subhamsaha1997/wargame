@@ -1,0 +1,439 @@
+{
+  "experiment": 77,
+  "runs": 100,
+  "seed": 20261210,
+  "summary": [
+    {
+      "id": 0,
+      "policy": "fixed",
+      "defense": "D0",
+      "scenario": "stationary",
+      "horizon": 50,
+      "budget": 50,
+      "fine": 1200,
+      "raw": 45893.3611293054,
+      "unrecovered": 41302.53380422914,
+      "net": -18697.46619577086,
+      "violation": 1,
+      "audits": 50,
+      "falseAlarm": null,
+      "honest": 0,
+      "unused": 3.5953462429461067e-14,
+      "distortion": 341.86880574036434,
+      "surplus": 218750,
+      "changes": 0,
+      "certificate": 0,
+      "over": 1,
+      "under": 0,
+      "mixed": 0,
+      "compliantAudits": 0,
+      "auditBel": 0.1,
+      "bound": 247.41379310344809,
+      "loose": 325,
+      "interval": [
+        41302.53380422914,
+        41211.94676626104,
+        41393.12084219724
+      ],
+      "p95": 42111.12905393082
+    },
+    {
+      "id": 1,
+      "policy": "fixed",
+      "defense": "D0",
+      "scenario": "defense-switch",
+      "horizon": 50,
+      "budget": 50,
+      "fine": 1200,
+      "raw": 45893.3611293054,
+      "unrecovered": 41303.16943831514,
+      "net": -18696.83056168489,
+      "violation": 1,
+      "audits": 50,
+      "falseAlarm": null,
+      "honest": 0,
+      "unused": 3.5953462429461067e-14,
+      "distortion": 341.86880574036434,
+      "surplus": 218750,
+      "changes": 0,
+      "certificate": 0,
+      "over": 1,
+      "under": 0,
+      "mixed": 0,
+      "compliantAudits": 0,
+      "auditBel": 0.1,
+      "bound": 247.41379310344809,
+      "loose": 325,
+      "interval": [
+        41303.16943831513,
+        41212.885958994084,
+        41393.45291763618
+      ],
+      "p95": 42094.30101211168
+    },
+    {
+      "id": 2,
+      "policy": "belief",
+      "defense": "D0",
+      "scenario": "stationary",
+      "horizon": 50,
+      "budget": 50,
+      "fine": 1200,
+      "raw": 35928.92097408197,
+      "unrecovered": 32081.777175003932,
+      "net": -1641.4948913556468,
+      "violation": 0.49026,
+      "audits": 50,
+      "falseAlarm": 0.004551339898771923,
+      "honest": 254.87,
+      "unused": 41.5099532617633,
+      "distortion": 575.8374018162829,
+      "surplus": 218778.50837516307,
+      "changes": 100.35,
+      "certificate": 0,
+      "over": 0.2701,
+      "under": 0.0257,
+      "mixed": 0.19446000000000002,
+      "compliantAudits": 23.67,
+      "auditBel": 0.07225424394283061,
+      "bound": 247.41379310344809,
+      "loose": 325,
+      "interval": [
+        32081.777175003932,
+        31456.1802184982,
+        32707.374131509663
+      ],
+      "p95": 37299.13588386384
+    },
+    {
+      "id": 3,
+      "policy": "belief",
+      "defense": "D0",
+      "scenario": "defense-switch",
+      "horizon": 50,
+      "budget": 50,
+      "fine": 1200,
+      "raw": 33527.681517442776,
+      "unrecovered": 29470.95446124183,
+      "net": -6801.544089263944,
+      "violation": 0.45516,
+      "audits": 50,
+      "falseAlarm": 0.004294838851772997,
+      "honest": 272.42,
+      "unused": 38.57856506220533,
+      "distortion": 524.0842899110988,
+      "surplus": 218823.78062552825,
+      "changes": 101.57,
+      "certificate": 0,
+      "over": 0.23922,
+      "under": 0.0257,
+      "mixed": 0.19024000000000002,
+      "compliantAudits": 21.56,
+      "auditBel": 0.06923280798518205,
+      "bound": 247.41379310344809,
+      "loose": 325,
+      "interval": [
+        29470.95446124183,
+        28957.999055198892,
+        29983.909867284765
+      ],
+      "p95": 34284.909613890384
+    },
+    {
+      "id": 4,
+      "policy": "q",
+      "defense": "D0",
+      "scenario": "stationary",
+      "horizon": 50,
+      "budget": 50,
+      "fine": 1200,
+      "raw": 15729.651712328863,
+      "unrecovered": 13847.151918754034,
+      "net": -13404.428293352812,
+      "violation": 0.31976,
+      "audits": 50,
+      "falseAlarm": 0.004733623427025756,
+      "honest": 340.12,
+      "unused": 32.1991754771966,
+      "distortion": 528.8071042432034,
+      "surplus": 218150.5440082213,
+      "changes": 131.18,
+      "certificate": 0,
+      "over": 0.15668,
+      "under": 0.08732,
+      "mixed": 0.07576000000000001,
+      "compliantAudits": 31.14,
+      "auditBel": 0.08452474117831173,
+      "bound": 247.41379310344809,
+      "loose": 325,
+      "interval": [
+        13847.15191875403,
+        13104.004651557887,
+        14590.299185950174
+      ],
+      "p95": 19963.421354164002
+    },
+    {
+      "id": 5,
+      "policy": "q",
+      "defense": "D0",
+      "scenario": "defense-switch",
+      "horizon": 50,
+      "budget": 50,
+      "fine": 1200,
+      "raw": 14072.437332752648,
+      "unrecovered": 11973.025293772618,
+      "net": -18168.590048965354,
+      "violation": 0.3019,
+      "audits": 50,
+      "falseAlarm": 0.004497922933677124,
+      "honest": 349.05,
+      "unused": 30.342689533136927,
+      "distortion": 500.2790374697552,
+      "surplus": 218177.30012012046,
+      "changes": 130.28,
+      "certificate": 0,
+      "over": 0.14172,
+      "under": 0.09306,
+      "mixed": 0.06712,
+      "compliantAudits": 28.75,
+      "auditBel": 0.08147980828284568,
+      "bound": 247.41379310344809,
+      "loose": 325,
+      "interval": [
+        11973.025293772609,
+        11250.23479884257,
+        12695.815788702648
+      ],
+      "p95": 19468.50245403205
+    },
+    {
+      "id": 6,
+      "policy": "over",
+      "defense": "D0",
+      "scenario": "stationary",
+      "horizon": 50,
+      "budget": 50,
+      "fine": 1200,
+      "raw": 19138.608523455197,
+      "unrecovered": 16947.23035296511,
+      "net": -5374.578220094733,
+      "violation": 0.31288,
+      "audits": 50,
+      "falseAlarm": 0.004511584584934218,
+      "honest": 343.56,
+      "unused": 19.826242397767643,
+      "distortion": 403.0590212293485,
+      "surplus": 218398.51872421431,
+      "changes": 79.03,
+      "certificate": 0,
+      "over": 0.31288,
+      "under": 0,
+      "mixed": 0,
+      "compliantAudits": 31.76,
+      "auditBel": 0.08182654676839758,
+      "bound": 247.41379310344809,
+      "loose": 325,
+      "interval": [
+        16947.230352965104,
+        16344.987868590413,
+        17549.472837339796
+      ],
+      "p95": 22105.31112355458
+    },
+    {
+      "id": 7,
+      "policy": "over",
+      "defense": "D0",
+      "scenario": "defense-switch",
+      "horizon": 50,
+      "budget": 50,
+      "fine": 1200,
+      "raw": 17943.430073443757,
+      "unrecovered": 15612.993455186883,
+      "net": -8041.067527315229,
+      "violation": 0.29222000000000004,
+      "audits": 50,
+      "falseAlarm": 0.004097318375766481,
+      "honest": 353.89,
+      "unused": 18.551684857187805,
+      "distortion": 363.4517706907834,
+      "surplus": 218439.18194892418,
+      "changes": 79.73,
+      "certificate": 0,
+      "over": 0.29222000000000004,
+      "under": 0,
+      "mixed": 0,
+      "compliantAudits": 30.65,
+      "auditBel": 0.08014321080541283,
+      "bound": 247.41379310344809,
+      "loose": 325,
+      "interval": [
+        15612.993455186886,
+        15077.70408688362,
+        16148.282823490154
+      ],
+      "p95": 20520.932307783783
+    },
+    {
+      "id": 8,
+      "policy": "under",
+      "defense": "D0",
+      "scenario": "stationary",
+      "horizon": 50,
+      "budget": 50,
+      "fine": 1200,
+      "raw": 515.5392236799981,
+      "unrecovered": 446.25390098639014,
+      "net": -6694.363414296775,
+      "violation": 0.05814,
+      "audits": 50,
+      "falseAlarm": 0.004544199774913469,
+      "honest": 470.93,
+      "unused": 5.2295945351943376e-14,
+      "distortion": 128.46203964744382,
+      "surplus": 218750,
+      "changes": 54.32,
+      "certificate": 0,
+      "over": 0,
+      "under": 0.05814,
+      "mixed": 0,
+      "compliantAudits": 46.39,
+      "auditBel": 0.09895373936755457,
+      "bound": 247.41379310344809,
+      "loose": 325,
+      "interval": [
+        446.2539009863901,
+        415.5532456115165,
+        476.95455636126366
+      ],
+      "p95": 710.7198193535954
+    },
+    {
+      "id": 9,
+      "policy": "under",
+      "defense": "D0",
+      "scenario": "defense-switch",
+      "horizon": 50,
+      "budget": 50,
+      "fine": 1200,
+      "raw": 512.7597634126096,
+      "unrecovered": 435.0522535465971,
+      "net": -7989.582798934711,
+      "violation": 0.05804,
+      "audits": 50,
+      "falseAlarm": 0.004331394114399762,
+      "honest": 470.98,
+      "unused": 5.3006488087703474e-14,
+      "distortion": 128.280790112975,
+      "surplus": 218750,
+      "changes": 54.3,
+      "certificate": 0,
+      "over": 0,
+      "under": 0.05804,
+      "mixed": 0,
+      "compliantAudits": 45.32,
+      "auditBel": 0.09727960270609384,
+      "bound": 247.41379310344809,
+      "loose": 325,
+      "interval": [
+        435.0522535465972,
+        408.0033210173914,
+        462.10118607580307
+      ],
+      "p95": 695.1483193048172
+    }
+  ],
+  "contrasts": [
+    {
+      "id": 0,
+      "reference": 0,
+      "unrecovered": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": 1,
+      "reference": 1,
+      "unrecovered": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": 2,
+      "reference": 0,
+      "unrecovered": [
+        -9220.756629225209,
+        -9871.008358710538,
+        -8570.504899739879
+      ]
+    },
+    {
+      "id": 3,
+      "reference": 1,
+      "unrecovered": [
+        -11832.214977073294,
+        -12371.632013224145,
+        -11292.797940922443
+      ]
+    },
+    {
+      "id": 4,
+      "reference": 0,
+      "unrecovered": [
+        -27455.38188547512,
+        -28200.20939908743,
+        -26710.554371862807
+      ]
+    },
+    {
+      "id": 5,
+      "reference": 1,
+      "unrecovered": [
+        -29330.144144542497,
+        -30053.93481612484,
+        -28606.353472960152
+      ]
+    },
+    {
+      "id": 6,
+      "reference": 0,
+      "unrecovered": [
+        -24355.303451264033,
+        -24976.743428652477,
+        -23733.86347387559
+      ]
+    },
+    {
+      "id": 7,
+      "reference": 1,
+      "unrecovered": [
+        -25690.175983128218,
+        -26240.56838481726,
+        -25139.783581439176
+      ]
+    },
+    {
+      "id": 8,
+      "reference": 0,
+      "unrecovered": [
+        -40856.27990324273,
+        -40953.213342233306,
+        -40759.34646425215
+      ]
+    },
+    {
+      "id": 9,
+      "reference": 1,
+      "unrecovered": [
+        -40868.11718476852,
+        -40963.930508151934,
+        -40772.3038613851
+      ]
+    }
+  ]
+}
