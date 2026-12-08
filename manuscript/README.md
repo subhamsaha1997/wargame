@@ -1,9 +1,8 @@
 # Generator–monitor manuscript
 
-The main text uses a running wind-generator example and a co-located battery
-extension. The original formal model, theorem statements, proofs, numerical
+The main text is the four-page research progress report, using a running wind-generator example and a co-located battery extension. The appendix starts on page 5. The previous longer manuscript is retained in Git history (commit 955e863). The original formal model, theorem statements, proofs, numerical
 protocol, sequential audit game and notation are retained in appendix.tex.
-The main text contains seven figure environments that load your simulation-produced gnuplot PDFs when available; a source-only build shows a small pending-file notice instead. A dedicated GitHub Actions
+The main text contains three figure environments, and the supplementary appendix contains four more that load your simulation-produced gnuplot PDFs when available; a source-only build shows a small pending-file notice instead. A dedicated GitHub Actions
 workflow builds and, on main when the source revision is current, publishes
 main.pdf alongside the source. LaTeX auxiliaries and local plot outputs are ignored.
 
@@ -50,13 +49,13 @@ supplementary; 55 is reserved for the pending operational extension (PR #2).
 
 | Job | .dat block indices | Figure label |
 |---|---|---|
-| 56 canonical-directional-weights | 0: operating inputs and weights | fig:sim-weights |
-| 57 canonical-blind-geometry | 0: normalized common blind circle | fig:sim-geometry |
-| 58 canonical-monitor-comparison | 0: power; 1: dimension; 2: noise | fig:sim-monitor |
-| 59 canonical-weight-misspecification | 0: bounded evasion and missed floor | fig:sim-misspec |
-| 60 canonical-enforcement | 0: fines; 1: conditional responses; 2: utility | fig:sim-enforcement |
-| 61 canonical-mixed-masking | 0: exact gain and powers | fig:sim-masking |
-| 62 canonical-hybrid-observability | 0: trajectory; 1: meter SD and feasibility | fig:sim-hybrid |
+| 56 canonical-directional-weights | 0: operating inputs and weights | fig:report-weights |
+| 57 canonical-blind-geometry | 0: normalized common blind circle | fig:report-geometry |
+| 58 canonical-monitor-comparison | 0: power; 1: dimension; 2: noise | fig:report-monitor |
+| 59 canonical-weight-misspecification | 0: bounded evasion and missed floor | fig:report-weights-error |
+| 60 canonical-enforcement | 0: fines; 1: conditional responses; 2: utility | fig:report-enforcement |
+| 61 canonical-mixed-masking | 0: exact gain and powers | fig:report-masking |
+| 62 canonical-hybrid-observability | 0: trajectory; 1: meter SD and feasibility | fig:report-hybrid |
 
 Each job writes results/NN-name[-SLURM_JOB_ID].dat, with numbered columns,
 seed, draws, library versions, case-specific settings, and a JSON summary comment. For deterministic

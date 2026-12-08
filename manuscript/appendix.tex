@@ -31,7 +31,7 @@ and the incremental operating payoff is $M_t[x_t(\ell_t)-x_t(\hat q_t)]$.
 	\begin{equation*}
 		g_t^+=\begin{cases}M_t^+KS_t/(\hat q_t+S_t)^2,&\hat q_t+S_t>K,\\0,&\hat q_t+S_t\le K,\end{cases}\qquad g_t^-=\begin{cases}M_t^-KS_t/(\hat q_t+S_t)^2,&\hat q_t+S_t>K,\\M_t^-,&\hat q_t+S_t\le K.\end{cases}
 	\end{equation*}
-	Hence overstatement is locally profitable if and only if the limit binds, $M_t>0$, and $S_t>0$.
+	Hence overstatement is locally profitable if and only if the limit is strictly congested, $M_t>0$, and $S_t>0$.
 	Withholding is locally profitable if and only if $M_t<0$ and, in the congested case, $S_t>0$.
 \end{lemma}
 The proof is in Appendix~\ref{app:allocation}.
@@ -41,10 +41,11 @@ We therefore distinguish the operator's true local gains from the monitor's pred
 
 \begin{assumption}[Predictable gain weights]\label{ass:lin}
 	Let $\mathcal G$ denote the monitor's pre-report information, such as pre-dispatch prices, constraint forecasts, and the other operators' reports.
-	The operator's local reporting gains are $\pi^+(\bu)=\bcp^\top\bu$ and $\pi^-(\bw)=\bcm^\top\bw$ for some $\bcp,\bcm\in\mathbb R^T_+$, which the operator knows but the monitor need not.
+	The stipulated linear directional gain surrogates are $\pi^+(\bu)=\bcp^\top\bu$ and $\pi^-(\bw)=\bcm^\top\bw$ for some $\bcp,\bcm\in\mathbb R^T_+$, which the operator knows but the monitor need not.
 	The monitor screens with $\mathcal G$-measurable weights $\widehat{\bc}_+,\widehat{\bc}_-\in\mathbb R^T_+$.
 \end{assumption}
-The monitor can compute these weights from pre-dispatch information without observing the operator's true availability.
+The truncated surrogates disregard negative marginal contributions and need not equal the actual settlement gain, even for a locally small profile using unprofitable coordinates. They are the payoffs of the reduced-form statistical and scalar enforcement benchmarks. For the physical example, exact gains are evaluated separately; the nonlinear minimax problem is not solved here.
+The monitor can compute screening weights from pre-dispatch information without observing the operator's true availability.
 For example, it may evaluate Lemma~\ref{lem:gain} over plausible availability and congestion scenarios and use an upper envelope.
 The monitor need not announce its screening weights.
 The minimax analysis below allows the deviation to be selected with knowledge of the realized test and observation law; this is a conservative benchmark, not a restriction on the information available to the operator in practice.
@@ -58,7 +59,7 @@ In particular, the reference-error covariance (denoted by $\Sigma$ below) and th
 Write $\mathcal J=\mathcal G\vee\mathcal I$ for the joint pre-report information, used to state the conditional statistical model, not as an information set available to either party.
 
 \begin{assumption}[Conditionally calibrated reference forecast]\label{ass:ref}
-	The monitor holds $q^{\mathrm{ref}}_t=\hat q_t+e_t$.
+	After the report is fixed, the monitor obtains the noisy verification reference $q^{\mathrm{ref}}_t=\hat q_t+e_t$. The realized reference is not part of the pre-report information $\mathcal G$ or $\mathcal I$.
 	The covariance $\Sigma\succ0$ is $\mathcal G$-measurable and known to the monitor.
 	Conditional on $\mathcal J$, the reference error satisfies $\be\sim\mathcal N(\bnull,\Sigma)$, and the error law is unaffected by the deviation being tested.
 	The operator does not observe the reference-error realization before reporting and need not know $\Sigma$.
@@ -271,7 +272,7 @@ The omnibus test nevertheless remains useful as a secondary check when predictab
 	\begin{enumerate}[label=(\alph*)]
 		\item \emph{Conservative weights.} If $\widehat{\bc}\ge\bc$, then $\mathcal E_c(\phi_{\widehat c};\bar q)\le\tau\|\widehat{\bc}\|_1+\sigma_{\widehat c}\mu^\star$.
 		\item \emph{Graceful degradation.} If $(1+\varepsilon)^{-1}\bc\le\widehat{\bc}\le(1+\varepsilon)\bc$ for some $\varepsilon\ge0$ and $\Sigma$ is entrywise nonnegative, then $\mathcal E_c(\phi_{\widehat c};\bar q)\le(1+\varepsilon)^2(\tau\|\bc\|_1+\sigc\mu^\star)$.
-		      Under Assumption~\ref{ass:reg}, this is within a factor $(1+\varepsilon)^2$ of the frontier in Corollary~\ref{cor:tail-frontier}.
+		      Under Assumption~\ref{ass:reg}, this is within a factor $(1+\varepsilon)^2$ of the frontier in Corollary~\ref{cor:tail-frontier}. If additionally $\bc\le\widehat{\bc}$, the factor improves to $1+\varepsilon$.
 		\item \emph{Missed regimes are first order.} If $c_t>0=\widehat c_t$ and $\bar\delta_t>\tau$ for some $t$, then $\mathcal E_c(\phi_{\widehat c};\bar q)\ge c_t\bar\delta_t$.
 		      This lower bound does not shrink as $\Sigma$ tends to zero.
 	\end{enumerate}
@@ -284,7 +285,7 @@ The omnibus test nevertheless remains useful as a secondary check when predictab
 	(b) The lower multiplicative bound gives $\bc^\top\bd\le(1+\varepsilon)\widehat{\bc}^\top\bd$.
 	The upper multiplicative bound gives $\|\widehat{\bc}\|_1\le(1+\varepsilon)\|\bc\|_1$.
 	Because $\Sigma$ is entrywise nonnegative, $\sigma_{\widehat c}^2\le(1+\varepsilon)^2\sigc^2$.
-	Combining these inequalities with the blind-set bound gives the claim.
+	Combining these inequalities with the blind-set bound gives the claim. If $\bc\le\widehat{\bc}$, the first factor is unnecessary: applying (a) and the two upper bounds yields the sharper factor $1+\varepsilon$.
 	(c) The point $\bd=\bar\delta_t\boldsymbol\iota_t$ lies in $D_1$ and satisfies $\widehat{\bc}^\top\bd=0$.
 	It is therefore blind, and its true gain is $c_t\bar\delta_t$.
 \end{proof}
@@ -326,7 +327,7 @@ Relative to legal gaming, the operator earns
 	\label{eq:U}
 \end{equation}
 The audit probability $\Lambda$ is continuous and nondecreasing, with $\Lambda_0:=\Lambda(0)=p_N+(p_A-p_N)\alpha\ge p_A\alpha>0$.
-The sanction \emph{deters} if $U\le0$ on $(0,\mu_{\max}]$.
+The sanction \emph{deters} in the weak sense if $U\le0$ on $(0,\mu_{\max}]$: compliance is a best response. Strict negativity throughout the violation domain or a compliance tie-break is needed to exclude indifferent violations.
 
 \begin{proposition}[Penalty design]\label{prop:penalty}
 	\begin{enumerate}[label=(\roman*)]
@@ -504,7 +505,7 @@ The dynamic constraints enter through the feasible sets and through feasibility 
 	With $H=I$, $\ker H=\{\bnull\}$, so the unidentified-gain alternative of Theorem~\ref{thm:minimax}(a) is absent.
 \end{proof}
 
-Aggregate monitoring therefore suffices for a given feasible class, in the sense that no feasible aggregate-null direction carries positive gain, precisely when every such direction has zero marginal gain.
+On a feasible linear subspace (or a locally symmetric set of reallocation directions), aggregate monitoring suffices to identify the gain precisely when every aggregate-null direction has zero marginal gain. On arbitrary feasible sets, the criterion is equality of gain on pairs with identical observed means; lack of a positive null direction from a compliant point alone need not imply global gain identification.
 When only terminal state of charge restricts internal reallocation, this condition is $\bc^{\mathrm G}-\bc^{\mathrm B}\in\mathrm{span}\{\boldsymbol\gamma\}$; without that restriction, it reduces to $\bc^{\mathrm G}=\bc^{\mathrm B}$.
 A component-specific accreditation, qualification, or regulatory premium can therefore create a profitable masking channel even when net output is reported correctly.
 Metered state of charge closes part of this channel by adding a low-noise energy-balance observation that links claimed battery use to the change in metered stock.
@@ -663,9 +664,11 @@ We next isolate the two cases in Proposition~\ref{prop:misspec} using the same o
 The conservative benchmark multiplies each true weight by a fixed factor in $[1.15,1.60]$, while the missed-regime benchmark sets the weight at interval $56$ to zero and leaves the others unchanged.
 These are controlled weight-error scenarios, not estimators of private availability; the screen weights are held fixed as reference noise varies.
 True-gain evasion values are obtained by maximizing over the corresponding blind half-space and the report box.
-At $s_e=10^{-3}$, the conservative envelope increases evasion by a factor of $1.214$, below the bound $1.60^2=2.56$.
+At $s_e=10^{-3}$, the conservative envelope increases evasion by a factor of $1.214$, below the sharper one-sided bound $1.60$ (the general two-sided bound is $2.56$).
 In contrast, omitting interval $56$ leaves a gain floor of $771.26=c_{+,56}(\bar\ell-\hat q_{56})$ even as $s_e\to0$.
-The distinction is between calibration error, whose economic cost shrinks with reference uncertainty, and a missing gain direction, which requires a complementary observation or screen.
+The distinction is between calibration error, whose linear-gain cost shrinks with reference uncertainty, and a missing gain direction, which requires a complementary observation or screen.
+
+For an exact-payoff diagnostic, evaluate the original allocation equation~\eqref{eq:alloc} at the same overstatement profiles. In particular, define $R_T=\sqrt{\bar\lambda_T}$ as in Proposition~\ref{prop:chi2} and $\mathbf r_c=\Sigma\bc/\sigc$. For $\bd=\mu^\star\mathbf r_c$, $\bd=R_T\mathbf r_c$, and $\bd=(\bar\ell-\hat q_{56})\boldsymbol\iota_{56}$, respectively, compute $\sum_t M_t[x_t(\hat q_t+\delta_t)-x_t(\hat q_t)]$. This yields $996.75$, $1573.85$, and $31.26$, compared with linear surrogate gains $1564.82$, $4494.33$, and $771.26$. These are exact settlement evaluations of selected profiles, not optimized nonlinear evasion values. The omitted coordinate remains profitable despite saturation, and its score shift is zero.
 
 
 \subsection{Enforcement and mixed-sign masking}
