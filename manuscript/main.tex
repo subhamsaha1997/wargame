@@ -59,7 +59,7 @@ The proofs and full numerical protocol follow in the appendices.
 
 \section{A running example: why a generator misreports}
 Consider a wind generator sharing a 40 MW export line with other producers.
-Let $\hat q$ be its actual availability, $\ell$ its submitted report, $S$ the total reports of its competitors, and $M$ its revenue minus marginal cost per MWh.
+Let $\hat q$ be its actual physical availability, assumed known to the generator before reporting, $\ell$ its submitted report, $S$ the total reports of its competitors, and $M$ its revenue minus marginal cost per MWh.
 In a one-hour interval, proportional allocation gives the actual export $x(\ell)=\min\{\hat q,\ell,40\ell/(\ell+S)\}$.
 The generator's incremental payoff is $M[x(\ell)-x(\hat q)]$.
 \Cref{tab:report-example} follows the same 20 MW generator through two operating regimes.
@@ -89,18 +89,18 @@ This is a stipulated local, truncated payoff surrogate, not necessarily the exac
 The generator knows its availability and gain weights before reporting.
 The monitor knows its own statistical calibration and can select screening weights from public operating information, but need not know the true gain.
 After the report is fixed, the monitor obtains a noisy verification reference $q^{\mathrm{ref}}=\hat q+e$.
-Subtract the reference from the report for overstatement, or reverse the sign for withholding.
-The resulting residual vector $\V{v}$ has mean $\V{\delta}$ and Gaussian error covariance $\M{\Sigma}$.
-We assume the error remains centered and Gaussian conditional on both parties' pre-report information; the realized reference is excluded from that information.
-The generator need not know $\M{\Sigma}$.
-This timing avoids conditioning on an error already determined by the two parties' information.
+Subtract the verification reference from the report for overstatement, or reverse the sign for withholding.
+For single-signed profiles, the resulting residual vector $\V{v}$ has mean $\V{\delta}$ and Gaussian error covariance $\M{\Sigma}$.
+The verification reference uses new information beyond both parties' pre-report information and is outside the operator's control.
+Its error is conditionally centered and Gaussian; the generator need not know $\M{\Sigma}$.
 
 Let $\bar\alpha$ be the system-level false-alarm budget and $\alpha$ the level of a selected directional test.
 For two tails, Bonferroni allocation requires $\alpha_++\alpha_-\le\bar\alpha$.
 The main-text directional frontier uses the single-tail benchmark $\alpha=0.05$; the two-tail masking example uses $\bar\alpha=0.05$ with $\alpha_+=\alpha_-=0.025$.
 Let $\bar q>\alpha$ be the target rejection probability for a single tail.
+We choose $\bar q=0.8$ as a benchmark, not an enforcement target: the binding single-tail violation in \cref{sec:report-enforcement} has alarm probability about $0.13$, so the frontier should be read as a function of $\bar q$.\todo{optional: plot E* versus qbar}
 A feasible deviation is \emph{blind} to a test if its rejection probability is at most $\bar q$.
-The evasion value is the greatest gain among such deviations.
+The evasion value is the greatest gain among such violating deviations.
 The monitor seeks a level-$\alpha$ test that minimizes this worst-case value.
 This is a security benchmark, not a prediction that a partially informed generator can construct the worst-case deviation.
 
@@ -112,7 +112,7 @@ At zero reporting tolerance, the sharp minimax evasion value is
 \begin{equation*}
 	\boxed{\mathcal E^*=\sigma_c(z_{1-\alpha}+z_{\bar q})}
 \end{equation*}
-provided the least-favorable deviation is feasible (\cref{thm:minimax}, \cref{cor:tail-frontier}).
+provided the least-favorable deviation is feasible and $\M{\Sigma}\V{c}\ge\V{0}$ (\cref{ass:reg,cor:tail-frontier}).
 The optimal screen compares the estimated gain, normalized by its uncertainty, with $z_{1-\alpha}$.
 Every level-constrained test is blind to a sufficiently close Gaussian alternative, and the gain-aligned screen excludes all larger gains.
 If the least-favorable deviation is infeasible, the expression is an upper bound, not automatically an equality.
@@ -157,7 +157,7 @@ We cannot interpret 2.87 as an exact-payoff minimax ratio.
 Optimizing the nonlinear settlement payoff is a next step.
 
 \clearpage
-\section{Uncertain incentives and the consequences of enforcement}
+\section{Uncertain incentives and the consequences of enforcement}\label{sec:report-enforcement}
 \textbf{Missing an incentive is worse than modest misspecification.} The monitor may not know whether an hour is congested.
 Suppose it replaces the true weights by predictable nonnegative weights $\widehat{\V{c}}$.
 When the covariance has nonnegative entries and the relative error is bounded by a factor $1+\varepsilon$, \cref{prop:misspec} bounds the true linear-gain evasion value by $(1+\varepsilon)^2$ times the calibrated frontier, under regularity.
@@ -169,7 +169,7 @@ The large linearized floor overstates the actual payoff, but the structural blin
 A predictable envelope and complementary omnibus check are natural safeguards; neither is an empirically fitted forecasting method here.
 
 \textbf{More precise gain measurement reduces the sanction burden.} An alarm triggers an audit with probability $p_A$ and a nonalarm with probability $p_N$.
-A successful audit verifies honest availability and recovers the excess gain, together with a fixed fine $f_0$ and proportional fine $\theta G$.
+A successful audit verifies physical availability and recovers the excess gain, together with a fixed fine $f_0$ and proportional fine $\theta G$.
 In the calibrated scalar benchmark, gain $G=\sigma_c\mu$ produces alarm probability $\beta(\mu)=\Phi(\mu-z_{1-\alpha})$, where $\Phi$ is the normal cdf.
 Deterrence requires nonpositive expected excess payoff.
 For a fixed normalized feasible range, the minimum fixed fine is $f_0=\sigma_c\kappa$, where $\kappa$ depends on the audit and sanction policy (\cref{prop:penalty}).

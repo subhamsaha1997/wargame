@@ -10,7 +10,7 @@ Boldface symbols collect intervalwise quantities, $\V{1}$ is the all-ones vector
 
 Let $s_t$ collect the public, pre-report market state and the fixed reports of the other operators.
 Let $A_t(\ell_t;s_t)$ be the operator's schedule and $\Pi_t(\ell_t;s_t)$ its payoff, with reports in $[0,\bar\ell]$.
-Write $\ell_t=\hat q_t+u_t-w_t$, where $\hat q_t$ is honest availability, $u_t,w_t\ge0$ are overstatement and withholding, and $u_tw_t=0$.
+Write $\ell_t=\hat q_t+u_t-w_t$, where $\hat q_t$ is actual physical availability, assumed known to the operator before reporting, $u_t,w_t\ge0$ are overstatement and withholding, and $u_tw_t=0$.
 The reporting gain is $\widetilde\pi_t(\ell_t;s_t)=\Pi_t(\ell_t;s_t)-\Pi_t(\hat q_t;s_t)$.
 Let $\partial^+_{\ell_t}$ and $\partial^-_{\ell_t}$ denote right and left derivatives with respect to the report, and let $a^\pm_t=\partial^\pm_{\ell_t}\widetilde\pi_t(\hat q_t;s_t)$ denote the untruncated one-sided slopes.
 When the operating regime is locally fixed, the rule induces the gain weights $c_{+,t}=\max\{0,a^+_t\}$ and $c_{-,t}=\max\{0,-a^-_t\}$, which measure the marginal profit of overstating and of withholding.
@@ -60,12 +60,12 @@ The minimax analysis below allows the deviation to be selected with knowledge of
 \section{Observation model and directional reduction}\label{sec:obs}
 We specify the information structure and the two directional Gaussian problems used in the main text.
 
-Let $\Set{I}$ denote the operator's pre-report information, including its honest availability and private gain weights.
+Let $\Set{I}$ denote the operator's pre-report information, including its physical availability and private gain weights.
 The public operating state and announced enforcement policy are available to both parties, but neither party is assumed to observe the other's private information.
 In particular, the reference-error covariance (denoted by $\M{\Sigma}$ below) and the realized screening weights may be private to the monitor.
 Write $\Set{J}=\Set{G}\vee\Set{I}$ for the joint pre-report information, used to state the conditional statistical model, not as an information set available to either party.
 
-% Conditionally calibrated reference forecast
+% Conditionally calibrated verification reference
 \begin{assumption}
 	\label{ass:ref}
 	After the report is fixed, the monitor obtains the noisy verification reference $q^{\mathrm{ref}}_t=\hat q_t+e_t$.
@@ -73,7 +73,7 @@ Write $\Set{J}=\Set{G}\vee\Set{I}$ for the joint pre-report information, used to
 	The covariance $\M{\Sigma}\succ0$ is $\Set{G}$-measurable and known to the monitor.
 	Conditional on $\Set{J}$, the reference error satisfies $\V{e}\sim\mathcal N(\V{0},\M{\Sigma})$, and the error law is unaffected by the deviation being tested.
 	The operator does not observe the reference-error realization before reporting and need not know $\M{\Sigma}$.
-	An audit verifies $\hat q_t$.
+	An audit verifies $\hat q_t$, the physical availability at the reporting interval.
 \end{assumption}
 The residual $\V{r}=\V{\ell}-\V{q}^{\mathrm{ref}}=\V{u}-\V{w}-\V{e}$ is built from the report rather than from realized output, so it is not censored by the $\min$ in \cref{eq:alloc}.
 Fix an overall level $\bar\alpha$, tolerances $\tau_\pm\ge0$, and tail levels $\alpha_\pm>0$ with $\alpha_++\alpha_-\le\bar\alpha$.
@@ -93,7 +93,7 @@ Until \cref{prop:misspec}, we study the oracle benchmark $\widehat{\V{c}}_\pm=\V
 
 Within a tail, let $\Set{D}=\{\V{\delta}:\V{0}\le\V{\delta}\le\bar{\V{\delta}}\}$ be the feasible deviations, $\Set{D}_0=\Set{D}\cap[0,\tau]^T$ the compliant ones, and $\Set{D}_1=\{\V{\delta}\in\Set{D}:\max_t\delta_t>\tau\}$ the violations.
 A test $\phi:\mathbb R^T\to[0,1]$ has level $\alpha$ if $\sup_{\V{\delta}\in \Set{D}_0}\E_{\V{\delta}}\phi(\V{v})\le\alpha$.
-We measure a test by the largest gain an operator can secure while keeping its detection probability below a tolerated level $\bar q\in(\alpha,1)$.
+We measure a test by the largest gain among feasible violations whose rejection probability does not exceed a tolerated level $\bar q\in(\alpha,1)$.
 Formally, the \emph{blind set} and \emph{evasion value} of $\phi$ are
 \begin{equation}
 	\Set{B}_\phi(\bar q)=\{\V{\delta}\in \Set{D}_1:\E_{\V{\delta}}\phi(\V{v})\le\bar q\},\qquad \Ev(\phi;\bar q)=\sup_{\V{\delta}\in \Set{B}_\phi(\bar q)}\V{c}^\top\V{\delta}.
@@ -121,6 +121,58 @@ Our first results require the following regularity condition, which ensures that
 	In each tail, $\M{\Sigma}\V{c}\ge\V{0}$.
 	For the given $\bar q$, $\V{\delta}^{1}:=\V{\delta}^{\tau}+(\mu^\star/\sigc)\M{\Sigma}\V{c}\in\Set{D}$.
 \end{assumption}
+
+\subsection{Interpretation of the information assumptions}\label{sec:information-interpretation}
+
+\paragraph{What an honest report represents.}
+In the physical benchmark, $\hat q_t$ denotes the actual deliverable availability at interval $t$, before curtailment, which the operator is assumed to know when it submits its claim.
+An audit is idealized as reconstructing this physical capability using trusted measurements or operational records, rather than equating it with realized, possibly curtailed output.
+If availability is instead uncertain at reporting time, an alternative reporting contract could define $\hat q_t$ as the operator's honest best forecast under a specified forecasting criterion and the information then available.
+An audit would in that case verify the contemporaneous forecast and its inputs or compliance with an agreed forecasting procedure; subsequent realized availability alone does not establish whether the forecast was honest.
+This alternative interpretation requires a corresponding payoff model and an auditable reporting standard; it is not the physical allocation benchmark used here.
+The economic interpretation of \cref{cor:tol} relies on an honest report having $\V{\delta}=\V{0}$ exactly, although the verification reference itself remains noisy.
+If honest reports contain non-strategic errors relative to the audited target, a tolerance also defines which innocent deviations are compliant, rather than merely legalizing gain.
+The algebraic equivalence between the two screening thresholds still holds, but the honest-point false-alarm rate and the welfare interpretation need not carry over to that broader model.
+
+\paragraph{Why the verification reference must be independent of the report.}
+The verification reference $q^{\mathrm{ref}}_t$ must use information beyond $\Set{G}$ and, more precisely, must retain randomness conditional on $\Set{J}$.
+If the reference were $\Set{G}$-measurable, both it and $\hat q_t$ would be known given $\Set{J}$, making the reference error $\Set{J}$-measurable and contradicting the positive-definite conditional covariance in \cref{ass:ref}.
+A reference obtained after reporting may use new trusted measurements or independent verification evidence.
+It must be outside the operator's control in the sense that the report or strategic deviation cannot alter its conditional error law.
+An ordinary pre-report forecast based entirely on $\Set{G}$ is therefore not, on its own, the verification reference in this model.
+
+\begin{remark}
+	\emph{Privately known reference bias.}
+	Suppose, instead of \cref{ass:ref}, the verification error obeys $\V{e}\mid\Set{J}\sim\mathcal N(\V{b},\M{\Sigma})$, with $\V{b}=\E[\V{e}\mid\Set{J}]$ known to the operator but unaccounted for by the monitor.
+	For overstatement, the aligned statistic has conditional mean $\V{c}^\top(\V{\delta}-\V{b})$ and variance $\sigc^2$.
+	The rejection probability is $\Phi((\V{c}^\top(\V{\delta}-\V{b})-\tau\|\V{c}\|_1)/\sigc-z_{1-\alpha})$; requiring it to be at most $\bar q$ yields
+	\begin{equation*}
+		\V{c}^\top(\V{\delta}-\V{b})\le\tau\|\V{c}\|_1+\sigc\mu^\star.
+	\end{equation*}
+	Intersecting this half-space with $\Set{D}_1$ gives the actual blind set of the nominal screen.
+	If both the original and shifted gain boundaries are attainable by feasible violating profiles, the evasion value changes by $\V{c}^\top\V{b}$, increasing when this quantity is positive.
+	Feasibility may truncate this shift, and the nominal test need not retain its level.
+	In the withholding tail the oriented error has the opposite sign, so the corresponding change is $-\V{c}^\top\V{b}$.
+	This is a sensitivity calculation for an uncorrected screen, not a new minimax guarantee.
+\end{remark}
+
+\begin{remark}
+	\emph{Misspecified covariance.}
+	Retain conditional centering and Gaussianity, and fix the correct gain weights, but suppose the monitor uses a positive scale $\widehat{\sigma}_c$ instead of the true $\sigc$ in \cref{eq:phic}.
+	At zero tolerance the actual honest-point rejection probability is
+	\begin{equation*}
+		\alpha_{\mathrm{act}}=1-\Phi\left(z_{1-\alpha}\frac{\widehat{\sigma}_c}{\sigc}\right).
+	\end{equation*}
+	The same expression is the actual level for positive tolerance if the gain-maximizing compliant boundary is feasible; otherwise it is an upper bound on the level.
+	For $\alpha<1/2$, underestimating the scale raises the actual false-alarm probability, whereas overestimating it reduces that probability.
+	Moreover, heteroscedasticity that depends on private $\hat q_t$ and is not determined by $\Set{G}$ violates the $\Set{G}$-measurability requirement on $\M{\Sigma}$ in \cref{ass:ref}.
+	A single monitor-side covariance estimate then need not provide pointwise calibration over private operating states.
+\end{remark}
+
+\paragraph{Choice of the target rejection probability.}
+The value $\bar q=0.8$ in the numerical benchmark is a choice for comparing screening rules, not a claim about the economically relevant detection probability.
+For example, the binding single-tail violation in the enforcement benchmark at $\alpha=0.05$ has alarm probability about $0.13$ (see \cref{sec:scalar,app:numerics}).
+The evasion frontier should therefore be interpreted as a function of $\bar q$, with feasibility checked at each target, rather than as a single fixed number.
 
 \section{Blind-set geometry and the observability frontier}\label{sec:geometry}
 The tailwise problem is a Gaussian test in which the operator, rather than nature, selects the alternative.
@@ -214,11 +266,11 @@ The blind set of $\phi_c$ is the part of $\Set{D}_1$ below the half-space tangen
 Consistently, the Neyman--Pearson statistic for $\V{\delta}^{\tau}$ against $\V{\delta}^{1}$ is $(\V{\delta}^{1}-\V{\delta}^{\tau})^\top\M{\Sigma}^{-1}\V{v}\propto\V{c}^\top\V{v}$.
 The pair $(\phi_c,\V{\delta}^{1})$ is therefore a saddle point in the following sense: $\V{\delta}^{1}$ lies in the blind set of every level-$\alpha$ test, so no test can hold the evasion value below $\V{c}^\top\V{\delta}^{1}$, while $\phi_c$ caps the evasion value at exactly $\V{c}^\top\V{\delta}^{1}$.
 The excess least-favorable deviation $\V{\delta}^{1}-\V{\delta}^{\tau}$ is proportional to $\M{\Sigma}\V{c}$, or to $\sigma_t^2c_t$ when $\M{\Sigma}=\mathrm{diag}(\sigma_t^2)$.
-Optimal evasion therefore concentrates where gains are high and the reference forecast is poor.
+Optimal evasion therefore concentrates where gains are high and the verification reference is noisy.
 With $\V{c}=\V{1}$ and $\tau=0$, $\phi_c$ reduces to the material-balance test of strategic data verification \cite{avenhausjaech1981,avenhausbattenberg1991}.
 
 \Cref{ass:reg} requires $\M{\Sigma}\V{c}\ge\V{0}$.
-When forecast errors are negatively correlated across intervals, this can fail, and the aligned alternative $\M{\Sigma}\V{c}$ leaves the feasible orthant.
+When verification-reference errors are negatively correlated across intervals, this can fail, and the aligned alternative $\M{\Sigma}\V{c}$ leaves the feasible orthant.
 The next theorem shows that the frontier then shrinks to a cone-constrained version.
 
 % Cone-constrained frontier
@@ -254,7 +306,8 @@ The answer is that it is observationally equivalent to lowering the test level, 
 	It flags an honest operator ($\V{\delta}=\V{0}$) with probability $\alpha_h$, and its evasion value over the original violation set $\Set{D}_1$ is $\tau\|\V{c}\|_1+\sigc\mu^\star$.
 	Consider the zero-tolerance problem at level $\alpha_h$, with compliant set $\{\V{0}\}$ and violation set $\Set{D}\setminus\{\V{0}\}$.
 	If $(z_{1-\alpha_h}+z_{\bar q})\M{\Sigma}\V{c}/\sigc\in\Set{D}$, then $\tau\|\V{c}\|_1+\sigc\mu^\star$ is also the minimax evasion value of that problem.
-	Hence $\tau$ protects honest forecasters no better than a smaller level would; its only distinct effect is to legalize a gain of $\tau\|\V{c}\|_1$ per window.
+	Thus, in the benchmark with exact honest reports ($\V{\delta}=\V{0}$), the tolerance has the same honest-point false-alarm effect as lowering the test level, while additionally permitting a compliant gain of $\tau\|\V{c}\|_1$ per window.
+	The interpretation with non-strategic reporting errors is discussed in \cref{sec:information-interpretation}.
 \end{corollary}
 \begin{proof}
 	The identity $z_{1-\alpha_h}=z_{1-\alpha}+\tau\|\V{c}\|_1/\sigc$ shows that both tests reject if and only if $\V{c}^\top\V{v}>\sigc z_{1-\alpha_h}$.
@@ -663,7 +716,7 @@ Friction thus erodes deterrence through two channels: it reduces the effective f
 	$c_{\pm,t},\V{c}_{+},\V{c}_{-},g_t^\pm$                                    & Truncated gain weights, gain vectors, benchmark gains.                                 \\
 	$S_t,K,\rho_t,k_{j,t},k_t,x_t$                                   & Others' reports, export limit, allocation factor, allocations, realized export.        \\
 	$P_t,C_t,M_t,M_t^\pm$                                            & Price, marginal cost, margin and its parts.                                            \\
-	$q^{\mathrm{ref}}_t,\V{q}^{\mathrm{ref}},e_t,\V{e},\M{\Sigma},\V{r}$ & Reference forecast, its vector, errors, covariance, residual.                          \\
+	$q^{\mathrm{ref}}_t,\V{q}^{\mathrm{ref}},e_t,\V{e},\M{\Sigma},\V{r}$ & Verification reference, its vector, errors, covariance, residual.                          \\
 	$\zeta,\V{\delta},\V{c},\V{v},\bar{\V{\delta}}$                                    & Tail, deviation, true gain weights, oriented residual, bound.                          \\
 	$\Set{G},\Set{I},\Set{J}$                               & Monitor, operator, and joint pre-report information.                                  \\
 	$\widehat{\V{c}}_\pm,\widehat{\V{c}}$                                 & Predictable screening weights.                       \\
@@ -699,7 +752,7 @@ Friction thus erodes deterrence through two channels: it reduces the effective f
 We illustrate the theoretical results using one reproducible synthetic benchmark, rather than reconstructing an observed market event.
 The primary evaluation window comprises $T=168$ hourly intervals, with shared export limit $K=40$ and report cap $\bar\ell=60$ (MW).
 Hour labels in the text and figures are 1-based: hour $h$ corresponds to $t=h-1$.
-For $t=0,\ldots,167$, the availability forecast is $18+8\sin(2\pi t/24)+3\cos(2\pi t/168)$, and honest availability $\hat q_t$ adds an independent uniform innovation on $[-4,4]$.
+For $t=0,\ldots,167$, the operating availability forecast (distinct from the verification reference) is $18+8\sin(2\pi t/24)+3\cos(2\pi t/168)$, and physical availability $\hat q_t$ adds an independent uniform innovation on $[-4,4]$.
 The other reports and margin are $S_t=20+7\cos(2\pi(t+3)/24)$ and $M_t=30+55\sin(2\pi(t-4)/24)$, respectively.
 We fix the random seed at $20261207$ and condition on the resulting operating trajectory.
 The reference covariance is $\M{\Sigma}_{ij}=s_e^2(0.7)^{|i-j|}$, with $s_e=5$ unless varied, and is independent of the report.
