@@ -58,7 +58,8 @@ We establish a statistical benchmark, connect it to enforcement, and identify ci
 The proofs and full numerical protocol follow in the appendices.
 
 \section{A running example: why a generator misreports}
-Consider a wind generator sharing a 40 MW export line with other producers.
+In April 2026, FERC approved a settlement involving two co-located Rockaway generating units: an unreported 2.7 MW derate of one unit during joint natural-gas operation contributed to capacity and reserve overpayments, resolved through civil penalties and disgorgement \cite{ferc2026rockaway}.
+To illustrate how such reporting incentives arise, consider a wind generator sharing a 40 MW export line with other producers.
 Let $\hat q$ be its actual physical availability, assumed known to the generator before reporting, $\ell$ its submitted report, $S$ the total reports of its competitors, and $M$ its revenue minus marginal cost in monetary units per MWh.
 In a one-hour interval, proportional allocation gives the actual export $x(\ell)=\min\{\hat q,\ell,40\ell/(\ell+S)\}$.
 The generator's incremental payoff is $M[x(\ell)-x(\hat q)]$.
@@ -207,7 +208,8 @@ This construction depends on a settlement that does not charge for the offsettin
 
 \clearpage
 \section{A battery extension: observing the right quantity}
-Suppose the same generator owns a battery and the monitor observes only their combined claim.
+The Rockaway case illustrates why availability verification must account for interactions between co-located resources \cite{ferc2026rockaway}.
+We study a distinct mechanism: suppose the same generator owns a battery and the monitor observes only their combined claim.
 Increasing the generator claim by $\V{h}$ and decreasing the battery claim by $\V{h}$ leaves the aggregate unchanged.
 If the component gain weights are $\V{c}^{\mathrm G}$ and $\V{c}^{\mathrm B}$, the reallocation earns $(\V{c}^{\mathrm G}-\V{c}^{\mathrm B})^\top\V{h}$.
 With fixed battery modes, terminal energy neutrality imposes $\V{\gamma}^\top\V{h}=0$, where $\V{\gamma}$ encodes the charge/discharge efficiency.
@@ -233,7 +235,8 @@ Aggregate-meter SD is held at 0.5 MW.
 The result demonstrates gain identification, not that the alternative dispatch occurred or that its assumed credits represent an actual market settlement.
 
 \section{Discussion and scope of the report}
-The findings connect classical Gaussian testing and strategic data verification \cite{avenhausbattenberg1991,hu2025np} with economic incentives, limited telemetry and costly inspection.
+Our framework builds on strategic data verification and inspection games \cite{avenhausbattenberg1991,avenhaus2005playing,canty2001timely,avenhaus2002inspection}, which connect testing, deterrence and inspection timing.
+It also relates to strategic Neyman--Pearson detection and adversarial testing \cite{hu2025np,tondi2019detection}, and to strategic misreporting in electricity markets \cite{shan2015attestation}.
 The contribution is the unified gain-oriented interpretation and the resulting design implications, rather than a new general Neyman--Pearson theorem.
 The monitor should first identify profitable reporting directions, then choose observations that reveal those directions, and finally calibrate enforcement to the remaining uncertainty.
 
