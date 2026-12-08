@@ -48,5 +48,5 @@ set xtics (25,50,75,100) rotate by 0
 set ylabel 'Unrecovered gain (kUSD)'
 set yrange [0:70]
 set key top right
-plot $trade using ($1==0?$2:1/0):3 with linespoints ls 5 title 'D0', '' using ($1==2?$2:1/0):3 with linespoints ls 1 title 'D2', '' using ($1==4?$2:1/0):3 with linespoints ls 2 title 'Opt. omni', '' using ($1==5?$2:1/0):3 with linespoints ls 3 title 'Opt. weighted'
+plot $trade using ($1==0?$2:1/0):3 with linespoints ls 5 title 'D0', $trade using ($1==2?$2:1/0):3 with linespoints ls 1 title 'D2', $trade using ($1==4?$2:1/0):3 with linespoints ls 2 title 'Opt. omni', $trade using ($1==5?$2:1/0):3 with linespoints ls 3 title 'Opt. weighted'
 unset multiplot
