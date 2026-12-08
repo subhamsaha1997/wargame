@@ -1,6 +1,11 @@
 # Run from the wargame project root.
 # Fish must be able to autoload gnuplot2luapdf (see PLOTTING.md).
 DATA_DIR ?= results
+ifeq ($(origin FIGURE_DIR),undefined)
+PAPER_FIGURE_DIR ?= manuscript/figures
+else
+PAPER_FIGURE_DIR ?= $(FIGURE_DIR)
+endif
 FIGURE_DIR ?= results/figures
 FISH ?= fish
 # Optional portable plotter; default preserves the user's fish function.
@@ -8,12 +13,25 @@ PLOTTER ?=
 LATEXMK ?= latexmk
 PLOTS := $(sort $(notdir $(basename $(wildcard plots/*.gp))))
 FIGURES := $(addprefix $(FIGURE_DIR)/,$(addsuffix .pdf,$(PLOTS)))
+PAPER_PLOTS := $(filter 56-% 57-% 58-% 59-% 60-% 61-% 62-%,$(PLOTS))
 
-.PHONY: all list paper supplementary manuscript FORCE
+.PHONY: all list paper paper-copy supplementary manuscript FORCE
 all: $(FIGURES)
 
 # Only require data for the requested suite.
-paper: $(filter $(FIGURE_DIR)/56-% $(FIGURE_DIR)/57-% $(FIGURE_DIR)/58-% $(FIGURE_DIR)/59-% $(FIGURE_DIR)/60-% $(FIGURE_DIR)/61-% $(FIGURE_DIR)/62-%, $(FIGURES))
+paper:
+	$(MAKE) FIGURE_DIR="$(PAPER_FIGURE_DIR)" $(addprefix $(PAPER_FIGURE_DIR)/,$(addsuffix .pdf,$(PAPER_PLOTS)))
+
+# Reuse existing simulation PDFs without rerunning simulations or gnuplot.
+paper-copy:
+	@set -eu; \
+	for stem in $(PAPER_PLOTS); do \
+	  test -s "$(FIGURE_DIR)/$$stem.pdf" || { printf 'Missing figure: %s\n' "$(FIGURE_DIR)/$$stem.pdf" >&2; exit 1; }; \
+	done; \
+	mkdir -p "$(PAPER_FIGURE_DIR)"; \
+	if [ "$$(cd "$(FIGURE_DIR)" && pwd)" != "$$(cd "$(PAPER_FIGURE_DIR)" && pwd)" ]; then \
+	  for stem in $(PAPER_PLOTS); do cp "$(FIGURE_DIR)/$$stem.pdf" "$(PAPER_FIGURE_DIR)/$$stem.pdf"; done; \
+	fi
 supplementary: $(filter $(FIGURE_DIR)/48-% $(FIGURE_DIR)/49-% $(FIGURE_DIR)/50-% $(FIGURE_DIR)/51-% $(FIGURE_DIR)/52-% $(FIGURE_DIR)/53-% $(FIGURE_DIR)/54-%, $(FIGURES))
 manuscript:
 	cd manuscript && $(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error main.tex

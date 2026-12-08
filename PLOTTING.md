@@ -2,7 +2,7 @@
 
 The `plots/` directory contains one gnuplot script per simulation.
 All scripts use the Lua–TikZ standalone terminal and write TeX to standard output.
-The Makefile calls your fish function `gnuplot2luapdf` for each script and writes PDFs to `results/figures/`.
+The Makefile calls your fish function `gnuplot2luapdf` for each script. Ordinary plots go to `results/figures/`; `make paper` writes the seven canonical manuscript PDFs directly to `manuscript/figures/`.
 
 ## Prerequisites
 
@@ -131,7 +131,7 @@ one indexed .dat file. Then use:
 ```sh
 make paper
 make paper PLOTTER=tools/gnuplot2luapdf.sh
-make results/figures/58-canonical-monitor-comparison.pdf \
+make manuscript/figures/58-canonical-monitor-comparison.pdf FIGURE_DIR=manuscript/figures \
   DATA-58-canonical-monitor-comparison=results/58-canonical-monitor-comparison-12345.dat
 ```
 
@@ -139,7 +139,10 @@ The second command is an optional POSIX plotter that does not require your
 fish function; both use gnuplot's Lua-TikZ terminal and LuaLaTeX. Use the
 first command if you prefer your existing workflow. The Makefile refuses
 ambiguous run selections. The seven PDFs correspond to the active figure environments in the manuscript.
-Run `make manuscript` after plotting: LaTeX finds the exact filenames in
-`manuscript/figures/` first and `results/figures/` second. Missing files are
-marked pending in source-only builds. No replacement graphics are generated.
+Run `make manuscript` after plotting: LaTeX reads the exact filenames in
+`manuscript/figures/` only. If you previously generated the seven PDFs
+under `results/figures/`, use `make paper-copy` to copy them unchanged.
+Track the final PDFs with Git so the LaTeX manuscript can travel independently.
+Missing files are marked pending in source-only builds. No replacement
+graphics are generated.
 `make supplementary` builds only the older 48–54 figures.

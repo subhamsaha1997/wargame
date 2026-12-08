@@ -2,7 +2,7 @@
 
 The main text is the four-page research progress report, using a running wind-generator example and a co-located battery extension. The appendix starts on page 5. The previous longer manuscript is retained in Git history (commit 955e863). The original formal model, theorem statements, proofs, numerical
 protocol, sequential audit game and notation are retained in appendix.tex.
-The main text contains three figure environments, and the supplementary appendix contains four more that load your simulation-produced gnuplot PDFs when available; a source-only build shows a small pending-file notice instead. The manuscript is compiled locally by the author; GitHub Actions does not compile or publish main.pdf. LaTeX auxiliaries and local plot outputs are ignored.
+The main text contains three figure environments, and the supplementary appendix contains four more that load your simulation-produced gnuplot PDFs when available; a source-only build shows a small pending-file notice instead. The manuscript is compiled locally by the author; GitHub Actions does not compile or publish main.pdf. LaTeX auxiliaries and intermediate simulation outputs are ignored. The seven final manuscript figure PDFs belong in manuscript/figures/ and are tracked when added to Git.
 
 ## Build
 
@@ -68,22 +68,29 @@ make paper
 # If not using the fish gnuplot2luapdf function:
 make paper PLOTTER=tools/gnuplot2luapdf.sh
 # Select a particular Slurm output when several runs exist:
-make results/figures/58-canonical-monitor-comparison.pdf DATA-58-canonical-monitor-comparison=results/58-canonical-monitor-comparison-12345.dat
+make manuscript/figures/58-canonical-monitor-comparison.pdf FIGURE_DIR=manuscript/figures DATA-58-canonical-monitor-comparison=results/58-canonical-monitor-comparison-12345.dat
 ```
 
-The figure environments automatically load the matching PDFs from
-`manuscript/figures/` (preferred) or `results/figures/` (fallback). For example:
+The figure environments load the matching PDFs only from
+`manuscript/figures/`. By default, `make paper` writes the seven canonical
+plots directly there. If your original PDFs already exist in
+`results/figures/`, copy them without regenerating:
 
 ```sh
-make paper FIGURE_DIR=manuscript/figures
-make manuscript
+make paper-copy
+git add manuscript/figures/*.pdf
+git commit -m "Include simulation figures with manuscript"
 ```
 
-No LaTeX edits are required. If you already have the PDFs, copy them into
-`manuscript/figures/` using the exact experiment filenames, such as
-`56-canonical-directional-weights.pdf`. A missing PDF produces a pending-file
-notice, not a generated plot. Do not compare runs with different seeds as
-if they shared one operating trajectory. Compile locally after generating or copying the figure PDFs. Commit main.pdf manually if you want to update the tracked PDF.
+The copy target checks that all required figures exist before copying.
+Alternatively, generate them with `make paper` (or the existing portable
+plotter override). Keep the exact experiment filenames and commit the
+seven PDFs. Once they are present, the LaTeX manuscript builds from its own
+directory without the repository's results or plots directories.
+A missing PDF produces a pending-file notice, not a generated plot.
+Do not compare runs with different seeds as if they shared one operating
+trajectory. Compile locally after generating or copying the figure PDFs.
+Commit main.pdf manually if you want to update the tracked PDF.
 
 ## Interpretation and validation
 

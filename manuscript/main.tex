@@ -45,8 +45,7 @@
 \newcommand{\reportfigure}[2]{%
   \begin{minipage}[c][#2][c]{\linewidth}\centering
   \IfFileExists{figures/#1.pdf}{\includegraphics[width=\linewidth,height=#2,keepaspectratio]{figures/#1.pdf}}{%
-    \IfFileExists{../results/figures/#1.pdf}{\includegraphics[width=\linewidth,height=#2,keepaspectratio]{../results/figures/#1.pdf}}{%
-      \fbox{\parbox{0.85\linewidth}{\centering\small Simulation PDF pending.\\[2pt]\texttt{\detokenize{#1.pdf}}}}}}
+    \fbox{\parbox{0.85\linewidth}{\centering\small Simulation PDF pending.\\[2pt]\texttt{\detokenize{#1.pdf}}}}}
   \end{minipage}%
 }
 

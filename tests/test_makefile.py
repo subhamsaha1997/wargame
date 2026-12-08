@@ -49,6 +49,23 @@ printf 'mock pdf\\n' > "$2"
                     self.assertEqual((root / target).read_text(), 'mock pdf\n')
                     (root / target).unlink()
 
+            # Paper plots default to the manuscript, while explicit overrides
+            # retain the previous workflow and copy preserves existing PDFs.
+            paper_target = root / 'manuscript' / 'figures' / (stem + '.pdf')
+            subprocess.run(['make', 'paper', f'PLOTTER={mock}'], cwd=root, env=env, check=True)
+            self.assertEqual(paper_target.read_text(), 'mock pdf\n')
+            paper_target.unlink()
+            subprocess.run(['make', 'paper', 'FIGURE_DIR=results/figures', f'PLOTTER={mock}'],
+                           cwd=root, env=env, check=True)
+            self.assertFalse(paper_target.exists())
+            subprocess.run(['make', 'paper-copy'], cwd=root, env=env, check=True)
+            self.assertEqual(paper_target.read_bytes(), (root / target).read_bytes())
+            (root / target).unlink()
+            paper_target.unlink()
+            result = subprocess.run(['make', 'paper-copy'], cwd=root, env=env, capture_output=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertFalse(paper_target.exists())
+
 
 if __name__ == '__main__':
     unittest.main()
