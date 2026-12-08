@@ -3,7 +3,7 @@
 The main text uses a running wind-generator example and a co-located battery
 extension. The original formal model, theorem statements, proofs, numerical
 protocol, sequential audit game and notation are retained in appendix.tex.
-No generated plots are included in the text. A dedicated GitHub Actions
+The main text contains seven figure environments that load your simulation-produced gnuplot PDFs when available; a source-only build shows a small pending-file notice instead. A dedicated GitHub Actions
 workflow builds and, on main when the source revision is current, publishes
 main.pdf alongside the source. LaTeX auxiliaries and local plot outputs are ignored.
 
@@ -48,7 +48,7 @@ supplementary; 55 is reserved for the pending operational extension (PR #2).
 
 ## Figure and data mapping
 
-| Job | .dat block indices | Figure slot |
+| Job | .dat block indices | Figure label |
 |---|---|---|
 | 56 canonical-directional-weights | 0: operating inputs and weights | fig:sim-weights |
 | 57 canonical-blind-geometry | 0: normalized common blind circle | fig:sim-geometry |
@@ -74,10 +74,20 @@ make paper PLOTTER=tools/gnuplot2luapdf.sh
 make results/figures/58-canonical-monitor-comparison.pdf DATA-58-canonical-monitor-comparison=results/58-canonical-monitor-comparison-12345.dat
 ```
 
-Use FIGURE_DIR=manuscript/figures if you want the generated PDFs beside the
-manuscript, then insert the selected plots at the commented FIGURE SLOT
-markers. Do not compare runs with different seeds as if they shared one
-operating trajectory. The PDF in Git intentionally contains no figures.
+The figure environments automatically load the matching PDFs from
+`manuscript/figures/` (preferred) or `results/figures/` (fallback). For example:
+
+```sh
+make paper FIGURE_DIR=manuscript/figures
+make manuscript
+```
+
+No LaTeX edits are required. If you already have the PDFs, copy them into
+`manuscript/figures/` using the exact experiment filenames, such as
+`56-canonical-directional-weights.pdf`. A missing PDF produces a pending-file
+notice, not a generated plot. Do not compare runs with different seeds as
+if they shared one operating trajectory. The repository CI can compile
+without local figure files; the tracked PDF may therefore have pending notices.
 
 ## Interpretation and validation
 

@@ -138,7 +138,8 @@ make results/figures/58-canonical-monitor-comparison.pdf \
 The second command is an optional POSIX plotter that does not require your
 fish function; both use gnuplot's Lua-TikZ terminal and LuaLaTeX. Use the
 first command if you prefer your existing workflow. The Makefile refuses
-ambiguous run selections. The seven PDFs correspond to the commented
-figure insertion points in the manuscript. No plots are included
-automatically; insert the desired simulation-produced PDFs yourself.
+ambiguous run selections. The seven PDFs correspond to the active figure environments in the manuscript.
+Run `make manuscript` after plotting: LaTeX finds the exact filenames in
+`manuscript/figures/` first and `results/figures/` second. Missing files are
+marked pending in source-only builds. No replacement graphics are generated.
 `make supplementary` builds only the older 48–54 figures.

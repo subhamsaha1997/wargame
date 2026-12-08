@@ -5,6 +5,21 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage{enumitem}
 \usepackage{graphicx}
+% Read simulation-produced PDFs from the manuscript's figures directory, or
+% from the repository's default plotting output. Missing plots do not prevent
+% a source-only build; no synthetic or illustrative graphics are generated.
+\newcommand{\simulationfigure}[2]{%
+  \IfFileExists{figures/#2.pdf}{%
+    \includegraphics[width=#1\linewidth]{figures/#2.pdf}%
+  }{%
+    \IfFileExists{../results/figures/#2.pdf}{%
+      \includegraphics[width=#1\linewidth]{../results/figures/#2.pdf}%
+    }{%
+      \fbox{\parbox[c]{0.82\linewidth}{\centering\small
+        Simulation figure pending.\\[2pt]\texttt{\detokenize{#2.pdf}}}}%
+    }%
+  }%
+}
 \setlist{nosep,leftmargin=*}
 
 \newtheorem{theorem}{Theorem}
@@ -201,14 +216,24 @@ We use a synthetic wind facility with the same 40 MW shared line as in the runni
 
 \subsection{The economic incentive is intermittent}
 
-Over the week, the proportional-allocation model yields positive overstatement weights in 33 hours and positive withholding weights in 49 hours. For the overstatement tail, the gain uncertainty is 629.33 monetary units. The calibrated aligned frontier is 1,564.82 monetary units, matching the independent bounded optimization. The least-favorable overstatement fits the report cap.
+Figure~\ref{fig:sim-weights} shows how the operating conditions and economic incentives vary throughout the week. Over the week, the proportional-allocation model yields positive overstatement weights in 33 hours and positive withholding weights in 49 hours. For the overstatement tail, the gain uncertainty is 629.33 monetary units. The calibrated aligned frontier is 1,564.82 monetary units, matching the independent bounded optimization. The least-favorable overstatement fits the report cap. Figure~\ref{fig:sim-geometry} illustrates the tangency that determines the sharp frontier.
 
-% FIGURE SLOT: fig:sim-weights. Insert simulation-produced gnuplot PDF of the 168-hour operating trajectory and directional gain weights.
-% FIGURE SLOT: fig:sim-geometry. Insert simulation-produced gnuplot PDF of the whitened common blind ball and aligned supporting half-space.
+\begin{figure}[htbp]
+ \centering
+ \simulationfigure{.9}{56-canonical-directional-weights}
+ \caption{Operating conditions and directional marginal gain weights over the 168-hour synthetic week. From top to bottom: honest and forecast availability with competing claims, export margin, and the nonnegative gains from overstatement and withholding.}
+ \label{fig:sim-weights}
+\end{figure}
+\begin{figure}[htbp]
+ \centering
+ \simulationfigure{.62}{57-canonical-blind-geometry}
+ \caption{Two-dimensional slice of the common blind region in covariance-whitened coordinates. The horizontal coordinate is aligned with the gain direction. The dashed line marks the aligned screen's target-power boundary; its tangency with the common blind region illustrates the sharp evasion frontier when the corresponding deviation is feasible.}
+ \label{fig:sim-geometry}
+\end{figure}
 
 \subsection{Payoff alignment changes the worst-case gain}
 
-Table~\ref{tab:main-power} compares normalized gains needed to reach the target rejection probability. The Bonferroni column describes one of two directional tests, not the power of their joint flag. The omnibus gain-extreme alternative also fits the report box; the largest absolute Monte Carlo discrepancy across the full-window power grid is 0.0066.
+Table~\ref{tab:main-power} compares normalized gains needed to reach the target rejection probability, and Figure~\ref{fig:sim-monitor} shows the corresponding power curves and sensitivity to dimension and reference precision. The Bonferroni row describes one of two directional tests, not the power of their joint flag. The omnibus gain-extreme alternative also fits the report box; the largest absolute Monte Carlo discrepancy across the full-window power grid is 0.0066.
 
 \begin{table}[htbp]
  \centering
@@ -227,22 +252,42 @@ Table~\ref{tab:main-power} compares normalized gains needed to reach the target 
 
 At the same five-percent level, the omnibus screen leaves a worst-case gain 2.87 times as large as the aligned screen. This is the economic cost of spreading statistical sensitivity across 168 dimensions.
 
-% FIGURE SLOT: fig:sim-monitor. Insert simulation-produced gnuplot power curves, reference-SD sensitivity and dimension penalty.
+\begin{figure}[htbp]
+ \centering
+ \simulationfigure{1}{58-canonical-monitor-comparison}
+ \caption{Statistical cost of ignoring economic gain. Left: analytical rejection probabilities (lines) and Gaussian Monte Carlo estimates (markers) for the aligned, single Bonferroni-tail, and omnibus screens at $T=168$. Middle: exact and asymptotic ratios of the omnibus and aligned frontiers as monitoring dimension increases. Right: gain boundaries as reference-error standard deviation varies.}
+ \label{fig:sim-monitor}
+\end{figure}
 
 \subsection{Improving precision does not repair a missed incentive}
 
-We next hold the operating week and report bounds fixed and perturb the screening weights. A conservative envelope multiplies each true weight by a factor between 1.15 and 1.60. In a second scenario the weight of one profitable hour is omitted. At reference standard deviation $10^{-3}$ MW, the envelope increases the evasion value by a factor of 1.214, below the theoretical bound of 2.56. In contrast, missing hour 56 leaves a gain floor of 771.26 monetary units even as reference noise vanishes. These are deliberately controlled perturbations, not fitted estimates of the operator's private information.
+We next hold the operating week and report bounds fixed and perturb the screening weights, as shown in Figure~\ref{fig:sim-misspec}. A conservative envelope multiplies each true weight by a factor between 1.15 and 1.60. In a second scenario the weight of one profitable hour is omitted. At reference standard deviation $10^{-3}$ MW, the envelope increases the evasion value by a factor of 1.214, below the theoretical bound of 2.56. In contrast, missing hour 56 leaves a gain floor of 771.26 monetary units even as reference noise vanishes. These are deliberately controlled perturbations, not fitted estimates of the operator's private information.
 
-% FIGURE SLOT: fig:sim-misspec. Insert simulation-produced gnuplot true-gain evasion curves versus reference noise.
+\begin{figure}[htbp]
+ \centering
+ \simulationfigure{.82}{59-canonical-weight-misspecification}
+ \caption{True-gain evasion under calibrated weights, conservative multiplicative weights, and an omitted profitable coordinate. The horizontal dashed line indicates the irreducible gain floor when the profitable coordinate is absent from the screening score.}
+ \label{fig:sim-misspec}
+\end{figure}
 
 \subsection{Enforcement and mixed-sign deviations}
 
-Using the same gain uncertainty and a normalized violation cap of six, the normalized fixed fine is 3.472 when every alarm is audited, nonalarms are not audited, and there is no proportional fine. The binding violation occurs at $\mu\simeq0.537$. With alarm audit probability 0.6 and proportional fine one, allowing a nonalarm audit probability of 0.1 reduces the normalized fixed fine from 5.610 to 2.413. This illustrates how even a modest nonalarm audit probability can reduce the sanction necessary to deter small violations. Conditional best-response calculations over a material-violation interval also exhibit stealth substitution; they do not solve a dynamic incomplete-information equilibrium.
+Figure~\ref{fig:sim-enforcement} compares sanction policies and conditional responses. Using the same gain uncertainty and a normalized violation cap of six, the normalized fixed fine is 3.472 when every alarm is audited, nonalarms are not audited, and there is no proportional fine. The binding violation occurs at $\mu\simeq0.537$. With alarm audit probability 0.6 and proportional fine one, allowing a nonalarm audit probability of 0.1 reduces the normalized fixed fine from 5.610 to 2.413. This illustrates how even a modest nonalarm audit probability can reduce the sanction necessary to deter small violations. Conditional best-response calculations over a material-violation interval also exhibit stealth substitution; they do not solve a dynamic incomplete-information equilibrium.
 
-The same operating week provides a concrete mixed-sign example. Withholding in hour 20 and offsetting with payoff-neutral overstatement in hour 21 produces exact incremental gain up to 88.07 monetary units, without changing either directional score's mean. The joint directional flag probability stays near 0.0497. The omnibus screen responds, but its power reaches only 0.279 at the largest deviation in this sweep.
+The same operating week provides a concrete mixed-sign example (Figure~\ref{fig:sim-masking}). Withholding in hour 20 and offsetting with payoff-neutral overstatement in hour 21 produces exact incremental gain up to 88.07 monetary units, without changing either directional score's mean. The joint directional flag probability stays near 0.0497. The omnibus screen responds, but its power reaches only 0.279 at the largest deviation in this sweep.
 
-% FIGURE SLOT: fig:sim-enforcement. Insert simulation-produced gnuplot deterrent-fine and conditional response curves.
-% FIGURE SLOT: fig:sim-masking. Insert simulation-produced gnuplot exact gain and joint directional/omnibus power.
+\begin{figure}[htbp]
+ \centering
+ \simulationfigure{1}{60-canonical-enforcement}
+ \caption{Deterrence and conditional stealth substitution. Left: normalized deterrent fixed fine for six policies $(p_A,p_N,\theta)$, ordered as $(1,0,0)$, $(0.6,0,0)$, $(0.6,0.1,0)$, $(0.6,0,1)$, $(0.6,0.1,1)$, and $(1,0,19)$. Right: optimal violation intensity conditional on violating, as alarm audit probability varies for different normalized fixed fines $F=f_0/\sigma_c$, proportional fines $\theta$, and normalized continuation values $W$.}
+ \label{fig:sim-enforcement}
+\end{figure}
+\begin{figure}[htbp]
+ \centering
+ \simulationfigure{1}{61-canonical-mixed-masking}
+ \caption{Mixed-sign cancellation in two uncongested negative-margin hours. Left: exact reporting gain as withholding increases with an offsetting payoff-neutral overstatement. Right: joint directional flag probability and omnibus rejection probability along the same deviation sweep. The joint directional score distribution is unchanged.}
+ \label{fig:sim-masking}
+\end{figure}
 
 \subsection{A battery extension: which measurement is worth adding?}
 
@@ -265,9 +310,14 @@ We then add a noisy generator-claim meter while holding aggregate measurement er
  \end{tabular}
 \end{table}
 
-The extra measurement changes the problem from one of nonidentification to one of finite gain uncertainty. Strengthening that measurement reduces the certified frontier by about 39 percent. It is the newly identified economic direction, not the mere addition of more measurements, that makes this improvement possible.
+Figure~\ref{fig:sim-hybrid} connects the feasible component reallocation and state-of-charge trajectories to the effect of meter precision. The extra measurement changes the problem from one of nonidentification to one of finite gain uncertainty. Strengthening that measurement reduces the certified frontier by about 39 percent. It is the newly identified economic direction, not the mere addition of more measurements, that makes this improvement possible.
 
-% FIGURE SLOT: fig:sim-hybrid. Insert simulation-produced gnuplot component claims, stock trajectories, and gain frontier versus meter precision.
+\begin{figure}[htbp]
+ \centering
+ \simulationfigure{1}{62-canonical-hybrid-observability}
+ \caption{Hybrid generator--battery observability. Left: opposite component-report deviations preserve the aggregate claim. Middle: nominal and claimed state of charge satisfy the same terminal energy constraint. Right: gain uncertainty and aligned-screen evasion value versus generator-meter error; markers distinguish bounded linear-program values from certified minimax frontiers. The horizontal aggregate-null gain is a lower bound for aggregate-only surveillance.}
+ \label{fig:sim-hybrid}
+\end{figure}
 
 \section{Discussion and conclusions}\label{sec:positioning}
 
