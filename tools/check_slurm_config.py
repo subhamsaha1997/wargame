@@ -17,8 +17,8 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     project = Project.load(ROOT / 'experiments.toml')
     scripts = sorted((ROOT / 'experiments').glob('[0-9][0-9]-*.py'))
-    assert len(scripts) == 61
-    assert len(project.experiments) == 62
+    assert len(scripts) == 62
+    assert len(project.experiments) == 63
     assert project.defaults['env_type'] == 'module'
     assert project.defaults['env_module'] == 'miniforge'
     names = [p.stem[3:] for p in scripts if 48 <= int(p.name[:2]) <= 54 or 56 <= int(p.name[:2]) <= 62]
@@ -27,12 +27,14 @@ def main():
         job = project.experiments[name]
         assert f'experiments/{path.name}' in job['command']
         assert (ROOT / 'plots' / (path.stem + '.gp')).is_file()
-        expected = ['historical-prepare'] if 29 <= int(path.name[:2]) <= 47 else []
+        expected = ['historical-prepare'] if 29 <= int(path.name[:2]) <= 47 or int(path.name[:2]) == 63 else []
         assert job.get('depends_on', []) == expected
     order, deps = project.order(names)
     assert order == names and all(not v for v in deps.values())
     order, deps = project.order(['historical-cone-geometry'])
     assert order == ['historical-prepare', 'historical-cone-geometry']
+    order, deps = project.order(['five-farm-application'])
+    assert order == ['historical-prepare', 'five-farm-application']
     # Execute actual configured commands, changing only draw count and output
     # location for an isolated smoke test. No submission or real job IDs.
     with tempfile.TemporaryDirectory() as tmp:
@@ -50,7 +52,7 @@ def main():
                 subprocess.run(tokens, cwd=ROOT, check=True, env={**os.environ, 'SLURM_JOB_ID':jobid})
                 assert output.is_file() and output.stat().st_size > 0
         assert len(list(Path(tmp).glob('*.dat'))) == 28
-    print('62 jobs, 61 scripts and plots; fourteen independent jobs and 28 isolated output files verified.')
+    print('63 jobs, 62 scripts and plots; fourteen independent jobs and 28 isolated output files verified.')
 
 
 if __name__ == '__main__':

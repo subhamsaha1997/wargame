@@ -15,7 +15,7 @@ def main():
     parser.add_argument('--hours-per-day', type=int, default=24)
     parser.add_argument('--window-hours', type=int, default=4)
     parser.add_argument('--output-dir', type=Path, default=ROOT/'results')
-    parser.add_argument('--historical-input', type=Path, help='prepared upstream dataset; enables experiments 29–47')
+    parser.add_argument('--historical-input', type=Path, help='prepared upstream dataset; enables experiments 29–47 and 63')
     group = parser.add_mutually_exclusive_group()
     group.add_argument('--paper-only', action='store_true', help='run canonical manuscript experiments 56–62 only')
     group.add_argument('--supplementary-only', action='store_true', help='run supplementary experiments 48–54 only')
@@ -32,7 +32,7 @@ def main():
     elif args.supplementary_only:
         scripts = [s for s in scripts if 48 <= int(s.name[:2]) <= 54]
     elif args.historical_input is None:
-        scripts = [s for s in scripts if not 29 <= int(s.name[:2]) <= 47]
+        scripts = [s for s in scripts if not (29 <= int(s.name[:2]) <= 47 or int(s.name[:2]) == 63)]
     for script in scripts:
         print(f'Running {script.name}', flush=True)
         number = int(script.name[:2])
@@ -42,7 +42,7 @@ def main():
         if number <= 28:
             cmd += ['--days', str(args.days), '--hours-per-day', str(args.hours_per_day),
                     '--window-hours', str(args.window_hours)]
-        elif 29 <= number <= 47:
+        elif 29 <= number <= 47 or number == 63:
             cmd += ['--input-dir', str(args.historical_input.resolve())]
         subprocess.run(cmd, cwd=ROOT, check=True)
     print(f'Completed {len(scripts)} experiments.')

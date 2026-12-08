@@ -103,3 +103,19 @@ The original default twelve datasets were reproduced exactly by the refactor
 and all eight local canonical/supplementary unit tests passed. CI checks
 the full repository regression suite, job configuration, and gnuplot builds.
 Actual Slurm execution is not tested on GitHub runners.
+
+## Historical-input five-farm application (experiment 63)
+
+The canonical 56–62 experiments remain unchanged. The five-farm application rotates the focal owner through the five historical-input Anchor trajectories, with fixed rival requests, the manuscript's proportional reporting payoff, and assumed independent reference errors. It evaluates exact and linear overstatement evasion, lagged and omitted weights, strategic two-tail suppression, and linear-surrogate deterrence bounds over 20 complete days. See [the application protocol and results](../docs/five-farm-application.md).
+
+The checked-in dataset is an independent numerical evaluation of the pinned upstream records; the Python runner reproduces the continuous programs using SciPy. To rerun it against prepared historical inputs:
+
+```sh
+python experiments/63-five-farm-application.py --input-dir results/historical/baseline --output results/63-five-farm-application.dat
+# Or through Slurm:
+slurm-tui project run five-farm-application --yes
+# Plot the checked-in or locally regenerated baseline:
+make five-farm DATA-63-five-farm-application=results/63-five-farm-application.dat
+```
+
+The last command generates the application figure in `manuscript/figures/`. If you use a job-ID dataset instead, specify that exact path. The manuscript remains locally compiled.

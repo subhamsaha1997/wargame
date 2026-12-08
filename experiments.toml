@@ -296,3 +296,9 @@ command = "python experiments/61-canonical-mixed-masking.py --runs 20000 --seed 
 [experiments.canonical-hybrid-observability]
 description = "24-hour terminal-neutral hybrid gain identification and meter precision."
 command = "python experiments/62-canonical-hybrid-observability.py --runs 20000 --seed 20261207 --output results/62-canonical-hybrid-observability-${SLURM_JOB_ID}.dat"
+
+# Five-farm historical-input application; deterministic continuous optimization.
+[experiments.five-farm-application]
+description = "Five Anchor owners, continuous exact and linear overstatement frontiers, predictable weights and strategic union enforcement."
+depends_on = ["historical-prepare"]
+command = "python experiments/63-five-farm-application.py --runs 100 --seed 20261207 --output results/63-five-farm-application-${SLURM_JOB_ID}.dat"
