@@ -11,86 +11,159 @@ The monitor ranks the fleet using only reports, references, and past audits; it 
 Let $B_k$ be the remaining total audit budget.
 At each window we randomly round $b_k=\min\{3,B_k/(H-k+1)\}$ to an integer $m_k$, with mean $b_k$, and choose $m_k$ distinct owners.
 The budget evolves as $B_{k+1}=B_k-m_k$.
-The policy spends the prescribed budget and isolates target allocation from expenditure decisions.
+Forced policies spend the prescribed budget and isolate target allocation from expenditure decisions. Optional policies may decline ranked audits below the severity cutoff; their slot count is a cap.
 A mixture chooses a uniformly random subset with probability $\rho_k$ and a risk-ranked subset otherwise.
 The inclusion probability conditional on the residuals and tie order is computable by integrating over the two rounded slot counts.
 The audit-only learner uses inverse inclusion probabilities and discounted gain-slope estimates; this is not a claim of unbiased closed-loop policy estimation.
 The generator belief policy uses exact rival aggregate when its accepted schedule is curtailed and a censored likelihood otherwise, with a small uniform hazard.
 It chooses a myopic action using expected incremental gains and an action-specific empirical audit probability.
-A contextual action-value learner instead updates from sampled incremental payoff; neither learner solves the dynamic game.
+A contextual action-value learner instead updates from observed operating settlement net of actual sanctions; neither learner solves the dynamic game.
 A fixed unmonitored Nash benchmark follows directly from monotonicity of the allocation: maximal overstatement at positive margin and maximal withholding at negative margin are weakly dominant on the finite grid.
 This policy is not claimed to be a Nash equilibrium under monitoring.
 
-D0 uses a two-dimensional omnibus test and alarm-prioritized audits; D1 uses two weighted Gaussian contrasts and public absolute margins; D2 uses learned weights; D3 clips learned weights to $[0.36,0.64]$ and reserves randomized audit coverage.
+D0 uses a two-dimensional omnibus test and alarm-prioritized audits; D1 uses two weighted Gaussian contrasts and public absolute margins; D2 uses learned weights; D3 clips learned weights to $[0.36,0.64]$ and reserves randomized audit coverage. Optional policies in experiment 78 can decline low-ranked audits; the conditional inclusion probabilities integrate the eligible ranked subset and the independent uniform subset.
 For the weighted contrasts, a Bonferroni bound allocates the fleet nominal level $0.05$ across ten owners and four one-sided events per owner.
-The audit budget imposes an action-independent inclusion lower bound $\underline{\Lambda}_i=\rho_k b_k/10$.
-Since export is 1-Lipschitz in the own report, $\bar G=5(|M_1|+|M_2|)$ bounds each unilateral positive gain on the grid.
+With independent tie priorities and uniform audit permutations, the audit budget imposes an action-independent inclusion lower bound $\underline{\Lambda}_i=\rho_k b_k/10$.
+Enumerate the per-interval maxima on the outer grid $q\in\{10,15,20,25\}$ and $S\in\{45,50,\ldots,270\}$ and sum them to obtain $\bar G$; in the nominal environment this is $247.41$, below the Lipschitz bound $325$.
 Consequently the sufficient stagewise condition is $\underline{\Lambda}_i\ge \bar G/(\bar G+f_0)$.
 D3 increases the uniform fraction to meet this bound if feasible and uses uniform allocation otherwise; a failed sufficient test is not evidence that deterrence is impossible.
 This conservative signed-profile certificate does not imply dynamic deterrence or constrain random exploration.
 The nominal false-alarm bound concerns alarms, not audit incidence.
 
-We use 100 paired seeds per treatment, base seed 20261210, with a fixed-size random tape per window.
-The following tables give mean episode-level positive unilateral gain left unrecovered, violation frequency, and unused physically available export.
-Neither summed counterfactual gain nor fines are social welfare; physical surplus and allocation distortion are separately recorded.
-\begin{center}
-\small
-\begin{tabular}{lllrrrr}
-\toprule
-Policy & Defense & Scenario & Audits & Unrecovered & Viol.\ (\%) & Unused (MWh)\\
+
+\paragraph{Revised operational campaign.}
+Experiments 71--77 use 100 paired seeds each and experiment 78 uses 50 (base seed 20261210).
+The corrected simulation uses independent risk tie-breaks and uniform permutations; the action-value learner receives observed operating settlement after sanctions, not an oracle incremental gain.
+The new results supersede the original 71--74 outputs.
+The following tables report episode means; monetary units are synthetic and unrecovered gains are not social welfare.
+\paragraph{Experiment 71.}
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+Policy & No audits & 50 audits & Unused no audits (MWh) \\
 \midrule
-truth & D0 & stationary & 0 & 0.00 & 0.00 & 0.00 \\
-random & D0 & stationary & 0 & 27112.17 & 88.73 & 126.79 \\
-fixed & D0 & stationary & 0 & 45841.22 & 100.00 & 0.00 \\
-nash0 & D0 & stationary & 0 & 100450.53 & 100.00 & 357.05 \\
-belief & D0 & stationary & 0 & 94792.25 & 99.11 & 309.53 \\
-q & D0 & stationary & 0 & 36800.37 & 57.87 & 57.03 \\
-belief & D0 & stationary & 50 & 32177.07 & 49.46 & 42.92 \\
-q & D0 & stationary & 50 & 14864.87 & 31.82 & 32.45 \\
+truth & 0 & 0 & 0 \\
+random & 27141 & 24317 & 127 \\
+fixed & 45893 & 41303 & 0 \\
+nash0 & 100388 & 90345 & 355 \\
+belief & 94886 & 32082 & 307 \\
+q & 34157 & 13847 & 50 \\
 \bottomrule
 \end{tabular}
 \end{center}
-The first experiment separates the no-monitor strategic baseline from fixed-policy comparisons under 50 audits.
-The second evaluates cold-start learning at 20, 50 and 100 windows (the earlier long-run experiments retain the equilibrium and recurrence diagnostics).
-The third varies audit budgets over 25, 50 and 100; the fourth compares stationary, nominal truthful, regime shift, doubled reference noise, a one-window extreme event and a held-out action-value learner.
-The latter is a different fixed algorithm family, not a previously trained adversary.
-The following results compare the 50-audit allocation policies and selected scenario endpoints.
-\begin{center}
-\small
-\begin{tabular}{lllrrrr}
-\toprule
-Policy & Defense & Scenario & Audits & Unrecovered & Viol.\ (\%) & Unused (MWh)\\
+
+\paragraph{Experiment 72.}
+\begin{center}\small
+\begin{tabular}{rrrr}\toprule
+Horizon & Belief (\%) & Action value (\%) & Fixed (\%) \\
 \midrule
-belief & uniform & stationary & 50 & 34512.80 & 51.87 & 48.22 \\
-belief & D0 & stationary & 50 & 32177.07 & 49.46 & 42.92 \\
-belief & D1 & stationary & 50 & 26796.53 & 42.58 & 37.70 \\
-belief & D2 & stationary & 50 & 26875.89 & 42.91 & 36.56 \\
-belief & D3 & stationary & 50 & 34512.80 & 51.87 & 48.22 \\
-\bottomrule
-\end{tabular}
-\end{center}\begin{center}
-\small
-\begin{tabular}{lllrrrr}
-\toprule
-Policy & Defense & Scenario & Audits & Unrecovered & Viol.\ (\%) & Unused (MWh)\\
-\midrule
-truth & D0 & nominal & 50 & 0.00 & 0.00 & 0.00 \\
-truth & D3 & nominal & 50 & 0.00 & 0.00 & 0.00 \\
-belief & D0 & stationary & 50 & 32177.07 & 49.46 & 42.92 \\
-belief & D3 & stationary & 50 & 34512.80 & 51.87 & 48.22 \\
-belief & D0 & shift & 50 & 40550.12 & 62.40 & 27.84 \\
-belief & D3 & shift & 50 & 42020.58 & 63.64 & 31.03 \\
-belief & D0 & noise & 50 & 32581.52 & 49.96 & 43.05 \\
-belief & D3 & noise & 50 & 34512.80 & 51.87 & 48.22 \\
-belief & D0 & rare & 50 & 36585.64 & 56.89 & 41.39 \\
-belief & D3 & rare & 50 & 38779.25 & 59.36 & 46.20 \\
-q & D0 & holdout & 50 & 14864.87 & 31.82 & 32.45 \\
-q & D3 & holdout & 50 & 16955.83 & 34.60 & 35.78 \\
+20 & 73.8 & 23.0 & 100.0 \\
+50 & 41.7 & 26.6 & 100.0 \\
+100 & 26.1 & 26.6 & 100.0 \\
 \bottomrule
 \end{tabular}
 \end{center}
-All numerical means are synthetic; the per-treatment 95\% normal Monte Carlo intervals, empirical 95th percentiles and paired contrasts against the first matched treatment are recorded in the summary files.
-The robust floor may be too expensive for the permitted fine and budget; this distinguishes the structural statistical certificate from a deployable limited-resource enforcement policy.
-The weighted score uses both signed contrasts to reduce cancellation but is not an optimal detector for arbitrary mixed profiles.
-The game does not model price formation, physical redispatch of unused allocation, or intertemporal storage.
-The prototype is implemented in \texttt{multi\_generator/fleet.cjs}; numbered Python entry points 71--74 write annotated data and JSON sidecars for Slurm and gnuplot.
+
+\paragraph{Experiment 73.}
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+Design & 25 audits & 50 audits & 100 audits \\
+\midrule
+uniform & 60151 & 34004 & 2164 \\
+D0 & 59975 & 32082 & 2072 \\
+D1 & 59320 & 26667 & 1521 \\
+D2 & 58992 & 26278 & 1517 \\
+D3 & 60151 & 34004 & 1976 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Experiment 74.}
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule
+Scenario & D0 & D1 & D2 & D3 \\
+\midrule
+nominal & 0 & 0 & 0 & 0 \\
+stationary & 32082 & 26667 & 26278 & 34004 \\
+shift & 39910 & 36511 & 36563 & 41547 \\
+noise & 32028 & 28384 & 27758 & 34004 \\
+rare & 36116 & 31075 & 30692 & 38237 \\
+holdout & 13847 & 9558 & 9549 & 15945 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Experiment 75.}
+\begin{center}\small
+\begin{tabular}{rrrrr}\toprule
+Fine & Budget & D2 gain & D3 gain & Certified (\%) \\
+\midrule
+600 & 50 & 50326 & 53963 & 0.0 \\
+600 & 100 & 13284 & 21966 & 0.0 \\
+600 & 150 & 1590 & 2769 & 100.0 \\
+1200 & 50 & 26278 & 34004 & 0.0 \\
+1200 & 100 & 1517 & 1976 & 100.0 \\
+1200 & 150 & 1189 & 1353 & 100.0 \\
+2400 & 50 & 3248 & 6359 & 100.0 \\
+2400 & 100 & 1438 & 1528 & 100.0 \\
+2400 & 150 & 1189 & 1236 & 100.0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Experiment 76.}
+\begin{center}\small
+\begin{tabular}{lrr}\toprule
+Policy & Unrecovered & Violation (\%) \\
+\midrule
+uniform & 2164 & 7.4 \\
+D0 & 2072 & 7.3 \\
+omnibus-risk & 1431 & 7.0 \\
+weighted-uniform & 2164 & 7.4 \\
+D1 & 1521 & 7.0 \\
+D2 & 1517 & 7.0 \\
+D3 & 1976 & 7.3 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Experiment 77.}
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule
+Policy & No switch & Switch & Paired difference & 95\% interval \\
+\midrule
+fixed & 41303 & 41303 & 1 & $[-2,4]$ \\
+belief & 32082 & 29471 & -2611 & $[-3032,-2190]$ \\
+q & 13847 & 11973 & -1874 & $[-2265,-1483]$ \\
+over & 16947 & 15613 & -1334 & $[-1617,-1052]$ \\
+under & 446 & 435 & -11 & $[-29,7]$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Experiment 78.}
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule
+Policy (cap) & Nominal audits & Contested audits & Gain & $P_{95}$ \\
+\midrule
+D0 (50) & 50.0 & 50.0 & 32605 & 37571 \\
+D1 (50) & 50.0 & 50.0 & 26737 & 33244 \\
+D2 (50) & 50.0 & 50.0 & 26645 & 31959 \\
+D3 (50) & 50.0 & 50.0 & 33968 & 41549 \\
+optional-omnibus (50) & 46.8 & 49.1 & 27636 & 32845 \\
+optional-economic (50) & 35.2 & 44.1 & 29965 & 36230 \\
+optional-omnibus (100) & 69.9 & 74.9 & 1695 & 3190 \\
+optional-economic (100) & 44.5 & 48.5 & 2125 & 3798 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At 50 audits, weighted continuous ranking improves on binary alarm priority, but the ablation at 100 audits shows that continuous omnibus severity is at least as effective.
+The evidence does not establish a universal advantage of economic weighting or learning.
+With 100 audits and fine 1200, the protected rule satisfies its strict stagewise certificate in every stationary window.
+Realized violations need not vanish because the learner explores and misestimates audit probabilities.
+The protection is infeasible at smaller budgets for that fine; failure of this sufficient test is not impossibility of deterrence.
+The defense-switch experiment tests changes after window 25 against matched no-switch controls.
+Optional policies can save nominal auditing resources with higher exposure in some scenarios; the threshold is illustrative, not an optimal policy.
+All outputs record descriptive Monte Carlo mean intervals, empirical upper-tail losses and paired contrasts.
+The weighted scores are public-margin and audit-estimated slope proxies, not oracle aligned tests.
+The fleet model is stylized and price-taking, without intertemporal storage or redispatch of unused awards.

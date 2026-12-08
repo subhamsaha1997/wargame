@@ -156,4 +156,6 @@ The new PDFs are expected in manuscript/figures/. The original make paper and ma
 
 ## Operational fleet extension
 
-Experiments 71–74 use a shared ten-generator finite-horizon engine. Run `python run_all.py --fleet-only`, then `make fleet PLOTTER=tools/gnuplot2luapdf.sh` (or the default fish backend). `make final-report` builds the separate course-report source. The results in the text use the checked-in seed summaries, not an empirical calibration. See `docs/fleet.md`.
+Experiments 71–78 use a shared ten-generator finite-horizon engine. Run `python run_all.py --fleet-only`, then `make fleet PLOTTER=tools/gnuplot2luapdf.sh` (or the default fish backend). `make final-report` builds the separate course-report source. The results in the text use the checked-in seed summaries, not an empirical calibration. See `docs/fleet.md`.
+
+The course report contains eight content pages and a separate references page, with self-contained tables (no dependence on plot files). The baseline results use 100 seeds for 71--77 and 50 for 78. The full research manuscript remains separate. Verify the author list and Workshop 1 feedback before submission.

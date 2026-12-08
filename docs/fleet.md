@@ -1,17 +1,21 @@
-# Finite-horizon fleet testbed
+# Operational fleet testbed (71--78)
 
-Experiments 71–74 are independent Python wrappers around the shared Node kernel. The checked-in numerical tables use 100 paired seeds (20261210). Run from the root:
+From the root, run `python run_all.py --fleet-only`; use `--runs 1000 --seed 20261210` for extended Monte Carlo. Jobs are independent, use Slurm-TUI job-ID naming, and require Node 18+ and Python. Baseline runs use 100 paired seeds per treatment for 71--77 and 50 for 78. The eight scripts and plotting sources use two blocks (episode means; time path). The JSON sidecar maps arm IDs to policy, scenario, horizon, budget, fine, intervals and paired contrasts. Checked-in compact summaries omit the time path because the DAT retains it.
 
 ```sh
-python run_all.py --fleet-only
+python tools/check_repository.py
+node multi_generator/fleet_checks.cjs
+python -m unittest discover -s tests -v
 slurm-tui project register .
-slurm-tui project plan fleet-strategies fleet-learning fleet-audit-budget fleet-resilience
-slurm-tui project run fleet-strategies fleet-learning fleet-audit-budget fleet-resilience --yes
+slurm-tui project plan fleet-strategies fleet-learning fleet-audit-budget fleet-resilience fleet-feasibility fleet-ablation fleet-adaptation fleet-tradeoff
+slurm-tui project run fleet-strategies fleet-learning fleet-audit-budget fleet-resilience fleet-feasibility fleet-ablation fleet-adaptation fleet-tradeoff --yes
 make fleet PLOTTER=tools/gnuplot2luapdf.sh
 make manuscript
 make final-report
 ```
 
-The data have two blocks: episode means by arm ID, and per-window mean unrecovered gain and violation fraction. The JSON sidecars map IDs to policies, horizons, budgets, scenarios, and paired contrasts. Checked-in compact summaries omit the time path because the data retain it. D0 is omnibus/alarm-ranked, D1 uses public margin weights, D2 uses audit-estimated weights, D3 clips weights and protects an action-independent audit floor when feasible. Uniform is a separate audit-allocation control. The fleet false-alarm budget is nominal, conditional on the stipulated Gaussian reference law. No real market is calibrated. Budget pacing uses random rounding and spends all allocated audits, with a cap of three per window. It does not optimize the timing of expenditure. The bound for D3 covers all signed actions on the grid but may be infeasible; uniform fallback is not a guarantee. The action-value learner is myopic contextual sample-average-like learning, not the repeated-game memory-one learner from experiment 66. The belief learner uses censored marginal distributions and empirical action-specific audit probabilities, not a fully Bayesian dynamic equilibrium. There is no pretraining in this campaign. The unmonitored Nash policy is verified by monotonicity and is only a fixed benchmark under enforcement. Positive unilateral gains are not social harm. See the manuscript for physical metrics and limitations.
+D0 ranks by binary omnibus alarm; uniform audits ignore alarms, omnibus-risk ranks continuously, weighted-uniform uses weighted contrasts but ignores them for allocation, D1 uses public absolute-margin weights, D2 uses audit-estimated weights, D3 clips weights and protects an action-independent audit floor when feasible. Optional policies rank continuously and can decline audits at severity <2, with 10% uniform mixture; the thresholds differ in operational meaning. Fixed quotas are paced to spend all budgets, optional quotas are caps. The uniform permutation is independent of the risk tie ordering, so conditional inclusion probabilities are valid. Tests include 50,000 draws each for forced and optional selection. The bounds enumerate a conservative outer grid; the certificate applies to stage payoffs only. The belief learner uses a marginal gain approximation, action-specific empirical inclusion probabilities, and exploration. The contextual value learner observes actual settlement net of fines, not oracle gains. No real-market parameter is estimated.
 
-The Workshop 1 feedback and complete author list were not supplied; fill these in before submitting. No actual Slurm job or full LaTeX build is performed by the kernel.
+71--74 were recomputed after the audit and reward corrections; earlier values are superseded. 75 varies fines and quotas; 76 isolates screening and ranking; 77 tests a mid-episode defense change with fixed, unrestricted and direction-restricted learners; 78 compares nominal audit expenditure and contested exposure across forced and optional policies. The last is a cost-effectiveness sensitivity, not an optimized social-welfare frontier. The report uses rounded baseline means, not future extended runs. Paired intervals are descriptive normal Monte Carlo intervals.
+
+The Workshop 1 feedback and any additional authors were not available; verify those before submission. The full checkout regression suite, actual Slurm jobs and gnuplot rendering require the local checkout and toolchain. No CI/CD or visualization application was added.

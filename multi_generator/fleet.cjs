@@ -145,7 +145,7 @@ function campaign(number,runs=100,seed=20261210){
   const path=Array.from({length:arm[3]},(_,k)=>[k+1,avg(es.map(e=>e.trace[k][0])),avg(es.map(e=>e.trace[k][1]))/N,...[2,3,4,5].map(j=>avg(es.map(e=>e.trace[k][j]))/N),avg(es.map(e=>e.trace[k][6]))]);
   return {id:i,policy:arm[0],defense:arm[1],scenario:arm[2],horizon:arm[3],budget:arm[4],fine:arm[5]??1200,raw:m[0],unrecovered:m[1],net:m[2],violation:m[3]/(N*arm[3]),audits:m[4],falseAlarm:m[6]?m[5]/m[6]:null,honest:m[6],unused:m[7],distortion:m[8],surplus:m[9],changes:m[10],certificate:m[11]/arm[3],over:m[12]/(N*arm[3]),under:m[13]/(N*arm[3]),mixed:m[14]/(N*arm[3]),compliantAudits:m[15],auditBel:m[16]/(N*arm[3]),bound:m[17]/arm[3],loose:m[18]/arm[3],interval:interval(losses),p95:losses[Math.ceil(.95*runs)-1],path};
  });
- const contrasts=arms.map((a,i)=>{const j=arms.findIndex(b=>b[2]===a[2]&&b[3]===a[3]&&b[4]===a[4]&&(b[5]??1200)===(a[5]??1200));return {id:i,reference:j,unrecovered:interval(episodes[i].map((e,k)=>e.m[1]-episodes[j][k].m[1]))}});
+ const contrasts=arms.map((a,i)=>{const j=arms.findIndex(b=>(number===77?b[0]===a[0]&&b[2]==="stationary":b[2]===a[2])&&b[3]===a[3]&&b[4]===a[4]&&(b[5]??1200)===(a[5]??1200));return {id:i,reference:j,unrecovered:interval(episodes[i].map((e,k)=>e.m[1]-episodes[j][k].m[1]))}});
  return {summary,contrasts};
 }
 if(require.main===module){const [n,r,s]=process.argv.slice(2).map(Number);process.stdout.write(JSON.stringify(campaign(n,r,s)));}

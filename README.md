@@ -8,7 +8,7 @@ A reproducible set of synthetic and historical-input experiments for the wind–
 - `experiments/`: one named Python script for each experiment.
 - `results/`: generated data and example outputs included with this repository.
 - `tests/`: physical, economic, statistical, optimization, and budget checks.
-- `plots/`: gnuplot scripts for all 73 experiments; see [plot instructions](PLOTTING.md).
+- `plots/`: gnuplot scripts for all 77 experiments; see [plot instructions](PLOTTING.md).
 - `experiments.toml`: example Slurm job definitions for `slurm-tui`.
 - `docs/`: claim map, implementation decisions, and known gaps.
 - `historical/`: adapter for a separately pinned upstream dispatch repository.
@@ -162,6 +162,6 @@ The new PDFs are expected in manuscript/figures/. The original make paper and ma
 
 The existing analytical-power experiments sometimes sample binomial counts from theoretical rejection probabilities. They illustrate sampling variation rather than independently validate the formulas. Experiments 09, 15, and 27 draw Gaussian residuals directly. The one-period plant model is a deliberately small numerical example, not a daily storage optimizer. The sequential example computes an operator response to a fixed policy, not a full equilibrium. No example establishes historical misconduct, legal liability, empirically optimal sanctions, or full model validation. See [scope and decisions](docs/decisions.md).
 
-## Finite-horizon fleet testbed (71–74)
+## Finite-horizon fleet testbed (71–78)
 
-See [fleet design and limits](docs/fleet.md). Run `python run_all.py --fleet-only` or any individual Python entry point with `--runs 100 --seed 20261210`. Node.js 18+ is required. Use `make fleet PLOTTER=tools/gnuplot2luapdf.sh` for the manuscript figures. The four jobs are independent and use Slurm job-ID suffixes. `make final-report` compiles the separate course report source.
+See [fleet design and limits](docs/fleet.md). Run `python run_all.py --fleet-only` (add `--runs 1000` for extended Monte Carlo) or any individual Python entry point with `--runs 100 --seed 20261210`. Node.js 18+ is required. Use `make fleet PLOTTER=tools/gnuplot2luapdf.sh` for the manuscript figures. The eight jobs are independent and use Slurm job-ID suffixes. `make final-report` compiles the separate course report source.
