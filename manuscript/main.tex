@@ -171,8 +171,12 @@ Optimizing over the common blind ellipsoid and bounding the omnibus problem give
 		1975.21&\le\mathcal E_{\mathrm{exact}}(\phi_\chi)\le1981.39.
 	\end{aligned}
 \end{equation*}
-Thus gain alignment reduces worst-case exact overstatement gain by at least approximately $28.7\%$ relative to the omnibus screen at the same single-tail level (\cref{cor:exact-bracket,app:numerics}).
+Thus gain alignment reduces worst-case exact overstatement gain by at least $28.7\%$ relative to the omnibus screen at the same single-tail level (\cref{cor:exact-bracket,app:numerics}).
 This is a certified exact-settlement comparison, not a claim that the aligned test is minimax for the nonlinear payoff.
+Two further consequences follow.
+The aligned screen is within a factor of $1407.49/1164.62\simeq1.21$ of the exact-payoff minimax value.
+Since $1981.39$ bounds the exact overstatement gain over the entire report box, the omnibus screen permits at least $1975.21/1981.39$ (about $99.7\%$) of the maximum attainable gain, and even the minimax test permits at least $1164.62/1981.39$ (about $59\%$), at tolerated detection probability $\bar q=0.8$.
+Statistical screening alone therefore constrains gain only modestly at this $\bar q$; stronger deterrence requires enforcement (\cref{sec:report-enforcement}).
 
 \clearpage
 \section{Uncertain incentives and the consequences of enforcement}\label{sec:report-enforcement}
@@ -195,19 +199,22 @@ Deterrence requires nonpositive expected excess payoff.
 For a fixed normalized gain cap $\mu_{\max}$, the minimum fixed fine is $f_0=\sigma_c\kappa$, where $\kappa$ depends on the audit policy, sanctions and violation domain (\cref{prop:penalty}).
 Halving the verification-error SD halves this fine only with the normalized cap held fixed.
 With a fixed physical gain cap $\bar G$, better telemetry weakly lowers the fine, but not necessarily proportionally (\Cref{rem:scaling}).
-The following table compares the deterrence thresholds for $p_A=1$, $p_N=0$, and $0<\mu\le6$; the fixed-only column uses $\theta=0$.
+\Cref{tab:report-deterrence} compares the deterrence thresholds across alarm designs.
 
 \begin{table}[H]
 	\centering
 	\small
+	\caption{Deterrence thresholds for $p_A=1$, $p_N=0$, $0<\mu\le6$; the $\kappa$ column uses $\theta=0$.
+	Values rounded to three decimals.}
+	\label{tab:report-deterrence}
 	\setlength{\tabcolsep}{4pt}
 	\begin{tabular}{@{}p{0.40\linewidth}rrrr@{}}
 		\toprule
 		Alarm design & \shortstack{$\underline\theta$\\(proportional only)} & \shortstack{$\kappa$\\(fixed only)} & \shortstack{Binding\\$\mu$} & \shortstack{Alarm\\prob.}\\
 		\midrule
-		Single tail, $\alpha=0.05$ & 19 & 3.472 & 0.537 & 0.134\\
-		One tail of Bonferroni pair, $0.025$ (sufficient; approached by a strategic operator) & 39 & 6.433 & 0.485 & 0.070\\
-		Union of both tails, $0.025$ each (restricted to profitable-hour support) & 19.115 & 4.824 & 0.630 & $\simeq0.116$\\
+		Single tail, $\alpha=0.05$ & 19.000 & 3.472 & 0.537 & 0.134\\
+		One tail of Bonferroni pair, $0.025$ (sufficient; approached by a strategic operator) & 39.000 & 6.433 & 0.485 & 0.070\\
+		Union of both tails, $0.025$ each (restricted to profitable-hour support) & 19.115 & 4.824 & 0.630 & 0.116\\
 		\bottomrule
 	\end{tabular}
 
@@ -217,7 +224,7 @@ Scoring or auditing zero-gain deviations can close this channel.}
 \end{table}
 The union calculation uses the restricted overstatement class in \cref{sec:scalar}.
 At $p_A=0.6$, $\theta=1$, increasing $p_N$ from zero to 0.1 reduces $\kappa$ from 5.610 to 2.413.
-By construction, the single-tail fixed-fine binding violation lies on the linear-surrogate evasion frontier at tolerated detection probability $\bar q=\beta(\mu)\simeq0.134$, with excess gain approximately $0.537\sigma_c\simeq338$ monetary units; $\bar q=0.8$ in Section 3 is therefore a comparison benchmark, not the economically binding level.
+By construction, the single-tail fixed-fine binding violation lies on the linear-surrogate evasion frontier at tolerated detection probability $\bar q=\beta(\mu)\simeq0.134$, with excess gain approximately $0.537\sigma_{c_+}\simeq338$ monetary units in the overstatement tail; $\bar q=0.8$ in Section 3 is therefore a comparison benchmark, not the economically binding level.
 
 Stronger enforcement can also shift \emph{remaining} violations toward lower alarm probabilities (\cref{prop:stealth}).
 This is conditional on violating and on a fixed continuation value, not a statement about total harm or equilibrium violation frequency.
