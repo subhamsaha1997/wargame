@@ -44,7 +44,7 @@ set key top center horizontal maxrows 1 font ',8' samplen 1 spacing 1
 plot b index 0 every 3::0 using (int($1/3)-.25):($5*100) with boxes ls 1 title 'Belief', \
      b index 0 every 3::1 using (int($1/3)):($5*100) with boxes ls 2 title 'Action value', \
      b index 0 every 3::2 using (int($1/3)+.25):($5*100) with boxes ls 5 title 'Fixed', \
-     b index 0 every 3::0 using (int($1/3)-.25):($5*100):(sprintf("%.0f",$5*100)) with labels center offset char 0,0.5 font ',8' tc rgb '#333333' notitle, \
-     b index 0 every 3::1 using (int($1/3)):($5*100):(sprintf("%.0f",$5*100)) with labels center offset char 0,0.5 font ',8' tc rgb '#333333' notitle, \
-     b index 0 every 3::2 using (int($1/3)+.25):($5*100):(sprintf("%.0f",$5*100)) with labels center offset char 0,0.5 font ',8' tc rgb '#333333' notitle
+     b index 0 every 3::0 using (int($1/3)-.25):($5*100):(sprintf("%.1f",$5*100)) with labels center offset char 0,0.5 font ',8' tc rgb '#333333' notitle, \
+     b index 0 every 3::1 using (int($1/3)):($5*100):(sprintf("%.1f",$5*100)) with labels center offset char 0,0.5 font ',8' tc rgb '#333333' notitle, \
+     b index 0 every 3::2 using (int($1/3)+.25):($5*100):(sprintf("%.1f",$5*100)) with labels center offset char 0,0.5 font ',8' tc rgb '#333333' notitle
 unset multiplot
