@@ -189,3 +189,5 @@ The comparison fingerprints numeric rows after rounding to 1e-5; it ignores
 comments and text formatting. A comparison failure should be investigated
 before replacing baseline figures. The long learning jobs retain their original
 round counts; native Python execution may take longer than the archived kernels.
+
+Report figure builds accept Slurm-suffixed data files automatically when exactly one matching DAT exists per experiment. For ambiguous runs, use `DATA-<experiment-stem>=path/to/file.dat` (see manuscript README).

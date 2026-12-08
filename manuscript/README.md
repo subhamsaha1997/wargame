@@ -163,8 +163,7 @@ The course report contains eight content pages and a separate references page, w
 ## Course report figures
 
 The report uses the tracked canonical experiment 58 PDF plus five compact
-two-panel Gnuplot/LuaTikZ figures in `plots/report/`. These read exact baseline
-DAT filenames (not arbitrary scheduler outputs). From the project root:
+two-panel Gnuplot/LuaTikZ figures in `plots/report/`. These accept baseline DAT files or Slurm job-ID-suffixed DAT files. From the project root:
 
 ```sh
 make report-figures PLOTTER=tools/gnuplot2luapdf.sh
@@ -177,8 +176,23 @@ for a complete matching dataset, but regenerate the report's numerical prose
 before using extended results; the committed prose refers to baseline runs.
 The optional 01 plot script regenerates a compact detection panel if experiment
 58 DAT is available; by default the report reuses its tracked three-panel PDF.
-The baseline paths are independent of job-ID outputs. No time-series confidence
-bands are fabricated: the committed time paths contain means only.
+Each figure resolves only the datasets it requires. For each experiment, one
+matching baseline or suffixed DAT is selected automatically; if there are zero
+or multiple matches, the build prints the candidates and stops. Use the same
+`DATA-<experiment-stem>` override as the regular plot targets, for example:
+
+```sh
+make manuscript/figures/report/05-certified-adaptation.pdf \
+    DATA-75-fleet-feasibility=results/75-fleet-feasibility-12345.dat \
+    DATA-77-fleet-adaptation=results/77-fleet-adaptation-23456.dat
+```
+
+Overrides also work with `make final-report`. Selected datasets are logged and
+temporarily symlinked under canonical names; no result files are renamed,
+copied, or overwritten. The existing plots read those aliases. If the chosen
+runs differ from the baseline, check the numerical prose and captions before
+submitting. No time-series confidence bands are fabricated: the committed time
+paths contain means only.
 
 ## Proof appendix
 

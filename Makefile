@@ -88,8 +88,16 @@ fleet:
 final-report: report-figures
 	cd manuscript && $(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error final_report.tex
 
-# Report uses baseline data by default; no ambiguity with scheduler outputs.
-REPORT_DATA_DIR ?= results
+# Resolve report inputs with the same explicit-selection policy as regular plots.
+# A temporary directory supplies canonical aliases to the existing plot scripts.
+REPORT_DATA_DIR ?= $(DATA_DIR)
+PYTHON ?= python3
+REPORT_INPUTS_01-detection-frontier := 58-canonical-monitor-comparison
+REPORT_INPUTS_02-strategic-learning := 71-fleet-strategies 72-fleet-learning
+REPORT_INPUTS_03-emergent-behavior := 64-multi-stage-games 66-multi-repeated-learning
+REPORT_INPUTS_04-resource-allocation := 73-fleet-audit-budget 76-fleet-ablation
+REPORT_INPUTS_05-certified-adaptation := 75-fleet-feasibility 77-fleet-adaptation
+REPORT_INPUTS_06-resilience-tradeoff := 74-fleet-resilience 78-fleet-tradeoff
 REPORT_STEMS := 02-strategic-learning 03-emergent-behavior 04-resource-allocation 05-certified-adaptation 06-resilience-tradeoff
 REPORT_PDFS := $(addprefix manuscript/figures/report/,$(addsuffix .pdf,$(REPORT_STEMS)))
 .PHONY: report-figures
@@ -98,17 +106,18 @@ report-figures: $(REPORT_PDFS)
 manuscript/figures/report/%.pdf: plots/report/%.gp FORCE
 	@set -eu; \
 	root="$(abspath $(REPORT_DATA_DIR))"; \
-	test -d "$$root"; \
 	plot="$(abspath plots/report/$*.gp)"; \
 	mkdir -p manuscript/figures/report; \
 	out="$(abspath manuscript/figures/report/$*.pdf)"; \
 	work=$$(mktemp -d); \
 	trap 'rm -r -- "$$work"' EXIT HUP INT TERM; \
-	cd "$$work"; \
+	$(PYTHON) tools/stage_report_data.py "$root" "$work/data" $(foreach stem,$(REPORT_INPUTS_$*),--dataset "$(stem)" "$(DATA-$(stem))"); \
+	data="$work/data/$(firstword $(REPORT_INPUTS_$*)).dat"; \
+	cd "$work"; \
 	if [ -n "$(PLOTTER)" ]; then \
-	  DATAFILE="$$root/71-fleet-strategies.dat" REPORT_DATA_DIR="$$root" "$(abspath $(PLOTTER))" "$$plot" "$$work/figure.pdf"; \
+	  DATAFILE="$data" REPORT_DATA_DIR="$work/data" "$(abspath $(PLOTTER))" "$$plot" "$$work/figure.pdf"; \
 	else \
-	  DATAFILE="$$root/71-fleet-strategies.dat" REPORT_DATA_DIR="$$root" $(FISH) -c 'gnuplot2luapdf "$$argv[1]" "$$argv[2]"' "$$plot" "$$work/figure.pdf"; \
+	  DATAFILE="$data" REPORT_DATA_DIR="$work/data" $(FISH) -c 'gnuplot2luapdf "$$argv[1]" "$$argv[2]"' "$$plot" "$$work/figure.pdf"; \
 	fi; \
 	test -s "$$work/figure.pdf"; \
 	mv "$$work/figure.pdf" "$$out"; \
