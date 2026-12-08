@@ -13,6 +13,35 @@ from scipy.stats import norm
 FOCAL = 'ANCHOR_WIND2'
 CASES = ('compliant', 'floor_removed')
 
+# Manuscript terminology for the historical-input experiments. These describe
+# each experiment's relationship to the theory, not its empirical validation.
+MANUSCRIPT = {
+    '36': ('Operational SOC reporting illustration; not the manuscript availability game.',
+           'SOC, its report and the SOC reference are MWh quantities; they are not availability q-hat, ell and q-ref.'),
+    '37': ('Reporting interface, Lemma 1 and Assumption 1: q-hat, ell, u, w, c and c-hat.',
+           'Compare exact proportional-allocation gain with truncated positive local directional gains.'),
+    '38': ('Blind set and evasion value, Corollary 1: compare screens with c, c-hat and the omnibus statistic.',
+           'E_grid is the zero-clipped maximum exact gain on the finite violating grid with beta(delta) <= bar-q; tau=0.'),
+    '39': ('Enforcement game: generator finite-grid best response to a committed audit probability.',
+           'Violation fraction is an outcome under the stated sanctions, not a deterrent-fine theorem or actual misconduct.'),
+    '40': ('Mixed-sign profiles, Section 5: residual r=u-w-e and shared-reference two-tail screening.',
+           'Mixed grid evasion uses exact gain; best-response utility is a separate quantity; Monte Carlo powers are estimates.'),
+    '41': ('Sequential enforcement: generator best response to a fixed policy and remaining audit budget.',
+           'The offline perfect-foresight model is a benchmark, not a noncommitment equilibrium.'),
+    '42': ('Observability frontier, Theorem 1: aggregate observation H and an assumed gain-bearing direction in ker(H).',
+           'Component tests and gains are synthetic; physical redispatch and full feasibility are not modeled.'),
+    '43': ('Predictable screening weights, Assumption 1: true local c and two past-information estimates c-hat.',
+           'The audit update learns a lagged-availability bias, not a general payoff function; improvement is not guaranteed.'),
+    '44': ('Weight robustness, Proposition 2: conservative c-hat envelope and omitted profitable coordinate.',
+           'The grid uses c^T delta, independent Gaussian errors and tau=0; the bound is a theory comparison.'),
+    '45': ('Committed monitor policy: choose audit probabilities anticipating a budget-aware generator response.',
+           'Gross reporting gain plus audit cost is a hypothetical monitor objective; fines are transfers.'),
+    '46': ('Observability and terminal-neutral masking: H delta=0 with an affine terminal equality.',
+           'The constructed component perturbation is synthetic; intermediate physical feasibility is not verified.'),
+    '47': ('Cone-constrained frontier, Theorem 2: oracle c, tau=0 and nonnegative deviations.',
+           'The negative covariance is synthetic; compare linear-gain frontiers only where the cone extremal point is feasible.'),
+}
+
 
 def sha256(path):
     h = hashlib.sha256()
@@ -103,8 +132,11 @@ def output(a, title, columns, rows, meta, notes=()):
             f.write('# day-index: '+', '.join(f'{i}={d}' for i,d in enumerate(meta['day_index_mapping'],1))+'\n')
         for name, digest in sorted(meta.get('files', {}).items()):
             f.write(f'# input={name} sha256={digest}\n')
-        f.write(f'# seed={a.seed} runs={a.runs} sigma_{getattr(a, 'sigma_unit', 'MWh')}={a.sigma} alpha={a.alpha} tolerance_MWh={a.tolerance} fine={a.fine} audit_cost={a.audit_cost}\n')
+        f.write(f'# seed={a.seed} runs={a.runs} sigma_{getattr(a, "sigma_unit", "MWh")}={a.sigma} alpha={a.alpha} numerical_tolerance={a.tolerance} fine={a.fine} audit_cost={a.audit_cost}\n')
+        f.write(f'# audit_p={a.audit_p} target_power={a.target_power} report_reward={a.report_reward}\n')
         f.write('# Historical-input counterfactual; no real misconduct or measured detection rate is inferred.\n')
+        for note in MANUSCRIPT.get(Path(sys.argv[0]).stem[:2], ()):
+            f.write('# manuscript: '+note+'\n')
         for note in notes:
             f.write('# '+note+'\n')
         for i, column in enumerate(columns,1):

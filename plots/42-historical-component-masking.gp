@@ -1,8 +1,8 @@
 set term lua tikz standalone color size 3.5in,2.6in clip
 datafile = system("printf '%s' \"${DATAFILE-}\"")
 if (strlen(datafile)==0) datafile = "results/42-historical-component-masking.dat"
-set xlabel 'Component report reallocation (MW)'
-set ylabel 'Alarm probability'
+set xlabel 'Aggregate-null deviation $\delta$ (MW)'
+set ylabel 'Rejection probability $\beta(\delta)$'
 set yrange [0:1]
 set key top left opaque box font ',7' samplen 1
 set grid ytics

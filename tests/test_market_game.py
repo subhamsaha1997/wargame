@@ -18,6 +18,21 @@ def window():
 
 
 class MarketGameTest(unittest.TestCase):
+    def test_evasion_witness_reports_maximizer_and_empty_case(self):
+        p=ROOT/'experiments/38-historical-screen-comparison.py'
+        spec=importlib.util.spec_from_file_location('screen_comparison',p)
+        mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
+        actions=np.array([[0.,0.],[1.,0.],[0.,2.],[2.,2.]])
+        gain=np.array([0.,2.,5.,8.]);power=np.array([.05,.1,.7,.9])
+        witness=mod.blind_witness(gain,power,actions,.8)
+        np.testing.assert_allclose(witness,[5.,.7,0.,2.])
+        empty=mod.blind_witness(gain,power,actions,.05)
+        self.assertEqual(empty[0],0.)
+        self.assertTrue(np.isnan(empty[1:]).all())
+        no_gain=mod.blind_witness(-gain,power,actions,.8)
+        self.assertEqual(no_gain[0],0.)
+        self.assertTrue(np.isnan(no_gain[1:]).all())
+
     def test_slope_and_exact_nonlinear_payoff(self):
         w=window();plus,minus=slopes(w['q'],w['other'],w['margin'])
         d=np.array([1e-4,0,0,0]);self.assertAlmostEqual(exact_gain(w,d)/d[0],plus[0],places=4)

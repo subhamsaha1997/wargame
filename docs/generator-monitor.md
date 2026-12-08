@@ -2,6 +2,29 @@
 
 Experiments 36–47 add reporting, screening, generator response, audits and monitor-policy comparisons to the existing pipeline. They use the prepared upstream historical-input trajectories described in [historical.md](historical.md); they do not rerun the upstream dispatch optimization for each report. The existing 01–15 experiments remain isolated checks of the paper's theoretical results.
 
+## Reading the figures in manuscript notation
+
+In the availability game, the scenario's modeled honest availability is `q_hat`, its report is `ell = q_hat + u - w`, and the monitor uses the residual `r = ell - q_ref = u - w - e`. The true nonnegative local directional gain weights are `c_+` and `c_-`; `c_hat` denotes a screen weight computed from the lagged availability proxy, or the audit-updated proxy in 43. In these historical examples, treating retrospective price and rival inputs as known before the report is an assumption, not an established information structure.
+
+For a screen `phi`, the manuscript's blind set contains violating deviations whose rejection probability `beta_phi(delta)` is at most `bar_q`. The manuscript's evasion value maximizes linear gain over that set. Experiment 38 instead reports the **zero-clipped maximum exact nonlinear gain** on its finite nonnegative overstatement grid, with `tau=0`; call this a grid evasion value. A zero can mean no positive-gain violating point was found, rather than an attained maximum of zero on a nonempty blind set. Experiment 40 applies the same convention to a finite mixed-sign grid and estimated joint two-tail power. Its generator best-response expected utility is a separate object.
+
+| Manuscript question | Figures | Interpretation and limitation |
+|---|---|---|
+| Reporting interface and local gains | 37 | Compare exact reporting gain with `c_+ u + c_- w`. The truncated local expression does not represent losses or guarantee a finite-deviation approximation. |
+| Blind sets and the tailwise frontier | 38 | Compare grid evasion values for aligned screens using `c` or `c_hat`, and an omnibus screen. Exact gain, a finite grid and retrospective inputs differ from the continuous linear theorem. |
+| Deterrence and generator response | 39 | Fraction of windows in which a finite-grid violation maximizes utility under committed audit intensity and the stated sanction; not the deterrent-fine formula or observed misconduct. |
+| Mixed-sign reporting | 40 | Compare a mixed-grid evasion value with the selected best-response utility. Two one-sided screens share the same simulated reference; selection and independent holdout power are separate. |
+| Sequential budget | 41 | Backward induction for a generator knowing all six scenario windows, against a fixed alarm-only audit policy; not a noncommitment equilibrium. |
+| Observability and aggregate-null directions | 42 | A constructed component reallocation has `H delta = 0` for aggregate measurement and positive assumed gain; component screening uses additional information. Full physical feasibility is not checked. |
+| Predictable weights and robustness | 43–44 | A past-audit bias update produces one `c_hat` estimate; 44 compares an assumed conservative envelope and a missing coordinate using linear gain. Neither establishes empirical calibration. |
+| Committed monitor policy | 45 | Select a policy on a small grid under a hard budget. The added objective panel displays assumed gross reporting gain plus audit cost; it is not a welfare estimate. |
+| Terminal-neutral observability | 46 | The constructed perturbation satisfies `H delta=0` and an affine terminal equality, but intermediate SOC and actuator feasibility are untested. |
+| Cone-constrained frontier | 47 | Compare the unrestricted expression with the nonnegative cone frontier using true local `c` and synthetic negative covariance, under the plotted feasibility condition. |
+
+Figure 36 is a separate operational SOC-reporting illustration: its MWh report, reference and hypothetical reward are **not** the availability report, reference forecast and market gain in the manuscript. The `--tolerance` argument is a numerical/input-validation threshold in this pipeline; it should not be confused with the manuscript's legal safe-harbor parameter `tau`. The tests in 38–40 and 44–47 use zero modeled tolerance where applicable.
+
+Data columns 1–7 of 38 and 1–12 of 40 retain their existing order. Newly generated 38 files append each screen's maximizing positive-gain deviation `u` and its power; 40 appends the mixed-sign maximizing deviation and both training and independent holdout powers. `NaN` means no positive-gain witness was selected. A holdout power above `bar_q` reveals Monte Carlo selection error; the independent check does not recalculate the training optimum. Older result files still plot, but they do not contain these appended witness columns. All 36–47 files now include manuscript mapping notes and parameter metadata.
+
 ## Two distinct reporting settings
 
 **SOC diagnostic (36).** On one fixed reserve-floor-relaxed trajectory, the generator selects a fraction of each SOC deficit to conceal. It maximizes a hypothetical per-MWh reporting reward less an expected fine over five fractions. The day-long deficit path is known to the generator before it chooses; this is an offline benchmark. A noisy independent SOC reference, alarms and randomized audits are drawn after the choice. The reward is not inferred from upstream settlements. The audit sanctions misreporting, not the underlying shortfall: truthful reporting can coexist with a reserve shortfall. The data file records the day, floor, chosen fraction, assumptions, and all hourly observations. A full-concealment counterfactual uses the same reference noise and audit coins, even if the generator chooses honest reporting.

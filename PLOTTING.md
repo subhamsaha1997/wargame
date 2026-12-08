@@ -99,3 +99,7 @@ Prepare and run the historical experiments first; their data are not included in
 ## Generator–monitor plots 36–47
 
 Prepare upstream data and run the corresponding experiments first. Figure 36 shows one SOC trajectory and simulated report/monitor events. Figures 37–45 cover payoff sensitivity, screens, strategic responses, budgets, masking, learning, robustness and policy choice. Figure 46 illustrates a terminal-neutral affine masking example; Figure 47 compares the cone-constrained frontier under synthetic negative correlation. The physical and informational assumptions differ across experiments; see `docs/generator-monitor.md`.
+
+The revised labels use the manuscript's true weights `c`, predictable weights `c_hat`, residual-screen rejection probability and evasion terminology. Figures 38 and 40 show finite-grid values, not continuous linear-gain theorem values; Figure 40 also shows a distinct best-response utility. Figure 45 adds a monitor-objective panel so policies can be compared even when their selected probabilities coincide. Its plotted slice uses daily budget 3; the objective is the assumed gross reporting gain plus audit cost. Figure 36 is an SOC example rather than the manuscript's availability game.
+
+Existing 36–47 `.dat` files retain their original column positions and can be replotted without rerunning the simulations. To inspect the maximizing deviations and independent holdout power added to 38 and 40, regenerate those datasets; their new fields are appended after the original columns.

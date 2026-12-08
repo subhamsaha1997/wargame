@@ -42,10 +42,10 @@ This map uses the 7 December 2026 synthesis, *Wind, storage, and shared transmis
 
 | `36-strategic-soc-trajectory.py` | Visualize SOC, floor, chosen report, reference, alarm and audit for one day. | Reporting trajectory illustration |
 | `37-historical-gain-weights.py` | Compare exact reporting payoff with local true and lagged proxy weights. | Lemma 1 and Assumption 1 |
-| `38-historical-screen-comparison.py` | Compare aligned, proxy and omnibus screens on a common finite report grid. | Corollary 1, Proposition 1 |
-| `39-historical-strategic-response.py` | Generator response to committed audits under exact finite-report gains. | Proposition 3, strategic response |
+| `38-historical-screen-comparison.py` | Compare finite-grid evasion values under exact gain for true-weight, proxy-weight and omnibus screens. | Corollary 1 motivation; not its continuous linear evasion value |
+| `39-historical-strategic-response.py` | Generator response to committed audits under exact finite-report gains. | Enforcement-game illustration; not a direct deterrent-fine check |
 | `40-historical-mixed-masking.py` | Search mixed signs under two shared-reference one-sided tests. | Section 5 |
-| `41-historical-sequential-budget.py` | Backward-induct generator responses to fixed policies under a hard daily budget. | Proposition 4 and Appendix C benchmark |
+| `41-historical-sequential-budget.py` | Backward-induct offline generator responses to fixed policies under a hard daily budget. | Sequential enforcement benchmark; not a noncommitment equilibrium |
 | `42-historical-component-masking.py` | Compare aggregate and component-observation masking on assumed component claims. | Theorem 1, Corollary 3 |
 | `43-historical-learning-weights.py` | Learn lagged availability proxy from past randomized audits. | Predictable weight calibration |
 | `44-historical-weight-robustness.py` | Check a conservative weight envelope and missed profitable coordinate. | Proposition 2 |

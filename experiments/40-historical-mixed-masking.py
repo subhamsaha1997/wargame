@@ -33,23 +33,33 @@ def main():
         noise=a.rng.normal(0,a.sigma,(count,4))
         power=joint_power(actions,plus,minus,noise,a.sigma,a.alpha)
         valid=(power<=a.target_power)&np.any(actions>1e-9,axis=1)&np.any(actions< -1e-9,axis=1)
-        blind=float(max(0.,np.max(gain[valid]))) if valid.any() else 0.
+        candidates_blind=np.flatnonzero(valid)
+        best_blind=int(candidates_blind[np.argmax(gain[candidates_blind])]) if candidates_blind.size else None
+        if best_blind is not None and gain[best_blind]<=0: best_blind=None
+        blind=float(gain[best_blind]) if best_blind is not None else 0.
         i,utility,audit=best_response(gain,power,actions,a.audit_p,a.fine)
         independent=a.rng.normal(0,a.sigma,(holdout,4))
         check=float(joint_power(actions[i:i+1],plus,minus,independent,a.sigma,a.alpha)[0])
+        witness=(float(power[best_blind]),
+                 float(joint_power(actions[best_blind:best_blind+1],plus,minus,independent,a.sigma,a.alpha)[0]),
+                 *actions[best_blind]) if best_blind is not None else (float('nan'),)*6
         rows.append((w['day_index'],w['start'],int(valid.sum()),blind,gain[i],utility,
                      float(actions[i].sum()),float(np.maximum(actions[i],0).sum()),
-                     float(np.maximum(-actions[i],0).sum()),power[i],check,audit))
+                     float(np.maximum(-actions[i],0).sum()),power[i],check,audit,*witness))
     output(a,'Mixed-sign generator response to two-tail screening',
            ['day-index','window-start-hour','mixed-grid-profiles-below-target','largest-mixed-blind-gain-USD',
             'selected-exact-gain-USD','selected-expected-utility-USD','net-report-deviation-MW',
             'selected-overstatement-MW','selected-withholding-MW','selected-training-alarm',
-            'selected-holdout-alarm','selected-audit-prob'],rows,meta,
+            'selected-holdout-alarm','selected-audit-prob','mixed-witness-training-alarm',
+            'mixed-witness-holdout-alarm','mixed-witness-delta1-MW','mixed-witness-delta2-MW',
+            'mixed-witness-delta3-MW','mixed-witness-delta4-MW'],rows,meta,
            [f'Mixed actions use {{-10,-5,0,5,10,20}} MW per interval, clipped at zero reports; target={a.target_power}.',
             f'Two Bonferroni tails share the same Gaussian reference; {count} training draws and {holdout} independent holdout draws per window.',
             f'Lagged proxy weights; audit after alarm={a.audit_p}; fine={a.fine} plus positive exact gain.',
             'Gain retains economic losses; the action grid and Monte Carlo search are approximations and can overfit the training draw.',
-            'Historical prices and rival requests are retrospective fixed scenario inputs; no claim of globally optimal mixed-sign screening.'])
+            'Historical prices and rival requests are retrospective fixed scenario inputs; no claim of globally optimal mixed-sign screening.',
+            'The mixed evasion value and best-response utility are different quantities; tau=0.',
+            'Appended witness is the positive-gain mixed profile maximizing training blind gain, with independent holdout power; NaN means no such profile.'])
 
 
 if __name__=='__main__': main()

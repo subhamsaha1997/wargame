@@ -122,6 +122,24 @@ class HistoricalTest(unittest.TestCase):
                 run(script,'--input-dir',out,'--runs','2','--output',target)
                 lines=target.read_text().splitlines()
                 self.assertTrue(any(line and not line.startswith('#') for line in lines))
+                self.assertTrue(any(line.startswith('# manuscript:') for line in lines))
+                data=[list(map(float,line.split())) for line in lines
+                      if line and not line.startswith('#')]
+                if n==38:
+                    self.assertTrue(all(len(row)==22 for row in data))
+                    for row in data:
+                        for gain,start in zip(row[2:5],(7,12,17)):
+                            if gain>0:
+                                self.assertLessEqual(row[start],.8)
+                                self.assertGreater(sum(row[start+1:start+5]),0)
+                if n==40:
+                    self.assertTrue(all(len(row)==18 for row in data))
+                    for row in data:
+                        if row[3]>0:
+                            self.assertLessEqual(row[12],.8)
+                            self.assertTrue(0<=row[13]<=1)
+                            self.assertTrue(any(x>0 for x in row[14:18]))
+                            self.assertTrue(any(x<0 for x in row[14:18]))
             with (out/'hourly.csv').open('a') as f:f.write('tamper\n')
             script=ROOT/'experiments/29-historical-reserve-economics.py'
             failure=run(script,'--input-dir',out,'--output',base/'bad.dat',check=False)
