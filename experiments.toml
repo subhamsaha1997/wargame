@@ -348,3 +348,20 @@ command = "python experiments/73-fleet-audit-budget.py --runs 100 --seed 2026121
 [experiments.fleet-resilience]
 description = "Finite-horizon fleet-resilience comparison."
 command = "python experiments/74-fleet-resilience.py --runs 100 --seed 20261210 --output results/74-fleet-resilience-${SLURM_JOB_ID}.dat"
+
+# Submission validation campaigns.
+[experiments.fleet-feasibility]
+description = "Fleet feasibility validation."
+command = "python experiments/75-fleet-feasibility.py --runs 100 --seed 20261210 --output results/75-fleet-feasibility-${SLURM_JOB_ID}.dat"
+
+[experiments.fleet-ablation]
+description = "Fleet ablation validation."
+command = "python experiments/76-fleet-ablation.py --runs 100 --seed 20261210 --output results/76-fleet-ablation-${SLURM_JOB_ID}.dat"
+
+[experiments.fleet-adaptation]
+description = "Fleet adaptation validation."
+command = "python experiments/77-fleet-adaptation.py --runs 100 --seed 20261210 --output results/77-fleet-adaptation-${SLURM_JOB_ID}.dat"
+
+[experiments.fleet-tradeoff]
+description = "Fleet tradeoff validation."
+command = "python experiments/78-fleet-tradeoff.py --runs 50 --seed 20261210 --output results/78-fleet-tradeoff-${SLURM_JOB_ID}.dat"

@@ -1,4 +1,17 @@
 'use strict';
+function auditSelection(N,risk,order,tie,rho,low,frac,slots,mix,optional){
+ const coverage=(low+frac)/N;
+ const uniform=Array.from({length:N},(_,i)=>i).sort((i,j)=>order[i]-order[j]);
+ const ranked=Array.from({length:N},(_,i)=>i).sort((i,j)=>risk[j]-risk[i]||tie[i]-tie[j]);
+ const eligible=optional?ranked.filter(i=>risk[i]>=2):ranked;
+ const selected=new Set((mix<rho?uniform:eligible).slice(0,slots));
+ // Conditional on independent tie ranks and residuals, uniform permutation
+ // remains independent. The optional ranked branch can leave slots unused.
+ const pi=Array.from({length:N},(_,i)=>{const rank=eligible.indexOf(i);return rho*coverage+(1-rho)*(rank<0?0:(1-frac)*+(rank<low)+frac*+(rank<low+1))});
+ const target=low+frac;
+ const expected=rho*target+(1-rho)*((1-frac)*Math.min(low,eligible.length)+frac*Math.min(low+1,eligible.length));
+ return {selected,pi,expected};
+}
 function campaign(number,runs=100,seed=20261210){
  const N=10,sd=5,alpha=.05/N,A=[[0,0],[5,0],[0,5],[5,5],[-5,0],[0,-5],[-5,-5],[5,-5],[-5,5]],sum=x=>x.reduce((a,b)=>a+b,0),avg=x=>sum(x)/x.length;
  const rng=s=>{let x=s>>>0||1;return()=>{x^=x<<13;x^=x>>>17;x^=x<<5;return (x>>>0)/4294967296}};
@@ -82,15 +95,8 @@ function campaign(number,runs=100,seed=20261210){
     // Omnibus alarm-only, continuous omnibus residual severity, or weighted severity.
     risk.push(["D0","uniform"].includes(def)?+alarm:omnibus?Math.sqrt(stat):score*(alarm?2:1));
    }
-   const uniform=Array.from({length:N},(_,i)=>i).sort((i,j)=>order[i]-order[j]);
-   const ranked=Array.from({length:N},(_,i)=>i).sort((i,j)=>risk[j]-risk[i]||tie[i]-tie[j]);
-   const eligible=optional?ranked.filter(i=>risk[i]>=2):ranked;
-   const selected=new Set((mix<rho?uniform:eligible).slice(0,slots));
-   // Conditional on independent tie ranks and residuals, uniform permutation
-   // remains independent. The optional ranked branch can leave slots unused.
-   const pi=Array.from({length:N},(_,i)=>{const rank=eligible.indexOf(i);return rho*coverage+(1-rho)*(rank<0?0:(1-frac)*+(rank<low)+frac*+(rank<low+1))});
+   const {selected,pi,expected}=auditSelection(N,risk,order,tie,rho,low,frac,slots,mix,optional);
    budget-=selected.size;assert(budget>=0&&slots<=3&&selected.size<=slots,"budget");
-   const expected=rho*target+(1-rho)*((1-frac)*Math.min(low,eligible.length)+frac*Math.min(low+1,eligible.length));
    assert(Math.abs(sum(pi)-expected)<1e-8,"propensity sum");
    let raw=0,unrec=0,net=0,viol=0,fa=0,honest=0,changes=0,over=0,under=0,mixed=0,compliantAudits=0,auditBel=0;
    for(let i=0;i<N;i++){
@@ -143,4 +149,4 @@ function campaign(number,runs=100,seed=20261210){
  return {summary,contrasts};
 }
 if(require.main===module){const [n,r,s]=process.argv.slice(2).map(Number);process.stdout.write(JSON.stringify(campaign(n,r,s)));}
-module.exports={campaign};
+module.exports={campaign,auditSelection};
