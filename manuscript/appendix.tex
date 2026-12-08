@@ -45,7 +45,7 @@ For this benchmark, $c_{+,t}=g_t^+$ and $c_{-,t}=g_t^-$.
 % Direction of the linear surrogate
 \begin{lemma}
 	\label{lem:surrogate-direction}
-	Under \cref{eq:alloc}, each $x_t$ is nondecreasing and concave on $[0,\bar\ell]$ (with $k_t(0)=0$ when $S_t=0$).
+	Under \cref{eq:alloc}, each $x_t$ is nondecreasing and concave on $[0,\bar\ell]$ (defining $\rho_t=1$ when $\ell_t+S_t=0$).
 	Let the directional weights be those in \cref{lem:gain}, and let $G_{\mathrm{exact}}^+(\V{u})$ and $G_{\mathrm{exact}}^-(\V{w})$ denote the exact settlement gains of overstatement and withholding, respectively.
 	\begin{enumerate}[label=(\roman*)]
 		\item For every $\V{0}\le\V{u}\le\bar{\V{\ell}}-\hat{\V{q}}$,
@@ -470,10 +470,10 @@ This holds for the single-tail alarm.
 If both tails trigger audits, the alarm probability is that of the union of the two alarms, which for an overstatement profile $\V{u}$ generally also depends on $\V{c}_{-}^\top\V{u}$.
 In the proportional benchmark, $c_{-,t}=0$ whenever $c_{+,t}>0$.
 Thus, for overstatement profiles supported on $\{t:c_{+,t}>0\}$, the opposite score has a fixed mean, and at zero tolerance the scalar reduction persists.
-Let $\sigma_\pm=(\V{c}_\pm^\top\M{\Sigma}\V{c}_\pm)^{1/2}$, assume both scales are positive, and define the fixed score correlation $\rho=-\V{c}_+^\top\M{\Sigma}\V{c}_-/(\sigma_+\sigma_-)$.
-Writing $\Phi_2(\cdot,\cdot;\rho)$ for the centered standard bivariate normal cdf with correlation $\rho$, the union alarm probability on this restricted class is
+Let $\sigma_\pm=(\V{c}_\pm^\top\M{\Sigma}\V{c}_\pm)^{1/2}$, assume both scales are positive, and define the fixed score correlation $\rho_\pm=-\V{c}_+^\top\M{\Sigma}\V{c}_-/(\sigma_+\sigma_-)$.
+Writing $\Phi_2(\cdot,\cdot;\rho_\pm)$ for the centered standard bivariate normal cdf with correlation $\rho_\pm$, the union alarm probability on this restricted class is
 \begin{equation*}
-	\beta_{\mathrm{union}}(\mu)=1-\Phi_2(z_{1-\alpha_+}-\mu,z_{1-\alpha_-};\rho).
+	\beta_{\mathrm{union}}(\mu)=1-\Phi_2(z_{1-\alpha_+}-\mu,z_{1-\alpha_-};\rho_\pm).
 \end{equation*}
 The audit probability is then $\Lambda(\mu)=p_N+(p_A-p_N)\beta_{\mathrm{union}}(\mu)$ rather than the single-tail expression.
 With $p_A=1$ and $p_N=0$, it equals the union alarm probability.
@@ -503,6 +503,7 @@ Relative to legal gaming, the operator earns
 	\label{eq:U}
 \end{equation}
 The audit probability $\Lambda$ is continuous and nondecreasing, with $\Lambda_0:=\Lambda(0)=p_N+(p_A-p_N)\alpha\ge p_A\alpha>0$.
+Under union-triggered audits on the restricted class, $\alpha$ is replaced by $\beta_{\mathrm{union}}(0)$.
 The sanction \emph{deters} in the weak sense if $U\le0$ on $(0,\mu_{\max}]$: compliance is a best response.
 Strict negativity throughout the violation domain or a compliance tie-break is needed to exclude indifferent violations.
 
@@ -514,7 +515,7 @@ Strict negativity throughout the violation domain or a compliance tie-break is n
 		\item With $f_0=0$, the sanction deters if and only if $\theta\ge\underline\theta:=1/\Lambda_0-1$.
 		\item If $(1+\theta)p_A\ge1$ or $\mu_{\max}<\infty$, deterrence is equivalent to $f_0\ge\sigc\kappa$.
 		      Here $\kappa=\sup_{0<\mu\le\mu_{\max}}\max\{0,\psi(\mu)\}<\infty$ and $\psi(\mu)=\mu(1/\Lambda(\mu)-1-\theta)$.
-		      The constant $\kappa$ depends only on $(\alpha,p_A,p_N,\theta,\mu_{\max})$; under union-triggered audits it also depends on $\alpha_-$ and $\rho$.
+		      The constant $\kappa$ depends only on $(\alpha,p_A,p_N,\theta,\mu_{\max})$; under union-triggered audits it also depends on $\alpha_-$ and $\rho_\pm$.
 		      We have $\kappa=0$ if and only if $\theta\ge\underline\theta$.
 	\end{enumerate}
 \end{proposition}
@@ -833,6 +834,13 @@ Friction thus erodes deterrence through two channels: it reduces the effective f
 	$\kappa_{\mathrm{fa}},c_a,\eta$                                                & Cost of a compliant audit (monetary units), monitor audit cost, harm coefficient.                                    \\
 	$n,m,V,\Psi,W_k,W_u,\Psi_k,\Psi_u$                                        & Windows, audits, operator and monitor value functions, and continuation values.                                              \\
 	$V^C,V^V,\Psi^C,\Psi^V,\varpi,\varpi^*,p^*,\mu^*,\Delta,\Set{M}$              & Stage payoffs, violation probability, equilibrium probabilities and intensity, slope, best-response set.                                       \\
+	$G_{\mathrm{exact}}^\pm,\mathcal E_{\mathrm{exact}}$               & Exact directional settlement gains and exact evasion value.                            \\
+	$\V{u}_\chi$                                                     & Omnibus gain-extreme overstatement profile.                                            \\
+	$\beta_{\mathrm{union}},\Phi_2,\rho_\pm$                          & Union alarm probability, bivariate standard normal cdf, directional score correlation. \\
+	$R_T,\V{r}_c$                                                    & Omnibus blind radius and gain-aligned direction normalized in the Mahalanobis norm.    \\
+	$d_t,Q_t$                                                        & Total honest claims and exact-gain numerator coefficient in the numerical protocol.    \\
+	$\bar u_t,\nu_L$                                                 & Overstatement limit from the report and saturation constraints, and score-budget Lagrange multiplier. \\
+	$\varkappa_t$                                                    & Hour-specific conservative screening-weight multiplier.                               \\
 \end{longtable}
 
 
@@ -879,16 +887,16 @@ Across the full-window power grid, the largest absolute Monte Carlo discrepancy 
 
 \subsection{Predictable-weight robustness}
 We next isolate the two cases in \cref{prop:misspec} using the same overstatement weights and report box.
-The conservative benchmark multiplies each true weight by an hour-specific factor $k_t\in[1.15,1.60]$, since a common positive factor would leave the normalized test unchanged.
-The factors are deterministic, not randomly drawn: the protocol sets $k_t=1.15+0.45(1+\sin(2\pi t/T))/2$ with $T=168$.
+The conservative benchmark multiplies each true weight by an hour-specific factor $\varkappa_t\in[1.15,1.60]$, since a common positive factor would leave the normalized test unchanged.
+The factors are deterministic, not randomly drawn: the protocol sets $\varkappa_t=1.15+0.45(1+\sin(2\pi t/T))/2$ with $T=168$.
 The missed-regime benchmark instead sets the weight at hour 56 ($t=55$) to zero and leaves the others unchanged.
 These are controlled weight-error scenarios, not estimators of private availability; the screen weights are held fixed as reference noise varies.
 True-gain evasion values are obtained by maximizing over the corresponding blind half-space and the report box.
-At zero tolerance, write $\widehat c_t=k_tc_t$ and $\sigma_{\widehat c}=(\widehat{\V{c}}^\top\M{\Sigma}\widehat{\V{c}})^{1/2}$.
+At zero tolerance, write $\widehat c_t=\varkappa_tc_t$ and $\sigma_{\widehat c}=(\widehat{\V{c}}^\top\M{\Sigma}\widehat{\V{c}})^{1/2}$.
 When the report box does not bind the gain-maximizing profiles, the ratio of the misspecified and calibrated evasion values is
 \begin{equation*}
 	\frac{\mathcal E_c(\phi_{\widehat c};\bar q)}{\mathcal E(\phi_c;\bar q)}
-	=\frac{\sigma_{\widehat c}}{\sigma_c\min_{t:c_t>0}k_t}.
+	=\frac{\sigma_{\widehat c}}{\sigma_c\min_{t:c_t>0}\varkappa_t}.
 \end{equation*}
 Indeed, the misspecified blind half-space has budget $\mu^\star\sigma_{\widehat c}$, and concentrating it in an hour with the smallest multiplier among positive-gain hours maximizes true gain; the calibrated budget is $\mu^\star\sigma_c$.
 At $s_e=10^{-3}$, the minimum active multiplier is $1.150157$ (hour 126), and the ratio from this expression and the bounded linear program is $1.213734$, below the sharper one-sided bound $1.60$ (the general two-sided bound is $2.56$).
@@ -903,11 +911,11 @@ These are exact settlement gains evaluated at selected profiles, not optimized n
 The omitted coordinate remains profitable despite saturation, and its score shift is zero.
 
 \paragraph{Optimized exact settlement gain.}
-For each active overstatement hour, put $d_t=\hat q_t+S_t$ and $A_t^{+}=M_t^+KS_t$.
-Its exact gain as a function of $u_t$ is the minimum of $A_t^{+}u_t/[d_t(d_t+u_t)]$ and the saturation gain in \cref{lem:surrogate-direction}(iii).
+For each active overstatement hour, put $d_t=\hat q_t+S_t$ and $Q_t=M_t^+KS_t$.
+Its exact gain as a function of $u_t$ is the minimum of $Q_tu_t/[d_t(d_t+u_t)]$ and the saturation gain in \cref{lem:surrogate-direction}(iii).
 The aligned problem is separable under the single score budget $\mu^\star\sigc$.
-Let $b_t$ be the lesser of the report and saturation limits on overstatement, using the report limit alone when saturation cannot be reached.
-For positive score weights, the optimal deviation is the projection of $\sqrt{A_t^{+}/(\lambda c_t)}-d_t$ onto $[0,b_t]$, with the positive multiplier $\lambda$ chosen to exhaust the score budget when it binds.
+Let $\bar u_t$ be the lesser of the report and saturation limits on overstatement, using the report limit alone when saturation cannot be reached.
+For positive score weights, the optimal deviation is the projection of $\sqrt{Q_t/(\nu_L c_t)}-d_t$ onto $[0,\bar u_t]$, with the positive multiplier $\nu_L$ chosen to exhaust the score budget when it binds.
 The calibrated solution gives $1407.481764$ monetary units, with the primal and dual values agreeing within $10^{-6}$.
 For each ellipsoid program, introduce auxiliary per-hour gains bounded above by the concave gain curve and its saturation value.
 Maximizing their sum subject to the report box and ellipsoid is a convex optimization problem when negative-gain hours are excluded or their losses are relaxed.
@@ -931,7 +939,7 @@ We normalize monetary quantities by $\sigc$ and evaluate the scalar utility in \
 For $p_A=1$, $p_N=0$, and $\theta=0$, the single-tail level $\alpha=0.05$ gives $\kappa=3.472$, attained at $\mu\simeq0.537$; the proportional-only threshold is $\underline\theta=19$.
 Under a two-tail Bonferroni system at $0.025$ per tail, using the relevant tail alone gives $\underline\theta=39$ and $\kappa\simeq6.433$ at $\mu\simeq0.485$.
 These are conservative sufficient thresholds for single-direction violations under union-triggered audits.
-For comparison, on the restricted positive-gain support described in \cref{sec:scalar}, the canonical week has $\rho\simeq-0.12847$ and $\beta_{\mathrm{union}}(0)\simeq0.049715$.
+For comparison, on the restricted positive-gain support described in \cref{sec:scalar}, the canonical week has $\rho_\pm\simeq-0.12847$ and $\beta_{\mathrm{union}}(0)\simeq0.049715$.
 Evaluating the union probability and maximizing the same scalar fine expression on $0<\mu\le6$ gives $\underline\theta\simeq19.115$ and $\kappa\simeq4.824$ at $\mu\simeq0.630$, for $p_A=1$, $p_N=0$ and the fixed-fine case $\theta=0$.
 These values are computed by numerical evaluation of the bivariate Gaussian cdf.
 Over payoff-neutral overstatement supported on strictly uncongested negative-margin hours, the largest attainable standardized opposite-score shift within the report cap is $\max_{\V{u}}\V{c}_-^\top\V{u}/\sigma_-=\sum_{t:\,\hat q_t+S_t<K,\,M_t<0}c_{-,t}(\bar\ell-\hat q_t)/\sigma_-$.\todo{RERUN: compute this shift and the resulting union $\kappa,\underline\theta$}
