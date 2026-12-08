@@ -451,9 +451,7 @@ Withholding is not covered by this concave-maximization argument: on negative-ma
 	\Cref{prop:misspec} shows that this gap is asymmetric.
 	Overestimating relevant weights costs efficiency, and multiplicative errors produce a bounded loss.
 	Missing an interval in which gaming is profitable, for example by misclassifying congestion, opens a channel whose gain is limited only by the report cap in the linear surrogate, and by allocation saturation in the exact benchmark.
-	Under exact settlement, the missed-hour gain is capped by allocation saturation at $M_t^+\hat q_t(\hat q_t+S_t-K)^+/(\hat q_t+S_t)\simeq31.26$ monetary units for hour 56.
-	Thus the missed-regime penalty dominates calibration error as reference precision improves, but need not do so at coarse precision.
-	At $s_e=5$ MW the conservative envelope's increase in exact evasion value relative to the calibrated screen is larger than that of the omitted-weight screen.
+	In the exact benchmark the missed-hour gain is instead capped by allocation saturation (\cref{lem:surrogate-direction}(iii)); Appendix K.2 quantifies when the missed-regime penalty dominates.
 	In practice, the monitor should use an upper envelope of the weights over plausible availability and congestion scenarios computed from pre-dispatch information.
 	The omnibus test of \cref{prop:chi2} can serve as a backstop against missed regimes.
 	If the operator is uncertain about future congestion when reporting, its relevant incentive is an expected marginal gain, which may be smoother than the realized piecewise formula in \cref{lem:gain}.
@@ -924,6 +922,7 @@ The executable exact-gain protocol, including feasible deviation vectors and pri
 For the exact aligned-screen comparison at $s_e=5$ MW, maximizing the concave objective on its positive-gain support under each score budget gives $1407.48$, $1424.64$, and $1390.33$ monetary units for the calibrated, conservative and omitted-weight screens, respectively.
 These values follow by solving the one-dimensional Lagrange-multiplier equation for the separable concave allocation problem, clipping each hour to its report and saturation limits.
 The conservative envelope therefore increases the exact evasion value by $17.15$ monetary units, whereas omitting hour 56 in this particular instance reduces the full-window value by $17.15$ monetary units because the score is also renormalized.
+Both differences are calculated from the unrounded benchmark values before rounding to two decimal places.
 At $s_e=10^{-3}$ MW the corresponding values are $0.313$, $0.380$, and $31.559$ monetary units, illustrating why the missed incentive is especially damaging at high reference precision.
 
 
