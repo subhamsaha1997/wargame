@@ -59,10 +59,18 @@ This map uses the 7 December 2026 synthesis, *Wind, storage, and shared transmis
 | `52-feasible-storage-masking.py` | Feasible fixed-mode storage masking. | Manuscript numerical section figure 5 |
 | `53-tolerance-sensitivity.py` | Tolerance and honest-point alarm sensitivity. | Manuscript numerical section appendix |
 | `54-costly-mixed-sign-masking.py` | Mixed-sign masking with costly offset. | Manuscript numerical section appendix |
+| `56-canonical-directional-weights.py` | Full 168-hour operating trajectory and directional gain weights. | Canonical manuscript figure 1 |
+| `57-canonical-blind-geometry.py` | Whitened common blind region and sharp gain-aligned tangency. | Canonical manuscript figure 2 |
+| `58-canonical-monitor-comparison.py` | Full-window AR(1) aligned, Bonferroni and omnibus comparison with Gaussian holdout draws. | Canonical manuscript figure 3 |
+| `59-canonical-weight-misspecification.py` | Controlled weight misspecification and the missed-coordinate gain floor. | Canonical manuscript figure 4 |
+| `60-canonical-enforcement.py` | Scalar fixed/proportional sanctions, audit and conditional stealth substitution. | Canonical manuscript figure 5 |
+| `61-canonical-mixed-masking.py` | Exact payoff-neutral mixed-sign cancellation and joint directional power. | Canonical manuscript figure 6 |
+| `62-canonical-hybrid-observability.py` | 24-hour terminal-neutral hybrid gain identification and meter precision. | Canonical manuscript figure 7 |
 
 ## Boundaries and missing evidence
 
-- Experiments 48–54 are controlled synthetic demonstrations and share a seeded operating week where relevant. The fixed-mode storage example enforces SOC and power bounds but is not a full market redispatch. Predictable weights use synthetic pre-report forecasts, not empirically validated shadow prices. See [manuscript numerical section](manuscript-numerical.md).
+- Experiments 56–62 reproduce the current manuscript's canonical benchmark; see [manuscript](../manuscript/README.md). ID 55 is reserved for a separate operational extension, not yet merged.
+- Experiments 48–54 are supplementary controlled examples. They are controlled synthetic demonstrations and share a seeded operating week where relevant. The fixed-mode storage example enforces SOC and power bounds but is not a full market redispatch. Predictable weights use synthetic pre-report forecasts, not empirically validated shadow prices. See [manuscript numerical section](manuscript-numerical.md).
 
 - Experiments 29–35 replay or recompute selected upstream historical-input counterfactuals. They do not reproduce all empirical facility records, historical claims, market cases or other results in §§1–4. See `historical.md` for sources and limits.
 - Experiments 16–20 and 27–28 use a one-hour finite grid, not the paper's multi-hour state-of-charge optimization, forecast/recourse model, or observed awards. They do not reproduce historical numerical values.

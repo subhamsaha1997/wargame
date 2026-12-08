@@ -1,4 +1,6 @@
-# Manuscript numerical section (experiments 48–54)
+# Supplementary numerical experiments (48–54)
+
+**Scope update:** the current manuscript uses canonical experiments 56–62, documented in [manuscript/README.md](../manuscript/README.md). The four-hour and independent-noise demonstrations below are retained for research and regression comparisons.
 
 Seven independently executable synthetic experiments complement 01–47. Five
 main figures and two appendix checks use the original project conventions:
@@ -24,7 +26,7 @@ on the compute node. The job-ID output suffix preserves independent runs.
 ## Run
 
 ```sh
-python run_all.py --paper-only --paper-runs 20000 --seed 20261207 --output-dir results
+python run_all.py --supplementary-only --paper-runs 20000 --seed 20261207 --output-dir results
 python -m unittest discover -s tests -p 'test_manuscript.py' -v
 ```
 

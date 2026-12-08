@@ -5,30 +5,12 @@ import numpy as np
 import scipy
 from scipy.optimize import linprog, minimize, minimize_scalar, brentq
 from scipy.stats import norm, chi2, ncx2
-from economics import export as scalar_export, slopes as scalar_slopes, utility as scalar_utility
+from economics import utility as scalar_utility
+from operating_week import week, weights, export
 
 ALPHA, TARGET, T, K = .05, .8, 4, 40.
 Z = norm.isf(ALPHA)
 M = Z + norm.ppf(TARGET)
-
-
-def week(seed):
-    rng = np.random.default_rng(seed)
-    t = np.arange(168)
-    forecast = 18 + 8*np.sin(2*np.pi*t/24) + 3*np.cos(2*np.pi*t/168)
-    q = forecast + rng.uniform(-4, 4, len(t))
-    other = 20 + 7*np.cos(2*np.pi*(t+3)/24)
-    margin = 30 + 55*np.sin(2*np.pi*(t-4)/24)
-    return t, q, forecast, other, margin
-
-
-def weights(q, other, margin):
-    """Vectorized interface to the original proportional-allocation primitives."""
-    return np.vectorize(scalar_slopes, otypes=[float, float])(q, other, K, margin)
-
-
-def export(l, q, s):
-    return np.vectorize(scalar_export, otypes=[float])(l, q, s, K)
 
 
 def blind(c, w, cov, upper, tau=0.):

@@ -6,3 +6,6 @@ results/figures/
 
 # Prepared upstream trajectories and manifests may be large and run-specific.
 results/historical/
+
+# Run-specific scheduler outputs; existing tracked baseline data remain intact.
+results/*-[0-9]*.dat

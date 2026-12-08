@@ -22,7 +22,7 @@ The Makefile runs the plot recipes sequentially.
 
 ## Make figures
 
-After generating datasets, from the project root. `make` requires data for every plot, including 29–47 and 48–54; use individual targets if you have only some datasets:
+After generating datasets, from the project root. `make` requires data for every plot, including 29–47, 48–54 and 56–62; use individual targets if you have only some datasets:
 
 ```sh
 make list
@@ -104,7 +104,7 @@ The revised labels use the manuscript's true weights `c`, predictable weights `c
 
 Existing 36–47 `.dat` files retain their original column positions and can be replotted without rerunning the simulations. To inspect the maximizing deviations and independent holdout power added to 38 and 40, regenerate those datasets; their new fields are appended after the original columns.
 
-## Manuscript plots 48–54
+## Supplementary plots 48–54
 
 These seven Lua–TikZ plots use the same Makefile and DATAFILE convention.
 Experiments 48–52 each produce a multi-panel main figure; 53–54 are appendix
@@ -120,3 +120,25 @@ make results/figures/50-predictable-weight-comparison.pdf \
 See docs/manuscript-numerical.md for the block map and modeling scope.
 The uncertainty bars in 48–54, where present, are pointwise 1.96 Bernoulli
 standard errors of raw-noise Monte Carlo estimates, not monthly replications.
+
+## Canonical manuscript plots 56–62
+
+Run only the manuscript simulations locally with
+`python run_all.py --paper-only --paper-runs 20000`, or submit the
+seven canonical jobs in experiments.toml via slurm-tui. Each produces
+one indexed .dat file. Then use:
+
+```sh
+make paper
+make paper PLOTTER=tools/gnuplot2luapdf.sh
+make results/figures/58-canonical-monitor-comparison.pdf \
+  DATA-58-canonical-monitor-comparison=results/58-canonical-monitor-comparison-12345.dat
+```
+
+The second command is an optional POSIX plotter that does not require your
+fish function; both use gnuplot's Lua-TikZ terminal and LuaLaTeX. Use the
+first command if you prefer your existing workflow. The Makefile refuses
+ambiguous run selections. The seven PDFs correspond to the commented
+figure insertion points in the manuscript. No plots are included
+automatically; insert the desired simulation-produced PDFs yourself.
+`make supplementary` builds only the older 48–54 figures.

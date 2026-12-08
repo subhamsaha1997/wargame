@@ -1,5 +1,4 @@
 /results/
-/main.pdf
 /*.aux
 /*.log
 /*.out
@@ -8,3 +7,4 @@
 /*.fdb_latexmk
 /*.synctex.gz
 /__pycache__/
+/figures/

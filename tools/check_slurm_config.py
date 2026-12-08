@@ -17,11 +17,11 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     project = Project.load(ROOT / 'experiments.toml')
     scripts = sorted((ROOT / 'experiments').glob('[0-9][0-9]-*.py'))
-    assert len(scripts) == 54
-    assert len(project.experiments) == 55
+    assert len(scripts) == 61
+    assert len(project.experiments) == 62
     assert project.defaults['env_type'] == 'module'
     assert project.defaults['env_module'] == 'miniforge'
-    names = [p.stem[3:] for p in scripts if 48 <= int(p.name[:2]) <= 54]
+    names = [p.stem[3:] for p in scripts if 48 <= int(p.name[:2]) <= 54 or 56 <= int(p.name[:2]) <= 62]
     for path in scripts:
         name = path.stem[3:]
         job = project.experiments[name]
@@ -49,8 +49,8 @@ def main():
                 tokens[tokens.index('--output')+1] = str(output)
                 subprocess.run(tokens, cwd=ROOT, check=True, env={**os.environ, 'SLURM_JOB_ID':jobid})
                 assert output.is_file() and output.stat().st_size > 0
-        assert len(list(Path(tmp).glob('*.dat'))) == 14
-    print('55 jobs, 54 scripts and plots; seven independent jobs and 14 isolated output files verified.')
+        assert len(list(Path(tmp).glob('*.dat'))) == 28
+    print('62 jobs, 61 scripts and plots; fourteen independent jobs and 28 isolated output files verified.')
 
 
 if __name__ == '__main__':

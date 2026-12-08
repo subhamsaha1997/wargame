@@ -235,7 +235,7 @@ description = "Cone-constrained test with historical-input gain weights."
 depends_on = ["historical-prepare"]
 command = "python experiments/47-historical-cone-geometry.py --runs 100 --seed 20261207 --output results/47-historical-cone-geometry-${SLURM_JOB_ID}.dat"
 
-# Manuscript numerical experiments: independent synthetic jobs.
+# Supplementary controlled experiments (48-54), not the canonical manuscript benchmark.
 # Fixed scenarios; --runs specifies Gaussian reference-noise draws where applicable.
 # No historical preparation or plotting dependencies.
 [experiments.reporting-incentives]
@@ -265,3 +265,34 @@ command = "python experiments/53-tolerance-sensitivity.py --runs 20000 --seed 20
 [experiments.costly-mixed-sign-masking]
 description = "Mixed-sign masking with costly offset."
 command = "python experiments/54-costly-mixed-sign-masking.py --runs 20000 --seed 20261207 --output results/54-costly-mixed-sign-masking-${SLURM_JOB_ID}.dat"
+
+# Canonical manuscript figures, 168-hour AR(1) benchmark (56-62).
+# ID 55 is reserved for the separate operational-storage extension.
+# These jobs are independent; use the same seed and draws for manuscript comparisons.
+[experiments.canonical-directional-weights]
+description = "Full 168-hour operating trajectory and directional gain weights."
+command = "python experiments/56-canonical-directional-weights.py --runs 20000 --seed 20261207 --output results/56-canonical-directional-weights-${SLURM_JOB_ID}.dat"
+
+[experiments.canonical-blind-geometry]
+description = "Whitened common blind region and sharp gain-aligned tangency."
+command = "python experiments/57-canonical-blind-geometry.py --runs 20000 --seed 20261207 --output results/57-canonical-blind-geometry-${SLURM_JOB_ID}.dat"
+
+[experiments.canonical-monitor-comparison]
+description = "Full-window AR(1) aligned, Bonferroni and omnibus comparison with Gaussian holdout draws."
+command = "python experiments/58-canonical-monitor-comparison.py --runs 20000 --seed 20261207 --output results/58-canonical-monitor-comparison-${SLURM_JOB_ID}.dat"
+
+[experiments.canonical-weight-misspecification]
+description = "Controlled weight misspecification and the missed-coordinate gain floor."
+command = "python experiments/59-canonical-weight-misspecification.py --runs 20000 --seed 20261207 --output results/59-canonical-weight-misspecification-${SLURM_JOB_ID}.dat"
+
+[experiments.canonical-enforcement]
+description = "Scalar fixed/proportional sanctions, audit and conditional stealth substitution."
+command = "python experiments/60-canonical-enforcement.py --runs 20000 --seed 20261207 --output results/60-canonical-enforcement-${SLURM_JOB_ID}.dat"
+
+[experiments.canonical-mixed-masking]
+description = "Exact payoff-neutral mixed-sign cancellation and joint directional power."
+command = "python experiments/61-canonical-mixed-masking.py --runs 20000 --seed 20261207 --output results/61-canonical-mixed-masking-${SLURM_JOB_ID}.dat"
+
+[experiments.canonical-hybrid-observability]
+description = "24-hour terminal-neutral hybrid gain identification and meter precision."
+command = "python experiments/62-canonical-hybrid-observability.py --runs 20000 --seed 20261207 --output results/62-canonical-hybrid-observability-${SLURM_JOB_ID}.dat"

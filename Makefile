@@ -3,11 +3,20 @@
 DATA_DIR ?= results
 FIGURE_DIR ?= results/figures
 FISH ?= fish
+# Optional portable plotter; default preserves the user's fish function.
+PLOTTER ?=
+LATEXMK ?= latexmk
 PLOTS := $(sort $(notdir $(basename $(wildcard plots/*.gp))))
 FIGURES := $(addprefix $(FIGURE_DIR)/,$(addsuffix .pdf,$(PLOTS)))
 
-.PHONY: all list FORCE
+.PHONY: all list paper supplementary manuscript FORCE
 all: $(FIGURES)
+
+# Only require data for the requested suite.
+paper: $(filter $(FIGURE_DIR)/56-% $(FIGURE_DIR)/57-% $(FIGURE_DIR)/58-% $(FIGURE_DIR)/59-% $(FIGURE_DIR)/60-% $(FIGURE_DIR)/61-% $(FIGURE_DIR)/62-%, $(FIGURES))
+supplementary: $(filter $(FIGURE_DIR)/48-% $(FIGURE_DIR)/49-% $(FIGURE_DIR)/50-% $(FIGURE_DIR)/51-% $(FIGURE_DIR)/52-% $(FIGURE_DIR)/53-% $(FIGURE_DIR)/54-%, $(FIGURES))
+manuscript:
+	cd manuscript && $(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error main.tex
 
 list:
 	@printf '%s\n' $(FIGURES)
@@ -36,7 +45,11 @@ $(FIGURE_DIR)/%.pdf: plots/%.gp FORCE
 	work=$$(mktemp -d); \
 	trap 'rm -r -- "$$work"' EXIT HUP INT TERM; \
 	cd "$$work"; \
-	DATAFILE="$$data" $(FISH) -c 'gnuplot2luapdf "$$argv[1]" "$$argv[2]"' "$$plot" "$$work/figure.pdf"; \
+	if [ -n "$(PLOTTER)" ]; then \
+	  DATAFILE="$data" "$(abspath $(PLOTTER))" "$plot" "$work/figure.pdf"; \
+	else \
+	  DATAFILE="$data" $(FISH) -c 'gnuplot2luapdf "$argv[1]" "$argv[2]"' "$plot" "$work/figure.pdf"; \
+	fi; \
 	test -s "$$work/figure.pdf" || { printf 'PDF generation failed for %s\n' '$*' >&2; exit 1; }; \
 	mv "$$work/figure.pdf" "$$figure_dir/$*.pdf"; \
 	printf 'Wrote %s\n' "$$figure_dir/$*.pdf"
