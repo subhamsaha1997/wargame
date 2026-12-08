@@ -57,6 +57,14 @@ The central idea is that surveillance should estimate the \emph{economic gain} f
 We establish a statistical benchmark, connect it to enforcement, and identify circumstances in which even accurate measurements cannot reveal profitable misreporting.
 The proofs and full numerical protocol follow in the appendices.
 
+\noindent\textbf{Key findings.}
+\begin{enumerate}[label=(\arabic*)]
+	\item At zero tolerance and under the feasibility conditions, the linear-surrogate minimax evasion value is $\sigma_c(z_{1-\alpha}+z_{\bar q})$, where $\sigma_c$ is gain uncertainty and $z_p$ is the standard normal $p$-quantile; gain alignment beats omnibus $\chi^2$ screening by a factor of $2.87$ (at least $2.55$ at equal system budgets) that grows as $T^{1/4}$ for a $T$-hour window, and is also certified better on exact overstatement gain.
+	\item Over-weighting costs a bounded factor ($1.214$ in the benchmark), whereas a missed profitable hour opens a channel whose gain does not shrink to zero with better measurement.
+	\item For a fixed normalized gain domain, the deterrent fixed fine scales as $\sigma_c\kappa$, where $\kappa$ is the normalized fine, and the binding single-tail violation is stealthy (about $13\%$ alarm probability).
+	\item Correct directional weights still permit cross-tail cancellation ($88.07$ monetary units at the null alarm rate), and aggregate-only metering cannot identify component reallocation gains ($70.27$ monetary units); a generator meter restores a finite frontier that falls from $45.40$ to $27.49$ as precision improves.
+\end{enumerate}
+
 \section{A running example: why a generator misreports}
 In April 2026, FERC approved a settlement involving two co-located Rockaway generating units: an unreported 2.7 MW derate of one unit during joint natural-gas operation contributed to capacity and reserve overpayments, resolved through civil penalties and disgorgement \cite{ferc2026rockaway}.
 That case concerned capacity; to illustrate how analogous incentives arise in energy curtailment, consider a wind generator sharing a 40 MW export line with other producers.
@@ -95,9 +103,9 @@ For single-signed profiles, the resulting residual vector $\V{v}$ has mean $\V{\
 The verification reference uses new information beyond both parties' pre-report information and is outside the generator's control.
 Its error is conditionally centered and Gaussian; the generator need not know $\M{\Sigma}$.
 
-Let $\bar\alpha$ be the system-level false-alarm budget and $\alpha$ the level of a selected directional test.
+Here $\alpha$ is the level of each directional test; system-level budgets are discussed in Section 3.\footnote{Let $\bar\alpha$ be the system-level false-alarm budget.
 For two tails, Bonferroni allocation requires $\alpha_++\alpha_-\le\bar\alpha$.
-The main-text directional frontier uses the single-tail benchmark $\alpha=0.05$; the two-tail masking example uses $\bar\alpha=0.05$ with $\alpha_+=\alpha_-=0.025$.
+The main-text directional frontier uses the single-tail benchmark $\alpha=0.05$; the two-tail masking example uses $\bar\alpha=0.05$ with $\alpha_+=\alpha_-=0.025$.}
 Let $\bar q>\alpha$ be the tolerated detection probability for a single tail.
 We choose $\bar q=0.8$ as a benchmark, not an enforcement target: the binding single-tail violation in \cref{sec:report-enforcement} has alarm probability about $0.13$, so the frontier should be read as a function of $\bar q$.
 A feasible deviation is \emph{blind} to a test if its alarm probability is at most $\bar q$.
