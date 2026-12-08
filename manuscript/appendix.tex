@@ -844,8 +844,10 @@ Friction thus erodes deterrence through two channels: it reduces the effective f
 \end{longtable}
 
 
-\section{Numerical protocol and verification}\label{app:numerics}
-We illustrate the theoretical results using one reproducible synthetic benchmark, rather than reconstructing an observed market event.
+\section{Controlled numerical benchmarks: protocol and verification}\label{app:numerics}
+This section isolates and verifies the theoretical mechanisms using controlled synthetic inputs.
+Experiments 56--62 use the synthetic week, scalar enforcement and fixed-mode hybrid benchmarks described below; the historical-input application is a distinct study in \cref{app:five-farm}.
+We do not reconstruct an observed market event.
 The primary evaluation window comprises $T=168$ hourly intervals, with shared export limit $K=40$ and report cap $\bar\ell=60$ (MW).
 Hour labels in the text and figures are 1-based: hour $h$ corresponds to $t=h-1$.
 For $t=0,\ldots,167$, define the synthetic availability forecast $18+8\sin(2\pi t/24)+3\cos(2\pi t/168)$, and generate physical availability $\hat q_t$ by adding an independent uniform innovation on $[-4,4]$.
@@ -995,39 +997,61 @@ The example demonstrates the improvement from identifying component-specific gai
 Taken together, the experiments distinguish three effects: gain alignment removes the dimensionality cost of omnibus surveillance; calibration errors and missing gain directions have qualitatively different consequences; and component telemetry changes whether economic gain is identified at all.
 The resulting observability scale determines the enforcement burden under the stated scalar-game assumptions.
 Longer-horizon dispatch and learning are outside this controlled benchmark.
-The next subsection applies the reporting model to historical-input operating trajectories without allowing report-dependent redispatch.
 The private-covariance comparisons in \crefrange{eq:variance-miscalibration}{eq:robust-fine} are analytical extensions; the numerical experiments above use the realized-law benchmark and do not estimate an incomplete-information equilibrium.
 
-\subsection{Five-farm historical-input application}\label{app:five-farm}
+\clearpage
+\section{Historical-input case study: heterogeneity across five wind farms}\label{app:five-farm}
+The controlled examples establish the mechanisms under prescribed inputs; here the purpose is to examine their economic significance across owners and operating days.
+This is experiment 63, separate from the canonical experiments 56--62 and the earlier finite-grid historical experiments 29--47.
+
+\subsection{Operating data, reporting counterfactual and monitoring protocol}
 We retain the price-taking, fixed-rival reporting mechanism of \cref{eq:alloc} and rotate the focal owner through five Anchor wind farms sharing a $156.95$ MW export connection.
 The inputs are the compliant trajectories of the \texttt{colocated-wind-storage-wargame} project at commit \texttt{2c542f3d}, using ERCOT West Hub real-time prices and hourly wind high sustained limits from April 11--30, 2025.
-Each of the $100$ owner-day windows contains $24$ hours.
+Each monitoring window represents a single focal owner over one complete $24$-hour day, giving $5\times20=100$ windows and $2400$ owner-hours.
 For focal owner $i$, we use its wind high sustained limit as $\hat q_{i,t}$, the other four owners' planned net export requests as $S_{i,t}$, and the common hourly price as $M_t$ (a zero wind marginal-cost proxy).
 The focal report changes only the stylized allocation and payoff, not battery dispatch, rival schedules, prices, or upstream congestion fees.
 Thus the five focal-owner counterfactuals are separate experiments, not a simultaneous five-owner reporting equilibrium.
 Wind high sustained limits are modeled availability, not independently verified physical capability.
-The lagged-weight proxy substitutes the preceding hour's availability, initialized to zero each day, while holding the retrospective rival and price inputs fixed; its predictability is conditional on those inputs being available before reporting.
+To isolate imperfect knowledge of economic incentives, the proxy-weight screen evaluates the directional-gain formula at the preceding hour's availability (initialized to zero each day) instead of the current true availability.
+It retains the retrospective rival and price inputs; it is a persistence-based illustrative proxy, not a validated forecast or an estimate from the noisy verification reference.
+Its predictability is conditional on those retained inputs being available before reporting.
 
 The primary comparison uses zero tolerance, independent Gaussian reference errors of standard deviation $s_e=5$ MW, $0\le u_{i,t}\le20$ MW, $\alpha=0.05$, and $\bar q=0.8$.
 The additive report cap is a stress-test assumption rather than a nameplate constraint.
 The covariance and reference precision are assumed, not fitted to historical measurement errors.
 We also vary the report cap over $5,10,20$ MW and the reference standard deviation over $1,5$ MW.
+Unlike the controlled synthetic week, this case study uses daily windows, independent errors and an additive deviation cap, so numerical differences between the studies cannot be attributed solely to the operating data.
 
 Independence simplifies the exact omnibus problem: deleting any nonprofitable deviation cannot increase the Euclidean norm, so both the aligned half-space problem and the omnibus ball problem reduce to maximizing a separable concave gain on positive-gain hours.
 Using the definitions of $d_t,Q_t,\bar u_t$ above, the interior omnibus maximizer satisfies $Q_t/(d_t+u_t)^2=2\nu_Lu_t$; clipping to $[0,\bar u_t]$ and solving the scalar multiplier equation gives a global solution.
 The independent-error assumption is essential to this reduction for the omnibus screen.
 The numerical primal and dual values agree to within $10^{-6}$ monetary units across the evaluated cases.
 Zero-weight tails are disabled, and windows without profitable overstatement are assigned zero nonnegative evasion value.
+The Gaussian power functions and deterministic optimization determine these values without Monte Carlo sampling.
+
+\subsection{When and where do reporting incentives emerge?}
+\Cref{fig:five-farm-application}(a)--(b) show April 12, selected as an illustrative day with the largest attainable opposite-score shift among windows with both directional weights present.
+Panel (a) compares WIND2's counterfactual truthful total claims $\hat q_{2,t}+S_{2,t}$ with the connection limit, alongside the common market price.
+These total claims need not equal actual delivered or upstream planned fleet exports.
+Panel (b) shows the signed local gain weight $c_{+,i,t}-c_{-,i,t}$ for each farm; positive and negative values identify locally profitable overstatement and withholding, respectively.
+The example shows how the price sign and the congestion regime determine the direction of profitable misreporting, while the farms' individual availability and rival claims determine its magnitude.
+All subsequent summary statistics use all twenty days, not only this illustrative day.
+Of $2400$ owner-hours, $906$ admit locally profitable overstatement and $210$ admit locally profitable withholding.
+
+\subsection{Does gain alignment reduce economically relevant evasion?}
+We first compare the two-tail aligned screen with the omnibus screen at a common nominal false-alarm budget per monitoring window.
+The single-tail oracle and proxy-weight values are reported separately as an information comparison at $\alpha=0.05$, not as additional two-tail screen values.
 
 \begin{table}[H]
 	\centering
 	\small
-	\caption{Mean exact overstatement evasion in monetary units per owner-day, with a $20$ MW deviation cap and $s_e=5$ MW.
-	The aligned and lagged-weight single tails and omnibus screen use $\alpha=0.05$; the union uses two tails at $0.025$ each.}
+	\caption{Mean exact overstatement evasion (USD per $24$-hour monitoring window), with a $20$ MW deviation cap and $s_e=5$ MW.
+	The two-tail aligned union uses $0.025$ per tail; omnibus, oracle single-tail and persistence-weight single-tail screens use $0.05$.
+	Means include windows with zero gain.}
 	\label{tab:five-farm}
 	\begin{tabular}{@{}lrrrr@{}}
 		\toprule
-		Owner & Aligned & Strategic union & Omnibus & Lagged weights\\
+		Owner & Oracle tail & Aligned union & Omnibus & Proxy tail\\
 		\midrule
 		WIND1 & 367.28 & 377.77 & 387.96 & 375.45\\
 		WIND2 & 443.51 & 493.88 & 711.98 & 624.14\\
@@ -1040,32 +1064,65 @@ Zero-weight tails are disabled, and windows without profitable overstatement are
 	\end{tabular}
 \end{table}
 
-Of $2400$ owner-hours, $906$ admit locally profitable overstatement and $210$ admit locally profitable withholding.
-There are $95$ owner-days with positive overstatement gain.
+There are $95$ monitoring windows with positive overstatement gain.
+\Cref{fig:five-farm-application}(c) includes the maximum exact gain over the report box without screening as a reference, alongside the two screens at a common nominal budget.
+Mean exact evasion is $476.24$ under the aligned union and $594.49$ under omnibus screening, a $19.9\%$ reduction.
+The reduction varies from $2.6\%$ for WIND1 to $30.6\%$ for WIND2.
+The unscreened attainable gain explains part of this heterogeneity: for WIND1, the omnibus mean already equals the maximum report-box mean of $387.96$.
+Both single-tail oracle and omnibus screens permit the entire attainable gain in $46$ positive-gain windows.
 The oracle aligned single tail has smaller exact evasion than the omnibus screen in $48$ of these windows, ties in $46$ and has slightly larger evasion in one (WIND5 on April 14: $1095.00$ versus $1090.22$).
 The mean reduction is $25.8\%$ at equal single-tail levels.
 Allocation saturation can make both screens permit the entire attainable gain, so this comparison does not assert nonlinear minimax optimality.
-The lagged-weight proxy misses $159$ profitable hours and increases mean exact evasion by approximately $18.0\%$ at $s_e=5$ MW.
-At $s_e=1$ MW, the mean aligned and lagged-weight values are $116.33$ and $227.48$, respectively, at the $20$ MW cap, illustrating that greater reference precision cannot correct a missing economic incentive.
+\subsection{Does better verification compensate for missed incentives?}
+We next hold the nominal single-tail alarm budget fixed and compare true gain weights with the persistence-based proxy in \cref{fig:five-farm-application}(d).
+The proxy misses $159$ of the $906$ profitable hours ($17.5\%$) and increases mean exact evasion by approximately $18.0\%$ at $s_e=5$ MW.
+At $s_e=1$ MW, the mean true-weight and proxy-weight values are $116.33$ and $227.48$, respectively, at the $20$ MW cap, a relative increase of about $96\%$.
+This is the historical-input counterpart of the missed-regime mechanism, not evidence that the persistence proxy is the best available estimator.
 
+\subsection{How often can the opposite tail be suppressed?}
+Having quantified the single-tail and union evasion values, we examine why combining directional tests does not necessarily provide much additional protection.
 For the strategic two-tail comparison, independence and disjoint directional weight supports give $\rho_\pm=0$ when both tails are defined.
 If $b$ is the attainable standardized opposite-score shift from payoff-neutral overstatement, the union rejection probability is
 \begin{equation*}
 	1-\Phi(z_{1-\alpha_+}-\mu)\Phi(z_{1-\alpha_-}+b).
 \end{equation*}
-The maximum shift obtained by capping the deviations in strictly uncongested negative-margin hours is $11.607$; it exceeds or equals $3$ in $35$ windows, including $30$ with positive overstatement gain.
-These neutral hours contain every positive withholding weight in the sample.
-They can therefore attain the largest opposite-score shift without reducing the exact payoff or consuming the overstatement score budget.
-At equal per-owner system-level budgets, the corresponding union and omnibus exact values averaged over all windows are $476.24$ and $594.49$, a $19.9\%$ reduction.
-The mean of the single-Bonferroni-tail upper bounds also rounds to $476.24$.
-The numerical linear-surrogate sanction bounds use $p_A=1$, $p_N=0$, and normalized gain domain truncated by both $6$ and the report box.
-Their mean fixed-only fine is $1668.81$ monetary units, with the achievable neutral-shift lower bound and single-tail sufficient upper bound agreeing to the displayed precision.
-The active-window proportional threshold and normalized fixed-only threshold likewise approach $39$ and $6.433$.
-These monetary fines are model-based comparisons, not recommended legal sanctions.
-The alarm budget in this experiment is per owner-day, not a fleet-wide budget.
+The maximum shift is $11.607$ standard deviations, and all $30$ windows with both profitable directions present attain shifts of at least $3$.
+These $30$ windows occur on six operating days.
+Another $65$ windows have profitable overstatement but no withholding weight, so there is no opposite tail to suppress.
+The remaining five windows have no profitable overstatement.
+Panel (e) distinguishes these cases by operating date; coinciding farm values are aggregated as a daily mean and range over windows with both tails present.
+The value $3$ is a descriptive reference, not a statistical decision threshold.
+The neutral hours contain every positive withholding weight in this sample.
+They therefore attain the largest opposite-score shift without reducing the exact payoff or consuming the overstatement score budget.
+The mean evasion value of the strategic union and its single-Bonferroni-tail upper bound both round to $476.24$.
 
-The historical trajectories show variation in congestion, prices, saturation and screening weights while preserving the single-owner reporting game.
-They do not resolve report-dependent intertemporal wind-storage redispatch, price responses, simultaneous or coordinated reporting, empirical reference calibration, or the optimal allocation of a common audit budget across owners.
-Those extensions require a jointly specified report, dispatch and verification mechanism.
+\subsection{How does the monetary sanction burden vary across owners?}
+The controlled benchmark establishes the normalized fine; the new question is the variation in the monetary burden when each owner has a different gain uncertainty.
+The numerical linear-surrogate sanction bounds use $p_A=1$, $p_N=0$, and normalized gain domain truncated by both $6$ and the report box.
+A feasible payoff-neutral reporting profile gives a necessary lower bound on the minimum fine, while the single-tail Bonferroni formula gives a sufficient upper bound; the bounds agree to the displayed precision.
+The normalized fixed-only and proportional-only thresholds approach $6.433$ and $39$ on active windows, consistent with the controlled benchmark.
+Rather than plotting these nearly constant normalized bounds again, \cref{fig:five-farm-application}(f) shows the mean sufficient monetary fixed fine, $f_0=\sigma_{c_+}\kappa$, per monitoring window.
+The mean over all windows is $1668.81$ USD, with WIND5 ($2016.01$) requiring about $1.66$ times WIND2 ($1218.08$).
+These are alternative model-based linear-surrogate sanctions under the stated audit policy, not recommended legal penalties.
+The alarm budget in this experiment is per owner and monitoring window, not a fleet-wide budget.
+
+\begin{figure}[p]
+	\centering
+	\reportfigure{63-five-farm-application}{7.2in}
+	\caption{Five-farm historical-input reporting counterfactual.
+	(a) Price and counterfactual loading for WIND2 on April 12, 2025; (b) signed directional gain weights on the same illustrative day.
+	(c) Mean exact overstatement evasion at a common nominal alarm budget of $0.05$, with the unscreened maximum for comparison; (d) true and previous-hour proxy gain weights at two reference-error standard deviations, both at single-tail level $0.05$.
+	(e) Attainable opposite-score shift by date, aggregated across owners with both weights present; a missing tail is not a zero-shift masking opportunity.
+	(f) Mean sufficient monetary fixed fines from the linear surrogate.
+	Except for the illustrative day and the precision sensitivity, summaries use all $100$ windows, a $20$ MW additive deviation cap and $s_e=5$ MW.}
+	\label{fig:five-farm-application}
+\end{figure}
+
+\subsection{What remains outside the case study?}
+
+The historical inputs identify heterogeneity in modeled reporting incentives, saturation, proxy-weight errors and monetary enforcement burdens while preserving the single-owner reporting game.
+The controlled hybrid experiment in \cref{app:numerics} establishes the component-identification mechanism with stipulated component weights; the present case study does not estimate those weights or claim to solve meter placement for the five batteries.
+A full application would require report-dependent intertemporal wind-storage redispatch and feasibility, congestion charges and endogenous price responses, simultaneous or coordinated reporting, validated private-weight learning and verification-error calibration, component-specific telemetry design, and allocation of common alarm and audit budgets.
+Those extensions require a jointly specified report, dispatch and verification mechanism and are left for future work.
 The reproducible calculation is experiment 63, using the same pinned upstream input manifest as the earlier historical experiments.
 

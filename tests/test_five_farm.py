@@ -1,11 +1,13 @@
 import unittest
+import io
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'historical'))
 import numpy as np
 from scipy.optimize import minimize
-from five_farm import K, exact_program, exports, evaluate, maximum_fine, weights
+from five_farm import (K, exact_program, exports, evaluate, maximum_fine, weights,
+                       calculate, figure_blocks, write_figure_blocks)
 
 
 class FiveFarmTests(unittest.TestCase):
@@ -44,6 +46,36 @@ class FiveFarmTests(unittest.TestCase):
         self.assertEqual(row['aligned'],0.)
         self.assertEqual(row['omnibus'],0.)
         self.assertEqual(row['fixed_fine_upper'],0.)
+
+    def test_figure_blocks_distinguish_tail_status(self):
+        days = ['2025-04-11','2025-04-12','2025-04-13']
+        data = np.zeros((3,5,24,3))
+        data[...,0] = 40
+        data[...,1] = 40
+        data[...,2] = 40
+        data[1,:,12:,0] = 20
+        data[1,:,12:,1] = 20
+        data[1,:,12:,2] = -20
+        data[2,...,2] = -20
+        data[2,...,1] = 0
+        rows = calculate(days,data)
+        example,op,heat,farm,precision,mask = figure_blocks(days,data,rows)
+        self.assertEqual(example,'2025-04-12')
+        self.assertEqual(op.shape,(24,4))
+        self.assertEqual(np.array(heat).shape,(5,24,3))
+        self.assertEqual(np.array(farm).shape,(5,9))
+        self.assertEqual(np.array(precision).shape,(2,6))
+        self.assertEqual(mask[0][-3:],[0,5,0])
+        self.assertEqual(mask[1][-3:],[5,0,0])
+        self.assertEqual(mask[2][-3:],[0,0,5])
+        self.assertTrue(np.isnan(mask[0][1]))
+        self.assertGreater(mask[1][1],3.)
+        f = io.StringIO()
+        f.write('# block 1: old\n1 2\n')
+        write_figure_blocks(f,days,data,rows)
+        blocks = f.getvalue().split('\n\n\n')
+        self.assertEqual(len(blocks),6)
+        self.assertEqual(len(blocks[2].split('\n\n')),5)
 
     def test_fine(self):
         value, binding = maximum_fine(.025,6.)

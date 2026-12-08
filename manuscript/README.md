@@ -106,7 +106,7 @@ Actual Slurm execution is not tested on GitHub runners.
 
 ## Historical-input five-farm application (experiment 63)
 
-The canonical 56–62 experiments remain unchanged. The five-farm application rotates the focal owner through the five historical-input Anchor trajectories, with fixed rival requests, the manuscript's proportional reporting payoff, and assumed independent reference errors. It evaluates exact and linear overstatement evasion, lagged and omitted weights, strategic two-tail suppression, and linear-surrogate deterrence bounds over 20 complete days. See [the application protocol and results](../docs/five-farm-application.md).
+The canonical 56–62 experiments and their figures remain unchanged; Appendix K describes only those controlled benchmarks. Appendix L contains the distinct historical-input application and its six-panel figure. The five-farm application rotates the focal owner through the five historical-input Anchor trajectories, with fixed rival requests, the manuscript's proportional reporting payoff, and assumed independent reference errors. It evaluates exact and linear overstatement evasion, lagged and omitted weights, strategic two-tail suppression, and linear-surrogate deterrence bounds over 20 complete days. See [the application protocol and results](../docs/five-farm-application.md).
 
 The checked-in dataset is an independent numerical evaluation of the pinned upstream records; the Python runner reproduces the continuous programs using SciPy. To rerun it against prepared historical inputs:
 
@@ -118,4 +118,4 @@ slurm-tui project run five-farm-application --yes
 make five-farm DATA-63-five-farm-application=results/63-five-farm-application.dat
 ```
 
-The last command generates the application figure in `manuscript/figures/`. If you use a job-ID dataset instead, specify that exact path. The manuscript remains locally compiled.
+The last command generates the revised six-panel application figure in `manuscript/figures/`. The plot requires the extended blocks 2–6; the checked-in dataset already includes them. Re-run experiment 63 if using an older job-ID dataset. The six panels examine operating conditions, directional incentives, equal-budget screening, proxy-weight uncertainty, tail status and monetary fines. If you use a job-ID dataset instead, specify that exact path. The manuscript remains locally compiled.

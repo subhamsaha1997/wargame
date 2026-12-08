@@ -14,3 +14,5 @@ From the repository root, run `make paper-copy` to reuse existing PDFs
 from results/figures, or `make paper` to generate them here.
 Commit the PDFs with `git add manuscript/figures/*.pdf`.
 The LaTeX source reads only this directory.
+
+The separate historical-input application uses `63-five-farm-application.pdf` (Appendix L). Generate it with `make five-farm DATA-63-five-farm-application=results/63-five-farm-application.dat`. The canonical figure list and `make paper` remain unchanged.

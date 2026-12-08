@@ -54,9 +54,9 @@
 \noindent\textbf{Research question.} How should an electricity-market monitor detect and deter profitable availability misreporting when it cannot directly observe the generator's true capability?
 The central idea is that surveillance should estimate the \emph{economic gain} from a deviation, rather than treat every reporting error equally.
 We establish a statistical benchmark, connect it to enforcement, and identify circumstances in which even accurate measurements cannot reveal profitable misreporting.
-The proofs and full numerical protocol follow in the appendices.
+The proofs and controlled numerical benchmarks follow in the appendices; a separate historical-input case study examines how the mechanisms vary across owners and operating conditions.
 
-\noindent\textbf{Key findings.}
+\noindent\textbf{Key findings (theory and controlled benchmarks).}
 \begin{enumerate}[label=(\arabic*)]
 	\item At zero tolerance and under the feasibility conditions, the linear-surrogate minimax evasion value is $\sigma_c(z_{1-\alpha}+z_{\bar q})$, where $\sigma_c$ is gain uncertainty and $z_p$ is the standard normal $p$-quantile; gain alignment beats omnibus $\chi^2$ screening by a factor of $2.87$ ($2.55$ at equal system budgets) that grows as $T^{1/4}$ for a $T$-hour window, and is also certified better on exact overstatement gain.
 	\item Over-weighting costs a bounded factor ($1.214$ in the benchmark), whereas a missed profitable hour opens a channel whose gain does not shrink to zero with better measurement.
@@ -279,17 +279,25 @@ Adding a generator meter with SD 0.75 MW yields a certified frontier of 45.40 mo
 Aggregate-meter SD is held at 0.5 MW.
 The result demonstrates gain identification, not that the alternative dispatch occurred or that its assumed credits represent an actual market settlement.
 
+\section{From controlled benchmarks to a five-farm case study}\label{sec:five-farm-report}
+The preceding results isolate statistical, economic and observability mechanisms under controlled operating conditions.
+We now ask how their consequences vary across actual wind and price inputs rather than attempting another validation of the minimax formula.
+We retain the reporting payoff but rotate the focal owner through five Anchor wind farms sharing a $156.95$ MW export connection, holding rival requests fixed.
+The separate case study in \cref{app:five-farm} examines one $24$-hour monitoring window per farm per day over April 11--30, 2025, with independent assumed verification errors.
+At a common nominal alarm budget per window, mean exact overstatement evasion falls from $594.49$ to $476.24$ monetary units under the two-tail aligned screen, but the reduction varies from $2.6\%$ to $30.6\%$ across owners.
+A screening-weight proxy based on the previous hour's availability misses $159$ of $906$ profitable owner-hours.
+The case study illustrates heterogeneous reporting incentives and enforcement burdens; the numerical values are not directly comparable to the controlled $168$-hour, correlated-error benchmark.
+
 \section{Discussion and scope of the report}
 Our framework builds on strategic data verification and inspection games \cite{avenhausbattenberg1991,avenhaus2005playing,canty2001timely,avenhaus2002inspection}, which connect testing, deterrence and inspection timing.
 It also relates to strategic Neyman--Pearson detection and adversarial testing \cite{hu2025np,tondi2019detection}, and to strategic misreporting in electricity markets \cite{shan2015attestation}.
 The contribution is the unified gain-oriented interpretation and the resulting design implications, rather than a new general Neyman--Pearson theorem.
 The monitor should first identify profitable reporting directions, then choose observations that reveal those directions, and finally calibrate enforcement to the remaining uncertainty.
 
-This report deliberately uses a stylized, price-taking market with fixed rival reports, conditionally Gaussian post-report verification, perfect audits and a fixed-mode battery.
-The synthetic week isolates the mechanisms; a complementary historical-input application uses $100$ daily owner-windows from five Anchor wind farms sharing a $156.95$ MW connection (\cref{app:five-farm}).
-At equal per-owner system-level alarm budgets, mean exact overstatement evasion falls from $594.49$ to $476.24$ monetary units under gain-aligned surveillance; a lagged availability proxy misses $159$ of $906$ profitable owner-hours.
-These are counterfactual reporting gains with fixed rival requests and assumed reference noise, not evidence of misconduct.
-Joint report-dependent redispatch, intertemporal storage incentives, endogenous prices and gain weights, coordinated owners, calibrated verification errors, and fleet-wide audit allocation are natural extensions.
+Both numerical studies use a stylized, price-taking reporting mechanism with fixed rival claims and conditionally Gaussian post-report verification; enforcement assumes perfect audits.
+The controlled battery example isolates component observability, whereas the five-farm application conditions on upstream wind-storage trajectories and does not simulate report-dependent dispatch or actual settlement gains.
+The historical wind and price inputs do not establish actual misreporting or calibrate verification errors.
+Natural extensions are joint report-dependent redispatch with intertemporal battery constraints, congestion fees and endogenous prices and gain weights, simultaneous or coordinated reporting, learning and independent reference calibration, component telemetry design, and fleet-wide alarm and audit allocation.
 Exact nonlinear minimax optimization, a joint mixed-sign detector, and a dynamic incomplete-information equilibrium also remain open.
 
 \clearpage
@@ -297,9 +305,9 @@ Exact nonlinear minimax optimization, a joint mixed-sign detector, and a dynamic
 \input{appendix}
 
 \clearpage
-\section{Supplementary simulation figures}\label{app:report-figures}
-These plots use the same numbered simulation datasets as the main report.
-They provide the operating trajectory, geometric interpretation, weight sensitivity and enforcement results discussed in the text.
+\section{Supplementary figures for the controlled benchmarks}\label{app:report-figures}
+These plots supplement the controlled numerical study in \cref{app:numerics}.
+They use its synthetic operating trajectory, geometric construction, weight sensitivity and enforcement benchmarks, not the five-farm historical-input trajectories.
 \begin{figure}[H]
 	\centering
 	\reportfigure{56-canonical-directional-weights}{4.4in}

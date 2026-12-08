@@ -166,5 +166,75 @@
       "union_upper": 476.2394103227241,
       "shift_ge_3": 35
     }
-  ]
+  ],
+  "figure": {
+    "selected_day": "2025-04-12",
+    "selected_day_reason": "Maximum attainable standardized opposite-tail shift in the fixed baseline sample; illustrative, not typical.",
+    "blocks": {
+      "2": "WIND2 price and counterfactual truthful total claims",
+      "3": "five-farm signed directional weights on selected day",
+      "4": "owner means",
+      "5": "precision sensitivity",
+      "6": "date and tail status"
+    },
+    "both_active_windows": 30,
+    "withholding_absent_active_windows": 65,
+    "no_overstatement_windows": 5,
+    "saturated_both_active_windows": 46,
+    "precision": [
+      {
+        "sd": 1,
+        "aligned": 116.33472074818505,
+        "lagged": 227.47616116335914,
+        "omitted": 243.8279464811162,
+        "omnibus": 190.05601710710417,
+        "union_lower": 129.99149701897912
+      },
+      {
+        "sd": 5,
+        "aligned": 441.1498470040271,
+        "lagged": 520.4908517499871,
+        "omitted": 499.869204944737,
+        "omnibus": 594.4866711021867,
+        "union_lower": 476.23940963279705
+      }
+    ],
+    "farm_means": [
+      {
+        "farm": 1,
+        "union": 377.7666158751305,
+        "omnibus": 387.9606401007805,
+        "max_box_gain": 387.9606401007805,
+        "reduction": 0.026275923823101954
+      },
+      {
+        "farm": 2,
+        "union": 493.8846986883,
+        "omnibus": 711.9848340976503,
+        "max_box_gain": 1346.98372419345,
+        "reduction": 0.30632693979467174
+      },
+      {
+        "farm": 3,
+        "union": 557.8532174317501,
+        "omnibus": 759.50107338745,
+        "max_box_gain": 1302.81325027145,
+        "reduction": 0.2655004226081348
+      },
+      {
+        "farm": 4,
+        "union": 559.93586980289,
+        "omnibus": 698.36228890214,
+        "max_box_gain": 909.72288543844,
+        "reduction": 0.19821577038024651
+      },
+      {
+        "farm": 5,
+        "union": 391.756646365915,
+        "omnibus": 414.62451902291497,
+        "max_box_gain": 427.164538112915,
+        "reduction": 0.05515320876558227
+      }
+    ]
+  }
 }

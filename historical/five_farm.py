@@ -234,6 +234,60 @@ def summarize(rows):
                         ('aligned','omnibus','proxy','fixed_fine_lower','fixed_fine_upper')}) for i in range(1,6)])
 
 
+def figure_blocks(days, data, rows):
+    """Plot-only aggregates; preserve the existing optimization rows and means."""
+    primary = [r for r in rows if r['cap']==20 and r['sd']==5]
+    mean = lambda a, k: float(np.mean([r[k] for r in a]))
+    both_active = [r for r in primary if r['sigma_plus']>0 and r['sigma_minus']>0]
+    example = max(both_active or primary, key=lambda r:r['shift'])['day']
+    sample = data[days.index(example)]
+    q, _, p = sample[1].T
+    s = sample[np.arange(5)!=1,:,1].sum(axis=0)
+    operating = np.column_stack((np.arange(1,25),p,q+s,np.full(24,K)))
+    heatmap = []
+    for i in range(5):
+        q, _, p = sample[i].T
+        s = sample[np.arange(5)!=i,:,1].sum(axis=0)
+        cp,cm = weights(q,s,p)
+        heatmap.append(np.column_stack((np.arange(1,25),np.full(24,i+1),cp-cm)))
+    farm = []
+    for i in range(1,6):
+        a = [r for r in primary if r['farm']==i]
+        farm.append([i]+[mean(a,k) for k in ('union_lower','union_upper','omnibus','aligned','proxy',
+                                             'fixed_fine_lower','fixed_fine_upper','full')])
+    precision = []
+    for sd in SDS:
+        a = [r for r in rows if r['cap']==20 and r['sd']==sd]
+        precision.append([sd]+[mean(a,k) for k in ('aligned','proxy','omitted','omnibus','union_lower')])
+    masking = []
+    for day in days:
+        a = [r for r in primary if r['day']==day]
+        both = [r['shift'] for r in a if r['sigma_plus']>0 and r['sigma_minus']>0]
+        no_tail = sum(r['sigma_plus']>0 and r['sigma_minus']==0 for r in a)
+        no_gain = sum(r['sigma_plus']==0 for r in a)
+        bounds = [np.mean(both),min(both),max(both)] if both else [np.nan]*3
+        masking.append([day,*bounds,len(both),no_tail,no_gain])
+    return example,operating,heatmap,farm,precision,masking
+
+
+def write_figure_blocks(f, days, data, rows):
+    example,operating,heatmap,farm,precision,masking = figure_blocks(days,data,rows)
+    f.write('\n\n# block 2: selected_day '+example+'; hour price_usd_per_mwh focal_truth_plus_fixed_rivals_mw connection_mw\n')
+    np.savetxt(f,operating,fmt='%.12g')
+    f.write('\n\n# block 3: selected_day '+example+'; hour farm signed_gain_weight (overstatement positive, withholding negative)\n')
+    for i, block in enumerate(heatmap):
+        if i:
+            f.write('\n')
+        np.savetxt(f,block,fmt='%.12g')
+    f.write('\n\n# block 4: farm strategic_union_lower strategic_union_upper omnibus aligned lagged fixed_fine_lower fixed_fine_upper max_box_gain\n')
+    np.savetxt(f,farm,fmt='%.12g')
+    f.write('\n\n# block 5: reference_sd aligned lagged omitted omnibus strategic_union_lower (cap 20)\n')
+    np.savetxt(f,precision,fmt='%.12g')
+    f.write('\n\n# block 6: date mean_shift min_shift max_shift both_tails_active withholding_tail_absent no_profitable_overstatement\n')
+    for day,*values in masking:
+        f.write(day+' '+' '.join('NaN' if np.isnan(v) else format(v,'.12g') for v in values)+'\n')
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--input-dir',type=Path,default=Path(os.environ.get('WARGAME_HISTORICAL_INPUT','results/historical/baseline')))
@@ -254,6 +308,7 @@ def main():
         np.savetxt(f,[[r[k] for k in cols] for r in rows],fmt='%.12g')
         f.write('\n\n# block 1: farm aligned omnibus proxy fixed_fine_lower fixed_fine_upper\n')
         np.savetxt(f,[[r[k] for k in ('farm','aligned','omnibus','proxy','fixed_fine_lower','fixed_fine_upper')] for r in summary['by_farm']],fmt='%.12g')
+        write_figure_blocks(f,days,data,rows)
     print(json.dumps(summary,indent=2))
 
 
