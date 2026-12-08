@@ -158,7 +158,7 @@ The new PDFs are expected in manuscript/figures/. The original make paper and ma
 
 Experiments 71–78 use a shared ten-generator finite-horizon engine. Run `python run_all.py --fleet-only`, then `make fleet PLOTTER=tools/gnuplot2luapdf.sh` (or the default fish backend). `make final-report` builds the separate course-report source. The results in the text use the checked-in seed summaries, not an empirical calibration. See `docs/fleet.md`.
 
-The course report contains eight content pages and a separate references page, with simulation figures (build with make report-figures). The baseline results use 100 seeds for 71--77 and 50 for 78. The full research manuscript remains separate. The project authors are Ziqi Wei, Nicolas Acevodo V, and Subham Saha. Verify Workshop 1 feedback before submission.
+The course report targets at most eight main-body pages with natural pagination and a separate references section, with simulation figures (build with make report-figures). The baseline results use 100 seeds for 71--77 and 50 for 78. The full research manuscript remains separate. The project authors are Ziqi Wei, Nicolas Acevodo V, and Subham Saha. Verify Workshop 1 feedback before submission.
 
 ## Course report figures
 
@@ -196,9 +196,9 @@ paths contain means only.
 
 ## Proof appendix
 
-The default `make final-report` builds the eight-page main body, references, and proof appendices A–D in a single PDF. The appendix gives expanded, step-by-step proofs of the five numbered results without restating or renumbering them. It explains the active allocation constraints, statistical identification, least-favorable alternatives, asymptotic dimension scaling, weight assumptions and conditional audit coverage. The expanded proofs are not constrained to the main-body page limit. The optional standalone supplement (`make final-report-proofs`) uses the same proof bodies in `course_proof_bodies.tex` and restates the results from `course_theory.tex`.
+The default `make final-report` builds the naturally paginated main body, references, and proof appendices A–D in a single PDF. The appendix gives expanded, step-by-step proofs of the five numbered results without restating or renumbering them. It explains the active allocation constraints, statistical identification, least-favorable alternatives, asymptotic dimension scaling, weight assumptions and conditional audit coverage. The expanded proofs are not constrained to the main-body page limit. The optional standalone supplement (`make final-report-proofs`) uses the same proof bodies in `course_proof_bodies.tex` and restates the results from `course_theory.tex`.
 
-If appendices count toward the course's eight-page limit, use `make final-report-main-only` instead; this produces `manuscript/final_report_main_only.pdf` with the main body and references, omitting the proofs. Verify the instructor's appendix policy before submission.
+If appendices count toward the course's eight-page limit, use `make final-report-main-only` instead; this produces `manuscript/final_report_main_only.pdf` with the main body and references, omitting the proofs. Check the main-body page count after generating the final figures. Verify the instructor's appendix policy before submission.
 
 No figures or numerical parameters were changed. The multi-generator and fleet simulations now run entirely in Python; the original Node kernels are retained for historical comparison.
 
