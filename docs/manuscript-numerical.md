@@ -150,15 +150,34 @@ five experiments are the same physical trajectory.
 - New tests check directional derivatives, analytical vs numerical frontier,
   raw-noise power, envelope inequality, deterrence and physical feasibility.
 
-## Validation and limitations
+## Pre-merge validation and limitations
 
-All seven independent scripts were executed locally at seed 20261207 with
-20,000 draws; three new unit tests passed at seed 42, including output
-reproducibility, analytical/numerical agreement and feasibility. The
---paper-only runner and all seven job commands with a simulated SLURM_JOB_ID
-were smoke-tested at 100 draws. The committed
-Python blobs match those tested locally. Original regression tests and
-historical-input jobs were not rerun because the local environment could not
-clone the repository or access upstream data. The gnuplot/LuaTeX scripts
-have not been rendered here because those executables are unavailable.
-Real Slurm submission requires the user's cluster environment.
+Local checks at this revision: six manuscript unit tests passed, and the seven
+default 20,000-draw runs completed. The tested core and test source blobs were
+verified against the uploaded Git objects. The numerical suite reuses the
+original proportional-allocation and enforcement functions. Independent KKT
+clipping/root calculations verify the diagonal bounded omnibus supports;
+dense grids check deterrence and conditional responses; tests cover the
+congestion kink, invalid arguments and report feasibility.
+
+The maximum absolute power/sanction-probability error across experiments
+49, 51, 52 and 54, three seeds (42, 20261207, 12345), and their tested
+parameter points was 0.03969 at 1,000 draws, about 0.01758 at 4,000 draws,
+and 0.00907 at 20,000 draws. These are seeded diagnostic maxima, not a
+uniform statistical guarantee. For five seeded private-availability
+realizations, the average relative evasion of the envelope was 1.375–1.996,
+the point forecast 3.165–3.835 and the deliberately missed coordinate
+7.283–7.515 at unit reference SD and width 4. The envelope missed no
+profitable windows. Other operating-state components remain fixed, so this
+does not establish robustness over changing market conditions.
+
+Reproduce with `python tools/check_manuscript_convergence.py`. The
+pre-merge GitHub Actions workflow runs the full unit suite (including
+historical fixtures), synthetic smoke runs, full manuscript runs, pinned
+slurm-tui v0.11.0 schema/plan checks, isolated job commands, and all seven
+figure builds through the Makefile using a CI fish wrapper. It uploads
+data and figure artifacts. CI success must be verified separately; actual
+cluster submission and real upstream historical-input experiments require
+external access. The local execution environment could not clone the full
+repository or run gnuplot/fish; PDF visual review remains pending until
+rendered output is available.

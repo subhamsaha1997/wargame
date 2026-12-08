@@ -5,7 +5,10 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'core'))
-from manuscript import collect, save, week, weights, export, ALPHA
+from manuscript import collect, save, week, weights, export, ALPHA, M, K, T
+from scipy.optimize import brentq
+from scipy.stats import chi2, ncx2
+from economics import utility
 
 
 class ManuscriptTests(unittest.TestCase):
@@ -42,6 +45,41 @@ class ManuscriptTests(unittest.TestCase):
         a=read(53,'appendix-tolerance'); np.testing.assert_allclose(a['lp'],a['formula'])
         a=read(54,'appendix-mixed'); self.assertTrue(np.all(a['power']<=.8+1e-8))
         self.assertLess(np.max(abs(a['power']-a['mc'])),.04)
+
+    def test_boundary_and_invalid_arguments(self):
+        q=np.array([20.,20.,20.]); s=np.array([20.,20.,20.]); m=np.array([10.,-10.,0.])
+        cp,cm=weights(q,s,m)
+        np.testing.assert_array_equal(cp,[0.,0.,0.]); np.testing.assert_array_equal(cm,[0.,10.,0.])
+        self.assertEqual(float(export(0.,0.,0.)),0.)
+        for args in [(47,42,100),(49,-1,100),(49,42,99)]:
+            with self.assertRaises(ValueError): collect(*args)
+
+    def test_bounded_frontier_witnesses(self):
+        # Independent diagonal ellipsoid support via KKT clipping and scalar root.
+        c=np.array([1.,.7,.4,.2]); base=np.array([1.,1.2,.8,.5])
+        radius2=brentq(lambda lam:ncx2.sf(chi2.isf(ALPHA,T),T,lam)-.8,0,100)
+        for row in collect(49,42,100)['02-frontier'][1]:
+            scale,cap,analytic,aligned,omnibus,feasible=row[:6]
+            x,y=row[6:10],row[10:14]; v=scale**2*base
+            self.assertTrue(np.all((x>=-1e-7)&(x<=cap+1e-7)))
+            self.assertTrue(np.all((y>=-1e-7)&(y<=cap+1e-7)))
+            self.assertLessEqual(c@x,analytic+1e-7)
+            self.assertLessEqual(np.sum(y*y/v),radius2+1e-6)
+            if np.sum(cap**2/v)<=radius2:
+                reference=np.full(T,cap)
+            else:
+                def support(k): return np.minimum(cap,k*v*c)
+                k=brentq(lambda k:np.sum(support(k)**2/v)-radius2,0,1e6)
+                reference=support(k)
+            self.assertAlmostEqual(float(c@reference),omnibus,places=6)
+
+    def test_enforcement_dense_check(self):
+        mu=np.linspace(.05,6,20001)
+        for p,sigma,fine,critical,residual in collect(51,42,100)['04-fine'][1]:
+            self.assertLessEqual(np.max(utility(mu,sigma,fine,p)),1e-6)
+        for p,fine,best,val,unrestricted,*_ in collect(51,42,100)['04-response'][1]:
+            self.assertGreaterEqual(val+1e-6,np.max(utility(mu,2.,fine,p)))
+            self.assertAlmostEqual(unrestricted,best if val>0 else 0.)
 
     def test_block_output_and_reproducibility(self):
         expected = [2,3,2,3,2,1,1]

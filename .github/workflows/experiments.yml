@@ -1,0 +1,105 @@
+name: Pre-merge experiments
+on:
+  push:
+    branches: [main, 'paper/**']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: experiments-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Full unit suite including historical fixtures
+        run: python -m unittest discover -s tests -v
+      - name: All standalone synthetic experiments
+        run: python run_all.py --days 1 --runs 2 --paper-runs 100 --output-dir "$RUNNER_TEMP/smoke"
+      - name: Default manuscript runs and convergence
+        run: |
+          python run_all.py --paper-only --paper-runs 20000 --output-dir "$RUNNER_TEMP/manuscript"
+          python tools/check_manuscript_convergence.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: manuscript-data
+          path: ${{ runner.temp }}/manuscript/*.dat
+  slurm-config:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - uses: actions/checkout@v4
+        with:
+          repository: subhamsaha1997/slurm-tui
+          ref: cdc7c3dc044e362cfba71f08da9099321cefc3dc
+          path: .ci/slurm-tui
+          persist-credentials: false
+      - name: Validate real slurm-tui project schema and dependency ordering
+        env:
+          PYTHONPATH: .ci/slurm-tui/lib/project
+        run: python tools/check_slurm_config.py
+      - name: Review individual and group plans (no submission)
+        run: |
+          export PATH="$PWD/.ci/slurm-tui/bin:$PATH"
+          export SLURM_TUI_STATE_DIR="$RUNNER_TEMP/slurm-state"
+          export SLURM_TUI_CONFIG_DIR="$RUNNER_TEMP/slurm-config"
+          slurm-tui project plan predictable-weight-comparison
+          slurm-tui project plan reporting-incentives observability-frontier predictable-weight-comparison scalar-enforcement feasible-storage-masking tolerance-sensitivity costly-mixed-sign-masking
+          slurm-tui project plan historical-cone-geometry
+  figures:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    needs: regression
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: manuscript-data
+          path: ${{ runner.temp }}/manuscript
+      - name: Install plotting dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gnuplot-nox fish texlive-luatex texlive-latex-extra texlive-pictures texlive-fonts-recommended
+      - name: Build new PDFs using the existing Makefile interface
+        shell: bash
+        run: |
+          mkdir -p "$HOME/.config/fish/functions"
+          cat > "$HOME/.config/fish/functions/gnuplot2luapdf.fish" <<'EOF'
+          function gnuplot2luapdf
+              gnuplot "$argv[1]" > temp.tex; or return 1
+              lualatex -halt-on-error -interaction=nonstopmode temp.tex; or return 1
+              mv temp.pdf "$argv[2]"
+          end
+          EOF
+          # Some distro builds put the Lua-TikZ style outside the TeX search path.
+          if ! kpsewhich gnuplot-lua-tikz.sty >/dev/null; then
+            style=$(find /usr/share -name gnuplot-lua-tikz.sty -print -quit)
+            test -n "$style"
+            export TEXINPUTS="$(dirname "$style")//:"
+          fi
+          for plot in plots/4[89]-*.gp plots/5[0-4]-*.gp; do
+            stem=$(basename "$plot" .gp)
+            make "results/figures/$stem.pdf" DATA_DIR="$RUNNER_TEMP/manuscript"
+          done
+          test "$(find results/figures -name '*.pdf' | wc -l)" -eq 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: manuscript-figures
+          path: results/figures/*.pdf

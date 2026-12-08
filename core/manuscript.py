@@ -5,6 +5,7 @@ import numpy as np
 import scipy
 from scipy.optimize import linprog, minimize, minimize_scalar, brentq
 from scipy.stats import norm, chi2, ncx2
+from economics import export as scalar_export, slopes as scalar_slopes, utility as scalar_utility
 
 ALPHA, TARGET, T, K = .05, .8, 4, 40.
 Z = norm.isf(ALPHA)
@@ -22,13 +23,12 @@ def week(seed):
 
 
 def weights(q, other, margin):
-    congested = q+other > K
-    slope = np.where(congested, K*other/(q+other)**2, 0.)
-    return np.maximum(margin, 0)*slope, np.maximum(-margin, 0)*np.where(congested, slope, 1.)
+    """Vectorized interface to the original proportional-allocation primitives."""
+    return np.vectorize(scalar_slopes, otypes=[float, float])(q, other, K, margin)
 
 
 def export(l, q, s):
-    return np.minimum(np.minimum(q, l), K*l/(l+s))
+    return np.vectorize(scalar_export, otypes=[float])(l, q, s, K)
 
 
 def blind(c, w, cov, upper, tau=0.):
@@ -70,6 +70,8 @@ def experiment_48(seed, draws, rng, write):
     for congested in (False,True):
         for positive in (False,True):
             ix=np.flatnonzero(((q+s>K)==congested)&((m>0)==positive))
+            if not ix.size:
+                raise ValueError(f"Seed {seed} has no interval in regime {int(congested)*2+int(positive)}")
             i=ix[np.argmax(np.abs(q[ix]+s[ix]-K))]
             a=K*s[i]/(q[i]+s[i])**2 if congested else 0.
             b=a if congested else 1.
@@ -130,6 +132,8 @@ def experiment_50(seed, draws, rng, write):
             for start in range(0,len(t),T):
                 sl=slice(start,start+T); c=cp[sl]
                 if not np.any(c>0): continue
+                ray=M*(cov@c)/np.sqrt(c@cov@c)
+                assert np.all(ray<=upper+1e-8), "Oracle ray outside the report box"
                 oracle=c@blind(c,c,cov,upper)
                 miss=c.copy(); miss[np.argmax(c)]=0.
                 noise=rng.normal(0,scale,(max(100,draws//42),T))
@@ -159,10 +163,12 @@ def experiment_51(seed, draws, rng, write):
         cand=[(vals[0],lo),(vals[-1],hi)]
         for i in np.flatnonzero((vals[1:-1]>=vals[:-2])&(vals[1:-1]>=vals[2:]))+1:
             opt=minimize_scalar(lambda x:-fun(x),bounds=(grid[i-1],grid[i+1]),method='bounded')
+            if not opt.success:
+                raise RuntimeError(opt.message)
             cand.append((-opt.fun,opt.x))
         return max(cand)
     def utility(mu,sigma,p,fine):
-        return sigma*mu-p*norm.sf(Z-mu)*(sigma*mu+fine)
+        return scalar_utility(mu,sigma,fine,p,alpha=ALPHA)
     rows=[]; responses=[]; fines=[]
     for p in (.2,.5,.8,1.):
         for sigma in (.5,1.,2.,4.):
@@ -248,6 +254,8 @@ EXPERIMENTS = {
 
 def collect(number, seed=20261207, runs=20000):
     """Compute only the requested experiment; return ordered named numeric blocks."""
+    if number not in EXPERIMENTS:
+        raise ValueError(f'unknown manuscript experiment: {number}')
     if runs < 100:
         raise ValueError('runs must be >= 100')
     if seed < 0:
