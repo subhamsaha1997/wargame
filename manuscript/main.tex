@@ -129,7 +129,7 @@ For the overstatement tail, $\sigma_c=629.33$ monetary units.
 	\centering
 	\reportfigure{58-canonical-monitor-comparison}{2.05in}
 	\caption{Power, dimension penalty and reference precision for the aligned single-tail and omnibus screens (level $0.05$).
-	The Bonferroni curve uses one tail at level $0.025$, not the joint alarm.}
+	The middle panel spans $1\le T\le2048$; the Bonferroni curve uses one tail at level $0.025$, not the joint alarm.}
 	\label{fig:report-monitor}
 \end{figure}
 
@@ -222,7 +222,8 @@ On an arbitrary feasible set, identification must instead be checked on feasible
 \begin{figure}[H]
 	\centering
 	\reportfigure{62-canonical-hybrid-observability}{2.05in}
-	\caption{Feasible component reallocations and state of charge (hours 1--24), with gain uncertainty and evasion value versus generator-meter precision.}
+	\caption{Feasible component reallocations and state of charge (hours 1--24), with gain uncertainty and evasion value versus generator-meter precision.
+	In the right panel, \emph{Aligned upper bound} is $\mu^\star\sigma_c(\M{H})$ on the terminal-neutral subspace, \emph{Bounded LP} is the aligned screen's exact evasion value under the claim constraints, and \emph{Certified minimax} marks feasible least-favorable alternatives for which the upper bound is attained and minimax optimal.}
 	\label{fig:report-hybrid}
 \end{figure}
 \Cref{fig:report-hybrid} illustrates the mechanism in a controlled 24-hour fixed-mode example.
@@ -271,7 +272,7 @@ They provide the operating trajectory, geometric interpretation, weight sensitiv
 \begin{figure}[H]
 	\centering
 	\reportfigure{60-canonical-enforcement}{2.3in}
-	\caption{Single-tail ($\alpha=0.05$) normalized deterrent fines and conditional response.
+	\caption{Single-tail ($\alpha=0.05$) normalized deterrent fines and conditional response for different values of $f_0/\sigma_c$, $\theta$ and $W_k/\sigma_c$.
 	The six policy bars are ordered $(p_A,p_N,\theta)=(1,0,0),(0.6,0,0),(0.6,0.1,0),(0.6,0,1),(0.6,0.1,1),(1,0,19)$.}
 	\label{fig:report-enforcement}
 \end{figure}

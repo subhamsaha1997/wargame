@@ -19,8 +19,8 @@ set xtics auto
 set xlabel 'Alarm audit probability'
 set ylabel 'Conditional violation intensity'
 set key top right
-plot datafile index 1 every 4::0 using 1:5 with lines lw 1.5 title 'F=1, theta=0, W=0', \
-     '' index 1 every 4::1 using 1:5 with lines lw 1.5 title 'F=3, theta=0, W=0', \
-     '' index 1 every 4::2 using 1:5 with lines lw 1.5 title 'F=3, theta=1, W=0', \
-     '' index 1 every 4::3 using 1:5 with lines lw 1.5 title 'F=3, theta=1, W=2'
+plot datafile index 1 every 4::0 using 1:5 with lines lw 1.5 title '$f_0/\sigma_c=1,\ \theta=0,\ W_k/\sigma_c=0$', \
+     '' index 1 every 4::1 using 1:5 with lines lw 1.5 title '$f_0/\sigma_c=3,\ \theta=0,\ W_k/\sigma_c=0$', \
+     '' index 1 every 4::2 using 1:5 with lines lw 1.5 title '$f_0/\sigma_c=3,\ \theta=1,\ W_k/\sigma_c=0$', \
+     '' index 1 every 4::3 using 1:5 with lines lw 1.5 title '$f_0/\sigma_c=3,\ \theta=1,\ W_k/\sigma_c=2$'
 unset multiplot

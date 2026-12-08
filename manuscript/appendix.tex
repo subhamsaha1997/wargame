@@ -761,7 +761,8 @@ Friction thus erodes deterrence through two channels: it reduces the effective f
 We illustrate the theoretical results using one reproducible synthetic benchmark, rather than reconstructing an observed market event.
 The primary evaluation window comprises $T=168$ hourly intervals, with shared export limit $K=40$ and report cap $\bar\ell=60$ (MW).
 Hour labels in the text and figures are 1-based: hour $h$ corresponds to $t=h-1$.
-For $t=0,\ldots,167$, the operating availability forecast (distinct from the verification reference) is $18+8\sin(2\pi t/24)+3\cos(2\pi t/168)$, and physical availability $\hat q_t$ adds an independent uniform innovation on $[-4,4]$.
+For $t=0,\ldots,167$, define the synthetic availability forecast $18+8\sin(2\pi t/24)+3\cos(2\pi t/168)$, and generate physical availability $\hat q_t$ by adding an independent uniform innovation on $[-4,4]$.
+This availability forecast is used only to construct the synthetic operating trajectory; it is distinct from the post-report verification reference $q_t^{\mathrm{ref}}=\hat q_t+e_t$, whose error is specified separately below.
 The other reports and margin are $S_t=20+7\cos(2\pi(t+3)/24)$ and $M_t=30+55\sin(2\pi(t-4)/24)$, respectively.
 We fix the random seed at $20261207$ and condition on the resulting operating trajectory.
 The reference covariance is $\M{\Sigma}_{ij}=s_e^2(0.7)^{|i-j|}$, with $s_e=5$ unless varied, and is independent of the report.
@@ -777,12 +778,14 @@ The executable protocol is provided in \texttt{benchmark.py}.
 We compute the directional weights from \cref{lem:gain} over the common operating week.
 Overstatement is locally profitable in $33$ intervals, while withholding is profitable in $49$ intervals.
 The remaining intervals carry no incentive in the corresponding tail.
-The overstatement tail has $\sigc=629.33$ in the synthetic gain units.
+The overstatement tail has $\sigma_{c_+}=629.33$, while the withholding tail has $\sigma_{c_-}=984.34$, in the synthetic gain units.
 We use these realized weights as the calibrated benchmark, not as a claim that private availability is known to the monitor.
 
 
 The common blind ellipsoid and its supporting half-space explain why the gain-aligned test is minimax: the feasible tangency point is blind to every level-$\alpha$ test, while the aligned test excludes every point of greater gain from its blind set.
-For the overstatement tail, the least-favorable point is nonnegative and satisfies the report bounds; the independently solved blind-set linear program returns $\Ev(\phi_c;\bar q)=1564.82=\sigc\mu^\star$.
+For the overstatement tail, the least-favorable point is nonnegative and satisfies the report bounds; the independently solved blind-set linear program returns $\Ev(\phi_{c_+};\bar q)=1564.82=\sigma_{c_+}\mu^\star$.
+For the withholding tail, $\V{\delta}^{1}=(\mu^\star/\sigma_{c_-})\M{\Sigma}\V{c}_-$ is also nonnegative and satisfies $\V{\delta}^{1}\le\hat{\V{q}}$, with a minimum report-cap slack of $2.12$ MW.
+The corresponding linear program returns $\Ev(\phi_{c_-};\bar q)=2447.54=\sigma_{c_-}\mu^\star$, certifying the withholding-tail minimax frontier at the same single-tail level $\alpha=0.05$ and target $\bar q=0.8$.
 
 
 We compare the aligned screen, a single Bonferroni tail at level $0.025$, and the omnibus $\chi^2$ screen at level $0.05$ along the gain-aligned alternative.
@@ -797,10 +800,19 @@ Across the full-window power grid, the largest absolute Monte Carlo discrepancy 
 
 \subsection{Predictable-weight robustness}
 We next isolate the two cases in \cref{prop:misspec} using the same overstatement weights and report box.
-The conservative benchmark multiplies each true weight by a fixed factor in $[1.15,1.60]$, while the missed-regime benchmark sets the weight at hour 56 ($t=55$) to zero and leaves the others unchanged.
+The conservative benchmark multiplies each true weight by an hour-specific factor $k_t\in[1.15,1.60]$, since a common positive factor would leave the normalized test unchanged.
+The factors are deterministic, not randomly drawn: experiment 59 in \texttt{core/canonical.py} sets $k_t=1.15+0.45(1+\sin(2\pi t/T))/2$ with $T=168$.
+The missed-regime benchmark instead sets the weight at hour 56 ($t=55$) to zero and leaves the others unchanged.
 These are controlled weight-error scenarios, not estimators of private availability; the screen weights are held fixed as reference noise varies.
 True-gain evasion values are obtained by maximizing over the corresponding blind half-space and the report box.
-At $s_e=10^{-3}$, the conservative envelope increases evasion by a factor of $1.214$, below the sharper one-sided bound $1.60$ (the general two-sided bound is $2.56$).
+At zero tolerance, write $\widehat c_t=k_tc_t$ and $\sigma_{\widehat c}=(\widehat{\V{c}}^\top\M{\Sigma}\widehat{\V{c}})^{1/2}$.
+When the report box does not bind the gain-maximizing profiles, the ratio of the misspecified and calibrated evasion values is
+\begin{equation*}
+	\frac{\mathcal E_c(\phi_{\widehat c};\bar q)}{\mathcal E(\phi_c;\bar q)}
+	=\frac{\sigma_{\widehat c}}{\sigma_c\min_{t:c_t>0}k_t}.
+\end{equation*}
+Indeed, the misspecified blind half-space has budget $\mu^\star\sigma_{\widehat c}$, and concentrating it in an hour with the smallest multiplier among positive-gain hours maximizes true gain; the calibrated budget is $\mu^\star\sigma_c$.
+At $s_e=10^{-3}$, the minimum active multiplier is $1.150157$ (hour 126), and the ratio from this expression and the bounded linear program is $1.213734$, below the sharper one-sided bound $1.60$ (the general two-sided bound is $2.56$).
 In contrast, omitting hour 56 leaves a gain floor of $771.26=c_{+,55}(\bar\ell-\hat q_{55})$ even as $s_e\to0$.
 The distinction is between calibration error, whose linear-gain cost shrinks with reference uncertainty, and a missing gain direction, which requires a complementary observation or screen.
 
