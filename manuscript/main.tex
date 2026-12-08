@@ -154,16 +154,17 @@ Because the union alarm has a smaller blind set than either tail alone, 2.55 is 
 Under the feasibility conditions of \cref{prop:chi2}, the ratio grows as $T^{1/4}$.
 The reason is that the omnibus detector spends sensitivity on all residual directions.
 The exact settlement gain column also exposes a limitation: proportional allocation saturates, and negative marginal gains are truncated in the surrogate.
-For the exact settlement gain, \cref{cor:exact-bracket} gives the certified bounds (rounded outwards)
+Solving the exact aligned optimization gives $\mathcal E_{\mathrm{exact}}(\phi_c)\simeq1407.48$ monetary units, about $10\%$ below the linear upper bound.
+Optimizing over the common blind ellipsoid and bounding the omnibus problem gives the stronger certified inequalities (rounded outwards):
 \begin{equation*}
 	\begin{aligned}
-		996.75&\le\inf_{\phi:\,\mathrm{level}\le\alpha}\mathcal E_{\mathrm{exact}}(\phi)\\
-		&\le\mathcal E_{\mathrm{exact}}(\phi_c)\le1564.83\\
-		&<1573.84\le\mathcal E_{\mathrm{exact}}(\phi_\chi).
+		1164.62&\le\inf_{\phi:\,\mathrm{level}\le\alpha}\mathcal E_{\mathrm{exact}}(\phi)\\
+		&\le\mathcal E_{\mathrm{exact}}(\phi_c)\le1407.49,\\
+		1975.21&\le\mathcal E_{\mathrm{exact}}(\phi_\chi)\le1981.39.
 	\end{aligned}
 \end{equation*}
-The aligned screen therefore provably outperforms the omnibus screen on exact overstatement gain, although the certified ratio is at least approximately $1.006$, far smaller than the linear ratio $2.87$.
-Part of the gap arises because $\M{\Sigma}\V{c}>\V{0}$ in every hour of this positively correlated benchmark, so $\V{\delta}^1$ also places overstatement in zero-weight hours that earn nothing or incur losses.
+Thus gain alignment reduces worst-case exact overstatement gain by at least approximately $28.7\%$ relative to the omnibus screen at the same single-tail level (\cref{cor:exact-bracket,app:numerics}).
+This is a certified exact-settlement comparison, not a claim that the aligned test is minimax for the nonlinear payoff.
 
 \clearpage
 \section{Uncertain incentives and the consequences of enforcement}\label{sec:report-enforcement}

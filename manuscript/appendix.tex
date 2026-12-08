@@ -410,7 +410,8 @@ The omnibus blind constraint is instead the intersection of the report box and a
 With correlated errors, deleting deviations in nonprofitable hours need not preserve that ellipsoid constraint; in particular, negative-margin congested hours may contribute convex, nonpositive terms to the objective.
 Consequently, the unrestricted omnibus maximization need not be a convex optimization problem.
 Restricting to nonnegative-margin hours gives a convex-program lower bound, and dropping negative-margin contributions from the objective while retaining the full feasible box and ellipsoid gives a convex-program upper bound.
-An exact omnibus value requires a global solution or matching certified bounds.\todo{RERUN: solve aligned convex program and certify omnibus bounds}
+An exact omnibus value requires a global solution or matching certified bounds.
+The numerical protocol below solves the aligned problem and computes both omnibus bounds; the remaining gap is less than $0.32\%$ of the upper bound in the canonical week.
 Withholding is not covered by this concave-maximization argument: on negative-margin hours the exact withholding gain is convex in the deviation.
 
 % Misspecified predictable weights
@@ -896,6 +897,24 @@ For $\V{\delta}=\mu^\star\V{r}_c$, $\V{\delta}=R_T\V{r}_c$, and $\V{\delta}=(\ba
 This yields $996.75$, $1573.85$, and $31.26$, compared with linear surrogate gains $1564.82$, $4494.33$, and $771.26$.
 These are exact settlement gains evaluated at selected profiles, not optimized nonlinear evasion values.
 The omitted coordinate remains profitable despite saturation, and its score shift is zero.
+
+\paragraph{Optimized exact settlement gain.}
+For each active overstatement hour, put $d_t=\hat q_t+S_t$ and $A_t^{+}=M_t^+KS_t$.
+Its exact gain as a function of $u_t$ is the minimum of $A_t^{+}u_t/[d_t(d_t+u_t)]$ and the saturation gain in \cref{lem:surrogate-direction}(iii).
+The aligned problem is separable under the single score budget $\mu^\star\sigc$.
+Let $b_t$ be the lesser of the report and saturation limits on overstatement, using the report limit alone when saturation cannot be reached.
+For positive score weights, the optimal deviation is the projection of $\sqrt{A_t^{+}/(\lambda c_t)}-d_t$ onto $[0,b_t]$, with the positive multiplier $\lambda$ chosen to exhaust the score budget when it binds.
+The calibrated solution gives $1407.481764$ monetary units, with the primal and dual values agreeing within $10^{-6}$.
+For each ellipsoid program, introduce auxiliary per-hour gains bounded above by the concave gain curve and its saturation value.
+Maximizing their sum subject to the report box and ellipsoid is a convex optimization problem when negative-gain hours are excluded or their losses are relaxed.
+For the lower-bound programs, we set $u_t=0$ only where $M_t<0$ and $\hat q_t+S_t>K$, leaving zero-payoff hours available to satisfy the correlated observation constraint.
+A feasible profile in the common blind ellipsoid of radius $\mu^\star=2.486475$ attains $1164.624093$, strengthening the universal exact minimax lower bound.
+In the omnibus ellipsoid of radius $\sqrt{\bar\lambda_T}=7.141412$, a feasible profile attains $1975.213576$ with alarm probability at most $\bar q=0.8$.
+The upper relaxation, retaining every hour but dropping negative-margin losses, attains the sum of individually attainable positive gains up to numerical precision.
+That sum, $1981.387514$, is a global upper bound on exact evasion, independent of solver optimality.
+Thus the omnibus evasion value lies in $[1975.21,1981.39]$ (rounded outwards), and the certified exact omnibus-to-aligned ratio lies between $1.40336$ and $1.40776$.
+The unrestricted omnibus maximum and exact minimax detector remain open.
+The executable exact-gain protocol, including feasible deviation vectors and primal/dual checks, is available through \texttt{benchmark.py} with the \texttt{--exact-only} option.
 For the exact aligned-screen comparison at $s_e=5$ MW, maximizing the concave objective on its positive-gain support under each score budget gives $1407.48$, $1424.64$, and $1390.33$ monetary units for the calibrated, conservative and omitted-weight screens, respectively.
 These values follow by solving the one-dimensional Lagrange-multiplier equation for the separable concave allocation problem, clipping each hour to its report and saturation limits.
 The conservative envelope therefore increases the exact evasion value by $17.15$ monetary units, whereas omitting hour 56 in this particular instance reduces the full-window value by $17.15$ monetary units because the score is also renormalized.
