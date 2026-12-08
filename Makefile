@@ -111,13 +111,13 @@ manuscript/figures/report/%.pdf: plots/report/%.gp FORCE
 	out="$(abspath manuscript/figures/report/$*.pdf)"; \
 	work=$$(mktemp -d); \
 	trap 'rm -r -- "$$work"' EXIT HUP INT TERM; \
-	$(PYTHON) tools/stage_report_data.py "$root" "$work/data" $(foreach stem,$(REPORT_INPUTS_$*),--dataset "$(stem)" "$(DATA-$(stem))"); \
-	data="$work/data/$(firstword $(REPORT_INPUTS_$*)).dat"; \
-	cd "$work"; \
+	$(PYTHON) tools/stage_report_data.py "$$root" "$$work/data" $(foreach stem,$(REPORT_INPUTS_$*),--dataset "$(stem)" "$(DATA-$(stem))"); \
+	data="$$work/data/$(firstword $(REPORT_INPUTS_$*)).dat"; \
+	cd "$$work"; \
 	if [ -n "$(PLOTTER)" ]; then \
-	  DATAFILE="$data" REPORT_DATA_DIR="$work/data" "$(abspath $(PLOTTER))" "$$plot" "$$work/figure.pdf"; \
+	  DATAFILE="$$data" REPORT_DATA_DIR="$$work/data" "$(abspath $(PLOTTER))" "$$plot" "$$work/figure.pdf"; \
 	else \
-	  DATAFILE="$data" REPORT_DATA_DIR="$work/data" $(FISH) -c 'gnuplot2luapdf "$$argv[1]" "$$argv[2]"' "$$plot" "$$work/figure.pdf"; \
+	  DATAFILE="$$data" REPORT_DATA_DIR="$$work/data" $(FISH) -c 'gnuplot2luapdf "$$argv[1]" "$$argv[2]"' "$$plot" "$$work/figure.pdf"; \
 	fi; \
 	test -s "$$work/figure.pdf"; \
 	mv "$$work/figure.pdf" "$$out"; \
