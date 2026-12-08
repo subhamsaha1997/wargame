@@ -187,3 +187,7 @@ The default `make final-report` builds the eight-page main body, references, and
 If appendices count toward the course's eight-page limit, use `make final-report-main-only` instead; this produces `manuscript/final_report_main_only.pdf` with the main body and references, omitting the proofs. Verify the instructor's appendix policy before submission.
 
 No figures or numerical parameters were changed. The multi-generator and fleet simulations now run entirely in Python; the original Node kernels are retained for historical comparison.
+
+## General game and running example
+
+The course report formulates the game for arbitrary $N$ owners, $H$ surveillance windows, $T$ one-hour intervals, admissible reporting sets, and an audit cap. The ten-generator, two-interval setup is a labelled running example for experiments 71–78; fixed-rival and two-owner experiments isolate mechanisms. The theoretical statements and appendix proofs are unchanged. No simulation parameters, results, or figures have been changed.
