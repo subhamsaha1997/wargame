@@ -192,6 +192,7 @@ Fix $\alpha$ and $\bar q$ while increasing $T$. The central limit theorem and co
 \begin{equation*}
  \chi^2_{T,1-\alpha}=T+\sqrt{2T}\bigl(z_{1-\alpha}+o(1)\bigr).
 \end{equation*}
+The remainder in the unnormalized quantile need only be $o(\sqrt T)$: after centering and scaling, the threshold converges to $z_{1-\alpha}$. In particular, an $O(1)$ Cornish--Fisher correction is compatible with this expansion; an $o(1)$ unnormalized remainder is not needed.
 To find the scale of the noncentrality needed for a fixed power, take $\lambda=a\sqrt{2T}$ for fixed $a\geq0$. If $Z_1,\ldots,Z_T$ are independent standard normals, the noncentral chi-square has the representation
 \begin{equation*}
  Q_T=(Z_1+\sqrt\lambda)^2+\sum_{j=2}^T Z_j^2.
@@ -283,11 +284,11 @@ If $G_i\leq0$, then $G_i^+=0$ and
 The last strict inequality follows because the stipulated audit floor is positive and $f_0>0$. Thus every nonzero feasible deviation yields strictly lower expected stage payoff than truth. The comparison holds pointwise for all rival reports under the stipulated uniform bounds. Taking expectations over unobserved rivals and other stage uncertainty preserves strict preference for truth; any mixed reporting policy assigning positive probability to a nonzero deviation is also strictly worse. This establishes the stated stage best response.
 
 \medskip\noindent\textbf{Step 2: Obtain a report-independent audit floor.}
-Under the forced randomized audit rule, let $m_k$ be the integer quota at window $k$, with conditional mean $b_k$ given the pre-report history. A uniform subset of size $m_k$ among $N$ owners contains each particular owner with probability $m_k/N$ (also valid for $m_k=0$). The uniform branch is selected with probability $\rho_k$; its draw is independent of the current risk ranking, and the quota and mixture are determined before the reports. Integrating over the quota gives the uniform branch contribution
+Under the forced randomized audit rule, let $m_k$ be the integer quota at window $k$, with conditional mean $b_k$ given the pre-report history. The uniform branch draws a subset of size $m_k$ from all $N$ owners, so each particular owner is included with probability $m_k/N$ (also valid for $m_k=0$). Eligibility restrictions apply only to the ranked branch. The uniform branch is selected with probability $\rho_k$; its draw is independent of the current risk ranking, and the quota and mixture are determined before the reports. Integrating over the quota gives the uniform branch contribution
 \begin{equation*}
  \rho_k\E[m_k/N]=\frac{\rho_k b_k}{N}.
 \end{equation*}
-The ranked branch contributes a nonnegative probability, which can depend on the reports and verification residuals. Dropping that contribution produces the lower bound $\underline\Lambda_i=\rho_k b_k/N$ for every owner and every deviation. In particular, competition from other alarming owners cannot eliminate the uniform component of inclusion.
+The ranked branch contributes a nonnegative probability, which can depend on the reports and verification residuals. Dropping that contribution produces the lower bound $\underline\Lambda_i=\rho_k b_k/N$ for every owner and every deviation. In particular, competition from other alarming owners cannot eliminate the uniform component of inclusion. We restrict this certificate to forced policies, which fill their quota; a rule that can skip audits must have its inclusion probabilities checked separately.
 
 \medskip\noindent\textbf{Step 3: Interpret the resource requirement.}
 Combining the two steps gives the sufficient condition
