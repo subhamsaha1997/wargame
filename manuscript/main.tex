@@ -187,11 +187,28 @@ Deterrence requires nonpositive expected excess payoff.
 For a fixed normalized gain cap $\mu_{\max}$, the minimum fixed fine is $f_0=\sigma_c\kappa$, where $\kappa$ depends on the audit policy, sanctions and violation domain (\cref{prop:penalty}).
 Halving the verification-error SD halves this fine only with the normalized cap held fixed.
 With a fixed physical gain cap $\bar G$, better telemetry weakly lowers the fine, but not necessarily proportionally (\Cref{rem:scaling}).
-With $p_A=1$, $p_N=0$, and $0<\mu\le6$, the single-tail level $0.05$ gives $\kappa=3.472$ at $\theta=0$ and proportional-only threshold $\underline\theta=19$.
-The binding violation has $\mu\simeq0.537$ and about 13\% alarm probability.
-For Bonferroni tails at $0.025$ each, the corresponding single-tail thresholds are $\underline\theta=39$ and $\kappa\simeq6.433$ (at $\mu\simeq0.485$).
-These are sufficient for single-direction violations if either alarm triggers the audit, not sharp joint-system thresholds.
+The following table compares the deterrence thresholds for $p_A=1$, $p_N=0$, and $0<\mu\le6$; the fixed-only column uses $\theta=0$.
+
+\begin{table}[H]
+	\centering
+	\small
+	\setlength{\tabcolsep}{4pt}
+	\begin{tabular}{@{}p{0.40\linewidth}rrrr@{}}
+		\toprule
+		Alarm design & \shortstack{$\underline\theta$\\(proportional only)} & \shortstack{$\kappa$\\(fixed only)} & \shortstack{Binding\\$\mu$} & \shortstack{Alarm\\prob.}\\
+		\midrule
+		Single tail, $\alpha=0.05$ & 19 & 3.472 & 0.537 & 0.134\\
+		One tail of Bonferroni pair, $0.025$ (sufficient) & 39 & 6.433 & 0.485 & 0.070\\
+		Union of both tails, $0.025$ each (sharp, restricted class) & 19.115 & 4.824 & 0.630 & $\simeq0.116$\\
+		\bottomrule
+	\end{tabular}
+
+	\smallskip
+	\parbox{\linewidth}{\footnotesize Union-triggered audits nearly recover the single-tail proportional threshold because the union false-alarm rate is approximately $\bar\alpha$.}
+\end{table}
+The union calculation uses the restricted overstatement class in \cref{sec:scalar}.
 At $p_A=0.6$, $\theta=1$, increasing $p_N$ from zero to 0.1 reduces $\kappa$ from 5.610 to 2.413.
+By construction, the single-tail fixed-fine binding violation lies on the linear-surrogate evasion frontier at tolerated detection probability $\bar q=\beta(\mu)\simeq0.134$, with excess gain approximately $0.537\sigma_c\simeq338$ monetary units; $\bar q=0.8$ in Section 3 is therefore a comparison benchmark, not the economically binding level.
 
 Stronger enforcement can also shift \emph{remaining} violations toward lower alarm probabilities (\cref{prop:stealth}).
 This is conditional on violating and on a fixed continuation value, not a statement about total harm or equilibrium violation frequency.
