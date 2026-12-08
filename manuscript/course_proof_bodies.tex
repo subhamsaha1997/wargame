@@ -100,7 +100,7 @@ The last equality uses the range assumption on $\V{c}$; it is not valid for arbi
 The variance is positive because $\V{c}\neq\V{0}$ belongs to the range of $\M{F}$. A linear function of Gaussian observations is Gaussian, so $\widehat G\sim\mathcal N(\V{c}^\top\V{\delta},\sigma_c^2)$. The monitor can thus reduce the observation vector to a scalar estimate of economic gain, even if the entire deviation vector is not identifiable.
 
 \medskip\noindent\textbf{Step 3: Establish the upper bound on evasion.}
-Define the aligned test by rejecting compliance when $\widehat G>g_0+\sigma_c z_{1-\alpha}$. Its rejection probability at an arbitrary deviation is
+Define the aligned test $\phi_c$ by rejecting compliance when $\widehat G>g_0+\sigma_c z_{1-\alpha}$. Its rejection probability at an arbitrary deviation is
 \begin{equation*}
  \E_{\V{\delta}}\phi_c
  =\Phi\left(\frac{\V{c}^\top\V{\delta}-g_0}{\sigma_c}-z_{1-\alpha}\right).
@@ -140,9 +140,9 @@ Every test feasible for the composite null is in particular level $\alpha$ at $\
 Combining this lower bound with Step 3 proves equality and attainment by the aligned test. If the candidate violates the action constraints, the upper bound still holds, but this argument does not establish equality for the constrained game.
 
 \medskip\noindent\textbf{Step 5: Show how additional information changes the frontier.}
-Suppose $\M{F}'\succeq\M{F}\succeq0$. If $\V{u}\in\ker\M{F}'$, then $0\leq\V{u}^\top\M{F}\V{u}\leq\V{u}^\top\M{F}'\V{u}=0$. For a positive-semidefinite matrix, a zero quadratic form implies membership in its kernel. Thus $\ker\M{F}'\subseteq\ker\M{F}$, which preserves identification of $\V{c}$.
+Suppose the augmented information matrix $\M{F}'$ satisfies $\M{F}'\succeq\M{F}\succeq0$. If $\V{u}\in\ker\M{F}'$, then $0\leq\V{u}^\top\M{F}\V{u}\leq\V{u}^\top\M{F}'\V{u}=0$. For a positive-semidefinite matrix, a zero quadratic form implies membership in its kernel. Thus $\ker\M{F}'\subseteq\ker\M{F}$, which preserves identification of $\V{c}$.
 
-For any symmetric positive-semidefinite $\M{A}$ and $\V{c}\in\operatorname{range}(\M{A})$, set $\V{w}=\M{A}^+\V{c}$ so that $\M{A}\V{w}=\V{c}$. Completing the square gives
+For any symmetric positive-semidefinite $\M{A}$ and $\V{c}\in\operatorname{range}(\M{A})$, set $\V{w}=\M{A}^+\V{c}$ so that $\M{A}\V{w}=\V{c}$. For any vector $\V{a}$ of the same dimension, completing the square gives
 \begin{align*}
  2\V{c}^\top\V{a}-\V{a}^\top\M{A}\V{a}
  &=\V{c}^\top\M{A}^+\V{c}
@@ -177,7 +177,7 @@ The violation set may further restrict this ellipsoid. To bound the linear gain 
           \sqrt{\V{\delta}^\top\M{\Sigma}^{-1}\V{\delta}}
  \leq\sigma_c\sqrt{\bar\lambda_T}.
 \end{align*}
-Equality in both inequalities holds at $\V{\delta}_\chi=\sqrt{\bar\lambda_T}\M{\Sigma}\V{c}/\sigma_c$. The proposition assumes that this point is feasible. Its noncentrality is exactly $\bar\lambda_T$, so its rejection probability is $\bar q$. Therefore the omnibus evasion value is exactly $\sigma_c\sqrt{\bar\lambda_T}$, not merely an upper bound.
+Equality in both inequalities holds at $\V{\delta}_\chi=\sqrt{\bar\lambda_T}\M{\Sigma}\V{c}/\sigma_c$. The proposition assumes that this point is a feasible violation. Its noncentrality is exactly $\bar\lambda_T$, so its rejection probability is $\bar q$. Therefore the omnibus evasion value is exactly $\sigma_c\sqrt{\bar\lambda_T}$, not merely an upper bound.
 
 \medskip\noindent\textbf{Step 2: Compare with the aligned optimum.}
 At $\V{\delta}_\chi$, the Mahalanobis separation from the zero null is $\sqrt{\bar\lambda_T}$. The Neyman--Pearson power bound from the proof of Theorem~\ref{thm:course-minimax} implies
@@ -251,7 +251,7 @@ The sign assumptions are used explicitly in these inequalities: nonnegative devi
 Taking the supremum over feasible evasive violations proves the first bound. When the aligned least-favorable point is feasible, $\sigma_c\mu^\star$ equals the minimax value; otherwise the proposition compares with the aligned analytical upper bound, not necessarily the exact optimum.
 
 \medskip\noindent\textbf{Step 3: Show the effect of missing a profitable coordinate.}
-Now consider the separate case in which $c_t>0$ but $\widehat c_t=0$. The multiplicative approximation assumption cannot hold on this coordinate. Let $\V{e}_t$ denote the $t$th coordinate basis vector and consider the assumed feasible deviation $\V{\delta}=\bar\delta_t\V{e}_t$. Its true gain is $c_t\bar\delta_t>0$, but the mean of the monitor's score is
+Now consider the separate case in which $c_t>0$ but $\widehat c_t=0$. The multiplicative approximation assumption cannot hold on this coordinate. Using the standard basis vector $\V{e}^{(t)}$ from the proposition, consider the assumed feasible deviation $\V{\delta}=\bar\delta_t\V{e}^{(t)}$. Its true gain is $c_t\bar\delta_t>0$, but the mean of the monitor's score is
 \begin{equation*}
  \widehat{\V{c}}^\top\V{\delta}=\widehat c_t\bar\delta_t=0.
 \end{equation*}
@@ -259,7 +259,7 @@ The scalar score has exactly the same distribution as at truth, including its va
 }
 
 \newcommand{\coursedeterrenceproof}{%
-Fix a public history, the physical availability of owner $i$, and the contemporaneous reports of the other owners. Compare a feasible nonzero unilateral deviation with truthful reporting, holding these quantities fixed. Write $G_i$ for its incremental operating gain and $\Lambda_i$ for its conditional probability of audit. Truth incurs no sanction, whether or not an audit takes place. The deviation earns $G_i$ when unaudited and earns $G_i-G_i^+-f_0$ relative to truth when audited. Hence its expected incremental stage payoff is
+Fix a public history, the physical availability of owner $i$, and the contemporaneous reports of the other owners. Compare a feasible nonzero unilateral deviation with truthful reporting, holding these quantities fixed. Write $G_i$ for its incremental operating gain and $\Lambda_i$ for its conditional probability of audit. Truth incurs no sanction, whether or not an audit takes place. The deviation earns $G_i$ when unaudited and earns $G_i-G_i^+-f_0$ relative to truth when audited. Hence its expected incremental stage payoff $\Delta U_i$ is
 \begin{align*}
  \Delta U_i
  &=(1-\Lambda_i)G_i+\Lambda_i(G_i-G_i^+-f_0)\\
