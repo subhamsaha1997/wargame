@@ -59,7 +59,7 @@ The proofs and full numerical protocol follow in the appendices.
 
 \section{A running example: why a generator misreports}
 Consider a wind generator sharing a 40 MW export line with other producers.
-Let $\hat q$ be its actual physical availability, assumed known to the generator before reporting, $\ell$ its submitted report, $S$ the total reports of its competitors, and $M$ its revenue minus marginal cost per MWh.
+Let $\hat q$ be its actual physical availability, assumed known to the generator before reporting, $\ell$ its submitted report, $S$ the total reports of its competitors, and $M$ its revenue minus marginal cost in monetary units per MWh.
 In a one-hour interval, proportional allocation gives the actual export $x(\ell)=\min\{\hat q,\ell,40\ell/(\ell+S)\}$.
 The generator's incremental payoff is $M[x(\ell)-x(\hat q)]$.
 \Cref{tab:report-example} follows the same 20 MW generator through two operating regimes.
@@ -67,11 +67,11 @@ The generator's incremental payoff is $M[x(\ell)-x(\hat q)]$.
 \begin{table}[H]
 	\centering
 	\small
-	\caption{Two reporting incentives for the same wind generator.}
+	\caption{Two reporting incentives for the same wind generator over a one-hour interval. Margin is in monetary units per MWh and exact settlement gain is in monetary units.}
 	\label{tab:report-example}
 	\begin{tabular}{@{}lrrrr@{}}
 		\toprule
-		& Other claims & Margin & Report & Exact gain\\
+		& Other claims & Margin & Report & Exact settlement gain\\
 		\midrule
 		Congested, profitable & 30 MW & 50 & 25 MW & 109.09\\
 		Uncongested, loss-making & 15 MW & $-20$ & 15 MW & 100.00\\
@@ -82,8 +82,8 @@ In the first hour, the generator increases its allocation from 16 to 18.18 MW wi
 In the second, withholding avoids loss-making production.
 Thus the incentive changes with congestion and the margin, not simply with the size of the reporting error.
 Over a window of $T$ hours, let $\V{\delta}$ collect nonnegative deviations in one reporting direction and $\V{c}$ collect its nonnegative marginal gain weights.
-We initially study the linear benchmark $G_{\mathrm{lin}}=\V{c}^\top\V{\delta}$ (\cref{lem:gain}).
-This is a stipulated local, truncated payoff surrogate, not necessarily the exact settlement gain; we quantify the distinction on the next page.
+We initially study the linear benchmark $G_{\mathrm{lin}}=\V{c}^\top\V{\delta}$ (\Cref{ass:lin}).
+This is a stipulated local, truncated payoff surrogate, not necessarily the exact settlement gain.
 
 \section{What can the monitor detect?}
 The generator knows its availability and gain weights before reporting.
@@ -91,15 +91,15 @@ The monitor knows its own statistical calibration and can select screening weigh
 After the report is fixed, the monitor obtains a noisy verification reference $q^{\mathrm{ref}}=\hat q+e$.
 Subtract the verification reference from the report for overstatement, or reverse the sign for withholding.
 For single-signed profiles, the resulting residual vector $\V{v}$ has mean $\V{\delta}$ and Gaussian error covariance $\M{\Sigma}$.
-The verification reference uses new information beyond both parties' pre-report information and is outside the operator's control.
+The verification reference uses new information beyond both parties' pre-report information and is outside the generator's control.
 Its error is conditionally centered and Gaussian; the generator need not know $\M{\Sigma}$.
 
 Let $\bar\alpha$ be the system-level false-alarm budget and $\alpha$ the level of a selected directional test.
 For two tails, Bonferroni allocation requires $\alpha_++\alpha_-\le\bar\alpha$.
 The main-text directional frontier uses the single-tail benchmark $\alpha=0.05$; the two-tail masking example uses $\bar\alpha=0.05$ with $\alpha_+=\alpha_-=0.025$.
-Let $\bar q>\alpha$ be the target rejection probability for a single tail.
+Let $\bar q>\alpha$ be the tolerated detection probability for a single tail.
 We choose $\bar q=0.8$ as a benchmark, not an enforcement target: the binding single-tail violation in \cref{sec:report-enforcement} has alarm probability about $0.13$, so the frontier should be read as a function of $\bar q$.\todo{optional: plot E* versus qbar}
-A feasible deviation is \emph{blind} to a test if its rejection probability is at most $\bar q$.
+A feasible deviation is \emph{blind} to a test if its alarm probability is at most $\bar q$.
 The evasion value is the greatest gain among such violating deviations.
 The monitor seeks a level-$\alpha$ test that minimizes this worst-case value.
 This is a security benchmark, not a prediction that a partially informed generator can construct the worst-case deviation.
@@ -112,14 +112,14 @@ At zero reporting tolerance, the sharp minimax evasion value is
 \begin{equation*}
 	\boxed{\mathcal E^*=\sigma_c(z_{1-\alpha}+z_{\bar q})}
 \end{equation*}
-provided the least-favorable deviation is feasible and $\M{\Sigma}\V{c}\ge\V{0}$ (\cref{ass:reg,cor:tail-frontier}).
+provided the least-favorable deviation is feasible and $\M{\Sigma}\V{c}\ge\V{0}$ (\Cref{ass:reg,cor:tail-frontier}).
 The optimal screen compares the estimated gain, normalized by its uncertainty, with $z_{1-\alpha}$.
 Every level-constrained test is blind to a sufficiently close Gaussian alternative, and the gain-aligned screen excludes all larger gains.
 If the least-favorable deviation is infeasible, the expression is an upper bound, not automatically an equality.
 A cone-constrained refinement handles nonnegative deviations when correlation makes the unrestricted direction infeasible (\cref{thm:cone}).
 
 \textbf{Numerical benchmark.} We simulate a 168-hour operating week with the same line capacity, a 60 MW report cap, reference-error standard deviation 5 MW and adjacent-hour AR(1) correlation 0.7.
-We use a single-tail level $\alpha=0.05$, target $\bar q=0.8$, and zero tolerance.
+We use a single-tail level $\alpha=0.05$, tolerated detection probability $\bar q=0.8$, and zero tolerance.
 The seed is 20261207.
 Positive overstatement and withholding weights occur in 33 and 49 hours, respectively.
 For the overstatement tail, $\sigma_c=629.33$ monetary units.
@@ -136,12 +136,12 @@ For the overstatement tail, $\sigma_c=629.33$ monetary units.
 \begin{table}[H]
 	\centering
 	\small
-	\caption{Linear-model frontiers and exact payoff at selected deviations.
-	Exact values are evaluations, not optimized nonlinear frontiers.}
+	\caption{Linear-model frontiers and exact settlement gains at selected deviations, in monetary units.
+	Exact settlement gains are evaluations, not optimized nonlinear frontiers.}
 	\label{tab:report-gains}
 	\begin{tabular}{@{}lrrr@{}}
 		\toprule
-	Deviation & Normalized margin & Linear gain & Exact gain\\
+	Deviation & Normalized margin & Linear gain & Exact settlement gain\\
 	\midrule
 	Aligned gain-extreme & 2.486 & 1564.82 & 996.75\\
 	Omnibus gain-extreme & 7.141 & 4494.33 & 1573.85\\
@@ -152,9 +152,9 @@ At equal system-level false-alarm budgets (two aligned tails at $0.025$ each ver
 This is a conservative comparison for single-direction deviations, not an exact joint-system frontier.
 Under the feasibility conditions of \cref{prop:chi2}, the ratio grows as $T^{1/4}$.
 The reason is that the omnibus detector spends sensitivity on all residual directions.
-The exact-payoff column also exposes a limitation: proportional allocation saturates, and negative marginal gains are truncated in the surrogate.
-We cannot interpret 2.87 as an exact-payoff minimax ratio.
-Optimizing the nonlinear settlement payoff is a next step.
+The exact settlement gain column also exposes a limitation: proportional allocation saturates, and negative marginal gains are truncated in the surrogate.
+We cannot interpret 2.87 as a minimax ratio for exact settlement gain.
+Optimizing the nonlinear exact settlement gain is a next step.
 
 \clearpage
 \section{Uncertain incentives and the consequences of enforcement}\label{sec:report-enforcement}
@@ -162,10 +162,10 @@ Optimizing the nonlinear settlement payoff is a next step.
 Suppose it replaces the true weights by predictable nonnegative weights $\widehat{\V{c}}$.
 When the covariance has nonnegative entries and the relative error is bounded by a factor $1+\varepsilon$, \cref{prop:misspec} bounds the true linear-gain evasion value by $(1+\varepsilon)^2$ times the calibrated frontier, under regularity.
 For a conservative envelope $\V{c}\le\widehat{\V{c}}\le(1+\varepsilon)\V{c}$, the sharper factor is $1+\varepsilon$.
-In our week, conservative multipliers of 1.15--1.60 increase the evasion value by only 1.214 at reference SD $10^{-3}$ MW.
+In our week, conservative multipliers of 1.15--1.60 increase the evasion value by a factor of only 1.214 at reference SD $10^{-3}$ MW.
 If the score ignores a profitable hour, the deviation there leaves the score's mean unchanged.
 The example omitting hour 56 in \cref{tab:report-gains} shows a nonvanishing gain even under perfect reference precision for this score.
-The large linearized floor overstates the actual payoff, but the structural blind direction remains.
+The large linearized floor overstates the exact settlement gain, but the structural blind direction remains.
 A predictable envelope and complementary omnibus check are natural safeguards; neither is an empirically fitted forecasting method here.
 
 \textbf{More precise gain measurement reduces the sanction burden.} An alarm triggers an audit with probability $p_A$ and a nonalarm with probability $p_N$.
@@ -174,7 +174,7 @@ In the calibrated scalar benchmark, gain $G=\sigma_c\mu$ produces alarm probabil
 Deterrence requires nonpositive expected excess payoff.
 For a fixed normalized gain cap $\mu_{\max}$, the minimum fixed fine is $f_0=\sigma_c\kappa$, where $\kappa$ depends on the audit policy, sanctions and violation domain (\cref{prop:penalty}).
 Halving the verification-error SD halves this fine only with the normalized cap held fixed.
-With a fixed physical gain cap $\bar G$, better telemetry weakly lowers the fine, but not necessarily proportionally (\cref{rem:scaling}).
+With a fixed physical gain cap $\bar G$, better telemetry weakly lowers the fine, but not necessarily proportionally (\Cref{rem:scaling}).
 With $p_A=1$, $p_N=0$, and $0<\mu\le6$, the single-tail level $0.05$ gives $\kappa=3.472$ at $\theta=0$ and proportional-only threshold $\underline\theta=19$.
 The binding violation has $\mu\simeq0.537$ and about 13\% alarm probability.
 For Bonferroni tails at $0.025$ each, the corresponding single-tail thresholds are $\underline\theta=39$ and $\kappa\simeq6.433$ (at $\mu\simeq0.485$).\todo{RERUN in benchmark.py}
@@ -194,14 +194,14 @@ Disclosure or repeated feedback may reveal the scale; an incomplete-information 
 \textbf{Correct directional weights do not rule out cancellation.} In two uncongested hours with margins $-20$ and $-10$, withholding 2 MW in the first saves 40 monetary units.
 A payoff-neutral overstatement of 4 MW in the second cancels the withholding score; the overstatement score also has zero mean.
 The pair in our week has margins of approximately $-8.9$ and $-17.6$ (hours 20 and 21).\todo{verify margins from benchmark.py}
-At system budget $\bar\alpha=0.05$ ($0.025$ per tail), exact gain reaches 88.07 while joint flag probability remains 0.0497.
+At system budget $\bar\alpha=0.05$ ($0.025$ per tail), the exact settlement gain reaches 88.07 monetary units while the joint alarm probability remains 0.0497.
 Omnibus power reaches 0.279, so it helps but does not eliminate evasion.
-This construction depends on a settlement that does not charge for the offsetting shortfall (\cref{rem:mask}; \cref{fig:report-masking}).
+This construction depends on a settlement that does not charge for the offsetting shortfall (\Cref{rem:mask}; \cref{fig:report-masking}).
 
 \begin{figure}[H]
 	\centering
 	\reportfigure{61-canonical-mixed-masking}{1.65in}
-	\caption{Exact gain and joint directional/omnibus rejection probabilities for withholding in hour 20 and overstatement in hour 21.}
+	\caption{Exact settlement gain (monetary units) and joint directional/omnibus alarm probabilities for withholding in hour 20 and overstatement in hour 21.}
 	\label{fig:report-masking}
 \end{figure}
 
@@ -227,8 +227,8 @@ On an arbitrary feasible set, identification must instead be checked on feasible
 	\label{fig:report-hybrid}
 \end{figure}
 \Cref{fig:report-hybrid} illustrates the mechanism in a controlled 24-hour fixed-mode example.
-A 35 MWh battery with 4 MW power limit and 12 MWh initial/terminal energy admits an aggregate-null reallocation earning 70.27 under stipulated linear component credits.
-Adding a generator meter with SD 0.75 MW yields a certified frontier of 45.40; reducing SD to 0.30 MW lowers it to 27.49 (39\% reduction).
+A 35 MWh battery with 4 MW power limit and 12 MWh initial/terminal energy admits an aggregate-null reallocation earning 70.27 monetary units under stipulated linear component credits.
+Adding a generator meter with SD 0.75 MW yields a certified frontier of 45.40 monetary units; reducing SD to 0.30 MW lowers it to 27.49 (39\% reduction).
 Aggregate-meter SD is held at 0.5 MW.
 The result demonstrates gain identification, not that the alternative dispatch occurred or that its assumed credits represent an actual market settlement.
 

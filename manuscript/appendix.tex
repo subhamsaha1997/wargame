@@ -3,10 +3,12 @@
 \section{Formal reporting model and gain weights}\label{app:model}
 \subsection{Reporting interface}
 We study one operator or jointly owned facility (index suppressed) facing a market monitor over evaluation windows of $T$ dispatch intervals.
+The generator in the main text is the operator in this general model; the term generator below refers to the physical generating component when distinguishing it from storage.
 At each interval, a clearing or reliability rule maps reported availability and a public operating state into schedules and settlements.
 The rule may implement proportional curtailment, merit-order or security-constrained dispatch, priority curtailment, or capacity and reserve procurement.
 Because the analysis conditions only on the local private incentive that the rule induces, it does not depend on which of these rules is in force.
 Boldface symbols collect intervalwise quantities, $\V{1}$ is the all-ones vector, and vector inequalities and indicators are componentwise.
+In the numerical benchmarks, gains, gain uncertainty and fines are expressed in monetary units, and prices, marginal costs and margins in monetary units per MWh; each dispatch interval lasts one hour unless stated otherwise.
 
 Let $s_t$ collect the public, pre-report market state and the fixed reports of the other operators.
 Let $A_t(\ell_t;s_t)$ be the operator's schedule and $\Pi_t(\ell_t;s_t)$ its payoff, with reports in $[0,\bar\ell]$.
@@ -51,7 +53,7 @@ We therefore distinguish the operator's true local gains from the monitor's pred
 \end{assumption}
 The truncated surrogates disregard negative marginal contributions and need not equal the actual settlement gain, even for a locally small profile using unprofitable coordinates.
 They are the payoffs of the reduced-form statistical and scalar enforcement benchmarks.
-For the physical example, exact gains are evaluated separately; the nonlinear minimax problem is not solved here.
+For the physical example, exact settlement gains are evaluated separately; the nonlinear minimax problem is not solved here.
 The monitor can compute screening weights from pre-dispatch information without observing the operator's true availability.
 For example, it may evaluate \cref{lem:gain} over plausible availability and congestion scenarios and use an upper envelope.
 The monitor need not announce its screening weights.
@@ -88,12 +90,12 @@ For a single-signed profile, that is, $\V{w}=\V{0}$ in the $+$ tail and $\V{u}=\
 We analyze each tail under this restriction through \cref{sec:scalar} and return to mixed-sign profiles in \cref{sec:mixed}.
 For any $\V{b}\in\mathbb R^T$, $\E_{\V{b}}$ denotes expectation under $\V{v}\sim\mathcal N(\V{b},\M{\Sigma})$, and tails with $\V{c}=\V{0}$ are omitted.
 Unless stated otherwise, the statistical and optimization results are pointwise in the realized pre-report state (conditional on $\Set{J}$).
-The joint conditioning in \cref{ass:ref} rules out additional private information that predicts the reference error beyond the calibrated law; calibration conditional on the monitor's information alone would not in general suffice for this interpretation.
+The joint conditioning in \Cref{ass:ref} rules out additional private information that predicts the reference error beyond the calibrated law; calibration conditional on the monitor's information alone would not in general suffice for this interpretation.
 Until \cref{prop:misspec}, we study the oracle benchmark $\widehat{\V{c}}_\pm=\V{c}_\pm$, in which the monitor has access to the true weights.
 
 Within a tail, let $\Set{D}=\{\V{\delta}:\V{0}\le\V{\delta}\le\bar{\V{\delta}}\}$ be the feasible deviations, $\Set{D}_0=\Set{D}\cap[0,\tau]^T$ the compliant ones, and $\Set{D}_1=\{\V{\delta}\in\Set{D}:\max_t\delta_t>\tau\}$ the violations.
 A test $\phi:\mathbb R^T\to[0,1]$ has level $\alpha$ if $\sup_{\V{\delta}\in \Set{D}_0}\E_{\V{\delta}}\phi(\V{v})\le\alpha$.
-We measure a test by the largest gain among feasible violations whose rejection probability does not exceed a tolerated level $\bar q\in(\alpha,1)$.
+We measure a test by the largest gain among feasible violations whose alarm probability does not exceed the tolerated detection probability $\bar q\in(\alpha,1)$.
 Formally, the \emph{blind set} and \emph{evasion value} of $\phi$ are
 \begin{equation}
 	\Set{B}_\phi(\bar q)=\{\V{\delta}\in \Set{D}_1:\E_{\V{\delta}}\phi(\V{v})\le\bar q\},\qquad \Ev(\phi;\bar q)=\sup_{\V{\delta}\in \Set{B}_\phi(\bar q)}\V{c}^\top\V{\delta}.
@@ -101,7 +103,7 @@ Formally, the \emph{blind set} and \emph{evasion value} of $\phi$ are
 \end{equation}
 The supremum is over feasible deviations for the realized observation model and test, not over a strategy constrained by the operator's information.
 Consequently, an upper bound on this value protects against every feasible deviation satisfying the realized power constraint, even if the operator does not know the covariance or the test.
-Equality establishes the existence of a worst-case deviation, not that an imperfectly informed operator can select it or anticipate its rejection probability.
+Equality establishes the existence of a worst-case deviation, not that an imperfectly informed operator can select it or anticipate its alarm probability.
 An implementable monitor with private or uncertain gain weights must use predictable weights, as in \cref{prop:misspec}.
 Let $\Phi$ be the standard normal cdf, $z_p=\Phi^{-1}(p)$, $\nrm{\V{d}}=(\V{d}^\top\M{\Sigma}^{-1}\V{d})^{1/2}$, $\sigc=(\V{c}^\top\M{\Sigma}\V{c})^{1/2}$, and $\mu^\star=z_{1-\alpha}+z_{\bar q}$, which is positive because $\bar q>\alpha$.
 The largest compliant deviation, which we call \emph{legal gaming}, is $\V{\delta}^{\tau}=\tau\,\ind\{\V{c}>\V{0}\}$, that is, $\delta^\tau_t=\tau\,\ind\{c_t>0\}$.
@@ -110,7 +112,7 @@ A natural screen aligns its statistic with the operator's gain:
 	\phi_c(\V{v})=\ind\big\{(\V{c}^\top\V{v}-\tau\|\V{c}\|_1)/\sigc>z_{1-\alpha}\big\}.
 	\label{eq:phic}
 \end{equation}
-The monitor runs \cref{eq:phic} in both tails and flags if either rejects.
+The monitor runs \cref{eq:phic} in both tails and raises an alarm if either test rejects.
 By Bonferroni's inequality, the false-alarm rate is at most $\bar\alpha$.
 This bound also holds for mixed-sign compliant profiles with $\V{u}\le\tau_+\V{1}$ and $\V{w}\le\tau_-\V{1}$, because then $\V{c}_{+}^\top(\V{u}-\V{w})\le\tau_+\|\V{c}_{+}\|_1$ and $\V{c}_{-}^\top(\V{w}-\V{u})\le\tau_-\|\V{c}_{-}\|_1$.
 Our first results require the following regularity condition, which ensures that the least-favorable violation is feasible.
@@ -136,16 +138,16 @@ The algebraic equivalence between the two screening thresholds still holds, but 
 
 \paragraph{Why the verification reference must be independent of the report.}
 The verification reference $q^{\mathrm{ref}}_t$ must use information beyond $\Set{G}$ and, more precisely, must retain randomness conditional on $\Set{J}$.
-If the reference were $\Set{G}$-measurable, both it and $\hat q_t$ would be known given $\Set{J}$, making the reference error $\Set{J}$-measurable and contradicting the positive-definite conditional covariance in \cref{ass:ref}.
+If the reference were $\Set{G}$-measurable, both it and $\hat q_t$ would be known given $\Set{J}$, making the reference error $\Set{J}$-measurable and contradicting the positive-definite conditional covariance in \Cref{ass:ref}.
 A reference obtained after reporting may use new trusted measurements or independent verification evidence.
 It must be outside the operator's control in the sense that the report or strategic deviation cannot alter its conditional error law.
 An ordinary pre-report forecast based entirely on $\Set{G}$ is therefore not, on its own, the verification reference in this model.
 
 \begin{remark}
 	\emph{Privately known reference bias.}
-	Suppose, instead of \cref{ass:ref}, the verification error obeys $\V{e}\mid\Set{J}\sim\mathcal N(\V{b},\M{\Sigma})$, with $\V{b}=\E[\V{e}\mid\Set{J}]$ known to the operator but unaccounted for by the monitor.
+	Suppose, instead of \Cref{ass:ref}, the verification error obeys $\V{e}\mid\Set{J}\sim\mathcal N(\V{b},\M{\Sigma})$, with $\V{b}=\E[\V{e}\mid\Set{J}]$ known to the operator but unaccounted for by the monitor.
 	For overstatement, the aligned statistic has conditional mean $\V{c}^\top(\V{\delta}-\V{b})$ and variance $\sigc^2$.
-	The rejection probability is $\Phi((\V{c}^\top(\V{\delta}-\V{b})-\tau\|\V{c}\|_1)/\sigc-z_{1-\alpha})$; requiring it to be at most $\bar q$ yields
+	The alarm probability is $\Phi((\V{c}^\top(\V{\delta}-\V{b})-\tau\|\V{c}\|_1)/\sigc-z_{1-\alpha})$; requiring it to be at most $\bar q$ yields
 	\begin{equation*}
 		\V{c}^\top(\V{\delta}-\V{b})\le\tau\|\V{c}\|_1+\sigc\mu^\star.
 	\end{equation*}
@@ -159,20 +161,20 @@ An ordinary pre-report forecast based entirely on $\Set{G}$ is therefore not, on
 \begin{remark}
 	\emph{Misspecified covariance.}
 	Retain conditional centering and Gaussianity, and fix the correct gain weights, but suppose the monitor uses a positive scale $\widehat{\sigma}_c$ instead of the true $\sigc$ in \cref{eq:phic}.
-	At zero tolerance the actual honest-point rejection probability is
+	At zero tolerance the actual honest-point alarm probability is
 	\begin{equation*}
 		\alpha_{\mathrm{act}}=1-\Phi\left(z_{1-\alpha}\frac{\widehat{\sigma}_c}{\sigc}\right).
 	\end{equation*}
 	The same expression is the actual level for positive tolerance if the gain-maximizing compliant boundary is feasible; otherwise it is an upper bound on the level.
 	For $\alpha<1/2$, underestimating the scale raises the actual false-alarm probability, whereas overestimating it reduces that probability.
-	Moreover, heteroscedasticity that depends on private $\hat q_t$ and is not determined by $\Set{G}$ violates the $\Set{G}$-measurability requirement on $\M{\Sigma}$ in \cref{ass:ref}.
+	Moreover, heteroscedasticity that depends on private $\hat q_t$ and is not determined by $\Set{G}$ violates the $\Set{G}$-measurability requirement on $\M{\Sigma}$ in \Cref{ass:ref}.
 	A single monitor-side covariance estimate then need not provide pointwise calibration over private operating states.
 \end{remark}
 
-\paragraph{Choice of the target rejection probability.}
-The value $\bar q=0.8$ in the numerical benchmark is a choice for comparing screening rules, not a claim about the economically relevant detection probability.
+\paragraph{Choice of the tolerated detection probability.}
+The tolerated detection probability $\bar q=0.8$ in the numerical benchmark is a choice for comparing screening rules, not a claim about the economically relevant detection probability.
 For example, the binding single-tail violation in the enforcement benchmark at $\alpha=0.05$ has alarm probability about $0.13$ (see \cref{sec:scalar,app:numerics}).
-The evasion frontier should therefore be interpreted as a function of $\bar q$, with feasibility checked at each target, rather than as a single fixed number.
+The evasion frontier should therefore be interpreted as a function of $\bar q$, with feasibility checked at each tolerated detection probability, rather than as a single fixed number.
 
 \section{Blind-set geometry and the observability frontier}\label{sec:geometry}
 The tailwise problem is a Gaussian test in which the operator, rather than nature, selects the alternative.
@@ -208,7 +210,7 @@ The next theorem states the frontier for a general linear-Gaussian observation m
 	\label{thm:minimax}
 	Let $\V{y}\mid\V{\delta}\sim\mathcal N(\M{H}\V{\delta},\M{\Sigma}_y)$, where $\M{\Sigma}_y\succ0$, and let $\Set{D}_0,\Set{D}_1$ be the compliant and violating subsets of a feasible deviation set.
 	Let $\V{c}\ne\V{0}$, assume $\max_{\V{\delta}\in \Set{D}_0}\V{c}^\top\V{\delta}$ is attained at some $\V{\delta}_0$, and let $\M{F}=\M{H}^\top\M{\Sigma}_y^{-1}\M{H}$.
-	A test has level $\alpha$ if its rejection probability is at most $\alpha$ throughout $\Set{D}_0$, and its evasion value is $\mathcal E_{\M{H}}(\phi;\bar q)=\sup\{\V{c}^\top\V{\delta}:\V{\delta}\in \Set{D}_1,\ \E_{\V{\delta}}\phi(\V{y})\le\bar q\}$.
+	A test has level $\alpha$ if its alarm probability is at most $\alpha$ throughout $\Set{D}_0$, and its evasion value is $\mathcal E_{\M{H}}(\phi;\bar q)=\sup\{\V{c}^\top\V{\delta}:\V{\delta}\in \Set{D}_1,\ \E_{\V{\delta}}\phi(\V{y})\le\bar q\}$.
 	Fix $\bar q\in(\alpha,1)$ and let $\mu^\star=z_{1-\alpha}+z_{\bar q}$.
 	\begin{enumerate}[label=(\alph*)]
 		\item \emph{Unidentified gain.} If $\V{c}\notin\mathrm{range}(\M{H}^\top)$, let $\V{d}$ be the orthogonal projection of $\V{c}$ onto $\ker \M{H}$.
@@ -245,7 +247,7 @@ Specializing to direct observation of the oriented residual yields the frontier 
 % Fully observed tailwise frontier
 \begin{corollary}
 	\label{cor:tail-frontier}
-	Fix a tail, let \crefrange{ass:lin}{ass:reg} hold, and let $\bar q\in(\alpha,1)$.
+	Fix a tail, let \Crefrange{ass:lin}{ass:reg} hold, and let $\bar q\in(\alpha,1)$.
 	Every level-$\alpha$ test satisfies $\Ev(\phi;\bar q)\ge\tau\|\V{c}\|_1+\sigc\mu^\star$.
 	The test $\phi_c$ has level $\alpha$ and power $\beta_c(\V{\delta})=\Phi((\V{c}^\top\V{\delta}-\tau\|\V{c}\|_1)/\sigc-z_{1-\alpha})$.
 	Moreover, $\Ev(\phi_c;\bar q)=\tau\|\V{c}\|_1+\sigc\mu^\star$.
@@ -254,7 +256,7 @@ Specializing to direct observation of the oriented residual yields the frontier 
 	Apply \cref{thm:minimax}(b) with $\M{H}=\M{I}$, $\M{\Sigma}_y=\M{\Sigma}$, and $\V{\delta}_0=\V{\delta}^{\tau}$.
 	Then $\M{F}=\M{\Sigma}^{-1}$, $\M{F}^+=\M{\Sigma}$, $\sigma_c(\M{H})=\sigc$, $\V{\delta}_1=\V{\delta}^{1}$, and $\phi_{\M{H}}=\phi_c$ because $\V{c}^\top\V{\delta}^{\tau}=\tau\|\V{c}\|_1$.
 	It remains to verify the hypotheses.
-	Since $\M{\Sigma}\V{c}\ge\V{0}$, we have $\V{0}\le\V{\delta}^{\tau}\le\V{\delta}^{1}$, and $\V{\delta}^{1}\in\Set{D}$ by \cref{ass:reg}; because $\Set{D}$ is a box containing $\V{0}$, $\V{\delta}^{\tau}\in\Set{D}$ and hence $\V{\delta}^{\tau}\in \Set{D}_0$.
+	Since $\M{\Sigma}\V{c}\ge\V{0}$, we have $\V{0}\le\V{\delta}^{\tau}\le\V{\delta}^{1}$, and $\V{\delta}^{1}\in\Set{D}$ by \Cref{ass:reg}; because $\Set{D}$ is a box containing $\V{0}$, $\V{\delta}^{\tau}\in\Set{D}$ and hence $\V{\delta}^{\tau}\in \Set{D}_0$.
 	Because $\V{c}\ge\V{0}$ and $\Set{D}_0\subseteq[0,\tau]^T$, $\V{\delta}^{\tau}$ maximizes $\V{c}^\top\V{\delta}$ over $\Set{D}_0$.
 	Finally, $\sum_tc_t(\M{\Sigma}\V{c})_t=\sigc^2>0$ with both factors nonnegative, so some $t$ has $c_t>0$ and $(\M{\Sigma}\V{c})_t>0$.
 	For that $t$, $\delta^1_t=\tau+(\mu^\star/\sigc)(\M{\Sigma}\V{c})_t>\tau$, so $\V{\delta}^{1}\in \Set{D}_1$.
@@ -276,7 +278,7 @@ The next theorem shows that the frontier then shrinks to a cone-constrained vers
 % Cone-constrained frontier
 \begin{theorem}
 	\label{thm:cone}
-	Fix a tail, let \crefrange{ass:lin}{ass:ref} hold, let $\tau=0$, and drop the condition $\M{\Sigma}\V{c}\ge\V{0}$.
+	Fix a tail, let \Crefrange{ass:lin}{ass:ref} hold, let $\tau=0$, and drop the condition $\M{\Sigma}\V{c}\ge\V{0}$.
 	Let $\tsigc=\max\{\V{c}^\top\V{d}:\V{d}\ge\V{0},\ \nrm{\V{d}}\le1\}$ with maximizer $\tilde{\V{d}}$, and assume $\mu^\star\tilde{\V{d}}\in\Set{D}$.
 	Then the minimal evasion value over level-$\alpha$ tests is $\mu^\star\tsigc$.
 	It is attained by $\tilde\phi(\V{v})=\ind\{\tilde{\V{d}}^\top\M{\Sigma}^{-1}\V{v}>z_{1-\alpha}\}$.
@@ -301,9 +303,9 @@ The answer is that it is observationally equivalent to lowering the test level, 
 % Tolerance as a safe harbor
 \begin{corollary}
 	\label{cor:tol}
-	Let \crefrange{ass:lin}{ass:reg} hold, and let $\alpha_h=1-\Phi(z_{1-\alpha}+\tau\|\V{c}\|_1/\sigc)\le\alpha$.
+	Let \Crefrange{ass:lin}{ass:reg} hold, and let $\alpha_h=1-\Phi(z_{1-\alpha}+\tau\|\V{c}\|_1/\sigc)\le\alpha$.
 	Test \cref{eq:phic} is the same function of $\V{v}$ as the zero-tolerance aligned test $\ind\{\V{c}^\top\V{v}/\sigc>z_{1-\alpha_h}\}$.
-	It flags an honest operator ($\V{\delta}=\V{0}$) with probability $\alpha_h$, and its evasion value over the original violation set $\Set{D}_1$ is $\tau\|\V{c}\|_1+\sigc\mu^\star$.
+	It raises an alarm for an honest operator ($\V{\delta}=\V{0}$) with probability $\alpha_h$, and its evasion value over the original violation set $\Set{D}_1$ is $\tau\|\V{c}\|_1+\sigc\mu^\star$.
 	Consider the zero-tolerance problem at level $\alpha_h$, with compliant set $\{\V{0}\}$ and violation set $\Set{D}\setminus\{\V{0}\}$.
 	If $(z_{1-\alpha_h}+z_{\bar q})\M{\Sigma}\V{c}/\sigc\in\Set{D}$, then $\tau\|\V{c}\|_1+\sigc\mu^\star$ is also the minimax evasion value of that problem.
 	Thus, in the benchmark with exact honest reports ($\V{\delta}=\V{0}$), the tolerance has the same honest-point false-alarm effect as lowering the test level, while additionally permitting a compliant gain of $\tau\|\V{c}\|_1$ per window.
@@ -313,7 +315,7 @@ The answer is that it is observationally equivalent to lowering the test level, 
 	The identity $z_{1-\alpha_h}=z_{1-\alpha}+\tau\|\V{c}\|_1/\sigc$ shows that both tests reject if and only if $\V{c}^\top\V{v}>\sigc z_{1-\alpha_h}$.
 	Under $\V{\delta}=\V{0}$, $\V{c}^\top\V{v}/\sigc\sim\mathcal N(0,1)$, which gives the rate $\alpha_h$.
 	Because the tests coincide, their blind sets in $\Set{D}_1$ coincide, and \cref{cor:tail-frontier} gives the evasion value.
-	For the zero-tolerance problem, $\alpha_h\le\alpha<\bar q$, and the added condition is \cref{ass:reg} at $\tau=0$ and level $\alpha_h$.
+	For the zero-tolerance problem, $\alpha_h\le\alpha<\bar q$, and the added condition is \Cref{ass:reg} at $\tau=0$ and level $\alpha_h$.
 	\Cref{cor:tail-frontier} then gives the minimax value $\sigc(z_{1-\alpha_h}+z_{\bar q})=\tau\|\V{c}\|_1+\sigc\mu^\star$.
 \end{proof}
 
@@ -322,9 +324,9 @@ Finally, we quantify the cost of the most common alternative to the aligned scre
 % Cost of the omnibus $\chi^2$ screen
 \begin{proposition}
 	\label{prop:chi2}
-	Fix a tail, let $\tau=0$, let \crefrange{ass:lin}{ass:ref} hold with $\M{\Sigma}\V{c}\ge\V{0}$, and let $\phi_\chi(\V{v})=\ind\{\V{v}^\top\M{\Sigma}^{-1}\V{v}>\chi^2_{T,1-\alpha}\}$.
+	Fix a tail, let $\tau=0$, let \Crefrange{ass:lin}{ass:ref} hold with $\M{\Sigma}\V{c}\ge\V{0}$, and let $\phi_\chi(\V{v})=\ind\{\V{v}^\top\M{\Sigma}^{-1}\V{v}>\chi^2_{T,1-\alpha}\}$.
 	Let $\bar\lambda_T$ solve $\Pr[\chi^2_T(\bar\lambda_T)>\chi^2_{T,1-\alpha}]=\bar q$, and assume $\sqrt{\bar\lambda_T}\M{\Sigma}\V{c}/\sigc\in\Set{D}$.
-	Then $\sqrt{\bar\lambda_T}\ge\mu^\star$, and \cref{ass:reg} holds.
+	Then $\sqrt{\bar\lambda_T}\ge\mu^\star$, and \Cref{ass:reg} holds.
 	Moreover, $\Set{B}_{\phi_\chi}(\bar q)=\{\V{\delta}\in \Set{D}_1:\nrm{\V{\delta}}\le\sqrt{\bar\lambda_T}\}$ and $\Ev(\phi_\chi;\bar q)=\sigc\sqrt{\bar\lambda_T}$.
 	Finally, as $T\to\infty$ with $\alpha$ and $\bar q$ fixed,
 	\begin{equation*}
@@ -332,12 +334,12 @@ Finally, we quantify the cost of the most common alternative to the aligned scre
 	\end{equation*}
 \end{proposition}
 \begin{proof}
-	Under $\V{\delta}$, $\V{v}^\top\M{\Sigma}^{-1}\V{v}\sim\chi^2_T(\nrm{\V{\delta}}^2)$, whose rejection probability is continuous and strictly increasing in the noncentrality.
+	Under $\V{\delta}$, $\V{v}^\top\M{\Sigma}^{-1}\V{v}\sim\chi^2_T(\nrm{\V{\delta}}^2)$, whose alarm probability is continuous and strictly increasing in the noncentrality.
 	Hence $\Set{B}_{\phi_\chi}(\bar q)$ is the stated ellipsoid, and \cref{lem:master}(b), together with the assumed feasibility of its maximizer, gives $\Ev(\phi_\chi;\bar q)$.
 	At any mean $\V{b}_1$ with $\nrm{\V{b}_1}=\sqrt{\bar\lambda_T}$, $\phi_\chi$ has power $\bar q$.
 	\Cref{lem:master}(a) with $\V{b}_0=\V{0}$ then gives $\bar q\le\Phi(\sqrt{\bar\lambda_T}-z_{1-\alpha})$, that is, $\sqrt{\bar\lambda_T}\ge\mu^\star$.
 	Because $\M{\Sigma}\V{c}\ge\V{0}$ and $\Set{D}$ is a box containing $\V{0}$, $\V{0}\le(\mu^\star/\sigc)\M{\Sigma}\V{c}\le\sqrt{\bar\lambda_T}\M{\Sigma}\V{c}/\sigc$ implies that $(\mu^\star/\sigc)\M{\Sigma}\V{c}\in\Set{D}$.
-	Hence \cref{ass:reg} holds, and \cref{cor:tail-frontier} gives $\Ev(\phi_c;\bar q)=\sigc\mu^\star$.
+	Hence \Cref{ass:reg} holds, and \cref{cor:tail-frontier} gives $\Ev(\phi_c;\bar q)=\sigc\mu^\star$.
 	The asymptotic relation $\bar\lambda_T/\sqrt{2T}\to\mu^\star$ is proved in \cref{app:omnibus}.
 \end{proof}
 The omnibus blind set is an ellipsoid that must protect all $T$ directions, so its radius grows like $T^{1/4}$, whereas the aligned screen protects only the payoff-relevant direction.
@@ -353,7 +355,7 @@ The omnibus test nevertheless remains useful as a secondary check when predictab
 	\begin{enumerate}[label=(\alph*)]
 		\item \emph{Conservative weights.} If $\widehat{\V{c}}\ge\V{c}$, then $\mathcal E_c(\phi_{\widehat c};\bar q)\le\tau\|\widehat{\V{c}}\|_1+\sigma_{\widehat c}\mu^\star$.
 		\item \emph{Graceful degradation.} If $(1+\varepsilon)^{-1}\V{c}\le\widehat{\V{c}}\le(1+\varepsilon)\V{c}$ for some $\varepsilon\ge0$ and $\M{\Sigma}$ is entrywise nonnegative, then $\mathcal E_c(\phi_{\widehat c};\bar q)\le(1+\varepsilon)^2(\tau\|\V{c}\|_1+\sigc\mu^\star)$.
-		      Under \cref{ass:reg}, this is within a factor $(1+\varepsilon)^2$ of the frontier in \cref{cor:tail-frontier}.
+		      Under \Cref{ass:reg}, this is within a factor $(1+\varepsilon)^2$ of the frontier in \cref{cor:tail-frontier}.
 		      If additionally $\V{c}\le\widehat{\V{c}}$, the factor improves to $1+\varepsilon$.
 		\item \emph{Missed regimes are first order.} If $c_t>0=\widehat c_t$ and $\bar\delta_t>\tau$ for some $t$, then $\mathcal E_c(\phi_{\widehat c};\bar q)\ge c_t\bar\delta_t$.
 		      This lower bound does not shrink as $\M{\Sigma}$ tends to zero.
@@ -435,7 +437,7 @@ Strict negativity throughout the violation domain or a compliance tie-break is n
 		\item If $\mu_{\max}=\infty$ and $(1+\theta)p_A<1$, no fixed fine deters.
 		\item With $f_0=0$, the sanction deters if and only if $\theta\ge\underline\theta:=1/\Lambda_0-1$.
 		\item If $(1+\theta)p_A\ge1$ or $\mu_{\max}<\infty$, deterrence is equivalent to $f_0\ge\sigc\kappa$.
-		      Here $\kappa=\sup_{0<\mu\le\mu_{\max}}\max\{0,h(\mu)\}<\infty$ and $h(\mu)=\mu(1/\Lambda(\mu)-1-\theta)$.
+		      Here $\kappa=\sup_{0<\mu\le\mu_{\max}}\max\{0,\psi(\mu)\}<\infty$ and $\psi(\mu)=\mu(1/\Lambda(\mu)-1-\theta)$.
 		      The constant $\kappa$ depends only on $(\alpha,p_A,p_N,\theta,\mu_{\max})$, and $\kappa=0$ if and only if $\theta\ge\underline\theta$.
 	\end{enumerate}
 \end{proposition}
@@ -443,13 +445,13 @@ Strict negativity throughout the violation domain or a compliance tie-break is n
 	(i) Since $\Lambda\le p_A$ and $\Lambda\le1$, $U(\mu)\ge\sigc\mu[1-(1+\theta)p_A]-f_0\to\infty$.
 	(ii) With $f_0=0$, $U(\mu)=\sigc\mu[1-(1+\theta)\Lambda(\mu)]$.
 	If $(1+\theta)\Lambda_0\ge1$, monotonicity gives $U\le0$; otherwise, continuity gives $U(\mu)>0$ for small $\mu$.
-	(iii) Dividing by $\Lambda(\mu)>0$ shows that $U(\mu)\le0$ if and only if $f_0\ge\sigc h(\mu)$.
-	The function $h$ is continuous with $h(0^+)=0$.
-	If $\mu_{\max}<\infty$, $h$ is therefore bounded on $(0,\mu_{\max}]$.
-	If $\mu_{\max}=\infty$ and $(1+\theta)p_A>1$, then $h\to-\infty$.
-	If $\mu_{\max}=\infty$ and $(1+\theta)p_A=1$, then $h(\mu)=(p_A-p_N)\mu[1-\beta(\mu)]/(p_A\Lambda(\mu))\to0$ because $1-\beta$ has a Gaussian tail.
+	(iii) Dividing by $\Lambda(\mu)>0$ shows that $U(\mu)\le0$ if and only if $f_0\ge\sigc \psi(\mu)$.
+	The function $\psi$ is continuous with $\psi(0^+)=0$.
+	If $\mu_{\max}<\infty$, $\psi$ is therefore bounded on $(0,\mu_{\max}]$.
+	If $\mu_{\max}=\infty$ and $(1+\theta)p_A>1$, then $\psi\to-\infty$.
+	If $\mu_{\max}=\infty$ and $(1+\theta)p_A=1$, then $\psi(\mu)=(p_A-p_N)\mu[1-\beta(\mu)]/(p_A\Lambda(\mu))\to0$ because $1-\beta$ has a Gaussian tail.
 	In each case $\kappa<\infty$.
-	Finally, $h\le0$ on $(0,\mu_{\max}]$ if and only if $(1+\theta)\Lambda_0\ge1$, by continuity and monotonicity of $\Lambda$.
+	Finally, $\psi\le0$ on $(0,\mu_{\max}]$ if and only if $(1+\theta)\Lambda_0\ge1$, by continuity and monotonicity of $\Lambda$.
 \end{proof}
 For perspective, the FERC MPH Rockaway settlement \cite{ferc2026rockaway} imposed total civil penalties of \$185,000, about $0.3$ times the \$626,642 in disgorgement and far below the illustrative proportional-only threshold $\underline\theta=19$ at $\alpha=0.05$, $p_A=1$ and $p_N=0$; this single case motivates considering fixed fines and nonalarm audits ($p_N>0$), but does not calibrate the model's sanction or audit parameters.
 
@@ -469,25 +471,25 @@ For perspective, the FERC MPH Rockaway settlement \cite{ferc2026rockaway} impose
 	With $\theta=0$ and $0<\mu\le6$, we obtain $\kappa\simeq3.472$, attained at $\mu\simeq0.537$, where $\beta(\mu)\simeq0.134$.
 	The binding threat is therefore a \emph{stealthy} violation.
 	In contrast to the baseline models in \cite{becker1968crime,polinsky2000economic}, and in line with inspection games \cite{avenhaus2002inspection}, the violator here chooses its detection probability through the size of its deviation.
-	Suppose next that compliant audits cost the operator $F_{fa}$ and that $\V{\delta}^{\tau}$ is the prescribed compliant action.
-	The deterrence condition becomes $f_0\ge\sup_{0<\mu\le\mu_{\max}}\{\sigc h(\mu)+F_{fa}\Lambda_0/\Lambda(\mu)\}$, which raises the required fine by at most $F_{fa}$.
+	Suppose next that compliant audits cost the operator $\kappa_{\mathrm{fa}}$ and that $\V{\delta}^{\tau}$ is the prescribed compliant action.
+	The deterrence condition becomes $f_0\ge\sup_{0<\mu\le\mu_{\max}}\{\sigc \psi(\mu)+\kappa_{\mathrm{fa}}\Lambda_0/\Lambda(\mu)\}$, which raises the required fine by at most $\kappa_{\mathrm{fa}}$.
 	If the operator may instead choose any $\V{\delta}\in \Set{D}_0$, it may prefer a compliant deviation smaller than $\V{\delta}^{\tau}$ that lowers its alarm rate, and this benchmark need not apply.
 \end{remark}
 
 \paragraph{Uncertainty about measurement quality.}
 The observation covariance may be private to the monitor even when the operator knows its own gain weights.
 Suppose the aligned screen is calibrated at the actual scale $\sigc$, but the operator believes the scale to be $\sigma_{\mathrm{bel}}>0$.
-If it targets the perceived excess-gain boundary $G=\mu^\star\sigma_{\mathrm{bel}}$ and that gain is feasible, its actual rejection probability is
+If it targets the perceived excess-gain boundary $G=\mu^\star\sigma_{\mathrm{bel}}$ and that gain is feasible, its actual alarm probability is
 \begin{equation}
  \beta_{\mathrm{act}}=\Phi\left(\mu^\star\frac{\sigma_{\mathrm{bel}}}{\sigc}-z_{1-\alpha}\right).
  \label{eq:variance-miscalibration}
 \end{equation}
-Underestimating the scale leaves part of the true gain boundary unexploited, whereas overestimating it yields a rejection probability exceeding $\bar q$.
+Underestimating the scale leaves part of the true gain boundary unexploited, whereas overestimating it yields an alarm probability exceeding $\bar q$.
 This comparison concerns a specified gain-targeting policy, not an optimal response under a prior.
 The scale can only remain private to the extent that the disclosed screen and other information do not identify it: for example, if $\V{c}$, $\tau$, and $\alpha\ne1/2$ are known, disclosure of the raw cutoff $\tau\|\V{c}\|_1+z_{1-\alpha}\sigc$ reveals $\sigc$.
 
 For an interval-uncertainty benchmark, suppose the operator knows only that the positive scale belongs to $[\underline\sigma_c,\overline\sigma_c]$, that the monitor calibrates its aligned screen at the realized scale, and that the same excess-gain interval $[0,\bar G]$ is attainable in every state.
-A robust operator maximizes $G$ subject to rejection probability at most $\bar q$ for every admissible scale.
+A robust operator maximizes $G$ subject to alarm probability at most $\bar q$ for every admissible scale.
 Since $\Phi(G/\sigc-z_{1-\alpha})$ is nonincreasing in $\sigc$ for $G\ge0$, the robust boundary is
 \begin{equation}
  G_{\mathrm{rob}}=\min\{\bar G,\mu^\star\underline\sigma_c\}.
@@ -511,7 +513,7 @@ We retain the complete-information scalar benchmark; private and time-varying me
 Let $n$ be the number of remaining windows and $m$ the number of remaining audits.
 After an alarm, the monitor audits with probability $p\in[0,1]$, and $p_N=0$.
 The operator either plays $\V{\delta}^{\tau}$, whose alarm probability is $\alpha$, or commits a material violation $\mu\in[\underline\mu,\mu_{\max}]$ with $0<\underline\mu\le\mu_{\max}<\infty$.
-A compliant audit costs the operator $F_{fa}$ and uses one audit, while a proven violation is sanctioned and ends the game.
+A compliant audit costs the operator $\kappa_{\mathrm{fa}}$ and uses one audit, while a proven violation is sanctioned and ends the game.
 Let $W_k=V(n-1,m)$ be the operator's continuation value when the audit is retained.
 The payoff from violation is then
 \begin{equation}
@@ -544,14 +546,14 @@ This is a stagewise selection effect, and the full recursion that determines $W_
 \section{Mixed-sign profiles: masking}\label{sec:mixed}
 The tailwise analysis assumed single-signed deviations.
 An operator who can overstate in some intervals and withhold in others may, however, exploit the fact that the two directional tests share the same residual.
-Let $\V{\xi}=\V{u}-\V{w}$ be the signed deviation, with componentwise parts $\V{\xi}^+=\V{u}$ and $\V{\xi}^-=\V{w}$, and let $\Set{\Xi}=\{\V{\xi}:-\hat{\V{q}}\le\V{\xi}\le\bar{\V{\ell}}-\hat{\V{q}}\}$ be the signed report box.
+Let $\V{\xi}=\V{u}-\V{w}$ be the signed deviation, with componentwise parts $\V{\xi}^+=\V{u}$ and $\V{\xi}^-=\V{w}$, and let $\Set{X}=\{\V{\xi}:-\hat{\V{q}}\le\V{\xi}\le\bar{\V{\ell}}-\hat{\V{q}}\}$ be the signed report box.
 Then $\V{r}\sim\mathcal N(\V{\xi},\M{\Sigma})$.
 For mixed profiles, the linear reduced form takes the total gain to be $\pi^+(\V{u})+\pi^-(\V{w})$, which we write as the convex, piecewise-linear gain $g(\V{\xi})=\V{c}_{+}^\top\V{\xi}^++\V{c}_{-}^\top\V{\xi}^-$.
 Let $\tau_\pm=0$ and $\bar\mu^\star=z_{1-\bar\alpha}+z_{\bar q}$ with $\bar q\in(\bar\alpha,1)$.
-Joint tests $\phi(\V{r})$ of $\V{\xi}=\V{0}$, together with their blind sets and evasion values over $\Set{\Xi}\setminus\{\V{0}\}$, are defined as in \cref{eq:G} with gain $g$.
+Joint tests $\phi(\V{r})$ of $\V{\xi}=\V{0}$, together with their blind sets and evasion values over $\Set{X}\setminus\{\V{0}\}$, are defined as in \cref{eq:G} with gain $g$.
 
 The geometry of \cref{sec:geometry} still supplies a lower bound.
-Let $\tilde\sigma_{c_\pm}$ denote the constant $\tsigc$ of \cref{thm:cone} computed for $\V{c}_{+}$ and $\V{c}_{-}$, let $\Gamma=\sup\{g(\V{\xi}):\nrm{\V{\xi}}\le1\}$, and assume that some maximizer, scaled by $\bar\mu^\star$, lies in $\Set{\Xi}$.
+Let $\tilde\sigma_{c_\pm}$ denote the constant $\tsigc$ of \cref{thm:cone} computed for $\V{c}_{+}$ and $\V{c}_{-}$, let $\Gamma=\sup\{g(\V{\xi}):\nrm{\V{\xi}}\le1\}$, and assume that some maximizer, scaled by $\bar\mu^\star$, lies in $\Set{X}$.
 Because $g$ is positively homogeneous, \cref{lem:master}(a) with $\V{b}_0=\V{0}$ implies that every level-$\bar\alpha$ joint test has evasion value at least $\bar\mu^\star\Gamma$.
 Restricting $\V{\xi}$ to $\V{\xi}\ge\V{0}$ or $\V{\xi}\le\V{0}$ shows $\Gamma\ge\max\{\tilde\sigma_{c_+},\tilde\sigma_{c_-}\}$.
 A single half-space test need not attain $\bar\mu^\star\Gamma$, because $g$ is linear only within each orthant.
@@ -563,9 +565,9 @@ The Bonferroni pair can do much worse, as the following example shows.
 	Let intervals $1$ and $2$ be strictly uncongested ($\hat q_t+S_t<K$) with $M_1,M_2<0$, so $c_{+,t}=0$ and $c_{-,t}=|M_t|$ there, and let all other deviations be zero.
 	Withhold $w_1=x\le\hat q_1$, and overstate $u_2=|M_1|x/|M_2|$, with $x$ small enough that $u_2\le\bar\ell-\hat q_2$.
 	Interval $2$ satisfies $k_2(\ell)\ge\hat q_2$ for every $\ell\ge\hat q_2$ (\cref{app:allocation}), so $x_2=\hat q_2$ and the overstatement leg is payoff-neutral.
-	The exact gain is therefore $|M_1|x$, which equals $g(\V{\xi})$.
+	The exact settlement gain is therefore $|M_1|x$, which equals $g(\V{\xi})$.
 	However, $\V{c}_{+}^\top(\V{u}-\V{w})=0$ and $\V{c}_{-}^\top(\V{w}-\V{u})=|M_1|x-|M_2|u_2=0$.
-	Each directional statistic thus has its null distribution, each test rejects with probability exactly its level, and the flag probability is at most $\bar\alpha<\bar q$ for every feasible $x$.
+	Each directional statistic thus has its null distribution, each test rejects with probability exactly its level, and the alarm probability is at most $\bar\alpha<\bar q$ for every feasible $x$.
 	The mechanism is cancellation: the withholding statistic weights interval~2 by $c_{-,2}>0$, so a payoff-neutral overstatement there offsets the withholding in interval~1.
 	The leg is costless because the payoff ignores shortfall settlement.
 	If shortfalls are settled at an imbalance price, the untruncated slope satisfies $a^+_2<0$, and the masking leg becomes costly; the truncation $\max\{0,\cdot\}$ in $c_{+,2}$ would hide exactly this cost.
@@ -579,14 +581,14 @@ When the incentive is smooth, no truncation is needed, and a single signed test 
 	\label{prop:signed}
 	Suppose $a^+_t=a^-_t=:a_t$ for every $t$, so that each $\widetilde\pi_t$ is differentiable at $\hat q_t$.
 	Measure the gain of $\V{\xi}$ by the signed linearization $\V{a}^\top\V{\xi}$, which counts losses.
-	Let $\V{a}\ne\V{0}$, $\sigma_a=(\V{a}^\top\M{\Sigma}\V{a})^{1/2}$, and $\tau_\pm=0$, and assume $\bar\mu^\star\M{\Sigma}\V{a}/\sigma_a\in\Set{\Xi}$.
+	Let $\V{a}\ne\V{0}$, $\sigma_a=(\V{a}^\top\M{\Sigma}\V{a})^{1/2}$, and $\tau_\pm=0$, and assume $\bar\mu^\star\M{\Sigma}\V{a}/\sigma_a\in\Set{X}$.
 	Then $\phi_a(\V{r})=\ind\{\V{a}^\top\V{r}/\sigma_a>z_{1-\bar\alpha}\}$ has level $\bar\alpha$ and attains the minimal evasion value $\sigma_a\bar\mu^\star$ over all level-$\bar\alpha$ tests of $\V{\xi}=\V{0}$, with no Bonferroni split.
 	In the benchmark, the condition holds in strictly congested intervals and in intervals with $M_t=0$.
 	Equality $c_{+,t}=c_{-,t}$ alone does not suffice, because it yields the kinked gain $c_{+,t}|\xi_t|$.
 \end{proposition}
 \begin{proof}
 	\Cref{lem:master}(a) with $\V{b}_0=\V{0}$ and $\V{b}_1=\bar\mu^\star\M{\Sigma}\V{a}/\sigma_a$, together with \cref{lem:master}(b), gives the lower bound $\sigma_a\bar\mu^\star$.
-	Since $\V{a}^\top\V{r}\sim\mathcal N(\V{a}^\top\V{\xi},\sigma_a^2)$, $\phi_a$ has level $\bar\alpha$, and its blind set is $\{\V{\xi}\in\Set{\Xi}\setminus\{\V{0}\}:\V{a}^\top\V{\xi}\le\sigma_a\bar\mu^\star\}$, which attains the bound.
+	Since $\V{a}^\top\V{r}\sim\mathcal N(\V{a}^\top\V{\xi},\sigma_a^2)$, $\phi_a$ has level $\bar\alpha$, and its blind set is $\{\V{\xi}\in\Set{X}\setminus\{\V{0}\}:\V{a}^\top\V{\xi}\le\sigma_a\bar\mu^\star\}$, which attains the bound.
 \end{proof}
 
 \section{Co-located generation and storage: what the monitor observes}\label{sec:hybrid}
@@ -658,57 +660,57 @@ Taking $\omega=\mu^\star\pm\varepsilon$ and using monotonicity of power in the n
 \section{Audit-budget benchmark}\label{app:sequential}
 This appendix develops the recursion behind \cref{prop:stealth} under the complete-information scalar benchmark of \cref{sec:scalar}.
 Let $c_a\ge0$ be the monitor's audit cost and $\eta\ge0$ its harm per unit of excess gain.
-A detected violation recovers all harm and gives the monitor continuation value zero.
-Let $W_k=V(n-1,m)$ and $W_u=V(n-1,m-1)$ be the operator's continuation values after retaining and using an audit, and let $I_k,I_u$ be the corresponding values for the monitor.
+An audit that proves a violation recovers all harm and gives the monitor continuation value zero.
+Let $W_k=V(n-1,m)$ and $W_u=V(n-1,m-1)$ be the operator's continuation values after retaining and using an audit, and let $\Psi_k=\Psi(n-1,m)$ and $\Psi_u=\Psi(n-1,m-1)$ be the corresponding values for the monitor.
 The stage payoffs are
 \begin{equation*}
 	\begin{aligned}
-		V^C&=W_k-\alpha p(F_{fa}+W_k-W_u), \\
-		I^C&=I_k-\alpha p(c_a+I_k-I_u), \\
-		I^V&=-\eta\sigc\mu+I_k+p\beta(\mu)(\eta\sigc\mu-I_k-c_a),
+		V^C&=W_k-\alpha p(\kappa_{\mathrm{fa}}+W_k-W_u), \\
+		\Psi^C&=\Psi_k-\alpha p(c_a+\Psi_k-\Psi_u), \\
+		\Psi^V&=-\eta\sigc\mu+\Psi_k+p\beta(\mu)(\eta\sigc\mu-\Psi_k-c_a),
 	\end{aligned}
 \end{equation*}
 together with $V^V$ from \cref{eq:stageV}.
-The boundary conditions are $V(0,m)=I(0,m)=0$, $V(n,0)=n\sigc\mu_{\max}$, $I(n,0)=-n\eta\sigc\mu_{\max}$, and $(V,I)(n,m)=(V,I)(n,n)$ for $m>n$.
+The boundary conditions are $V(0,m)=\Psi(0,m)=0$, $V(n,0)=n\sigc\mu_{\max}$, $\Psi(n,0)=-n\eta\sigc\mu_{\max}$, and $(V,\Psi)(n,m)=(V,\Psi)(n,n)$ for $m>n$.
 Stage equilibria exist because strategy sets are compact and payoffs continuous \cite{glicksberg1952further}, although continuation values may depend on equilibrium selection.
-If violation occurs with probability $r$ at intensity $\mu$, the monitor's payoff has slope in $p$
+If violation occurs with probability $\varpi$ at intensity $\mu$, the monitor's payoff has slope in $p$
 \begin{equation}
-	\Delta(r,\mu)=r\beta(\mu)(\eta\sigc\mu-I_k-c_a)-(1-r)\alpha(c_a+I_k-I_u).
+	\Delta(\varpi,\mu)=\varpi\beta(\mu)(\eta\sigc\mu-\Psi_k-c_a)-(1-\varpi)\alpha(c_a+\Psi_k-\Psi_u).
 	\label{eq:slope}
 \end{equation}
-An interior single-intensity equilibrium with $c_a+I_k-I_u>0$ and $\eta\sigc\mu^*-I_k-c_a>0$ satisfies
+An interior single-intensity equilibrium with $c_a+\Psi_k-\Psi_u>0$ and $\eta\sigc\mu^*-\Psi_k-c_a>0$ satisfies
 \begin{equation}
-	r^*=\frac{\alpha(c_a+I_k-I_u)}{\alpha(c_a+I_k-I_u)+\beta(\mu^*)(\eta\sigc\mu^*-I_k-c_a)},\qquad V^C(p^*)=V^V(p^*,\mu^*)=\max_{\mu}V^V(p^*,\mu).
+	\varpi^*=\frac{\alpha(c_a+\Psi_k-\Psi_u)}{\alpha(c_a+\Psi_k-\Psi_u)+\beta(\mu^*)(\eta\sigc\mu^*-\Psi_k-c_a)},\qquad V^C(p^*)=V^V(p^*,\mu^*)=\max_{\mu}V^V(p^*,\mu).
 	\label{eq:eq}
 \end{equation}
-The resulting values are $V(n,m)=V^C(p^*)$ and $I(n,m)=I_k-r^*\eta\sigc\mu^*$.
-Holding continuation values fixed, $r^*$ decreases in $\mu^*$, because $\beta(\mu)(\eta\sigc\mu-I_k-c_a)$ is increasing wherever it is positive: the monitor tolerates less frequent but more intense violations.
+The resulting values are $V(n,m)=V^C(p^*)$ and $\Psi(n,m)=\Psi_k-\varpi^*\eta\sigc\mu^*$.
+Holding continuation values fixed, $\varpi^*$ decreases in $\mu^*$, because $\beta(\mu)(\eta\sigc\mu-\Psi_k-c_a)$ is increasing wherever it is positive: the monitor tolerates less frequent but more intense violations.
 
 % Commitment benchmark
 \begin{proposition}
 	\label{prop:commit}
 	\begin{enumerate}[label=(\alph*)]
-		\item If $c_a+I_k-I_u>0$, every stage equilibrium has a material violation with positive probability.
-		\item Let the monitor commit to $p\in(0,1]$, with $m\ge n$ and $F_{fa}=0$, and let indifference favor $\V{\delta}^{\tau}$.
-		      Then the operator complies in every window if and only if $f_0\ge\sigc\sup_{\mu\in[\underline\mu,\mu_{\max}]}\max\{0,h(\mu)\}$, with $h$ from \cref{prop:penalty} and $(p_A,p_N)=(p,0)$.
+		\item If $c_a+\Psi_k-\Psi_u>0$, every stage equilibrium has a material violation with positive probability.
+		\item Let the monitor commit to $p\in(0,1]$, with $m\ge n$ and $\kappa_{\mathrm{fa}}=0$, and let indifference favor $\V{\delta}^{\tau}$.
+		      Then the operator complies in every window if and only if $f_0\ge\sigc\sup_{\mu\in[\underline\mu,\mu_{\max}]}\max\{0,\psi(\mu)\}$, with $\psi$ from \cref{prop:penalty} and $(p_A,p_N)=(p,0)$.
 		      The expected audit cost is $n\alpha pc_a$ under safe-harbor compliance and $n\alpha_hpc_a$ under honest reporting.
 	\end{enumerate}
 \end{proposition}
 \begin{proof}
-	(a) If $r=0$, then $\Delta<0$, so the monitor's best response is $p=0$.
+	(a) If $\varpi=0$, then $\Delta<0$, so the monitor's best response is $p=0$.
 	But then $V^V(0,\mu_{\max})=\sigc\mu_{\max}+W_k>W_k=V^C(0)$, so the operator would violate, a contradiction.
 	(b) Since $m\ge n$, the budget never binds, so $W_k=W_u$.
-	Under future compliance with $F_{fa}=0$, $W_k=0$, so $V^V-V^C=U(\mu)$ from \cref{eq:U}.
+	Under future compliance with $\kappa_{\mathrm{fa}}=0$, $W_k=0$, so $V^V-V^C=U(\mu)$ from \cref{eq:U}.
 	In the last window, the operator complies if and only if the stated condition holds; backward induction then extends the conclusion to every window.
 	The audit-cost expressions follow because each window raises an alarm with probability $\alpha$ under $\V{\delta}^{\tau}$ and $\alpha_h$ under $\V{\delta}=\V{0}$.
 \end{proof}
 The commitment threshold in \cref{prop:commit}(b) uses the material-violation interval $[\underline\mu,\mu_{\max}]$, unlike the full positive-gain domain $(0,\mu_{\max}]$ in \cref{prop:penalty}.
 The constant $\kappa$ depends on the violation domain as well as the audit and sanction parameters; restricting the domain can weakly reduce the required fine, and the two thresholds coincide only if the restricted domain retains a maximizing violation (or both thresholds vanish).
-With $F_{fa}>0$ under committed compliance, $W_k=W_u=-(n-1)\alpha pF_{fa}$, and
+With $\kappa_{\mathrm{fa}}>0$ under committed compliance, $W_k=W_u=-(n-1)\alpha p\kappa_{\mathrm{fa}}$, and
 \begin{equation*}
-	V^V-V^C=\sigc\mu-p\beta(\mu)[(1+\theta)\sigc\mu+f_0+W_k]+\alpha pF_{fa}.
+	V^V-V^C=\sigc\mu-p\beta(\mu)[(1+\theta)\sigc\mu+f_0+W_k]+\alpha p\kappa_{\mathrm{fa}}.
 \end{equation*}
-Friction thus erodes deterrence through two channels: it reduces the effective fine to $f_0+W_k$, and violation lets the operator avoid the compliant-audit burden $\alpha pF_{fa}$.
+Friction thus erodes deterrence through two channels: it reduces the effective fine to $f_0+W_k$, and violation lets the operator avoid the compliant-audit burden $\alpha p\kappa_{\mathrm{fa}}$.
 
 
 \section{Notation}\label{app:notation}
@@ -719,7 +721,7 @@ Friction thus erodes deterrence through two channels: it reduces the effective f
 	$t,T,i,j$                                                        & Interval, window length, focal and generic operator.                                   \\
 	$\V{1},\V{0},\ind\{\cdot\}$                                 & All-ones vector, zero vector, componentwise indicator.                                 \\
 	$\ell_t,\V{\ell},\bar\ell,\bar{\V{\ell}}$          & Report, report vector, cap, cap vector.                                                \\
-	$\hat q_t,\hat{\V{q}},u_t,w_t,\V{u},\V{w}$                       & Honest availability, overstatement, withholding, and their vectors.                    \\
+	$\hat q_t,\hat{\V{q}},u_t,w_t,\V{u},\V{w}$                       & Physical availability, overstatement, withholding, and their vectors.                    \\
 	$s_t,A_t,\Pi_t,\widetilde\pi_t,\pi^\pm$                          & Public state, schedule and payoff maps, reporting gains.                               \\
 	$\partial^\pm_{\ell_t},a^\pm_t,a_t,\V{a}$                          & One-sided derivatives, untruncated slopes, common slope, its vector.                   \\
 	$c_{\pm,t},\V{c}_{+},\V{c}_{-},g_t^\pm$                                    & Truncated gain weights, gain vectors, benchmark gains.                                 \\
@@ -736,13 +738,13 @@ Friction thus erodes deterrence through two channels: it reduces the effective f
 	$\Set{B}_\phi,\Ev,\nrm{\cdot},\varrho,D_{\mathrm{KL}}$                 & Blind set, evasion value, Mahalanobis norm, radius, KL divergence.                     \\
 	$\sigc,\sigma_{\widehat c},\tsigc,\tilde\sigma_{c_\pm},\sigma_a,\sigma_t^2$ & Gain-weighted noise, misspecified-screen noise, cone-constrained versions, signed version, diagonal variance. \\
 	$\sigma_{\mathrm{bel}},\underline\sigma_c,\overline\sigma_c$        & Operator's believed scale and lower/upper possible true scales.                       \\
-	$\bar G,G_{\mathrm{rob}},f_{0,\mathrm{rob}},\beta_{\mathrm{act}}$   & Excess-gain cap, robust gain boundary, uniform fine, actual rejection probability.     \\
+	$\bar G,G_{\mathrm{rob}},f_{0,\mathrm{rob}},\beta_{\mathrm{act}}$   & Excess-gain cap, robust gain boundary, uniform fine, actual alarm probability.     \\
 	$\mu^\star,\bar\mu^\star$                                        & Tail and overall detection margins.                                                    \\
 	$\V{\delta}^{\tau},\V{\delta}^{1},\tilde{\V{d}},\lambda_{\mathrm{KKT}},\V{\nu},\V{\iota}_t$ & Legal gaming, least-favorable violation, cone maximizer, KKT multipliers, standard basis vector. \\
 	$\phi,\phi_c,\phi_{\widehat c},\tilde\phi,\phi_\chi,\phi_a,\phi_{\M{H}},\beta_c$ & Generic, aligned, misspecified, cone-aligned, omnibus, signed, and observation-map tests; aligned power. \\
 	$\chi^2_{T,1-\alpha},\chi^2_T(\lambda),\lambda,\bar\lambda_T$    & Central quantile, noncentral law, noncentrality, threshold noncentrality.              \\
 	$Q_T,Z_t,\lambda_T,\omega,\varepsilon,o(1),O_p$                  & Asymptotic proof variables and order symbols.                                          \\
-	$\V{\xi},\V{\xi}^\pm,\Set{\Xi},g,\Gamma$                                     & Signed deviation, its parts, signed box, mixed gain, its unit-ball maximum.            \\
+	$\V{\xi},\V{\xi}^\pm,\Set{X},g,\Gamma$                                     & Signed deviation, its parts, signed box, mixed gain, its unit-ball maximum.            \\
 	$\V{\delta}^{\mathrm G},\V{\delta}^{\mathrm B},\V{c}^{\mathrm G},\V{c}^{\mathrm B}$ & Component claim deviations and their gain weights.                                    \\
 	$\gamma^{\mathrm c},\gamma^{\mathrm d},\gamma_t,\V{\gamma},\V{h}$ & Charge and discharge efficiencies, linearized state-of-charge weights, internal reallocation. \\
 	$\M{H},\M{H}',\M{H}_{\mathrm{agg}},\V{y},\V{y}',\V{e}_y,\M{\Sigma}_y,\M{\Sigma}_{y'}$ & Observation maps, observations, noise, and noise covariances.                   \\
@@ -750,10 +752,10 @@ Friction thus erodes deterrence through two channels: it reduces the effective f
 	$\mathcal E_{\M{H}},\mathcal E_c,\V{\delta}_0,\V{\delta}_1$                           & Observation-model and true-gain evasion values, gain-maximizing compliant point, aligned violating point. \\
 	$y,\mu,G,\beta(\mu),\mu_{\max},\underline\mu$                    & Scalar statistic, normalized and raw excess gain, alarm rate, bounds.                  \\
 	$p_A,p_N,p,\Lambda,\Lambda_0$                                    & Audit probabilities, total audit probability, and its baseline.                        \\
-	$f_0,\theta,\underline\theta,\kappa,h,U$                         & Fixed and proportional sanctions, thresholds, operator payoff.                         \\
-	$F_{fa},c_a,\eta$                                                & False-alarm friction, audit cost, harm coefficient.                                    \\
-	$n,m,V,I,W_k,W_u,I_k,I_u$                                        & Windows, audits, and continuation values.                                              \\
-	$V^C,V^V,I^C,I^V,r,r^*,p^*,\mu^*,\Delta,\Set{M}$              & Stage payoffs, mixing, slope, best-response set.                                       \\
+	$f_0,\theta,\underline\theta,\kappa,\psi,U$                         & Fixed and proportional sanctions, thresholds, deterrence function, operator payoff.                         \\
+	$\kappa_{\mathrm{fa}},c_a,\eta$                                                & Cost of a compliant audit (monetary units), monitor audit cost, harm coefficient.                                    \\
+	$n,m,V,\Psi,W_k,W_u,\Psi_k,\Psi_u$                                        & Windows, audits, operator and monitor value functions, and continuation values.                                              \\
+	$V^C,V^V,\Psi^C,\Psi^V,\varpi,\varpi^*,p^*,\mu^*,\Delta,\Set{M}$              & Stage payoffs, violation probability, equilibrium probabilities and intensity, slope, best-response set.                                       \\
 \end{longtable}
 
 
@@ -778,23 +780,23 @@ The executable protocol is provided in \texttt{benchmark.py}.
 We compute the directional weights from \cref{lem:gain} over the common operating week.
 Overstatement is locally profitable in $33$ intervals, while withholding is profitable in $49$ intervals.
 The remaining intervals carry no incentive in the corresponding tail.
-The overstatement tail has $\sigma_{c_+}=629.33$, while the withholding tail has $\sigma_{c_-}=984.34$, in the synthetic gain units.
+The overstatement tail has $\sigma_{c_+}=629.33$, while the withholding tail has $\sigma_{c_-}=984.34$, in monetary units.
 We use these realized weights as the calibrated benchmark, not as a claim that private availability is known to the monitor.
 
 
 The common blind ellipsoid and its supporting half-space explain why the gain-aligned test is minimax: the feasible tangency point is blind to every level-$\alpha$ test, while the aligned test excludes every point of greater gain from its blind set.
 For the overstatement tail, the least-favorable point is nonnegative and satisfies the report bounds; the independently solved blind-set linear program returns $\Ev(\phi_{c_+};\bar q)=1564.82=\sigma_{c_+}\mu^\star$.
 For the withholding tail, $\V{\delta}^{1}=(\mu^\star/\sigma_{c_-})\M{\Sigma}\V{c}_-$ is also nonnegative and satisfies $\V{\delta}^{1}\le\hat{\V{q}}$, with a minimum report-cap slack of $2.12$ MW.
-The corresponding linear program returns $\Ev(\phi_{c_-};\bar q)=2447.54=\sigma_{c_-}\mu^\star$, certifying the withholding-tail minimax frontier at the same single-tail level $\alpha=0.05$ and target $\bar q=0.8$.
+The corresponding linear program returns $\Ev(\phi_{c_-};\bar q)=2447.54=\sigma_{c_-}\mu^\star$, certifying the withholding-tail minimax frontier at the same single-tail level $\alpha=0.05$ and tolerated detection probability $\bar q=0.8$.
 
 
 We compare the aligned screen, a single Bonferroni tail at level $0.025$, and the omnibus $\chi^2$ screen at level $0.05$ along the gain-aligned alternative.
 Their normalized $80\%$ detection margins are $2.486$, $2.802$, and $7.141$, respectively.
-Splitting the level across the two tails increases the single-tail margin by $12.7\%$; this is not a claim about the power of their joint flag.
+Splitting the level across the two tails increases the single-tail margin by $12.7\%$; this is not a claim about the power of their joint alarm.
 The omnibus margin is $2.87$ times the aligned single-tail margin at level $0.05$, and its gain-extreme alternative is feasible in the common report box.
 At equal system-level budgets, the ratio to the single Bonferroni-tail margin is $7.141/2.802\simeq2.55$.
 Because the union alarm contains the relevant directional alarm, its blind set is contained in that tail's blind set, giving a conservative comparison for single-direction gain rather than an exact joint minimax result.
-The target-power gain boundaries scale linearly with $s_e$ over the tested range $[0.1,5]$ MW, while the normalized omnibus penalty increases with dimension as predicted by \cref{prop:chi2}.
+The gain boundaries at the tolerated detection probability scale linearly with $s_e$ over the tested range $[0.1,5]$ MW, while the normalized omnibus penalty increases with dimension as predicted by \cref{prop:chi2}.
 Across the full-window power grid, the largest absolute Monte Carlo discrepancy is $0.0066$.
 
 
@@ -816,11 +818,11 @@ At $s_e=10^{-3}$, the minimum active multiplier is $1.150157$ (hour 126), and th
 In contrast, omitting hour 56 leaves a gain floor of $771.26=c_{+,55}(\bar\ell-\hat q_{55})$ even as $s_e\to0$.
 The distinction is between calibration error, whose linear-gain cost shrinks with reference uncertainty, and a missing gain direction, which requires a complementary observation or screen.
 
-For an exact-payoff diagnostic, evaluate the original allocation \cref{eq:alloc} at the same overstatement profiles.
+For an exact settlement gain diagnostic, evaluate the original allocation \cref{eq:alloc} at the same overstatement profiles.
 In particular, define $R_T=\sqrt{\bar\lambda_T}$ as in \cref{prop:chi2} and $\V{r}_c=\M{\Sigma}\V{c}/\sigc$.
 For $\V{\delta}=\mu^\star\V{r}_c$, $\V{\delta}=R_T\V{r}_c$, and $\V{\delta}=(\bar\ell-\hat q_{55})\V{\iota}_{55}$, respectively, compute $\sum_t M_t[x_t(\hat q_t+\delta_t)-x_t(\hat q_t)]$.
 This yields $996.75$, $1573.85$, and $31.26$, compared with linear surrogate gains $1564.82$, $4494.33$, and $771.26$.
-These are exact settlement evaluations of selected profiles, not optimized nonlinear evasion values.
+These are exact settlement gains evaluated at selected profiles, not optimized nonlinear evasion values.
 The omitted coordinate remains profitable despite saturation, and its score shift is zero.
 
 
@@ -839,11 +841,11 @@ We also evaluate \cref{eq:stageV} on the material-violation interval $[0.05,6]$ 
 The result illustrates stealth substitution, not a solved dynamic equilibrium or the unconditional decision to violate.
 
 
-The zero-cost masking construction in \cref{rem:mask} is evaluated at the first two uncongested negative-margin intervals of the common week (hours 20 and 21, corresponding to $t=19$ and $t=20$).
+The zero-cost masking construction in \Cref{rem:mask} is evaluated at the first two uncongested negative-margin intervals of the common week (hours 20 and 21, corresponding to $t=19$ and $t=20$).
 Their margins are $M_{19}\simeq-8.9$ and $M_{20}\simeq-17.6$, respectively.
 Withholding in the former and offsetting by payoff-neutral overstatement in the latter leaves both directional score means equal to zero.
-With $\bar\alpha=0.05$ and $\alpha_+=\alpha_-=0.025$, the exact gain rises to $88.07$ over the feasible sweep, yet the joint flag probability stays at its null value, about $0.0497$, computed using the joint Gaussian score law rather than independence of the tails.
-The full-dimensional omnibus screen responds to the deviation but reaches only about $0.279$ rejection probability at the largest feasible reallocation in this example.
+With $\bar\alpha=0.05$ and $\alpha_+=\alpha_-=0.025$, the exact settlement gain rises to $88.07$ monetary units over the feasible sweep, yet the joint alarm probability stays at its null value, about $0.0497$, computed using the joint Gaussian score law rather than independence of the tails.
+The full-dimensional omnibus screen responds to the deviation but reaches only about $0.279$ alarm probability at the largest feasible reallocation in this example.
 This demonstrates why a complementary omnibus screen can help without claiming that it eliminates mixed-sign evasion.
 
 
@@ -852,7 +854,7 @@ Finally, we isolate the gain-identification mechanism in \cref{cor:agg} using a 
 Nominal generator output is $10$ MW; the battery charges at $2$ MW during the first $12$ intervals and discharges at $1.62$ MW during the remaining $12$ intervals, with charge and discharge efficiencies $0.9$, initial and terminal stock $12$ MWh, capacity $35$ MWh, and a $4$ MW power bound.
 Generator claims lie in $[0,20]$ MW and net claims in $[0,40]$ MW.
 For $t=0,\ldots,23$ (hours 1--24), the assumed component weights are $c_t^{\mathrm G}=8+2\sin(2\pi t/24)$ and $c_t^{\mathrm B}=5+2\cos(2\pi t/24)$.
-A linear program identifies a feasible aggregate-null, terminal-neutral reallocation $(\V{h},-\V{h})$ with gain $70.27$, respecting the component power and stock constraints along the entire trajectory.
+A linear program identifies a feasible aggregate-null, terminal-neutral reallocation $(\V{h},-\V{h})$ with gain $70.27$ monetary units, respecting the component power and stock constraints along the entire trajectory.
 Since this reallocation has positive gain and no aggregate mean shift, aggregate monitoring alone does not identify the gain even on the terminal-neutral subspace.
 
 Adding a generator-claim meter gives $\M{H}=[\M{I}\ \M{I};\ \M{I}\ \M{0}]$ (block notation), with independent aggregate and generator measurement errors of standard deviations $0.5$ and $s_G$ in MW.
@@ -862,7 +864,7 @@ Applying \cref{thm:minimax} in coordinates $\V{\delta}=\M{B}\V{d}$ gives the sca
 \begin{equation*}
  \sigma_{\M{B}^\top\V{c}}(\M{H}\M{B})=\left((\M{B}^\top\V{c})^\top[(\M{H}\M{B})^\top\M{\Sigma}_y^{-1}(\M{H}\M{B})]^{-1}(\M{B}^\top\V{c})\right)^{1/2}.
 \end{equation*}
-For $s_G=0.75$ and $0.30$, the scales are $18.26$ and $11.05$, with corresponding minimax frontiers $45.40$ and $27.49$; both aligned alternatives satisfy the physical claim bounds.
+For $s_G=0.75$ and $0.30$, the scales are $18.26$ and $11.05$, with corresponding minimax frontiers $45.40$ and $27.49$ monetary units; both aligned alternatives satisfy the physical claim bounds.
 At weaker meter precisions, a linear program also computes the exact bounded evasion value of the aligned screen.
 When the prescribed aligned alternative is infeasible, we do not identify this screen's value with the minimax frontier.
 The example demonstrates the improvement from identifying component-specific gain, not that a feasible alternative dispatch constitutes misconduct.

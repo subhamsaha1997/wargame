@@ -6,7 +6,7 @@ set grid ytics
 set key font ',8' samplen 1 opaque
 set multiplot layout 1,2
 set xlabel 'Withholding (MW)'
-set ylabel 'Exact reporting gain'
+set ylabel 'Exact settlement gain'
 set key top left
 plot datafile using 1:3 with lines lw 1.5 title 'Gain'
 set ylabel 'Rejection probability'
