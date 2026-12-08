@@ -191,3 +191,14 @@ before replacing baseline figures. The long learning jobs retain their original
 round counts; native Python execution may take longer than the archived kernels.
 
 Report figure builds accept Slurm-suffixed data files automatically when exactly one matching DAT exists per experiment. For ambiguous runs, use `DATA-<experiment-stem>=path/to/file.dat` (see manuscript README).
+
+### Exploratory storage benchmarks (79--80)
+
+These are independent synthetic diagnostics, not part of the fleet-learning game. Experiment 79 enumerates one owner's lossless two-hour storage dispatch and report actions with known fixed rival claims, no audits, and zero initial/terminal SOC. Wind is independently sampled from {10,15,20,25} MW and rival claims from {85,90,...,150} MW in both hours. It compares optimal strategic settlement with optimal truthful settlement at the same storage capacity, using paired draws. Experiment 80 compares the Gaussian power of oracle known-direction tests for feasible component claims with identical net capability and terminal SOC. A component discrepancy is not assigned a monetary gain. The score draws are paired across observation models; this is not a learned or unknown-direction detector.
+
+```sh
+python run_all.py --storage-only
+make storage
+```
+
+Both jobs appear in Slurm-TUI, use native Python, and write job-ID-suffixed DAT and JSON files. The baseline report paragraph uses the committed 1,000 and 10,000 draws with seed 20261210, respectively. Plots are optional supplementary diagnostics, not additional figures in the eight-page main report.

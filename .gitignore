@@ -16,3 +16,6 @@ results/70-multi-*.json
 
 # Fleet per-job JSON diagnostics; committed summary files are under multi_generator/results.
 results/7[1-8]-fleet-*.json
+
+results/79-storage-*.json
+results/80-storage-*.json

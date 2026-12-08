@@ -365,3 +365,12 @@ command = "python experiments/77-fleet-adaptation.py --runs 100 --seed 20261210 
 [experiments.fleet-tradeoff]
 description = "Fleet tradeoff validation."
 command = "python experiments/78-fleet-tradeoff.py --runs 50 --seed 20261210 --output results/78-fleet-tradeoff-${SLURM_JOB_ID}.dat"
+
+# Independent exploratory storage experiments.
+[experiments.storage-incentives]
+description = "Two-period storage and reporting incentives."
+command = "python experiments/79-storage-incentives.py --runs 1000 --seed 20261210 --output results/79-storage-incentives-${SLURM_JOB_ID}.dat"
+
+[experiments.storage-observability]
+description = "Terminal-neutral component-report ambiguity and observation channels."
+command = "python experiments/80-storage-observability.py --runs 10000 --seed 20261210 --output results/80-storage-observability-${SLURM_JOB_ID}.dat"

@@ -21,6 +21,7 @@ def main():
     group.add_argument('--supplementary-only', action='store_true', help='run supplementary experiments 48–54 only')
     group.add_argument('--multi-only', action='store_true', help='run multi-generator experiments 64--70 only')
     group.add_argument('--fleet-only', action='store_true', help='run fleet experiments 71--78 only')
+    group.add_argument('--storage-only', action='store_true', help='run exploratory storage experiments 79--80 only')
     parser.add_argument('--paper-runs', type=int, default=20000, help='reference-noise draws for experiments 48–54 and 56–62 (>=100)')
     args = parser.parse_args()
     args.output_dir = args.output_dir.resolve()
@@ -37,12 +38,14 @@ def main():
         scripts = [s for s in scripts if 64 <= int(s.name[:2]) <= 70]
     elif args.fleet_only:
         scripts = [s for s in scripts if 71 <= int(s.name[:2]) <= 78]
+    elif args.storage_only:
+        scripts = [s for s in scripts if 79 <= int(s.name[:2]) <= 80]
     elif args.historical_input is None:
         scripts = [s for s in scripts if not (29 <= int(s.name[:2]) <= 47 or int(s.name[:2]) == 63)]
     for script in scripts:
         print(f'Running {script.name}', flush=True)
         number = int(script.name[:2])
-        runs = args.paper_runs if 48 <= number <= 54 or 56 <= number <= 62 else (args.runs if args.runs is not None else (50 if number == 78 else 60 if 68 <= number <= 70 else 100))
+        runs = args.paper_runs if 48 <= number <= 54 or 56 <= number <= 62 else (args.runs if args.runs is not None else (10000 if number == 80 else 1000 if number == 79 else 50 if number == 78 else 60 if 68 <= number <= 70 else 100))
         seed = args.seed if args.seed is not None else (20261210 if number >= 71 else 20261209 if number >= 68 else 20261208 if number >= 64 else 20261207)
         cmd = [sys.executable, str(script), '--runs', str(runs), '--seed', str(seed),
                '--output', str(args.output_dir/(script.stem+'.dat'))]

@@ -131,3 +131,7 @@ final-report-proofs:
 .PHONY: final-report-main-only
 final-report-main-only: report-figures
 	cd manuscript && $(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error -jobname=final_report_main_only -usepretex='\def\CourseReportMainOnly{1}' final_report.tex
+
+.PHONY: storage
+storage:
+	$(MAKE) FIGURE_DIR="$(PAPER_FIGURE_DIR)" $(PAPER_FIGURE_DIR)/79-storage-incentives.pdf $(PAPER_FIGURE_DIR)/80-storage-observability.pdf

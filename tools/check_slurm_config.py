@@ -17,11 +17,11 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     project = Project.load(ROOT / 'experiments.toml')
     scripts = sorted((ROOT / 'experiments').glob('[0-9][0-9]-*.py'))
-    assert len(scripts) == 77
-    assert len(project.experiments) == 78
+    assert len(scripts) == 79
+    assert len(project.experiments) == 80
     assert project.defaults['env_type'] == 'module'
     assert project.defaults['env_module'] == 'miniforge'
-    names = [p.stem[3:] for p in scripts if 48 <= int(p.name[:2]) <= 54 or 56 <= int(p.name[:2]) <= 62 or 64 <= int(p.name[:2]) <= 78]
+    names = [p.stem[3:] for p in scripts if 48 <= int(p.name[:2]) <= 54 or 56 <= int(p.name[:2]) <= 62 or 64 <= int(p.name[:2]) <= 80]
     for path in scripts:
         name = path.stem[3:]
         job = project.experiments[name]
@@ -42,8 +42,8 @@ def main():
             raw = project.experiments[name]['command']
             tokens = shlex.split(raw)
             assert tokens[0] == 'python'
-            multi = name.startswith(('multi-', 'fleet-'))
-            assert int(tokens[tokens.index('--runs')+1]) in ((50, 60, 100) if multi else (20000,))
+            multi = name.startswith(('multi-', 'fleet-', 'storage-'))
+            assert int(tokens[tokens.index('--runs')+1]) in ((50, 60, 100, 1000, 10000) if multi else (20000,))
             tokens[0] = sys.executable
             tokens[tokens.index('--runs')+1] = '1' if multi else '100'
             original = tokens[tokens.index('--output')+1]
@@ -53,9 +53,9 @@ def main():
                 tokens[tokens.index('--output')+1] = str(output)
                 subprocess.run(tokens, cwd=ROOT, check=True, env={**os.environ, 'SLURM_JOB_ID':jobid})
                 assert output.is_file() and output.stat().st_size > 0
-        assert len(list(Path(tmp).glob('*.dat'))) == 58
-        assert len(list(Path(tmp).glob('*.json'))) == 30
-    print('78 jobs, 77 scripts and plots; 29 independent jobs and 58 isolated data outputs verified.')
+        assert len(list(Path(tmp).glob('*.dat'))) == 62
+        assert len(list(Path(tmp).glob('*.json'))) == 34
+    print('80 jobs, 79 scripts and plots; 31 independent jobs and 62 isolated data outputs verified.')
 
 
 if __name__ == '__main__':
