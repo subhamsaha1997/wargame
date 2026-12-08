@@ -46,9 +46,9 @@ $(FIGURE_DIR)/%.pdf: plots/%.gp FORCE
 	trap 'rm -r -- "$$work"' EXIT HUP INT TERM; \
 	cd "$$work"; \
 	if [ -n "$(PLOTTER)" ]; then \
-	  DATAFILE="$data" "$(abspath $(PLOTTER))" "$plot" "$work/figure.pdf"; \
+	  DATAFILE="$$data" "$(abspath $(PLOTTER))" "$$plot" "$$work/figure.pdf"; \
 	else \
-	  DATAFILE="$data" $(FISH) -c 'gnuplot2luapdf "$argv[1]" "$argv[2]"' "$plot" "$work/figure.pdf"; \
+	  DATAFILE="$$data" $(FISH) -c 'gnuplot2luapdf "$$argv[1]" "$$argv[2]"' "$$plot" "$$work/figure.pdf"; \
 	fi; \
 	test -s "$$work/figure.pdf" || { printf 'PDF generation failed for %s\n' '$*' >&2; exit 1; }; \
 	mv "$$work/figure.pdf" "$$figure_dir/$*.pdf"; \
