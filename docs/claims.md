@@ -59,9 +59,11 @@ This map uses the 7 December 2026 synthesis, *Wind, storage, and shared transmis
 | `52-feasible-storage-masking.py` | Feasible fixed-mode storage masking. | Manuscript numerical section figure 5 |
 | `53-tolerance-sensitivity.py` | Tolerance and honest-point alarm sensitivity. | Manuscript numerical section appendix |
 | `54-costly-mixed-sign-masking.py` | Mixed-sign masking with costly offset. | Manuscript numerical section appendix |
+| `55-operational-storage-masking.py` | Optimize feasible aggregate-null claims across repeated daily storage cycles; compare window-level observability across independent synthetic operating trajectories. | Long-horizon extension of Figure 5 |
 
 ## Boundaries and missing evidence
 
+- Experiment 55 uses pre-scheduled modes and an assumed linear component payoff; it is an offline aggregate-null benchmark, not a market-equilibrium or adaptive evasion solution. See [operational benchmark](operational-storage.md).
 - Experiments 48–54 are controlled synthetic demonstrations and share a seeded operating week where relevant. The fixed-mode storage example enforces SOC and power bounds but is not a full market redispatch. Predictable weights use synthetic pre-report forecasts, not empirically validated shadow prices. See [manuscript numerical section](manuscript-numerical.md).
 
 - Experiments 29–35 replay or recompute selected upstream historical-input counterfactuals. They do not reproduce all empirical facility records, historical claims, market cases or other results in §§1–4. See `historical.md` for sources and limits.
