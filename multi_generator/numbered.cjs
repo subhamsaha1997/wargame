@@ -31,13 +31,14 @@ function format(number,runs,seed,result){
 }
 function execute(number,runs,seed,engines){
  if(!names[number]||!Number.isSafeInteger(runs)||runs<1||!Number.isSafeInteger(seed)||seed<0||seed>4294967295)throw Error('invalid experiment, runs or seed');
- const {run,diagnostics,coupled}=engines;
+ const {run,diagnostics,coupled,pairedContrasts}=engines;
  const r=number===66?(()=>{let d=diagnostics(runs,seed);return {summary:d.summary,tables:{policy_diagnostics:d.rows}}})():number>=68?coupled(number,runs,seed):run(number,runs,seed);
+ if(number===69||number===70)r.summary.contrasts=pairedContrasts(r.tables.coupled_runs);
  return format(number,runs,seed,r);
 }
 module.exports={execute,format};
 if(require.main===module){
  const [number,runs,seed]=process.argv.slice(2).map(Number);
- const engines={...require('./benchmark.cjs'),...require('./diagnostics.cjs'),...require('./coupled.cjs')};
+ const engines={...require('./benchmark.cjs'),...require('./diagnostics.cjs'),...require('./coupled.cjs'),...require('./coupled_contrasts.cjs')};
  process.stdout.write(JSON.stringify(execute(number,runs,seed,engines)));
 }

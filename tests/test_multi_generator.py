@@ -40,6 +40,7 @@ class MultiGeneratorTests(unittest.TestCase):
                     self.assertFalse(result['tables']['coupled_runs'])
                 elif int(script.name[:2]) in (69, 70):
                     self.assertFalse(result['tables']['audit_validation'])
+                    self.assertTrue(result['summary']['contrasts'])
 
     def test_baseline_certificates(self):
         def summary(n):

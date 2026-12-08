@@ -133,7 +133,7 @@ python run_all.py --multi-only
 python run_all.py --multi-only --runs 1 --seed 42 --output-dir results/quick-multi
 ```
 
-Each job writes a job-ID-suffixed .dat and a matching .json sidecar containing the seed-level records, parameters and summary. Experiments 64–67 use seed 20261208 and 100 runs where applicable (66 uses 50 for its longer budget); experiments 68–70 use seed 20261209 and 60 runs per treatment. The 69/70 arms share the same random-number convention but are disjoint. The checked-in baseline data are formatted from the existing recorded runs; the new split scripts execute only the matching protocols.
+Each job writes a job-ID-suffixed .dat and a matching .json sidecar containing the seed-level records, parameters and summary. Experiments 64–67 use seed 20261208 and 100 runs where applicable (66 uses 50 for its longer budget); experiments 68–70 use seed 20261209 and 60 runs per treatment. The 69/70 arms share the same random-number convention but are disjoint. Both numbered jobs also recompute their within-job paired seed-bootstrap contrasts (5000 resamples) and store them in the summary and JSON sidecar. The checked-in baseline data are formatted from the existing recorded runs; the new split scripts execute only the matching protocols.
 
 | Job | Figure label | Data blocks |
 | --- | --- | --- |

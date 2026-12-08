@@ -92,3 +92,5 @@ All ten arms are myopic with no strategic continuation model, so the study does 
 - [Coupled theory](coupled_theory.md): formal results and proofs, with explicit assumptions.
 
 The next theoretical challenge is to characterize the feasible set of learned screens for general correlated multi-hour residuals and owner-specific budgets, then extend the pointwise guarantee to dynamic reporting incentives. Further numerical work should vary asymmetry, availability distributions, observation precision and learning rates, assess memory-based opponents with frozen-policy equilibrium diagnostics, and add audit budget state. These are open, not established results.
+
+The independent numbered experiments 68, 69 and 70 are now the manuscript workflow: see [manuscript/README.md](../manuscript/README.md). Jobs 69 and 70 each regenerate their own paired seed-bootstrap contrasts in their summary and matching JSON sidecar; the older combined script remains a compatibility entry point.
