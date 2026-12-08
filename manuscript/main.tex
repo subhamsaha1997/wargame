@@ -154,8 +154,16 @@ Because the union alarm has a smaller blind set than either tail alone, 2.55 is 
 Under the feasibility conditions of \cref{prop:chi2}, the ratio grows as $T^{1/4}$.
 The reason is that the omnibus detector spends sensitivity on all residual directions.
 The exact settlement gain column also exposes a limitation: proportional allocation saturates, and negative marginal gains are truncated in the surrogate.
-We cannot interpret 2.87 as a minimax ratio for exact settlement gain.
-Optimizing the nonlinear exact settlement gain is a next step.
+For the exact settlement gain, \cref{cor:exact-bracket} gives the certified bounds (rounded outwards)
+\begin{equation*}
+	\begin{aligned}
+		996.75&\le\inf_{\phi:\,\mathrm{level}\le\alpha}\mathcal E_{\mathrm{exact}}(\phi)\\
+		&\le\mathcal E_{\mathrm{exact}}(\phi_c)\le1564.83\\
+		&<1573.84\le\mathcal E_{\mathrm{exact}}(\phi_\chi).
+	\end{aligned}
+\end{equation*}
+The aligned screen therefore provably outperforms the omnibus screen on exact overstatement gain, although the certified ratio is at least approximately $1.006$, far smaller than the linear ratio $2.87$.
+Part of the gap arises because $\M{\Sigma}\V{c}>\V{0}$ in every hour of this positively correlated benchmark, so $\V{\delta}^1$ also places overstatement in zero-weight hours that earn nothing or incur losses.
 
 \clearpage
 \section{Uncertain incentives and the consequences of enforcement}\label{sec:report-enforcement}
@@ -166,7 +174,9 @@ For a conservative envelope $\V{c}\le\widehat{\V{c}}\le(1+\varepsilon)\V{c}$, th
 In our week, conservative multipliers of 1.15--1.60 increase the evasion value by a factor of only 1.214 at reference SD $10^{-3}$ MW.
 If the score ignores a profitable hour, the deviation there leaves the score's mean unchanged.
 The example omitting hour 56 in \cref{tab:report-gains} shows a nonvanishing gain even under perfect reference precision for this score.
-The large linearized floor overstates the exact settlement gain, but the structural blind direction remains.
+Under exact settlement, the missed-hour gain is capped by allocation saturation at $M_t^+\hat q_t(\hat q_t+S_t-K)^+/(\hat q_t+S_t)\simeq31.26$ monetary units for hour 56.
+Thus the missed-regime penalty dominates calibration error as reference precision improves, but need not do so at coarse precision.
+At $s_e=5$ MW the conservative envelope's increase in exact evasion value relative to the calibrated screen is larger than that of the omitted-weight screen.
 A predictable envelope and complementary omnibus check are natural safeguards; neither is an empirically fitted forecasting method here.
 
 \textbf{More precise gain measurement reduces the sanction burden.} An alarm triggers an audit with probability $p_A$ and a nonalarm with probability $p_N$.
@@ -243,7 +253,7 @@ The monitor should first identify profitable reporting directions, then choose o
 This report deliberately uses a stylized, price-taking market with fixed rival reports, conditionally Gaussian post-report verification, perfect audits and a fixed-mode battery.
 The synthetic week is a controlled illustration, not empirical evidence.
 The numerical gain comparisons use a linear surrogate except where exact settlement gains are stated.
-Nonlinear payoff optimization, empirical calibration of private information, a joint mixed-sign minimax detector, and a dynamic incomplete-information equilibrium remain open.
+Exact nonlinear minimax optimization beyond the certified brackets, empirical calibration of private information, a joint mixed-sign minimax detector, and a dynamic incomplete-information equilibrium remain open.
 These boundaries preserve the meaning of the current results while identifying what must be validated next.
 
 \clearpage

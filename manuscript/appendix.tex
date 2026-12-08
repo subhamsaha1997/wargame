@@ -41,6 +41,40 @@ and the incremental operating payoff is $M_t[x_t(\ell_t)-x_t(\hat q_t)]$.
 \end{lemma}
 The proof is in \cref{app:allocation}.
 For this benchmark, $c_{+,t}=g_t^+$ and $c_{-,t}=g_t^-$.
+
+% Direction of the linear surrogate
+\begin{lemma}
+	\label{lem:surrogate-direction}
+	Under \cref{eq:alloc}, each $x_t$ is nondecreasing and concave on $[0,\bar\ell]$ (with $k_t(0)=0$ when $S_t=0$).
+	Let the directional weights be those in \cref{lem:gain}, and let $G_{\mathrm{exact}}^+(\V{u})$ and $G_{\mathrm{exact}}^-(\V{w})$ denote the exact settlement gains of overstatement and withholding, respectively.
+	\begin{enumerate}[label=(\roman*)]
+		\item For every $\V{0}\le\V{u}\le\bar{\V{\ell}}-\hat{\V{q}}$,
+		      \begin{equation*}
+			      G_{\mathrm{exact}}^+(\V{u})=\sum_t M_t[x_t(\hat q_t+u_t)-x_t(\hat q_t)]\le\V{c}_+^\top\V{u}.
+		      \end{equation*}
+		\item For every $\V{0}\le\V{w}\le\hat{\V{q}}$ supported on $\{t:M_t<0\}$,
+		      \begin{equation*}
+			      G_{\mathrm{exact}}^-(\V{w})=\sum_t M_t[x_t(\hat q_t-w_t)-x_t(\hat q_t)]\ge\V{c}_-^\top\V{w}.
+		      \end{equation*}
+		\item Overstatement in a single hour earns at most
+		      \begin{equation*}
+			      \frac{M_t^+\hat q_t(\hat q_t+S_t-K)^+}{\hat q_t+S_t},
+		      \end{equation*}
+		      regardless of the report cap, where $a^+=\max\{a,0\}$ for a scalar $a$.
+	\end{enumerate}
+\end{lemma}
+\begin{proof}
+	The allocation $k_t(\ell)=\min\{\ell,K\ell/(\ell+S_t)\}$ is the pointwise minimum of two nondecreasing concave functions when $S_t>0$; when $S_t=0$, it is $\min\{\ell,K\}$.
+	The minimum with the constant $\hat q_t$ preserves both properties, so $x_t$ is nondecreasing and concave.
+	(i) For $M_t>0$, the right tangent inequality gives $M_t[x_t(\hat q_t+u_t)-x_t(\hat q_t)]\le M_tx'_{t,+}(\hat q_t)u_t=c_{+,t}u_t$.
+	For $M_t\le0$, monotonicity gives a nonpositive gain and $c_{+,t}=0$.
+	Summing proves (i).
+	(ii) For $M_t<0$, the left tangent inequality gives $x_t(\hat q_t)-x_t(\hat q_t-w_t)\ge x'_{t,-}(\hat q_t)w_t$.
+	Multiplying by $-M_t>0$ and summing over the stipulated support proves (ii).
+	(iii) Since $x_t(\ell)\le\hat q_t$, monotonicity implies that the gain is at most $M_t^+[\hat q_t-x_t(\hat q_t)]$.
+	Substituting $x_t(\hat q_t)=\min\{\hat q_t,K\hat q_t/(\hat q_t+S_t)\}$ yields the stated bound.
+\end{proof}
+
 The weights depend on the regime, on the private availability $\hat q_t$, and on the other reports $S_t$.
 We therefore distinguish the operator's true local gains from the monitor's predictable screening weights.
 
@@ -53,7 +87,7 @@ We therefore distinguish the operator's true local gains from the monitor's pred
 \end{assumption}
 The truncated surrogates disregard negative marginal contributions and need not equal the actual settlement gain, even for a locally small profile using unprofitable coordinates.
 They are the payoffs of the reduced-form statistical and scalar enforcement benchmarks.
-For the physical example, exact settlement gains are evaluated separately; the nonlinear minimax problem is not solved here.
+For the physical example, \cref{lem:surrogate-direction} and \cref{cor:exact-bracket} provide bounds on exact settlement gain; the nonlinear minimax problem is not solved here.
 The monitor can compute screening weights from pre-dispatch information without observing the operator's true availability.
 For example, it may evaluate \cref{lem:gain} over plausible availability and congestion scenarios and use an upper envelope.
 The monitor need not announce its screening weights.
@@ -345,6 +379,40 @@ Finally, we quantify the cost of the most common alternative to the aligned scre
 The omnibus blind set is an ellipsoid that must protect all $T$ directions, so its radius grows like $T^{1/4}$, whereas the aligned screen protects only the payoff-relevant direction.
 The omnibus test nevertheless remains useful as a secondary check when predictable screening weights may be misspecified, for instance when the congestion regime is misclassified.
 
+% Exact-payoff bracket for overstatement
+\begin{corollary}
+	\label{cor:exact-bracket}
+	Consider the proportional allocation benchmark at zero tolerance, in the overstatement tail, under the hypotheses of \cref{prop:chi2}.
+	For brevity, suppress the fixed tolerated detection probability $\bar q$ and define the exact evasion value of a level-$\alpha$ test by
+	\begin{equation*}
+		\mathcal E_{\mathrm{exact}}(\phi)=\sup_{\V{u}\in\Set{B}_\phi(\bar q)}G_{\mathrm{exact}}^+(\V{u}).
+	\end{equation*}
+	Write $\V{u}_\chi=\sqrt{\bar\lambda_T}\M{\Sigma}\V{c}/\sigc$ for the omnibus gain-extreme point and $\V{\delta}^1=\mu^\star\M{\Sigma}\V{c}/\sigc$ for the aligned gain-extreme point, with $\V{c}=\V{c}_+$.
+	Then
+	\begin{equation*}
+		\begin{aligned}
+			G_{\mathrm{exact}}^+(\V{\delta}^1)&\le\inf_{\phi:\,\mathrm{level}\le\alpha}\mathcal E_{\mathrm{exact}}(\phi)\\
+			&\le\mathcal E_{\mathrm{exact}}(\phi_c)\le\Ev(\phi_c;\bar q),\\
+			G_{\mathrm{exact}}^+(\V{u}_\chi)&\le\mathcal E_{\mathrm{exact}}(\phi_\chi).
+		\end{aligned}
+	\end{equation*}
+\end{corollary}
+\begin{proof}
+	The feasible violating point $\V{\delta}^1$ is blind to every level-$\alpha$ test by \cref{lem:master}(a), giving the minimax lower bound.
+	The aligned test is one such test, and the pointwise upper bound in \cref{lem:surrogate-direction}(i) gives its linear-surrogate upper bound.
+	Finally, $\V{u}_\chi$ belongs to the omnibus blind set by \cref{prop:chi2}, which proves the last inequality.
+\end{proof}
+
+For the aligned screen, it is sufficient to restrict $\V{u}$ to $\{t:c_{+,t}>0\}$: other hours earn at most zero and consume no aligned-score budget, so deleting their deviations cannot reduce gain or violate the blind constraint.
+On this support all margins are positive, and the objective is concave by \cref{lem:surrogate-direction}; the report box and the blind half-space form a polytope.
+Thus the exact aligned evasion value is computable by convex optimization (including the zero profile in the closure does not change the supremum when positive gain is attainable).
+The omnibus blind constraint is instead the intersection of the report box and a Mahalanobis ellipsoid.
+With correlated errors, deleting deviations in nonprofitable hours need not preserve that ellipsoid constraint; in particular, negative-margin congested hours may contribute convex, nonpositive terms to the objective.
+Consequently, the unrestricted omnibus maximization need not be a convex optimization problem.
+Restricting to nonnegative-margin hours gives a convex-program lower bound, and dropping negative-margin contributions from the objective while retaining the full feasible box and ellipsoid gives a convex-program upper bound.
+An exact omnibus value requires a global solution or matching certified bounds.\todo{RERUN: solve aligned convex program and certify omnibus bounds}
+Withholding is not covered by this concave-maximization argument: on negative-margin hours the exact withholding gain is convex in the deviation.
+
 % Misspecified predictable weights
 \begin{proposition}
 	\label{prop:misspec}
@@ -381,7 +449,10 @@ The omnibus test nevertheless remains useful as a secondary check when predictab
 	The true weights depend on private availability and on private forecasts of congestion and margins, so the monitor's predictable weights generally differ from them.
 	\Cref{prop:misspec} shows that this gap is asymmetric.
 	Overestimating relevant weights costs efficiency, and multiplicative errors produce a bounded loss.
-	Missing an interval in which gaming is profitable, for example by misclassifying congestion, opens a channel whose gain is limited only by the report cap.
+	Missing an interval in which gaming is profitable, for example by misclassifying congestion, opens a channel whose gain is limited only by the report cap in the linear surrogate, and by allocation saturation in the exact benchmark.
+	Under exact settlement, the missed-hour gain is capped by allocation saturation at $M_t^+\hat q_t(\hat q_t+S_t-K)^+/(\hat q_t+S_t)\simeq31.26$ monetary units for hour 56.
+	Thus the missed-regime penalty dominates calibration error as reference precision improves, but need not do so at coarse precision.
+	At $s_e=5$ MW the conservative envelope's increase in exact evasion value relative to the calibrated screen is larger than that of the omitted-weight screen.
 	In practice, the monitor should use an upper envelope of the weights over plausible availability and congestion scenarios computed from pre-dispatch information.
 	The omnibus test of \cref{prop:chi2} can serve as a backstop against missed regimes.
 	If the operator is uncertain about future congestion when reporting, its relevant incentive is an expected marginal gain, which may be smoother than the realized piecewise formula in \cref{lem:gain}.
@@ -825,6 +896,10 @@ For $\V{\delta}=\mu^\star\V{r}_c$, $\V{\delta}=R_T\V{r}_c$, and $\V{\delta}=(\ba
 This yields $996.75$, $1573.85$, and $31.26$, compared with linear surrogate gains $1564.82$, $4494.33$, and $771.26$.
 These are exact settlement gains evaluated at selected profiles, not optimized nonlinear evasion values.
 The omitted coordinate remains profitable despite saturation, and its score shift is zero.
+For the exact aligned-screen comparison at $s_e=5$ MW, maximizing the concave objective on its positive-gain support under each score budget gives $1407.48$, $1424.64$, and $1390.33$ monetary units for the calibrated, conservative and omitted-weight screens, respectively.
+These values follow by solving the one-dimensional Lagrange-multiplier equation for the separable concave allocation problem, clipping each hour to its report and saturation limits.
+The conservative envelope therefore increases the exact evasion value by $17.15$ monetary units, whereas omitting hour 56 in this particular instance reduces the full-window value by $17.15$ monetary units because the score is also renormalized.
+At $s_e=10^{-3}$ MW the corresponding values are $0.313$, $0.380$, and $31.559$ monetary units, illustrating why the missed incentive is especially damaging at high reference precision.
 
 
 \subsection{Enforcement and mixed-sign masking}
