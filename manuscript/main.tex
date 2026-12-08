@@ -59,7 +59,7 @@ The proofs and full numerical protocol follow in the appendices.
 
 \section{A running example: why a generator misreports}
 In April 2026, FERC approved a settlement involving two co-located Rockaway generating units: an unreported 2.7 MW derate of one unit during joint natural-gas operation contributed to capacity and reserve overpayments, resolved through civil penalties and disgorgement \cite{ferc2026rockaway}.
-To illustrate how such reporting incentives arise, consider a wind generator sharing a 40 MW export line with other producers.
+That case concerned capacity; to illustrate how analogous incentives arise in energy curtailment, consider a wind generator sharing a 40 MW export line with other producers.
 Let $\hat q$ be its actual physical availability, assumed known to the generator before reporting, $\ell$ its submitted report, $S$ the total reports of its competitors, and $M$ its revenue minus marginal cost in monetary units per MWh.
 In a one-hour interval, proportional allocation gives the actual export $x(\ell)=\min\{\hat q,\ell,40\ell/(\ell+S)\}$.
 The generator's incremental payoff is $M[x(\ell)-x(\hat q)]$.
@@ -99,7 +99,7 @@ Let $\bar\alpha$ be the system-level false-alarm budget and $\alpha$ the level o
 For two tails, Bonferroni allocation requires $\alpha_++\alpha_-\le\bar\alpha$.
 The main-text directional frontier uses the single-tail benchmark $\alpha=0.05$; the two-tail masking example uses $\bar\alpha=0.05$ with $\alpha_+=\alpha_-=0.025$.
 Let $\bar q>\alpha$ be the tolerated detection probability for a single tail.
-We choose $\bar q=0.8$ as a benchmark, not an enforcement target: the binding single-tail violation in \cref{sec:report-enforcement} has alarm probability about $0.13$, so the frontier should be read as a function of $\bar q$.\todo{optional: plot E* versus qbar}
+We choose $\bar q=0.8$ as a benchmark, not an enforcement target: the binding single-tail violation in \cref{sec:report-enforcement} has alarm probability about $0.13$, so the frontier should be read as a function of $\bar q$.
 A feasible deviation is \emph{blind} to a test if its alarm probability is at most $\bar q$.
 The evasion value is the greatest gain among such violating deviations.
 The monitor seeks a level-$\alpha$ test that minimizes this worst-case value.
@@ -137,8 +137,8 @@ For the overstatement tail, $\sigma_c=629.33$ monetary units.
 \begin{table}[H]
 	\centering
 	\small
-	\caption{Linear-model frontiers and exact settlement gains at selected deviations, in monetary units.
-	Exact settlement gains are evaluations, not optimized nonlinear frontiers.}
+	\caption{Linear-surrogate evasion values and exact settlement gains at selected deviations, in monetary units.
+	The omitted-hour row is the lower bound of \Cref{prop:misspec}(c), not a frontier.}
 	\label{tab:report-gains}
 	\begin{tabular}{@{}lrrr@{}}
 		\toprule
@@ -146,11 +146,11 @@ For the overstatement tail, $\sigma_c=629.33$ monetary units.
 	\midrule
 	Aligned gain-extreme & 2.486 & 1564.82 & 996.75\\
 	Omnibus gain-extreme & 7.141 & 4494.33 & 1573.85\\
-	Omitted hour 56 at report cap & -- & 771.26 & 31.26\\\bottomrule\end{tabular}
+	Omitted hour 56 at report cap (lower bound) & -- & 771.26 & 31.26\\\bottomrule\end{tabular}
 \end{table}
 At level $0.05$ each, the omnibus screen allows 2.87 times the worst-case \emph{linear} gain of the aligned single-tail screen.
 At equal system-level false-alarm budgets (two aligned tails at $0.025$ each versus one omnibus test at $0.05$), the directional comparison is $7.141/2.802=2.55$.
-This is a conservative comparison for single-direction deviations, not an exact joint-system frontier.
+Because the union alarm has a smaller blind set than either tail alone, 2.55 is a lower bound on the omnibus-to-aligned ratio for single-direction deviations, not an exact joint-system value.
 Under the feasibility conditions of \cref{prop:chi2}, the ratio grows as $T^{1/4}$.
 The reason is that the omnibus detector spends sensitivity on all residual directions.
 The exact settlement gain column also exposes a limitation: proportional allocation saturates, and negative marginal gains are truncated in the surrogate.
@@ -178,7 +178,7 @@ Halving the verification-error SD halves this fine only with the normalized cap 
 With a fixed physical gain cap $\bar G$, better telemetry weakly lowers the fine, but not necessarily proportionally (\Cref{rem:scaling}).
 With $p_A=1$, $p_N=0$, and $0<\mu\le6$, the single-tail level $0.05$ gives $\kappa=3.472$ at $\theta=0$ and proportional-only threshold $\underline\theta=19$.
 The binding violation has $\mu\simeq0.537$ and about 13\% alarm probability.
-For Bonferroni tails at $0.025$ each, the corresponding single-tail thresholds are $\underline\theta=39$ and $\kappa\simeq6.433$ (at $\mu\simeq0.485$).\todo{RERUN in benchmark.py}
+For Bonferroni tails at $0.025$ each, the corresponding single-tail thresholds are $\underline\theta=39$ and $\kappa\simeq6.433$ (at $\mu\simeq0.485$).
 These are sufficient for single-direction violations if either alarm triggers the audit, not sharp joint-system thresholds.
 At $p_A=0.6$, $\theta=1$, increasing $p_N$ from zero to 0.1 reduces $\kappa$ from 5.610 to 2.413.
 
@@ -194,7 +194,7 @@ Disclosure or repeated feedback may reveal the scale; an incomplete-information 
 
 \textbf{Correct directional weights do not rule out cancellation.} In two uncongested hours with margins $-20$ and $-10$, withholding 2 MW in the first saves 40 monetary units.
 A payoff-neutral overstatement of 4 MW in the second cancels the withholding score; the overstatement score also has zero mean.
-The pair in our week has margins of approximately $-8.9$ and $-17.6$ (hours 20 and 21).\todo{verify margins from benchmark.py}
+The pair in our week has margins of approximately $-8.9$ and $-17.6$ (hours 20 and 21).
 At system budget $\bar\alpha=0.05$ ($0.025$ per tail), the exact settlement gain reaches 88.07 monetary units while the joint alarm probability remains 0.0497.
 Omnibus power reaches 0.279, so it helps but does not eliminate evasion.
 This construction depends on a settlement that does not charge for the offsetting shortfall (\Cref{rem:mask}; \cref{fig:report-masking}).

@@ -6,7 +6,7 @@ We study one operator or jointly owned facility (index suppressed) facing a mark
 The generator in the main text is the operator in this general model; the term generator below refers to the physical generating component when distinguishing it from storage.
 At each interval, a clearing or reliability rule maps reported availability and a public operating state into schedules and settlements.
 The rule may implement proportional curtailment, merit-order or security-constrained dispatch, priority curtailment, or capacity and reserve procurement.
-Because the analysis conditions only on the local private incentive that the rule induces, it does not depend on which of these rules is in force.
+The statistical results condition only on the local incentive the rule induces and therefore apply to any of these rules; the accuracy of the linear surrogate, saturation, and masking do depend on the rule.
 Boldface symbols collect intervalwise quantities, $\V{1}$ is the all-ones vector, and vector inequalities and indicators are componentwise.
 In the numerical benchmarks, gains, gain uncertainty and fines are expressed in monetary units, and prices, marginal costs and margins in monetary units per MWh; each dispatch interval lasts one hour unless stated otherwise.
 
@@ -438,7 +438,8 @@ Strict negativity throughout the violation domain or a compliance tie-break is n
 		\item With $f_0=0$, the sanction deters if and only if $\theta\ge\underline\theta:=1/\Lambda_0-1$.
 		\item If $(1+\theta)p_A\ge1$ or $\mu_{\max}<\infty$, deterrence is equivalent to $f_0\ge\sigc\kappa$.
 		      Here $\kappa=\sup_{0<\mu\le\mu_{\max}}\max\{0,\psi(\mu)\}<\infty$ and $\psi(\mu)=\mu(1/\Lambda(\mu)-1-\theta)$.
-		      The constant $\kappa$ depends only on $(\alpha,p_A,p_N,\theta,\mu_{\max})$, and $\kappa=0$ if and only if $\theta\ge\underline\theta$.
+		      The constant $\kappa$ depends only on $(\alpha,p_A,p_N,\theta,\mu_{\max})$; under union-triggered audits it also depends on $\alpha_-$ and $\rho$.
+		      We have $\kappa=0$ if and only if $\theta\ge\underline\theta$.
 	\end{enumerate}
 \end{proposition}
 \begin{proof}
@@ -453,7 +454,7 @@ Strict negativity throughout the violation domain or a compliance tie-break is n
 	In each case $\kappa<\infty$.
 	Finally, $\psi\le0$ on $(0,\mu_{\max}]$ if and only if $(1+\theta)\Lambda_0\ge1$, by continuity and monotonicity of $\Lambda$.
 \end{proof}
-For perspective, the FERC MPH Rockaway settlement \cite{ferc2026rockaway} imposed total civil penalties of \$185,000, about $0.3$ times the \$626,642 in disgorgement and far below the illustrative proportional-only threshold $\underline\theta=19$ at $\alpha=0.05$, $p_A=1$ and $p_N=0$; this single case motivates considering fixed fines and nonalarm audits ($p_N>0$), but does not calibrate the model's sanction or audit parameters.
+For perspective, the FERC MPH Rockaway settlement \cite{ferc2026rockaway} imposed total civil penalties of \$185,000, about $0.3$ times the \$626,642 in disgorgement (totals including amounts previously paid to NYISO) and far below the illustrative proportional-only threshold $\underline\theta=19$ at $\alpha=0.05$, $p_A=1$ and $p_N=0$; this single case motivates considering fixed fines and nonalarm audits ($p_N>0$), but does not calibrate the model's sanction or audit parameters.
 
 % Scaling and the binding violation
 \begin{remark}
@@ -786,7 +787,7 @@ We use these realized weights as the calibrated benchmark, not as a claim that p
 
 The common blind ellipsoid and its supporting half-space explain why the gain-aligned test is minimax: the feasible tangency point is blind to every level-$\alpha$ test, while the aligned test excludes every point of greater gain from its blind set.
 For the overstatement tail, the least-favorable point is nonnegative and satisfies the report bounds; the independently solved blind-set linear program returns $\Ev(\phi_{c_+};\bar q)=1564.82=\sigma_{c_+}\mu^\star$.
-For the withholding tail, $\V{\delta}^{1}=(\mu^\star/\sigma_{c_-})\M{\Sigma}\V{c}_-$ is also nonnegative and satisfies $\V{\delta}^{1}\le\hat{\V{q}}$, with a minimum report-cap slack of $2.12$ MW.
+For the withholding tail, $\V{\delta}^{1}=(\mu^\star/\sigma_{c_-})\M{\Sigma}\V{c}_-$ is also nonnegative and satisfies $\V{\delta}^{1}\le\hat{\V{q}}$, with minimum availability slack $\min_t(\hat q_t-\delta^1_t)=2.12$ MW.
 The corresponding linear program returns $\Ev(\phi_{c_-};\bar q)=2447.54=\sigma_{c_-}\mu^\star$, certifying the withholding-tail minimax frontier at the same single-tail level $\alpha=0.05$ and tolerated detection probability $\bar q=0.8$.
 
 
@@ -803,7 +804,7 @@ Across the full-window power grid, the largest absolute Monte Carlo discrepancy 
 \subsection{Predictable-weight robustness}
 We next isolate the two cases in \cref{prop:misspec} using the same overstatement weights and report box.
 The conservative benchmark multiplies each true weight by an hour-specific factor $k_t\in[1.15,1.60]$, since a common positive factor would leave the normalized test unchanged.
-The factors are deterministic, not randomly drawn: experiment 59 in \texttt{core/canonical.py} sets $k_t=1.15+0.45(1+\sin(2\pi t/T))/2$ with $T=168$.
+The factors are deterministic, not randomly drawn: the protocol sets $k_t=1.15+0.45(1+\sin(2\pi t/T))/2$ with $T=168$.
 The missed-regime benchmark instead sets the weight at hour 56 ($t=55$) to zero and leaves the others unchanged.
 These are controlled weight-error scenarios, not estimators of private availability; the screen weights are held fixed as reference noise varies.
 True-gain evasion values are obtained by maximizing over the corresponding blind half-space and the report box.
@@ -829,11 +830,11 @@ The omitted coordinate remains profitable despite saturation, and its score shif
 \subsection{Enforcement and mixed-sign masking}
 We normalize monetary quantities by $\sigc$ and evaluate the scalar utility in \cref{eq:U} on $0<\mu\le6$, holding this normalized upper bound fixed.
 For $p_A=1$, $p_N=0$, and $\theta=0$, the single-tail level $\alpha=0.05$ gives $\kappa=3.472$, attained at $\mu\simeq0.537$; the proportional-only threshold is $\underline\theta=19$.
-Under a two-tail Bonferroni system at $0.025$ per tail, using the relevant tail alone gives $\underline\theta=39$ and $\kappa\simeq6.433$ at $\mu\simeq0.485$.\todo{RERUN in benchmark.py}
+Under a two-tail Bonferroni system at $0.025$ per tail, using the relevant tail alone gives $\underline\theta=39$ and $\kappa\simeq6.433$ at $\mu\simeq0.485$.
 These are conservative sufficient thresholds for single-direction violations under union-triggered audits.
 For comparison, on the restricted positive-gain support described in \cref{sec:scalar}, the canonical week has $\rho\simeq-0.12847$ and $\beta_{\mathrm{union}}(0)\simeq0.049715$.
 Evaluating the union probability and maximizing the same scalar fine expression on $0<\mu\le6$ gives $\underline\theta\simeq19.115$ and $\kappa\simeq4.824$ at $\mu\simeq0.630$, for $p_A=1$, $p_N=0$ and the fixed-fine case $\theta=0$.
-These supplementary values are obtained by direct numerical evaluation of the Gaussian cdf and scalar optimization, not by the current experiment 60 output.
+These values are computed by numerical evaluation of the bivariate Gaussian cdf.
 With $p_A=0.6$ and $\theta=1$, increasing $p_N$ from $0$ to $0.1$ lowers $\kappa$ from $5.610$ to $2.413$.
 For $p_A=0.6$ and $\theta=0$, the finite-domain fixed-fine threshold is not an unbounded-domain deterrence guarantee, since $(1+\theta)p_A<1$.
 The fixed fine scales linearly as $f_0=\sigc\kappa$ for the common normalized domain.
