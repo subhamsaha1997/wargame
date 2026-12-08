@@ -111,7 +111,7 @@ First give the monitor the true weights as an oracle benchmark.
 Let $\sigma_c=\sqrt{\V{c}^\top\M{\Sigma}\V{c}}$ be the standard deviation of the gain estimate $\V{c}^\top\V{v}$, and let $z_p$ denote the standard normal $p$-quantile.
 At zero reporting tolerance, the sharp minimax evasion value is
 \begin{equation*}
-	\boxed{\mathcal E^*=\sigma_c(z_{1-\alpha}+z_{\bar q})}
+	\mathcal E^*=\sigma_c(z_{1-\alpha}+z_{\bar q})
 \end{equation*}
 provided the least-favorable deviation is feasible and $\M{\Sigma}\V{c}\ge\V{0}$ (\Cref{ass:reg,cor:tail-frontier}).
 The optimal screen compares the estimated gain, normalized by its uncertainty, with $z_{1-\alpha}$.
