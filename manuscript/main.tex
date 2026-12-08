@@ -213,13 +213,15 @@ With a fixed physical gain cap $\bar G$, better telemetry weakly lowers the fine
 		Alarm design & \shortstack{$\underline\theta$\\(proportional only)} & \shortstack{$\kappa$\\(fixed only)} & \shortstack{Binding\\$\mu$} & \shortstack{Alarm\\prob.}\\
 		\midrule
 		Single tail, $\alpha=0.05$ & 19.000 & 3.472 & 0.537 & 0.134\\
-		One tail of Bonferroni pair, $0.025$ (sufficient; approached by a strategic operator) & 39.000 & 6.433 & 0.485 & 0.070\\
+		One Bonferroni tail, $0.025$ (also strategic union, to shown precision) & 39.000 & 6.433 & 0.485 & 0.070\\
 		Union of both tails, $0.025$ each (restricted to profitable-hour support) & 19.115 & 4.824 & 0.630 & 0.116\\
 		\bottomrule
 	\end{tabular}
 
 	\smallskip
-	\parbox{\linewidth}{\footnotesize On the restricted class, union-triggered audits nearly recover the single-tail threshold because the union false-alarm rate is approximately $\bar\alpha$; however, payoff-neutral overstatement in uncongested loss-making hours can suppress the withholding alarm (\cref{sec:scalar}), so against a strategic operator the Bonferroni-tail row is the relevant sufficient threshold and is approached when the report cap permits a large shift.
+	\parbox{\linewidth}{\footnotesize The restricted-support union thresholds understate the sanction burden against a strategic operator.
+In the canonical week, payoff-neutral overstatement can shift the withholding score by $21.573$ standard deviations, making the opposite alarm probability less than $10^{-122}$.
+The strategic union therefore requires the Bonferroni-tail thresholds to the displayed precision (Appendix K.3).
 Scoring or auditing zero-gain deviations can close this channel.}
 \end{table}
 The union calculation uses the restricted overstatement class in \cref{sec:scalar}.

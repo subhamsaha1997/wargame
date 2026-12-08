@@ -942,7 +942,20 @@ These are conservative sufficient thresholds for single-direction violations und
 For comparison, on the restricted positive-gain support described in \cref{sec:scalar}, the canonical week has $\rho_\pm\simeq-0.12847$ and $\beta_{\mathrm{union}}(0)\simeq0.049715$.
 Evaluating the union probability and maximizing the same scalar fine expression on $0<\mu\le6$ gives $\underline\theta\simeq19.115$ and $\kappa\simeq4.824$ at $\mu\simeq0.630$, for $p_A=1$, $p_N=0$ and the fixed-fine case $\theta=0$.
 These values are computed by numerical evaluation of the bivariate Gaussian cdf.
-Over payoff-neutral overstatement supported on strictly uncongested negative-margin hours, the largest attainable standardized opposite-score shift within the report cap is $\max_{\V{u}}\V{c}_-^\top\V{u}/\sigma_-=\sum_{t:\,\hat q_t+S_t<K,\,M_t<0}c_{-,t}(\bar\ell-\hat q_t)/\sigma_-$.\todo{RERUN: compute this shift and the resulting union $\kappa,\underline\theta$}
+Over payoff-neutral overstatement supported on strictly uncongested negative-margin hours, the largest attainable standardized opposite-score shift within the report cap is $\max_{\V{u}}\V{c}_-^\top\V{u}/\sigma_-=\sum_{t:\,\hat q_t+S_t<K,\,M_t<0}c_{-,t}(\bar\ell-\hat q_t)/\sigma_-$.
+The canonical week contains $23$ eligible hours, with a maximum unnormalized shift of $21234.91$ and $\sigma_-=984.34$, giving a standardized shift of $21.572682$.
+Direct evaluation of the allocation confirms that these capped deviations leave both the exact settlement gain and the overstatement score unchanged.
+The profitable-hour support is disjoint from these hours and admits normalized linear gains throughout $(0,6]$.
+For a standardized shift $b=21.572682$, the union probability is
+\begin{equation*}
+	\beta_{\mathrm{union},b}(\mu)=1-\Phi_2(z_{1-\alpha_+}-\mu,z_{1-\alpha_-}+b;\rho_\pm).
+\end{equation*}
+The opposite-tail marginal alarm probability is $1-\Phi(z_{1-\alpha_-}+b)\simeq9.45\times10^{-123}$.
+Consequently, $\beta(\mu)\le\beta_{\mathrm{union},b}(\mu)\le\beta(\mu)+9.46\times10^{-123}$ for the single Bonferroni tail $\beta$ at $\alpha_+=0.025$.
+The resulting proportional-only threshold and fixed-only threshold differ from their single-tail values by at most $1.52\times10^{-119}$ and $9.09\times10^{-119}$, respectively, using $\beta(\mu)\ge0.025$ and $\mu\le6$ in the fine expression.
+Because the single-tail thresholds are sufficient for the full single-signed overstatement class and the payoff-neutral construction attains them to this precision, the strategic union thresholds in the linear-surrogate enforcement benchmark are $\underline\theta\simeq39.000$ and $\kappa\simeq6.433$ at binding $\mu\simeq0.485$ and alarm probability $0.070$.
+For the canonical overstatement scale, the fixed-only threshold is approximately $4048.25$ monetary units, compared with $3035.99$ under the profitable-support restriction.
+These are alternative sanction designs, not a requirement to impose both fines simultaneously.
 With $p_A=0.6$ and $\theta=1$, increasing $p_N$ from $0$ to $0.1$ lowers $\kappa$ from $5.610$ to $2.413$.
 For $p_A=0.6$ and $\theta=0$, the finite-domain fixed-fine threshold is not an unbounded-domain deterrence guarantee, since $(1+\theta)p_A<1$.
 The fixed fine scales linearly as $f_0=\sigc\kappa$ for the common normalized domain.
