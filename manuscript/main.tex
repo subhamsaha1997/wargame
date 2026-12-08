@@ -3,6 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{array,booktabs,longtable}
 \usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,noabbrev,nameinlink]{cleveref}
 \usepackage{enumitem}
 \usepackage{graphicx,float}
 \usepackage[font=small,labelfont=bf]{caption}
@@ -19,28 +20,21 @@
 \newtheorem{assumption}{Assumption}
 \theoremstyle{remark}
 \newtheorem{remark}{Remark}
+\crefname{assumption}{assumption}{assumptions}
+\Crefname{assumption}{Assumption}{Assumptions}
+\crefname{remark}{remark}{remarks}
+\Crefname{remark}{Remark}{Remarks}
 
-\newcommand{\bc}{\mathbf c}
-\newcommand{\bcp}{\mathbf c_{+}}
-\newcommand{\bcm}{\mathbf c_{-}}
-\newcommand{\bv}{\mathbf v}
-\newcommand{\be}{\mathbf e}
-\newcommand{\bd}{\boldsymbol\delta}
-\newcommand{\bu}{\mathbf u}
-\newcommand{\bw}{\mathbf w}
-\newcommand{\br}{\mathbf r}
-\newcommand{\ba}{\mathbf a}
-\newcommand{\bb}{\mathbf b}
-\newcommand{\bxi}{\boldsymbol\xi}
-\newcommand{\bdt}{\boldsymbol\delta^{\tau}}
-\newcommand{\bdo}{\boldsymbol\delta^{1}}
-\newcommand{\bnull}{\mathbf 0}
+% Notation conventions.
+\newcommand{\M}[1]{\boldsymbol{#1}}
+\newcommand{\V}[1]{\boldsymbol{#1}}
+\newcommand{\Set}[1]{\mathcal{#1}}
 \newcommand{\E}{\mathbb E}
-\newcommand{\ind}{\mathbf 1}
+\newcommand{\ind}{\mathbf{1}}
 \newcommand{\sigc}{\sigma_{c}}
 \newcommand{\tsigc}{\tilde\sigma_{c}}
 \newcommand{\Ev}{\mathcal E}
-\newcommand{\nrm}[1]{\|#1\|_{\Sigma^{-1}}}
+\newcommand{\nrm}[1]{\|#1\|_{\M{\Sigma}^{-1}}}
 
 \title{Strategic Availability Misreporting and Statistical Surveillance\\\large Research progress report}
 \date{}
@@ -56,89 +50,185 @@
 
 \begin{document}
 \maketitle
-\noindent\textbf{Research question.} How should an electricity-market monitor detect and deter profitable availability misreporting when it cannot directly observe the generator's true capability? The central idea is that surveillance should estimate the \emph{economic gain} from a deviation, rather than treat every reporting error equally. We establish a statistical benchmark, connect it to enforcement, and identify circumstances in which even accurate measurements cannot reveal profitable misreporting. The proofs and full numerical protocol follow in the appendices.
+\noindent\textbf{Research question.} How should an electricity-market monitor detect and deter profitable availability misreporting when it cannot directly observe the generator's true capability?
+The central idea is that surveillance should estimate the \emph{economic gain} from a deviation, rather than treat every reporting error equally.
+We establish a statistical benchmark, connect it to enforcement, and identify circumstances in which even accurate measurements cannot reveal profitable misreporting.
+The proofs and full numerical protocol follow in the appendices.
 
 \section{A running example: why a generator misreports}
-Consider a wind generator sharing a 40 MW export line with other producers. Let $\hat q$ be its actual availability, $\ell$ its submitted report, $S$ the total reports of its competitors, and $M$ its revenue minus marginal cost per MWh. In a one-hour interval, proportional allocation gives the actual export
-\[
- x(\ell)=\min\{\hat q,\ell,40\ell/(\ell+S)\}.
-\]
-The generator's incremental payoff is $M[x(\ell)-x(\hat q)]$. Table~\ref{tab:report-example} follows the same 20 MW generator through two operating regimes.
+Consider a wind generator sharing a 40 MW export line with other producers.
+Let $\hat q$ be its actual availability, $\ell$ its submitted report, $S$ the total reports of its competitors, and $M$ its revenue minus marginal cost per MWh.
+In a one-hour interval, proportional allocation gives the actual export $x(\ell)=\min\{\hat q,\ell,40\ell/(\ell+S)\}$.
+The generator's incremental payoff is $M[x(\ell)-x(\hat q)]$.
+\Cref{tab:report-example} follows the same 20 MW generator through two operating regimes.
 
-\begin{table}[H]\centering\small
-\caption{Two reporting incentives for the same wind generator.}\label{tab:report-example}
-\begin{tabular}{@{}lrrrr@{}}\toprule
- & Other claims & Margin & Report & Exact gain\\
-\midrule
-Congested, profitable & 30 MW & 50 & 25 MW & 109.09\\
-Uncongested, loss-making & 15 MW & $-20$ & 15 MW & 100.00\\
-\bottomrule\end{tabular}
+\begin{table}[H]
+	\centering
+	\small
+	\caption{Two reporting incentives for the same wind generator.}
+	\label{tab:report-example}
+	\begin{tabular}{@{}lrrrr@{}}
+		\toprule
+		& Other claims & Margin & Report & Exact gain\\
+		\midrule
+		Congested, profitable & 30 MW & 50 & 25 MW & 109.09\\
+		Uncongested, loss-making & 15 MW & $-20$ & 15 MW & 100.00\\
+		\bottomrule
+	\end{tabular}
 \end{table}
-In the first hour, the generator increases its allocation from 16 to 18.18 MW without creating any wind. In the second, withholding avoids loss-making production. Thus the incentive changes with congestion and the margin, not simply with the size of the reporting error. Over a window of $T$ hours, let $\bd$ collect nonnegative deviations in one reporting direction and $\bc$ collect its nonnegative marginal gain weights. We initially study the linear benchmark $G_{\mathrm{lin}}=\bc^\top\bd$ (Lemma~\ref{lem:gain}). This is a stipulated local, truncated payoff surrogate, not necessarily the exact settlement gain; we quantify the distinction on the next page.
+In the first hour, the generator increases its allocation from 16 to 18.18 MW without creating any wind.
+In the second, withholding avoids loss-making production.
+Thus the incentive changes with congestion and the margin, not simply with the size of the reporting error.
+Over a window of $T$ hours, let $\V{\delta}$ collect nonnegative deviations in one reporting direction and $\V{c}$ collect its nonnegative marginal gain weights.
+We initially study the linear benchmark $G_{\mathrm{lin}}=\V{c}^\top\V{\delta}$ (\cref{lem:gain}).
+This is a stipulated local, truncated payoff surrogate, not necessarily the exact settlement gain; we quantify the distinction on the next page.
 
 \section{What can the monitor detect?}
-The generator knows its availability and gain weights before reporting. The monitor knows its own statistical calibration and can select screening weights from public operating information, but need not know the true gain. After the report is fixed, the monitor obtains a noisy verification reference $q^{\mathrm{ref}}=\hat q+e$. Subtract the reference from the report for overstatement, or reverse the sign for withholding. The resulting residual vector $\bv$ has mean $\bd$ and Gaussian error covariance $\Sigma$. We assume the error remains centered and Gaussian conditional on both parties' pre-report information; the realized reference is excluded from that information. The generator need not know $\Sigma$. This timing avoids conditioning on an error already determined by the two parties' information.
+The generator knows its availability and gain weights before reporting.
+The monitor knows its own statistical calibration and can select screening weights from public operating information, but need not know the true gain.
+After the report is fixed, the monitor obtains a noisy verification reference $q^{\mathrm{ref}}=\hat q+e$.
+Subtract the reference from the report for overstatement, or reverse the sign for withholding.
+The resulting residual vector $\V{v}$ has mean $\V{\delta}$ and Gaussian error covariance $\M{\Sigma}$.
+We assume the error remains centered and Gaussian conditional on both parties' pre-report information; the realized reference is excluded from that information.
+The generator need not know $\M{\Sigma}$.
+This timing avoids conditioning on an error already determined by the two parties' information.
 
-Let $\alpha$ be the permissible false-alarm probability and $\bar q>\alpha$ the target rejection probability. A feasible deviation is \emph{blind} to a test if its rejection probability is at most $\bar q$. The evasion value is the greatest gain among such deviations. The monitor seeks a level-$\alpha$ test that minimizes this worst-case value. This is a security benchmark, not a prediction that a partially informed generator can construct the worst-case deviation.
+Let $\alpha$ be the permissible false-alarm probability and $\bar q>\alpha$ the target rejection probability.
+A feasible deviation is \emph{blind} to a test if its rejection probability is at most $\bar q$.
+The evasion value is the greatest gain among such deviations.
+The monitor seeks a level-$\alpha$ test that minimizes this worst-case value.
+This is a security benchmark, not a prediction that a partially informed generator can construct the worst-case deviation.
 
 \clearpage
 \section{Main result: the uncertainty of gain sets the frontier}
-First give the monitor the true weights as an oracle benchmark. Let $\sigma_c=\sqrt{\bc^\top\Sigma\bc}$ be the standard deviation of the gain estimate $\bc^\top\bv$, and let $z_p$ denote the standard normal $p$-quantile. At zero reporting tolerance, the sharp minimax evasion value is
-\[
- \boxed{\mathcal E^*=\sigma_c(z_{1-\alpha}+z_{\bar q})}
-\]
-provided the least-favorable deviation is feasible (Theorem~\ref{thm:minimax}, Corollary~\ref{cor:tail-frontier}). The optimal screen compares the estimated gain, normalized by its uncertainty, with $z_{1-\alpha}$. Every level-constrained test is blind to a sufficiently close Gaussian alternative, and the gain-aligned screen excludes all larger gains. If the least-favorable deviation is infeasible, the expression is an upper bound, not automatically an equality. A cone-constrained refinement handles nonnegative deviations when correlation makes the unrestricted direction infeasible (Theorem~\ref{thm:cone}).
+First give the monitor the true weights as an oracle benchmark.
+Let $\sigma_c=\sqrt{\V{c}^\top\M{\Sigma}\V{c}}$ be the standard deviation of the gain estimate $\V{c}^\top\V{v}$, and let $z_p$ denote the standard normal $p$-quantile.
+At zero reporting tolerance, the sharp minimax evasion value is
+\begin{equation*}
+	\boxed{\mathcal E^*=\sigma_c(z_{1-\alpha}+z_{\bar q})}
+\end{equation*}
+provided the least-favorable deviation is feasible (\cref{thm:minimax}, \cref{cor:tail-frontier}).
+The optimal screen compares the estimated gain, normalized by its uncertainty, with $z_{1-\alpha}$.
+Every level-constrained test is blind to a sufficiently close Gaussian alternative, and the gain-aligned screen excludes all larger gains.
+If the least-favorable deviation is infeasible, the expression is an upper bound, not automatically an equality.
+A cone-constrained refinement handles nonnegative deviations when correlation makes the unrestricted direction infeasible (\cref{thm:cone}).
 
-\textbf{Numerical benchmark.} We simulate a 168-hour operating week with the same line capacity, a 60 MW report cap, reference-error standard deviation 5 MW and adjacent-hour AR(1) correlation 0.7. We set $\alpha=0.05$, $\bar q=0.8$, and use zero tolerance. The seed is 20261207. Positive overstatement and withholding weights occur in 33 and 49 hours, respectively. For the overstatement tail, $\sigma_c=629.33$ monetary units. Figure~\ref{fig:report-monitor} compares screening rules; 20,000 Gaussian draws verify the analytical power curves (maximum discrepancy 0.0066).
+\textbf{Numerical benchmark.} We simulate a 168-hour operating week with the same line capacity, a 60 MW report cap, reference-error standard deviation 5 MW and adjacent-hour AR(1) correlation 0.7.
+We set $\alpha=0.05$, $\bar q=0.8$, and use zero tolerance.
+The seed is 20261207.
+Positive overstatement and withholding weights occur in 33 and 49 hours, respectively.
+For the overstatement tail, $\sigma_c=629.33$ monetary units.
+\Cref{fig:report-monitor} compares screening rules; 20,000 Gaussian draws verify the analytical power curves (maximum discrepancy 0.0066).
 
-\begin{figure}[H]\centering
-\reportfigure{58-canonical-monitor-comparison}{2.05in}
-\caption{Aligned, single Bonferroni-tail and omnibus power; the dimension penalty; and sensitivity to reference precision. The Bonferroni curve is one tail at level 0.025, not the joint alarm.}\label{fig:report-monitor}
+\begin{figure}[H]
+	\centering
+	\reportfigure{58-canonical-monitor-comparison}{2.05in}
+	\caption{Aligned, single Bonferroni-tail and omnibus power; the dimension penalty; and sensitivity to reference precision.
+	The Bonferroni curve is one tail at level 0.025, not the joint alarm.}
+	\label{fig:report-monitor}
 \end{figure}
 
-\begin{table}[H]\centering\small
-\caption{Linear-model frontiers and exact payoff at selected deviations. Exact values are evaluations, not optimized nonlinear frontiers.}\label{tab:report-gains}
-\begin{tabular}{@{}lrrr@{}}\toprule
-Deviation & Normalized margin & Linear gain & Exact gain\\\midrule
-Aligned gain-extreme & 2.486 & 1564.82 & 996.75\\
-Omnibus gain-extreme & 7.141 & 4494.33 & 1573.85\\
-Omitted hour at report cap & -- & 771.26 & 31.26\\\bottomrule\end{tabular}
+\begin{table}[H]
+	\centering
+	\small
+	\caption{Linear-model frontiers and exact payoff at selected deviations.
+	Exact values are evaluations, not optimized nonlinear frontiers.}
+	\label{tab:report-gains}
+	\begin{tabular}{@{}lrrr@{}}
+		\toprule
+	Deviation & Normalized margin & Linear gain & Exact gain\\
+	\midrule
+	Aligned gain-extreme & 2.486 & 1564.82 & 996.75\\
+	Omnibus gain-extreme & 7.141 & 4494.33 & 1573.85\\
+	Omitted hour at report cap & -- & 771.26 & 31.26\\\bottomrule\end{tabular}
 \end{table}
-The omnibus screen allows 2.87 times the worst-case \emph{linear} gain of the aligned screen. Under the feasibility conditions of Proposition~\ref{prop:chi2}, the ratio grows as $T^{1/4}$. The reason is that the omnibus detector spends sensitivity on all residual directions. The exact-payoff column also exposes a limitation: proportional allocation saturates, and negative marginal gains are truncated in the surrogate. We cannot interpret 2.87 as an exact-payoff minimax ratio. Optimizing the nonlinear settlement payoff is a next step.
+The omnibus screen allows 2.87 times the worst-case \emph{linear} gain of the aligned screen.
+Under the feasibility conditions of \cref{prop:chi2}, the ratio grows as $T^{1/4}$.
+The reason is that the omnibus detector spends sensitivity on all residual directions.
+The exact-payoff column also exposes a limitation: proportional allocation saturates, and negative marginal gains are truncated in the surrogate.
+We cannot interpret 2.87 as an exact-payoff minimax ratio.
+Optimizing the nonlinear settlement payoff is a next step.
 
 \clearpage
 \section{Uncertain incentives and the consequences of enforcement}
-\textbf{Missing an incentive is worse than modest misspecification.} The monitor may not know whether an hour is congested. Suppose it replaces the true weights by predictable nonnegative weights $\widehat{\bc}$. When the covariance has nonnegative entries and the relative error is bounded by a factor $1+\varepsilon$, Proposition~\ref{prop:misspec} bounds the true linear-gain evasion value by $(1+\varepsilon)^2$ times the calibrated frontier, under regularity. For a conservative envelope $\bc\le\widehat{\bc}\le(1+\varepsilon)\bc$, the sharper factor is $1+\varepsilon$. In our week, conservative multipliers of 1.15--1.60 increase the evasion value by only 1.214 at reference SD $10^{-3}$ MW. If the score ignores a profitable hour, the deviation there leaves the score's mean unchanged. The omitted-hour example in Table~\ref{tab:report-gains} shows a nonvanishing gain even under perfect reference precision for this score. The large linearized floor overstates the actual payoff, but the structural blind direction remains. A predictable envelope and complementary omnibus check are natural safeguards; neither is an empirically fitted forecasting method here.
+\textbf{Missing an incentive is worse than modest misspecification.} The monitor may not know whether an hour is congested.
+Suppose it replaces the true weights by predictable nonnegative weights $\widehat{\V{c}}$.
+When the covariance has nonnegative entries and the relative error is bounded by a factor $1+\varepsilon$, \cref{prop:misspec} bounds the true linear-gain evasion value by $(1+\varepsilon)^2$ times the calibrated frontier, under regularity.
+For a conservative envelope $\V{c}\le\widehat{\V{c}}\le(1+\varepsilon)\V{c}$, the sharper factor is $1+\varepsilon$.
+In our week, conservative multipliers of 1.15--1.60 increase the evasion value by only 1.214 at reference SD $10^{-3}$ MW.
+If the score ignores a profitable hour, the deviation there leaves the score's mean unchanged.
+The omitted-hour example in \cref{tab:report-gains} shows a nonvanishing gain even under perfect reference precision for this score.
+The large linearized floor overstates the actual payoff, but the structural blind direction remains.
+A predictable envelope and complementary omnibus check are natural safeguards; neither is an empirically fitted forecasting method here.
 
-\textbf{More precise gain measurement reduces the sanction burden.} An alarm triggers an audit with probability $p_A$ and a nonalarm with probability $p_N$. A successful audit verifies honest availability and recovers the excess gain, together with a fixed fine $f_0$ and proportional fine $\theta G$. In the calibrated scalar benchmark, gain $G=\sigma_c\mu$ produces alarm probability $\beta(\mu)=\Phi(\mu-z_{1-\alpha})$, where $\Phi$ is the normal cdf. Deterrence requires nonpositive expected excess payoff. For a fixed normalized feasible range, the minimum fixed fine is $f_0=\sigma_c\kappa$, where $\kappa$ depends on the audit and sanction policy (Proposition~\ref{prop:penalty}). With $p_A=1$, $p_N=0$, $\theta=0$ and $0<\mu\le6$, the benchmark gives $\kappa=3.472$. The binding violation has $\mu\simeq0.537$, with only about 13\% alarm probability. At $p_A=0.6$, $\theta=1$, increasing $p_N$ from zero to 0.1 reduces $\kappa$ from 5.610 to 2.413.
+\textbf{More precise gain measurement reduces the sanction burden.} An alarm triggers an audit with probability $p_A$ and a nonalarm with probability $p_N$.
+A successful audit verifies honest availability and recovers the excess gain, together with a fixed fine $f_0$ and proportional fine $\theta G$.
+In the calibrated scalar benchmark, gain $G=\sigma_c\mu$ produces alarm probability $\beta(\mu)=\Phi(\mu-z_{1-\alpha})$, where $\Phi$ is the normal cdf.
+Deterrence requires nonpositive expected excess payoff.
+For a fixed normalized feasible range, the minimum fixed fine is $f_0=\sigma_c\kappa$, where $\kappa$ depends on the audit and sanction policy (\cref{prop:penalty}).
+With $p_A=1$, $p_N=0$, $\theta=0$ and $0<\mu\le6$, the benchmark gives $\kappa=3.472$.
+The binding violation has $\mu\simeq0.537$, with only about 13\% alarm probability.
+At $p_A=0.6$, $\theta=1$, increasing $p_N$ from zero to 0.1 reduces $\kappa$ from 5.610 to 2.413.
 
-Stronger enforcement can also shift \emph{remaining} violations toward lower alarm probabilities (Proposition~\ref{prop:stealth}). This is conditional on violating and on a fixed continuation value, not a statement about total harm or equilibrium violation frequency. Nonpositive payoff makes compliance a best response; strict negativity or a compliance tie-break is needed to exclude indifferent violations. A reporting tolerance can legalize gain as well as reduce honest-point alarms (Corollary~\ref{cor:tol}).
+Stronger enforcement can also shift \emph{remaining} violations toward lower alarm probabilities (\cref{prop:stealth}).
+This is conditional on violating and on a fixed continuation value, not a statement about total harm or equilibrium violation frequency.
+Nonpositive payoff makes compliance a best response; strict negativity or a compliance tie-break is needed to exclude indifferent violations.
+A reporting tolerance can legalize gain as well as reduce honest-point alarms (\cref{cor:tol}).
 
-\textbf{The generator may not know the monitor's accuracy.} The preceding strategic response calculations are complete-information benchmarks, requiring knowledge of $\sigma_c$ rather than the full covariance matrix. Statistical guarantees and pointwise deterrence conditions need no such knowledge. If the generator only knows that $\sigma_c$ lies in a positive interval, robust evasion is governed by its smallest possible value, whereas uniform deterrence must account for its largest (Appendix~\ref{sec:scalar}). Disclosure or repeated feedback may reveal the scale; an incomplete-information equilibrium is not solved here.
+\textbf{The generator may not know the monitor's accuracy.} The preceding strategic response calculations are complete-information benchmarks, requiring knowledge of $\sigma_c$ rather than the full covariance matrix.
+Statistical guarantees and pointwise deterrence conditions need no such knowledge.
+If the generator only knows that $\sigma_c$ lies in a positive interval, robust evasion is governed by its smallest possible value, whereas uniform deterrence must account for its largest (\cref{sec:scalar}).
+Disclosure or repeated feedback may reveal the scale; an incomplete-information equilibrium is not solved here.
 
-\textbf{Correct directional weights do not rule out cancellation.} In two uncongested hours with margins $-20$ and $-10$, withholding 2 MW in the first saves 40 monetary units. A payoff-neutral overstatement of 4 MW in the second cancels the withholding score; the overstatement score also has zero mean. Our week contains such a pair: exact gain reaches 88.07 while the joint flag probability remains 0.0497. Omnibus power reaches 0.279, so it helps but does not eliminate evasion. This construction depends on a settlement that does not charge for the offsetting shortfall (Remark~\ref{rem:mask}; Figure~\ref{fig:report-masking}).
+\textbf{Correct directional weights do not rule out cancellation.} In two uncongested hours with margins $-20$ and $-10$, withholding 2 MW in the first saves 40 monetary units.
+A payoff-neutral overstatement of 4 MW in the second cancels the withholding score; the overstatement score also has zero mean.
+Our week contains such a pair: exact gain reaches 88.07 while the joint flag probability remains 0.0497.
+Omnibus power reaches 0.279, so it helps but does not eliminate evasion.
+This construction depends on a settlement that does not charge for the offsetting shortfall (\cref{rem:mask}; \cref{fig:report-masking}).
 
-\begin{figure}[H]\centering
-\reportfigure{61-canonical-mixed-masking}{1.65in}
-\caption{Exact gain and joint directional/omnibus rejection probabilities in the mixed-sign example.}\label{fig:report-masking}
+\begin{figure}[H]
+	\centering
+	\reportfigure{61-canonical-mixed-masking}{1.65in}
+	\caption{Exact gain and joint directional/omnibus rejection probabilities in the mixed-sign example.}
+	\label{fig:report-masking}
 \end{figure}
 
 \clearpage
 \section{A battery extension: observing the right quantity}
-Suppose the same generator owns a battery and the monitor observes only their combined claim. Increasing the generator claim by $\mathbf h$ and decreasing the battery claim by $\mathbf h$ leaves the aggregate unchanged. If the component gain weights are $\bc^{\mathrm G}$ and $\bc^{\mathrm B}$, the reallocation earns $(\bc^{\mathrm G}-\bc^{\mathrm B})^\top\mathbf h$. With fixed battery modes, terminal energy neutrality imposes $\boldsymbol\gamma^\top\mathbf h=0$, where $\boldsymbol\gamma$ encodes the charge/discharge efficiency. A profitable terminal-neutral direction exists when the gain-weight difference is not proportional to $\boldsymbol\gamma$ and the required reallocation is locally feasible (Corollary~\ref{cor:agg}). Even a perfect aggregate meter cannot detect such a direction.
+Suppose the same generator owns a battery and the monitor observes only their combined claim.
+Increasing the generator claim by $\V{h}$ and decreasing the battery claim by $\V{h}$ leaves the aggregate unchanged.
+If the component gain weights are $\V{c}^{\mathrm G}$ and $\V{c}^{\mathrm B}$, the reallocation earns $(\V{c}^{\mathrm G}-\V{c}^{\mathrm B})^\top\V{h}$.
+With fixed battery modes, terminal energy neutrality imposes $\V{\gamma}^\top\V{h}=0$, where $\V{\gamma}$ encodes the charge/discharge efficiency.
+A profitable terminal-neutral direction exists when the gain-weight difference is not proportional to $\V{\gamma}$ and the required reallocation is locally feasible (\cref{cor:agg}).
+Even a perfect aggregate meter cannot detect such a direction.
 
-More generally, if the observations are $\mathbf y=H\bd+\be_y$ with observation map $H$ and error covariance $\Sigma_y$, gain is identifiable on the ambient linear model when $\bc$ lies in the row space of $H$ (or the corresponding projected row space on a feasible linear subspace). Its uncertainty is $\sigma_c(H)=\sqrt{\bc^\top(H^\top\Sigma_y^{-1}H)^+\bc}$, where $+$ denotes the pseudoinverse. Added information cannot increase this scale. On an arbitrary feasible set, identification must instead be checked on feasible differences.
+More generally, if the observations are $\V{y}=\M{H}\V{\delta}+\V{e}_y$ with observation map $\M{H}$ and error covariance $\M{\Sigma}_y$, gain is identifiable on the ambient linear model when $\V{c}$ lies in the row space of $\M{H}$ (or the corresponding projected row space on a feasible linear subspace).
+Its uncertainty is $\sigma_c(\M{H})=\sqrt{\V{c}^\top(\M{H}^\top\M{\Sigma}_y^{-1}\M{H})^+\V{c}}$, where $+$ denotes the pseudoinverse.
+Added information cannot increase this scale.
+On an arbitrary feasible set, identification must instead be checked on feasible differences.
 
-\begin{figure}[H]\centering
-\reportfigure{62-canonical-hybrid-observability}{2.05in}
-\caption{Feasible component reallocations, nominal and claimed state of charge, and gain uncertainty and evasion value versus generator-meter precision.}\label{fig:report-hybrid}
+\begin{figure}[H]
+	\centering
+	\reportfigure{62-canonical-hybrid-observability}{2.05in}
+	\caption{Feasible component reallocations, nominal and claimed state of charge, and gain uncertainty and evasion value versus generator-meter precision.}
+	\label{fig:report-hybrid}
 \end{figure}
-Figure~\ref{fig:report-hybrid} illustrates the mechanism in a controlled 24-hour fixed-mode example. A 35 MWh battery with 4 MW power limit and 12 MWh initial/terminal energy admits an aggregate-null reallocation earning 70.27 under stipulated linear component credits. Adding a generator meter with SD 0.75 MW yields a certified frontier of 45.40; reducing SD to 0.30 MW lowers it to 27.49 (39\% reduction). Aggregate-meter SD is held at 0.5 MW. The result demonstrates gain identification, not that the alternative dispatch occurred or that its assumed credits represent an actual market settlement.
+\Cref{fig:report-hybrid} illustrates the mechanism in a controlled 24-hour fixed-mode example.
+A 35 MWh battery with 4 MW power limit and 12 MWh initial/terminal energy admits an aggregate-null reallocation earning 70.27 under stipulated linear component credits.
+Adding a generator meter with SD 0.75 MW yields a certified frontier of 45.40; reducing SD to 0.30 MW lowers it to 27.49 (39\% reduction).
+Aggregate-meter SD is held at 0.5 MW.
+The result demonstrates gain identification, not that the alternative dispatch occurred or that its assumed credits represent an actual market settlement.
 
 \section{Discussion and scope of the report}
-The findings connect classical Gaussian testing and strategic data verification \cite{avenhausbattenberg1991,hu2025np} with economic incentives, limited telemetry and costly inspection. The contribution is the unified gain-oriented interpretation and the resulting design implications, rather than a new general Neyman--Pearson theorem. The monitor should first identify profitable reporting directions, then choose observations that reveal those directions, and finally calibrate enforcement to the remaining uncertainty.
+The findings connect classical Gaussian testing and strategic data verification \cite{avenhausbattenberg1991,hu2025np} with economic incentives, limited telemetry and costly inspection.
+The contribution is the unified gain-oriented interpretation and the resulting design implications, rather than a new general Neyman--Pearson theorem.
+The monitor should first identify profitable reporting directions, then choose observations that reveal those directions, and finally calibrate enforcement to the remaining uncertainty.
 
-This report deliberately uses a stylized, price-taking market with fixed rival reports, conditionally Gaussian post-report verification, perfect audits and a fixed-mode battery. The synthetic week is a controlled illustration, not empirical evidence. The numerical gain comparisons use a linear surrogate except where exact settlement gains are stated. Nonlinear payoff optimization, empirical calibration of private information, a joint mixed-sign minimax detector, and a dynamic incomplete-information equilibrium remain open. These boundaries preserve the meaning of the current results while identifying what must be validated next.
+This report deliberately uses a stylized, price-taking market with fixed rival reports, conditionally Gaussian post-report verification, perfect audits and a fixed-mode battery.
+The synthetic week is a controlled illustration, not empirical evidence.
+The numerical gain comparisons use a linear surrogate except where exact settlement gains are stated.
+Nonlinear payoff optimization, empirical calibration of private information, a joint mixed-sign minimax detector, and a dynamic incomplete-information equilibrium remain open.
+These boundaries preserve the meaning of the current results while identifying what must be validated next.
 
 \clearpage
 \label{report:appendix-start}
@@ -146,22 +236,32 @@ This report deliberately uses a stylized, price-taking market with fixed rival r
 
 \clearpage
 \section{Supplementary simulation figures}\label{app:report-figures}
-These plots use the same numbered simulation datasets as the main report. They provide the operating trajectory, geometric interpretation, weight sensitivity and enforcement results discussed in the text.
-\begin{figure}[H]\centering
-\reportfigure{56-canonical-directional-weights}{4.4in}
-\caption{Operating conditions and directional marginal gain weights over the synthetic week.}\label{fig:report-weights}
+These plots use the same numbered simulation datasets as the main report.
+They provide the operating trajectory, geometric interpretation, weight sensitivity and enforcement results discussed in the text.
+\begin{figure}[H]
+	\centering
+	\reportfigure{56-canonical-directional-weights}{4.4in}
+	\caption{Operating conditions and directional marginal gain weights over the synthetic week.}
+	\label{fig:report-weights}
 \end{figure}
-\begin{figure}[H]\centering
-\reportfigure{57-canonical-blind-geometry}{3.0in}
-\caption{Ambient covariance-whitened blind region and supporting gain-aligned boundary, before intersecting with feasible report constraints.}\label{fig:report-geometry}
+\begin{figure}[H]
+	\centering
+	\reportfigure{57-canonical-blind-geometry}{3.0in}
+	\caption{Ambient covariance-whitened blind region and supporting gain-aligned boundary, before intersecting with feasible report constraints.}
+	\label{fig:report-geometry}
 \end{figure}
-\begin{figure}[H]\centering
-\reportfigure{59-canonical-weight-misspecification}{3.0in}
-\caption{Linear-gain evasion as reference precision improves under calibrated, conservative and omitted-coordinate screening weights.}\label{fig:report-weights-error}
+\begin{figure}[H]
+	\centering
+	\reportfigure{59-canonical-weight-misspecification}{3.0in}
+	\caption{Linear-gain evasion as reference precision improves under calibrated, conservative and omitted-coordinate screening weights.}
+	\label{fig:report-weights-error}
 \end{figure}
-\begin{figure}[H]\centering
-\reportfigure{60-canonical-enforcement}{2.3in}
-\caption{Normalized deterrent fines and conditional response. The six policy bars are ordered $(p_A,p_N,\theta)=(1,0,0),(0.6,0,0),(0.6,0.1,0),(0.6,0,1),(0.6,0.1,1),(1,0,19)$.}\label{fig:report-enforcement}
+\begin{figure}[H]
+	\centering
+	\reportfigure{60-canonical-enforcement}{2.3in}
+	\caption{Normalized deterrent fines and conditional response.
+	The six policy bars are ordered $(p_A,p_N,\theta)=(1,0,0),(0.6,0,0),(0.6,0.1,0),(0.6,0,1),(0.6,0.1,1),(1,0,19)$.}
+	\label{fig:report-enforcement}
 \end{figure}
 
 {\small
