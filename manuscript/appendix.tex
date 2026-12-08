@@ -685,6 +685,7 @@ Friction thus erodes deterrence through two channels: it reduces the effective f
 \section{Numerical protocol and verification}\label{app:numerics}
 We illustrate the theoretical results using one reproducible synthetic benchmark, rather than reconstructing an observed market event.
 The primary evaluation window comprises $T=168$ hourly intervals, with shared export limit $K=40$ and report cap $\bar\ell=60$ (MW).
+Hour labels in the text and figures are 1-based: hour $h$ corresponds to $t=h-1$.
 For $t=0,\ldots,167$, the availability forecast is $18+8\sin(2\pi t/24)+3\cos(2\pi t/168)$, and honest availability $\hat q_t$ adds an independent uniform innovation on $[-4,4]$.
 The other reports and margin are $S_t=20+7\cos(2\pi(t+3)/24)$ and $M_t=30+55\sin(2\pi(t-4)/24)$, respectively.
 We fix the random seed at $20261207$ and condition on the resulting operating trajectory.
@@ -718,16 +719,16 @@ Across the full-window power grid, the largest absolute Monte Carlo discrepancy 
 
 \subsection{Predictable-weight robustness}
 We next isolate the two cases in \cref{prop:misspec} using the same overstatement weights and report box.
-The conservative benchmark multiplies each true weight by a fixed factor in $[1.15,1.60]$, while the missed-regime benchmark sets the weight at interval $56$ to zero and leaves the others unchanged.
+The conservative benchmark multiplies each true weight by a fixed factor in $[1.15,1.60]$, while the missed-regime benchmark sets the weight at hour 56 ($t=55$) to zero and leaves the others unchanged.
 These are controlled weight-error scenarios, not estimators of private availability; the screen weights are held fixed as reference noise varies.
 True-gain evasion values are obtained by maximizing over the corresponding blind half-space and the report box.
 At $s_e=10^{-3}$, the conservative envelope increases evasion by a factor of $1.214$, below the sharper one-sided bound $1.60$ (the general two-sided bound is $2.56$).
-In contrast, omitting interval $56$ leaves a gain floor of $771.26=c_{+,56}(\bar\ell-\hat q_{56})$ even as $s_e\to0$.
+In contrast, omitting hour 56 leaves a gain floor of $771.26=c_{+,55}(\bar\ell-\hat q_{55})$ even as $s_e\to0$.
 The distinction is between calibration error, whose linear-gain cost shrinks with reference uncertainty, and a missing gain direction, which requires a complementary observation or screen.
 
 For an exact-payoff diagnostic, evaluate the original allocation \cref{eq:alloc} at the same overstatement profiles.
 In particular, define $R_T=\sqrt{\bar\lambda_T}$ as in \cref{prop:chi2} and $\V{r}_c=\M{\Sigma}\V{c}/\sigc$.
-For $\V{\delta}=\mu^\star\V{r}_c$, $\V{\delta}=R_T\V{r}_c$, and $\V{\delta}=(\bar\ell-\hat q_{56})\V{\iota}_{56}$, respectively, compute $\sum_t M_t[x_t(\hat q_t+\delta_t)-x_t(\hat q_t)]$.
+For $\V{\delta}=\mu^\star\V{r}_c$, $\V{\delta}=R_T\V{r}_c$, and $\V{\delta}=(\bar\ell-\hat q_{55})\V{\iota}_{55}$, respectively, compute $\sum_t M_t[x_t(\hat q_t+\delta_t)-x_t(\hat q_t)]$.
 This yields $996.75$, $1573.85$, and $31.26$, compared with linear surrogate gains $1564.82$, $4494.33$, and $771.26$.
 These are exact settlement evaluations of selected profiles, not optimized nonlinear evasion values.
 The omitted coordinate remains profitable despite saturation, and its score shift is zero.
@@ -743,7 +744,8 @@ We also evaluate \cref{eq:stageV} on the material-violation interval $[0.05,6]$ 
 The result illustrates stealth substitution, not a solved dynamic equilibrium or the unconditional decision to violate.
 
 
-The zero-cost masking construction in \cref{rem:mask} is evaluated at the first two uncongested negative-margin intervals of the common week (hours $20$ and $21$).
+The zero-cost masking construction in \cref{rem:mask} is evaluated at the first two uncongested negative-margin intervals of the common week (hours 20 and 21, corresponding to $t=19$ and $t=20$).
+Their margins are $M_{19}\simeq-8.9$ and $M_{20}\simeq-17.6$, respectively.
 Withholding in the former and offsetting by payoff-neutral overstatement in the latter leaves both directional score means equal to zero.
 The exact gain rises to $88.07$ over the feasible sweep, yet the joint flag probability stays at its null value, about $0.0497$, computed using the joint Gaussian score law rather than independence of the tails.
 The full-dimensional omnibus screen responds to the deviation but reaches only about $0.279$ rejection probability at the largest feasible reallocation in this example.
@@ -754,7 +756,7 @@ This demonstrates why a complementary omnibus screen can help without claiming t
 Finally, we isolate the gain-identification mechanism in \cref{cor:agg} using a fixed-mode, $24$-interval claim trajectory.
 Nominal generator output is $10$ MW; the battery charges at $2$ MW during the first $12$ intervals and discharges at $1.62$ MW during the remaining $12$ intervals, with charge and discharge efficiencies $0.9$, initial and terminal stock $12$ MWh, capacity $35$ MWh, and a $4$ MW power bound.
 Generator claims lie in $[0,20]$ MW and net claims in $[0,40]$ MW.
-For $t=0,\ldots,23$, the assumed component weights are $c_t^{\mathrm G}=8+2\sin(2\pi t/24)$ and $c_t^{\mathrm B}=5+2\cos(2\pi t/24)$.
+For $t=0,\ldots,23$ (hours 1--24), the assumed component weights are $c_t^{\mathrm G}=8+2\sin(2\pi t/24)$ and $c_t^{\mathrm B}=5+2\cos(2\pi t/24)$.
 A linear program identifies a feasible aggregate-null, terminal-neutral reallocation $(\V{h},-\V{h})$ with gain $70.27$, respecting the component power and stock constraints along the entire trajectory.
 Since this reallocation has positive gain and no aggregate mean shift, aggregate monitoring alone does not identify the gain even on the terminal-neutral subspace.
 

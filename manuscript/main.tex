@@ -10,6 +10,8 @@
 \setlength{\parskip}{3pt}
 \setlength{\parindent}{0pt}
 \setlength{\intextsep}{7pt plus 2pt minus 2pt}
+\setlength{\marginparwidth}{0.65in}
+\providecommand{\todo}[1]{\marginpar{\raggedright\tiny\textbf{TODO:} #1}}
 \setlist{nosep,leftmargin=*}
 
 \newtheorem{theorem}{Theorem}
@@ -140,7 +142,7 @@ For the overstatement tail, $\sigma_c=629.33$ monetary units.
 	\midrule
 	Aligned gain-extreme & 2.486 & 1564.82 & 996.75\\
 	Omnibus gain-extreme & 7.141 & 4494.33 & 1573.85\\
-	Omitted hour at report cap & -- & 771.26 & 31.26\\\bottomrule\end{tabular}
+	Omitted hour 56 at report cap & -- & 771.26 & 31.26\\\bottomrule\end{tabular}
 \end{table}
 The omnibus screen allows 2.87 times the worst-case \emph{linear} gain of the aligned screen.
 Under the feasibility conditions of \cref{prop:chi2}, the ratio grows as $T^{1/4}$.
@@ -157,7 +159,7 @@ When the covariance has nonnegative entries and the relative error is bounded by
 For a conservative envelope $\V{c}\le\widehat{\V{c}}\le(1+\varepsilon)\V{c}$, the sharper factor is $1+\varepsilon$.
 In our week, conservative multipliers of 1.15--1.60 increase the evasion value by only 1.214 at reference SD $10^{-3}$ MW.
 If the score ignores a profitable hour, the deviation there leaves the score's mean unchanged.
-The omitted-hour example in \cref{tab:report-gains} shows a nonvanishing gain even under perfect reference precision for this score.
+The example omitting hour 56 in \cref{tab:report-gains} shows a nonvanishing gain even under perfect reference precision for this score.
 The large linearized floor overstates the actual payoff, but the structural blind direction remains.
 A predictable envelope and complementary omnibus check are natural safeguards; neither is an empirically fitted forecasting method here.
 
@@ -182,14 +184,15 @@ Disclosure or repeated feedback may reveal the scale; an incomplete-information 
 
 \textbf{Correct directional weights do not rule out cancellation.} In two uncongested hours with margins $-20$ and $-10$, withholding 2 MW in the first saves 40 monetary units.
 A payoff-neutral overstatement of 4 MW in the second cancels the withholding score; the overstatement score also has zero mean.
-Our week contains such a pair: exact gain reaches 88.07 while the joint flag probability remains 0.0497.
+The pair in our week has margins of approximately $-8.9$ and $-17.6$ (hours 20 and 21).\todo{verify margins from benchmark.py}
+The exact gain reaches 88.07 while the joint flag probability remains 0.0497.
 Omnibus power reaches 0.279, so it helps but does not eliminate evasion.
 This construction depends on a settlement that does not charge for the offsetting shortfall (\cref{rem:mask}; \cref{fig:report-masking}).
 
 \begin{figure}[H]
 	\centering
 	\reportfigure{61-canonical-mixed-masking}{1.65in}
-	\caption{Exact gain and joint directional/omnibus rejection probabilities in the mixed-sign example.}
+	\caption{Exact gain and joint directional/omnibus rejection probabilities for withholding in hour 20 and overstatement in hour 21.}
 	\label{fig:report-masking}
 \end{figure}
 
@@ -210,7 +213,7 @@ On an arbitrary feasible set, identification must instead be checked on feasible
 \begin{figure}[H]
 	\centering
 	\reportfigure{62-canonical-hybrid-observability}{2.05in}
-	\caption{Feasible component reallocations, nominal and claimed state of charge, and gain uncertainty and evasion value versus generator-meter precision.}
+	\caption{Feasible component reallocations and state of charge (hours 1--24), with gain uncertainty and evasion value versus generator-meter precision.}
 	\label{fig:report-hybrid}
 \end{figure}
 \Cref{fig:report-hybrid} illustrates the mechanism in a controlled 24-hour fixed-mode example.
@@ -241,7 +244,7 @@ They provide the operating trajectory, geometric interpretation, weight sensitiv
 \begin{figure}[H]
 	\centering
 	\reportfigure{56-canonical-directional-weights}{4.4in}
-	\caption{Operating conditions and directional marginal gain weights over the synthetic week.}
+	\caption{Operating conditions and directional marginal gain weights over the synthetic week (hours 1--168).}
 	\label{fig:report-weights}
 \end{figure}
 \begin{figure}[H]
@@ -253,7 +256,7 @@ They provide the operating trajectory, geometric interpretation, weight sensitiv
 \begin{figure}[H]
 	\centering
 	\reportfigure{59-canonical-weight-misspecification}{3.0in}
-	\caption{Linear-gain evasion as reference precision improves under calibrated, conservative and omitted-coordinate screening weights.}
+	\caption{Linear-gain evasion as reference precision improves under calibrated, conservative and screening weights that omit hour 56.}
 	\label{fig:report-weights-error}
 \end{figure}
 \begin{figure}[H]
