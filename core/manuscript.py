@@ -1,9 +1,8 @@
-"""Five manuscript figures; synthetic scenarios, not empirical market evidence."""
+"""Shared synthetic manuscript experiments 48-54; no historical inputs."""
 import argparse
-import csv
-import json
 from pathlib import Path
 import numpy as np
+import scipy
 from scipy.optimize import linprog, minimize, minimize_scalar, brentq
 from scipy.stats import norm, chi2, ncx2
 
@@ -63,19 +62,10 @@ def mc_stats(events):
     return float(p), float(np.sqrt(p*(1-p)/n)), n
 
 
-def write(out, name, columns, rows):
-    with (out/(name+'.csv')).open('w', newline='') as f:
-        writer = csv.writer(f)
-        writer.writerow(columns.split(','))
-        writer.writerows(rows)
-
-
-def calculate(out, seed=20261207, draws=20000):
-    out.mkdir(parents=True, exist_ok=True)
-    rng = np.random.default_rng(seed+1)
+def experiment_48(seed, draws, rng, write):
     t,q,f,s,m = week(seed)
     cp,cm = weights(q,s,m)
-    write(out,'week','t,q_hat,q_forecast,rival,margin,c_plus,c_minus',zip(t,q,f,s,m,cp,cm))
+    write('week','t,q_hat,q_forecast,rival,margin,c_plus,c_minus',zip(t,q,f,s,m,cp,cm))
     rows=[]
     for congested in (False,True):
         for positive in (False,True):
@@ -88,12 +78,14 @@ def calculate(out, seed=20261207, draws=20000):
                 signed=m[i]*d*(a if d>=0 else b)
                 trunc=cp[i]*max(d,0)+cm[i]*max(-d,0)
                 rows.append((int(congested)*2+int(positive),i,d,exact,signed,trunc,exact-signed,signed-trunc,cp[i],cm[i]))
-    write(out,'01-incentives','regime,t,delta,exact,signed,truncated,approx_error,trunc_error,c_plus,c_minus',rows)
+    write('01-incentives','regime,t,delta,exact,signed,truncated,approx_error,trunc_error,c_plus,c_minus',rows)
 
+
+def experiment_49(seed, draws, rng, write):
     c=np.array([1.,.7,.4,.2]); base=np.diag([1.,1.2,.8,.5]); upper=np.full(T,20.)
     cutoff=chi2.isf(ALPHA,T)
     rad=np.sqrt(brentq(lambda lam:ncx2.sf(cutoff,T,lam)-TARGET,0,100))
-    rows=[]; powers=[]; checks=[]
+    rows=[]; powers=[]
     for scale in (.25,.5,1.,2.,4.):
         cov=scale**2*base; sd=np.sqrt(c@cov@c); direction=cov@c/sd
         for cap in (2.,20.):
@@ -110,8 +102,8 @@ def calculate(out, seed=20261207, draws=20000):
                 p,se,n=mc_stats(r@c/sd>Z)
                 o,ose,_=mc_stats(np.einsum('ij,jk,ik->i',r,inv,r)>cutoff)
                 powers.append((c@x,norm.sf(Z-mu),p,se,ncx2.sf(cutoff,T,mu**2),o,ose,n))
-    write(out,'02-frontier','scale,cap,analytic_aligned,bounded_aligned,bounded_omnibus,ray_feasible,x1,x2,x3,x4,y1,y2,y3,y4',rows)
-    write(out,'02-power','gain,aligned,aligned_mc,aligned_se,omnibus,omnibus_mc,omnibus_se,n',powers)
+    write('02-frontier','scale,cap,analytic_aligned,bounded_aligned,bounded_omnibus,ray_feasible,x1,x2,x3,x4,y1,y2,y3,y4',rows)
+    write('02-power','gain,aligned,aligned_mc,aligned_se,omnibus,omnibus_mc,omnibus_se,n',powers)
     cc=np.array([1.,.1]); cov=np.array([[1.,-.8],[-.8,1.]])
     ray=M*(cov@cc)/np.sqrt(cc@cov@cc)
     x=ellipse(cc,cov,M,np.full(2,20.)); assert np.all(x>=-1e-8)
@@ -119,12 +111,13 @@ def calculate(out, seed=20261207, draws=20000):
     w=np.linalg.solve(cov,x)/M
     xlp=blind(cc,w,cov,np.full(2,20.))
     assert np.isclose(cc@xlp,cc@x,atol=1e-6)
-    write(out,'02-cone','kind,d1,d2,gain',[(0,*ray,cc@ray),(1,*x,cc@x),(2,*xlp,cc@xlp)])
-    for tau in (0.,.25,1.):
-        x=blind(c,c,base,upper,tau)
-        checks.append((tau,c@x,tau*c.sum()+M*np.sqrt(c@base@c),norm.sf(Z+tau*c.sum()/np.sqrt(c@base@c))))
-    write(out,'appendix-tolerance','tau,lp,formula,truth_alarm',checks)
+    write('02-cone','kind,d1,d2,gain',[(0,*ray,cc@ray),(1,*x,cc@x),(2,*xlp,cc@xlp)])
 
+
+def experiment_50(seed, draws, rng, write):
+    t,q,f,s,m = week(seed)
+    cp,cm = weights(q,s,m)
+    upper=np.full(T,20.)
     # Forecast and known rival/margin are pre-report; actual q is private.
     # The scenario generator guarantees |q-f|<=4. Wider intervals also cover q.
     proxy=weights(f,s,m)[0]; per=[]; summary=[]
@@ -156,9 +149,11 @@ def calculate(out, seed=20261207, draws=20000):
             for k in range(4):
                 p,se,n=mc_stats(alarms[k]); vals=groups[k]
                 summary.append((scale,width,k,len(vals),np.mean(vals),np.max(vals),np.mean(misses[k]),p,se,n))
-    write(out,'03-weights','scale,width,method,windows,mean_ratio,max_ratio,miss_rate,false_alarm,false_alarm_se,n',summary)
-    write(out,'03-witnesses','scale,width,start,method,gain,oracle,ratio,miss,power,power_mc,power_se,n,envelope_bound,x1,x2,x3,x4',per)
+    write('03-weights','scale,width,method,windows,mean_ratio,max_ratio,miss_rate,false_alarm,false_alarm_se,n',summary)
+    write('03-witnesses','scale,width,start,method,gain,oracle,ratio,miss,power,power_mc,power_se,n,envelope_bound,x1,x2,x3,x4',per)
 
+
+def experiment_51(seed, draws, rng, write):
     def maximize(fun, lo=.05, hi=6.):
         grid=np.linspace(lo,hi,601); vals=fun(grid)
         cand=[(vals[0],lo),(vals[-1],hi)]
@@ -181,10 +176,13 @@ def calculate(out, seed=20261207, draws=20000):
             mc,se,n=mc_stats(events)
             responses.append((p,fine,mu,val,mu if val>0 else 0.,p*norm.sf(Z-mu),mc,se,n))
             for x in np.linspace(.05,6,120): rows.append((p,fine,x,utility(x,2.,p,fine)))
-    write(out,'04-utility','p,fine,mu,utility',rows)
-    write(out,'04-response','p,fine,conditional_mu,conditional_utility,unconditional_mu,sanction_prob,sanction_mc,se,n',responses)
-    write(out,'04-fine','p,sigma,fine,critical_mu,max_residual',fines)
+    write('04-utility','p,fine,mu,utility',rows)
+    write('04-response','p,fine,conditional_mu,conditional_utility,unconditional_mu,sanction_prob,sanction_mc,se,n',responses)
+    write('04-fine','p,sigma,fine,critical_mu,max_residual',fines)
 
+
+def experiment_52(seed, draws, rng, write):
+    t=np.arange(T)
     # Fixed discharge mode; alternative feasible schedule need not be delivered.
     g=np.full(T,6.); b=np.full(T,3.); eta=.9; initial=22.; energy=25.
     L=np.tril(np.ones((T,T)))/eta
@@ -198,7 +196,7 @@ def calculate(out, seed=20261207, draws=20000):
     assert np.all((alt>=-1e-9)&(alt<=energy+1e-9)) and abs(alt[-1]-soc[-1])<1e-9
     assert np.allclose(g+b,g+h+b-h) and np.all(g+b<=12)
     assert abs(gamma@control)<1e-9 and abs(gamma@h)<1e-9
-    write(out,'05-storage','t,g_nom,b_nom,g_claim,b_claim,aggregate,soc_nom,soc_claim,h,gain',zip(t[:T],g,b,g+h,b-h,g+b,soc,alt,h,d*h))
+    write('05-storage','t,g_nom,b_nom,g_claim,b_claim,aggregate,soc_nom,soc_claim,h,gain',zip(t[:T],g,b,g+h,b-h,g+b,soc,alt,h,d*h))
     obs=[np.zeros(T),np.r_[np.zeros(T),gamma@h],np.r_[np.zeros(T),L@h],np.r_[h,-h]]
     rows=[]
     for k,shift in enumerate(obs):
@@ -207,7 +205,19 @@ def calculate(out, seed=20261207, draws=20000):
             std=shift/scale; df=len(std); threshold=chi2.isf(ALPHA,df)
             noise=rng.normal(size=(draws,df)); mc,se,n=mc_stats(np.sum((noise+std)**2,axis=1)>threshold)
             rows.append((k,scale,d@h,ncx2.sf(threshold,df,std@std),mc,se,n,df,gamma@h,gamma@control))
-    write(out,'05-power','model,scale,gain,power,mc,se,n,df,terminal_delta,control_gain',rows)
+    write('05-power','model,scale,gain,power,mc,se,n,df,terminal_delta,control_gain',rows)
+
+
+def experiment_53(seed, draws, rng, write):
+    c=np.array([1.,.7,.4,.2]); base=np.diag([1.,1.2,.8,.5]); upper=np.full(T,20.)
+    checks=[]
+    for tau in (0.,.25,1.):
+        x=blind(c,c,base,upper,tau)
+        checks.append((tau,c@x,tau*c.sum()+M*np.sqrt(c@base@c),norm.sf(Z+tau*c.sum()/np.sqrt(c@base@c))))
+    write('appendix-tolerance','tau,lp,formula,truth_alarm',checks)
+
+
+def experiment_54(seed, draws, rng, write):
     # Two opposite tails of a shared score; each has level alpha/2.
     z2=norm.isf(ALPHA/2); sd=np.sqrt(2.)
     joint=lambda mu: norm.sf(z2-mu)+norm.cdf(-z2-mu)
@@ -222,20 +232,63 @@ def calculate(out, seed=20261207, draws=20000):
             events=np.abs(rng.normal(size=(draws,2)).sum(axis=1)/sd+mu)>z2
             mc,se,n=mc_stats(events)
             rows.append((cost,mixed,*x,-fit.fun,joint(mu),mc,se,n))
-    write(out,'appendix-mixed','cost,mixed,x1,x2,gain,power,mc,se,n',rows)
-    meta={'seed':seed,'draws':draws,'alpha':ALPHA,'target':TARGET,'T':T,'K':K,'tau_main':0,'upper_deviation':20,'numpy':np.__version__,'synthetic':True}
-    (out/'metadata.json').write_text(json.dumps(meta,indent=2)+'\n')
-    return meta
+    write('appendix-mixed','cost,mixed,x1,x2,gain,power,mc,se,n',rows)
 
 
-def main():
-    p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--output-dir',type=Path,default=Path('results/paper'))
-    p.add_argument('--seed',type=int,default=20261207)
-    p.add_argument('--draws',type=int,default=20000)
-    a=p.parse_args()
-    if a.draws<100: p.error('draws must be >=100')
-    print(calculate(a.output_dir,a.seed,a.draws))
+EXPERIMENTS = {
+    48: ('reporting-incentives', experiment_48, "Exact and local reporting incentives", "Fixed 168-hour synthetic week; block 0 contains operating states, block 1 compares exact, signed and truncated gains. Regime=2*congested+positive_margin."),
+    49: ('observability-frontier', experiment_49, "Bounded aligned, omnibus and cone frontiers", "Zero tolerance; blocks 0/1/2: bounded frontier, raw Gaussian power on the unrestricted ray, negative-correlation geometry. ray_feasible indicates whether the analytical ray fits the cap."),
+    50: ('predictable-weight-comparison', experiment_50, "True-gain evasion with predictable weights", "Fixed synthetic week, private availability innovation in [-4,4] MW; blocks 0/1: window summaries and LP witnesses. Methods 0=oracle, 1=envelope, 2=point forecast, 3=missed coordinate. Per-window MC count=max(100,runs//42); independent holdout noise."),
+    51: ('scalar-enforcement', experiment_51, "Scalar enforcement and deterrent fines", "Alarm-only audit with perfect verification, theta=0; violating mu in [0.05,6], compliance utility zero. Blocks 0/1/2: utility, conditional/unconditional response, numerical fine threshold."),
+    52: ('feasible-storage-masking', experiment_52, "Feasible fixed-mode storage masking", "Fixed discharge mode, initial SOC 22 MWh, capacity 25 MWh, efficiency .9; blocks 0/1: feasible claim trajectory and power. Models 0=aggregate, 1=+terminal SOC, 2=+full SOC, 3=component resolved. Independent Gaussian noise in each channel own units."),
+    53: ('tolerance-sensitivity', experiment_53, "Tolerance and honest-point alarm sensitivity", "One-tail screen; compares analytical and LP frontier, honest-point alarm rate (not worst-null rate)."),
+    54: ('costly-mixed-sign-masking', experiment_54, "Mixed-sign masking with costly offset", "Two opposite tails of a shared score, each at alpha/2; bounded LP with neutral or costly masking leg; raw Gaussian holdout power."),
+}
 
 
-if __name__=='__main__': main()
+def collect(number, seed=20261207, runs=20000):
+    """Compute only the requested experiment; return ordered named numeric blocks."""
+    if runs < 100:
+        raise ValueError('runs must be >= 100')
+    if seed < 0:
+        raise ValueError('seed must be nonnegative')
+    blocks = {}
+    def write(name, columns, rows):
+        blocks[name] = (columns.split(','), np.asarray(list(rows), dtype=float))
+    rng = np.random.default_rng(np.random.SeedSequence([seed, number]))
+    EXPERIMENTS[number][1](seed, runs, rng, write)
+    return blocks
+
+
+def save(number, seed, runs, path):
+    """Annotated whitespace-delimited blocks, separated by two blank lines (gnuplot index)."""
+    blocks = collect(number, seed, runs)
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    name, _, title, note = EXPERIMENTS[number]
+    with path.open('w', encoding='utf-8') as f:
+        f.write(f'# {title}\n# script={number}-{name}.py numpy={np.__version__} scipy={scipy.__version__}\n')
+        f.write(f'# synthetic; seed={seed} runs={runs} alpha={ALPHA} target-power={TARGET} T={T} K={K}\n')
+        f.write('# rng=SeedSequence([seed, experiment_number]); fixed week uses seed directly. See docs/manuscript-numerical.md.\n')
+        f.write('# '+note+'\n')
+        for index, (name, (columns, rows)) in enumerate(blocks.items()):
+            if index:
+                f.write('\n\n')
+            f.write(f'# block {index}: {name}\n')
+            for i, column in enumerate(columns, 1):
+                f.write(f'# column {i}: {column}\n')
+            for row in rows:
+                f.write(' '.join(f'{x:.12g}' for x in row)+'\n')
+    return path
+
+
+def main(number):
+    name, _, title, _ = EXPERIMENTS[number]
+    p = argparse.ArgumentParser(description=title)
+    p.add_argument('--runs', type=int, default=20000, help='reference-noise draws (where applicable; >=100)')
+    p.add_argument('--seed', type=int, default=20261207)
+    p.add_argument('--output', type=Path, default=Path(__file__).resolve().parents[1]/'results'/f'{number}-{name}.dat')
+    a = p.parse_args()
+    if a.runs < 100 or a.seed < 0:
+        p.error('runs must be >=100 and seed nonnegative')
+    print(save(number, a.seed, a.runs, a.output))

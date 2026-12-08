@@ -235,14 +235,33 @@ description = "Cone-constrained test with historical-input gain weights."
 depends_on = ["historical-prepare"]
 command = "python experiments/47-historical-cone-geometry.py --runs 100 --seed 20261207 --output results/47-historical-cone-geometry-${SLURM_JOB_ID}.dat"
 
-# Independent manuscript suite; no historical preparation or upstream checkout.
-# The module-provided Python also needs Matplotlib for the figure previews.
-[experiments.paper-numerical]
-description = "Manuscript numerical suite: five figures, tolerance and mixed-sign masking, Gaussian Monte Carlo."
-command = '''
-python -c 'import numpy, scipy, matplotlib'
-run_dir="results/paper/${SLURM_JOB_ID:?SLURM_JOB_ID is required}"
-python paper/numerical.py --seed 20261207 --draws 20000 --output-dir "$run_dir"
-python paper/figures.py --data "$run_dir" --output-dir "$run_dir/figures"
-printf 'Paper numerical results: %s\n' "$run_dir"
-'''
+# Manuscript numerical experiments: independent synthetic jobs.
+# Fixed scenarios; --runs specifies Gaussian reference-noise draws where applicable.
+# No historical preparation or plotting dependencies.
+[experiments.reporting-incentives]
+description = "Exact and local reporting incentives."
+command = "python experiments/48-reporting-incentives.py --runs 20000 --seed 20261207 --output results/48-reporting-incentives-${SLURM_JOB_ID}.dat"
+
+[experiments.observability-frontier]
+description = "Bounded aligned, omnibus and cone frontiers."
+command = "python experiments/49-observability-frontier.py --runs 20000 --seed 20261207 --output results/49-observability-frontier-${SLURM_JOB_ID}.dat"
+
+[experiments.predictable-weight-comparison]
+description = "True-gain evasion with predictable weights."
+command = "python experiments/50-predictable-weight-comparison.py --runs 20000 --seed 20261207 --output results/50-predictable-weight-comparison-${SLURM_JOB_ID}.dat"
+
+[experiments.scalar-enforcement]
+description = "Scalar enforcement and deterrent fines."
+command = "python experiments/51-scalar-enforcement.py --runs 20000 --seed 20261207 --output results/51-scalar-enforcement-${SLURM_JOB_ID}.dat"
+
+[experiments.feasible-storage-masking]
+description = "Feasible fixed-mode storage masking."
+command = "python experiments/52-feasible-storage-masking.py --runs 20000 --seed 20261207 --output results/52-feasible-storage-masking-${SLURM_JOB_ID}.dat"
+
+[experiments.tolerance-sensitivity]
+description = "Tolerance and honest-point alarm sensitivity."
+command = "python experiments/53-tolerance-sensitivity.py --runs 20000 --seed 20261207 --output results/53-tolerance-sensitivity-${SLURM_JOB_ID}.dat"
+
+[experiments.costly-mixed-sign-masking]
+description = "Mixed-sign masking with costly offset."
+command = "python experiments/54-costly-mixed-sign-masking.py --runs 20000 --seed 20261207 --output results/54-costly-mixed-sign-masking-${SLURM_JOB_ID}.dat"

@@ -22,7 +22,7 @@ The Makefile runs the plot recipes sequentially.
 
 ## Make figures
 
-After generating datasets, from the project root. `make` requires data for every plot, including 29–47; use individual targets if you have only some datasets:
+After generating datasets, from the project root. `make` requires data for every plot, including 29–47 and 48–54; use individual targets if you have only some datasets:
 
 ```sh
 make list
@@ -103,3 +103,20 @@ Prepare upstream data and run the corresponding experiments first. Figure 36 sho
 The revised labels use the manuscript's true weights `c`, predictable weights `c_hat`, residual-screen rejection probability and evasion terminology. Figures 38 and 40 show finite-grid values, not continuous linear-gain theorem values; Figure 40 also shows a distinct best-response utility. Figure 45 adds a monitor-objective panel so policies can be compared even when their selected probabilities coincide. Its plotted slice uses daily budget 3; the objective is the assumed gross reporting gain plus audit cost. Figure 36 is an SOC example rather than the manuscript's availability game.
 
 Existing 36–47 `.dat` files retain their original column positions and can be replotted without rerunning the simulations. To inspect the maximizing deviations and independent holdout power added to 38 and 40, regenerate those datasets; their new fields are appended after the original columns.
+
+## Manuscript plots 48–54
+
+These seven Lua–TikZ plots use the same Makefile and DATAFILE convention.
+Experiments 48–52 each produce a multi-panel main figure; 53–54 are appendix
+figures. Each .dat contains annotated numeric blocks separated by two blank
+lines; plot scripts select them via gnuplot index. No Matplotlib or plotting
+on compute nodes is needed. For example:
+
+```sh
+make results/figures/50-predictable-weight-comparison.pdf \
+  DATA-50-predictable-weight-comparison=results/50-predictable-weight-comparison-12345.dat
+```
+
+See docs/manuscript-numerical.md for the block map and modeling scope.
+The uncertainty bars in 48–54, where present, are pointwise 1.96 Bernoulli
+standard errors of raw-noise Monte Carlo estimates, not monthly replications.

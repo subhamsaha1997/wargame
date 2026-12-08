@@ -53,7 +53,17 @@ This map uses the 7 December 2026 synthesis, *Wind, storage, and shared transmis
 | `46-terminal-neutral-masking.py` | Illustrate aggregate-null reports with a terminal-neutral affine constraint. | Corollary 3 |
 | `47-historical-cone-geometry.py` | Compare unrestricted and cone-constrained frontiers for scenario weights and synthetic negative correlation. | Theorem 2 |
 
+| `48-reporting-incentives.py` | Exact and local reporting incentives. | Manuscript numerical section figure 1 |
+| `49-observability-frontier.py` | Bounded aligned, omnibus and cone frontiers. | Manuscript numerical section figure 2 |
+| `50-predictable-weight-comparison.py` | True-gain evasion with predictable weights. | Manuscript numerical section figure 3 |
+| `51-scalar-enforcement.py` | Scalar enforcement and deterrent fines. | Manuscript numerical section figure 4 |
+| `52-feasible-storage-masking.py` | Feasible fixed-mode storage masking. | Manuscript numerical section figure 5 |
+| `53-tolerance-sensitivity.py` | Tolerance and honest-point alarm sensitivity. | Manuscript numerical section appendix |
+| `54-costly-mixed-sign-masking.py` | Mixed-sign masking with costly offset. | Manuscript numerical section appendix |
+
 ## Boundaries and missing evidence
+
+- Experiments 48–54 are controlled synthetic demonstrations and share a seeded operating week where relevant. The fixed-mode storage example enforces SOC and power bounds but is not a full market redispatch. Predictable weights use synthetic pre-report forecasts, not empirically validated shadow prices. See [manuscript numerical section](manuscript-numerical.md).
 
 - Experiments 29–35 replay or recompute selected upstream historical-input counterfactuals. They do not reproduce all empirical facility records, historical claims, market cases or other results in §§1–4. See `historical.md` for sources and limits.
 - Experiments 16–20 and 27–28 use a one-hour finite grid, not the paper's multi-hour state-of-charge optimization, forecast/recourse model, or observed awards. They do not reproduce historical numerical values.
