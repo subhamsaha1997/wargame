@@ -98,7 +98,8 @@ REPORT_INPUTS_03-emergent-behavior := 64-multi-stage-games 66-multi-repeated-lea
 REPORT_INPUTS_04-resource-allocation := 73-fleet-audit-budget 76-fleet-ablation
 REPORT_INPUTS_05-certified-adaptation := 75-fleet-feasibility 77-fleet-adaptation
 REPORT_INPUTS_06-resilience-tradeoff := 74-fleet-resilience 78-fleet-tradeoff
-REPORT_STEMS := 02-strategic-learning 03-emergent-behavior 04-resource-allocation 05-certified-adaptation 06-resilience-tradeoff
+REPORT_INPUTS_07-storage-extension := 79-storage-incentives 80-storage-observability
+REPORT_STEMS := 02-strategic-learning 03-emergent-behavior 04-resource-allocation 05-certified-adaptation 06-resilience-tradeoff 07-storage-extension
 REPORT_PDFS := $(addprefix manuscript/figures/report/,$(addsuffix .pdf,$(REPORT_STEMS)))
 .PHONY: report-figures
 report-figures: $(REPORT_PDFS)

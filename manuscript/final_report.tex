@@ -129,16 +129,17 @@ Figure~\ref{fig:course-resilience}(a): D1 and D2 improve on binary-alarm D0 acro
 
 To compare nominal burden and contested performance we allow optional auditing (10\% uniform mixture, otherwise continuous risk ranking with an illustrative severity cutoff 2). The cutoff is not an optimized common operating point. Figure~\ref{fig:course-resilience}(b) compares stationary strategic losses with nominal truthful audit costs. The empirical 95th-percentile losses at cap 100 are 3190 for optional omnibus and 3798 for optional weighted ranking.
 The weighted optional policy saves about 30\% of nominal audits relative to D2 at cap 50 but leaves roughly 3320 more unrecovered gain. Increasing the cap can improve contested performance with fewer actual audits than the cap. At cap 100 the optional weighted rule saves 25.5 nominal audits versus the optional omnibus rule but incurs 430 more mean contested gain. For an audit cost $c_a$, compare regulatory exposure $L^{\rm unrec}+c_a A$ alongside nominal $c_a A_{\rm nominal}$; for example the stationary cap-100 optional comparison changes ordering near $c_a=430/(74.94-48.46)\simeq16.2$ monetary units per audit. This is a sensitivity calculation, not a calibrated economic optimum. Both optional policies are additionally tested under the regime shift and rare event. At cap 100 the mean rare-event gains are 2644 and 3155, respectively. A fixed risk cutoff trades protection for audit savings.
-\textbf{Exploratory storage extension.}
-The fleet experiments omit physical storage, but colocated storage couples dispatch across intervals.
-In a separate two-period oracle benchmark (experiment 79), a lossless battery with zero initial and terminal energy shifts $u$ MWh of wind from hour one to hour two, so net capabilities are $(q_1-u,q_2+u)$.
-We enumerate feasible 5 MW dispatch and report increments with fixed, known rival claims and no audits.
-For 1,000 paired synthetic draws with margins $(-15,50)$, the mean reporting advantage over optimized truthful dispatch is 131.22, 153.06 and 151.54 USD at energy capacities 0, 5 and 10 MWh; reversing the margins leaves it unchanged at 132.64 USD.
-Storage thus need not reduce manipulation incentives.
-Experiment 80 illustrates a different issue: opposite wind and battery claim deviations $(\V{h},-\V{h})$, with $\V{h}=(5,-5)$ MW, preserve both aggregate export potential and terminal state of charge.
-Under independent Gaussian references (SD 5 in each channel's units), a known-direction level-0.05 test has power 0.05 with aggregate or aggregate-plus-terminal observations, 0.260 with the full charge trajectory, and 0.639 with separate component references (10,000 simulated score draws).
-This is a feasible alternative claim, not evidence of physical manipulation or positive gain under aggregate settlement.
-The examples isolate intertemporal incentives and observability; they do not extend the multi-agent learning or deterrence results.
+\subsection{Extension to colocated storage}
+Physical storage couples dispatch across intervals.
+In experiment 79, a lossless battery with zero initial and terminal energy shifts $u$ MWh from hour one to hour two, yielding net capabilities $(q_1-u,q_2+u)$.
+We enumerate feasible 5 MW dispatch and report increments with fixed, known rivals and no audits, comparing optimized strategic and truthful dispatch at each capacity.
+\reportplot{report/07-storage-extension}{2.25in}{Exploratory storage benchmarks. (a) Mean reporting advantage over optimized truth (1,000 paired draws, margins $(-15,50)$ or $(50,-15)$ USD/MWh). (b) Known-direction level-0.05 tests, analytical power (lines) and Monte Carlo estimates (open markers; 10,000 paired score draws). Aggregate-only and aggregate-plus-terminal-SOC tests coincide.}{fig:course-storage}
+Figure~\ref{fig:course-storage}(a) shows that the reporting advantage rises from 131 to 153 USD with 5 MWh of storage in the negative-to-positive margin regime, whereas the reversed regime does not benefit from the admissible energy shift.
+Storage need not reduce reporting incentives.
+In experiment 80, opposite wind and battery claim deviations $(\V{h},-\V{h})$, with $\V{h}=(5,-5)$ MW, preserve aggregate capability and terminal state of charge.
+With independent Gaussian references (SD 5 in each channel's units), power rises from 0.05 under aggregate or terminal-augmented monitoring to 0.260 with the full SOC trajectory and 0.639 with separate component references (Figure~\ref{fig:course-storage}(b)).
+The component ambiguity illustrates Theorem~\ref{thm:course-minimax}'s null-space condition, but does not establish positive gain under aggregate settlement.
+These diagnostics do not extend the fleet-learning or deterrence guarantees to storage.
 
 \section{Prototype, verification and conclusions}
 The prototype implements a common simulation loop with modules for environment, market allocation, owner policies, surveillance, audit selection and outcome accounting. The independent Python entry points 71--78 execute the native Python numerical kernel; each accepts a run count, seed and output path. Slurm-TUI jobs use independent job-ID output suffixes. Annotated whitespace data contain arm means and per-window paths; JSON sidecars contain arm descriptions, uncertainty summaries and paired contrasts. Gnuplot/LuaTikZ sources reproduce the experiment plots. Existing controlled theory and historical-input experiments 56--70 are retained as separate diagnostic benchmarks.
@@ -164,6 +165,7 @@ Run from the project root (Python):
 \begin{verbatim}
 python run_all.py --fleet-only
 python run_all.py --fleet-only --runs 1000
+python run_all.py --storage-only
 python multi_generator/python_checks.py
 python -m unittest discover -s tests -v
 make report-figures PLOTTER=tools/gnuplot2luapdf.sh
@@ -173,7 +175,7 @@ Repository: \url{https://github.com/subhamsaha1997/wargame}. The reported seed i
 
 \textbf{Answers to the research questions.} (i) Reporting incentives depend on congestion, margins and other claims; gain uncertainty and observability determine statistical limits. (ii) Learning changes reporting, but cycling and coordination benchmarks caution against equating stable payoffs with equilibrium. (iii) Continuous audit prioritization improves on binary alarms in the operational benchmark; increasing the quota is often more consequential than changing weights. (iv) The tested regime and noise changes undermine protection or calibration, and learner-dependent outcomes motivate cross-policy testing. (v) Protected coverage can provide strict stagewise deterrence for feasible quota/fine combinations, whereas optional continuous ranking offers an audit-cost tradeoff without that guarantee. We recommend continuous prioritization at fixed scarce budgets, a protected floor when a certificate is required and feasible, and separate monitoring of calibration and physical performance.
 
-The simulation instantiates the general model at a fixed fleet size; it does not empirically establish scaling with $N$. It omits endogenous prices, report-dependent redispatch, physical storage dynamics, imperfect audits and strategic continuation incentives. The earlier historical five-farm study conditions on real wind and price inputs but fixes rivals and assumes verification errors; it does not validate this fleet's behavior. We do not equate positive counterfactual gains or fines with social harm. These restrictions allow controlled comparisons of the reporting and surveillance mechanisms, and delimit the interpretation of the resilience results.
+The simulation instantiates the general model at a fixed fleet size; it does not empirically establish scaling with $N$. The main fleet game omits endogenous prices, report-dependent redispatch, physical storage dynamics, imperfect audits and strategic continuation incentives; the separate storage diagnostics only illustrate two mechanisms. The earlier historical five-farm study conditions on real wind and price inputs but fixes rivals and assumes verification errors; it does not validate this fleet's behavior. We do not equate positive counterfactual gains or fines with social harm. These restrictions allow controlled comparisons of the reporting and surveillance mechanisms, and delimit the interpretation of the resilience results.
 \clearpage
 \begin{thebibliography}{99}
 \bibitem{isone_gads} ISO New England, ``Generator Event and Data Reporting,'' \url{https://www.iso-ne.com/system-planning/planning-models-and-data/generator-reporting}, accessed Dec. 8, 2026.
