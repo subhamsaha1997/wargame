@@ -153,3 +153,7 @@ make manuscript/figures/70-multi-safe-screen.pdf FIGURE_DIR=manuscript/figures D
 ```
 
 The new PDFs are expected in manuscript/figures/. The original make paper and make five-farm targets remain separate. The manuscript uses pending-file notices until you generate the new PDFs; compile main.tex locally as before. See [initial benchmark](../multi_generator/README.md) and [coupled experiments](../multi_generator/coupled.md) for the full protocols.
+
+## Operational fleet extension
+
+Experiments 71–74 use a shared ten-generator finite-horizon engine. Run `python run_all.py --fleet-only`, then `make fleet PLOTTER=tools/gnuplot2luapdf.sh` (or the default fish backend). `make final-report` builds the separate course-report source. The results in the text use the checked-in seed summaries, not an empirical calibration. See `docs/fleet.md`.

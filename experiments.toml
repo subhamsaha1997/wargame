@@ -331,3 +331,20 @@ command = "python experiments/69-multi-coupled-learning.py --runs 60 --seed 2026
 [experiments.multi-safe-screen]
 description = "Uniform fine certificates and safety-constrained adaptive screening."
 command = "python experiments/70-multi-safe-screen.py --runs 60 --seed 20261209 --output results/70-multi-safe-screen-${SLURM_JOB_ID}.dat"
+
+# Independent operational fleet episodes (71--74).
+[experiments.fleet-strategies]
+description = "Finite-horizon fleet-strategies comparison."
+command = "python experiments/71-fleet-strategies.py --runs 100 --seed 20261210 --output results/71-fleet-strategies-${SLURM_JOB_ID}.dat"
+
+[experiments.fleet-learning]
+description = "Finite-horizon fleet-learning comparison."
+command = "python experiments/72-fleet-learning.py --runs 100 --seed 20261210 --output results/72-fleet-learning-${SLURM_JOB_ID}.dat"
+
+[experiments.fleet-audit-budget]
+description = "Finite-horizon fleet-audit-budget comparison."
+command = "python experiments/73-fleet-audit-budget.py --runs 100 --seed 20261210 --output results/73-fleet-audit-budget-${SLURM_JOB_ID}.dat"
+
+[experiments.fleet-resilience]
+description = "Finite-horizon fleet-resilience comparison."
+command = "python experiments/74-fleet-resilience.py --runs 100 --seed 20261210 --output results/74-fleet-resilience-${SLURM_JOB_ID}.dat"

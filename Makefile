@@ -80,3 +80,10 @@ $(FIGURE_DIR)/%.pdf: plots/%.gp FORCE
 	printf 'Wrote %s\n' "$$figure_dir/$*.pdf"
 
 FORCE:
+
+FLEET_PLOTS := $(filter 71-% 72-% 73-% 74-%,$(PLOTS))
+.PHONY: fleet final-report
+fleet:
+	$(MAKE) FIGURE_DIR="$(PAPER_FIGURE_DIR)" $(addprefix $(PAPER_FIGURE_DIR)/,$(addsuffix .pdf,$(FLEET_PLOTS)))
+final-report:
+	cd manuscript && $(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error final_report.tex

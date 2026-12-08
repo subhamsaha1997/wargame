@@ -326,6 +326,8 @@ At fine $600$, all $60$ constrained runs have truthful greedy policies, compared
 The constrained runs without random exploration have no violations.
 This is a stagewise certificate, not a dynamic equilibrium result: present reports can change future beliefs, screening policies and audit availability.
 
+\input{fleet}
+
 \section{Discussion and scope of the report}
 Our framework builds on strategic data verification and inspection games \cite{avenhausbattenberg1991,avenhaus2005playing,canty2001timely,avenhaus2002inspection}, which connect testing, deterrence and inspection timing.
 It also relates to strategic Neyman--Pearson detection and adversarial testing \cite{hu2025np,tondi2019detection}, and to strategic misreporting in electricity markets \cite{shan2015attestation}.
@@ -337,7 +339,7 @@ The single-generator benchmarks and five-farm case study use fixed rival claims,
 All use a stylized price-taking mechanism; the surveillance experiments assume conditionally Gaussian post-report verification and perfect audits.
 The controlled battery example isolates component observability, whereas the five-farm application conditions on upstream wind-storage trajectories and does not simulate report-dependent dispatch or actual settlement gains.
 The historical wind and price inputs do not establish actual misreporting or calibrate verification errors.
-Natural extensions are joint report-dependent redispatch with intertemporal battery constraints, endogenous prices, learning with actual forecast and reference calibration, component telemetry design, and fleet-wide sequential alarm and audit allocation.
+Natural extensions are joint report-dependent redispatch with intertemporal battery constraints, endogenous prices, learning with actual forecast and reference calibration, component telemetry design, and more general fleet-wide sequential alarm and audit allocation with endogenous expenditure and dynamic equilibrium.
 The synthetic multi-generator game does not model the historical farms' joint learning, intertemporal dispatch or price effects.
 Exact nonlinear minimax optimization, a joint mixed-sign detector, a full dynamic incomplete-information equilibrium and learning-independent dynamic deterrence remain open.
 

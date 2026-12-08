@@ -1,0 +1,93 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\title{Strategic Availability Misreporting and Statistical Surveillance}
+\author{Subham Saha}
+\date{}
+\begin{document}
+\maketitle
+\section{Setting and research questions}
+Wind generators sharing a constrained export connection benefit from truthful physical availability being distinguished from submitted claims. At positive margins, overstatement can increase proportional allocation; at negative margins, withholding can avoid loss-making output. We ask when misreporting is profitable, what statistical surveillance can detect, how strategic agents learn under partial information, and how scarce audits should be allocated under changing conditions.
+\section{Current practice and literature}
+The FERC Rockaway settlement concerned an unreported derate and overpayments \cite{ferc2026rockaway}. It motivates verification, but does not establish that proportional energy curtailment, our Gaussian references, perfect audits or our fine are market practice. We draw on strategic data verification \cite{avenhausbattenberg1991}, inspection games \cite{avenhaus2005playing,avenhaus2002inspection}, and strategic detection \cite{hu2025np,tondi2019detection}. We connect statistical gain uncertainty to enforcement and study coupled learning with a common audit constraint. Historical wind and price inputs motivate heterogeneity but are not evidence of actual misreporting.
+\section{Game formulation}
+Ten owners share capacity $K$; each has privately observed availability $q_{i,t}$ and reports $\ell_{i,t}=q_{i,t}+\delta_{i,t}$, $\delta_{i,t}\in\{-5,0,5\}$ MW for two intervals per window. With rival total $S_{i,t}$, realized export is
+\[
+x_{i,t}=\min\{q_{i,t},\ell_{i,t},K\ell_{i,t}/(\ell_{i,t}+S_{i,t})\}.
+\]
+The zero denominator is assigned zero export. The incremental gain $G_i$ sums $M_t[x_{i,t}(\ell_{i,t})-x_{i,t}(q_{i,t})]$ holding rivals fixed. Owners maximize sampled incremental earnings net of enforcement. The monitor seeks to reduce unrecovered positive gains and physical distortions with limited audits. The public margins are $(50,-15)$ USD/MWh, nominal $K=125$ MW; private capabilities are 10--25 MW and share a weather factor. Each window: the monitor commits to a score and audit policy; owners report simultaneously; clearing produces schedules and settlement; independent post-report reference errors are sampled; the monitor selects audits; agents update. The reference SD is 5 MW. Audits recover positive gain and impose a fixed 1200-unit fine on deviations. These are synthetic assumptions.
+\section{Solution approach}
+For the single-direction Gaussian model $v\sim N(\delta,\Sigma)$ with linear gain $c^\top\delta$, the gain-aligned statistic has noise scale $\sigma_c=\sqrt{c^\top\Sigma c}$. At zero tolerance, when the least-favorable alternative is feasible, the minimax evasion value at false-alarm level $\alpha$ and tolerated detection probability $\bar q$ is $\sigma_c(z_{1-\alpha}+z_{\bar q})$. The 168-hour benchmark obtains an omnibus-to-aligned linear evasion ratio 2.87 at equal single-tail level and at least 28.7\% exact overstatement evasion reduction. This is not a nonlinear minimax optimality claim. In the unmonitored fleet grid, monotonicity makes maximal overstatement at positive margin and maximal withholding at negative margin weakly dominant. The resulting Nash policy is only a fixed comparator when fines are introduced.
+\section{Learning and adaptation}
+A curtailed schedule identifies the contemporaneous rival aggregate; full acceptance yields an upper bound. A marginal belief learner updates a discrete rival distribution using these exact or censored likelihoods, adds a small uniform hazard and estimates action-dependent audit probabilities from its own outcomes. It maximizes one-step expected gain net of sanctions, with 8\% random exploration. A separate contextual action-value learner updates from sampled rewards with 12\% exploration. Neither is a dynamic equilibrium solver.
+Earlier two-owner benchmarks find that 38 of 49 simultaneous best-response initial states cycle and all 49 sequential paths converge. In a stationary censored model, exploration resolves an incorrect prior at a short-term cost. In 50 long-run memory-one Q-learning runs, 49 yield above-Nash payoffs for both owners, 21 pass an approximate on-path deviation test and none pass the all-state test. These do not establish collusion. Our new operational episodes assess learning over 20, 50 and 100 windows rather than relying on asymptotic behavior.
+\section{Attack, defense and resilient design}
+We test signed reporting, adaptive misreporting, and changed operating conditions. The shared audit budget $B_k$ decreases by the number of distinct owners audited. At most three can be audited per window; randomized rounding of $b_k=\min(3,B_k/(H-k+1))$ spends the specified total. D0 uses an omnibus alarm and prioritizes alarms; D1 uses weighted Gaussian contrasts and public margins; D2 estimates slopes from selected audits with inverse inclusion probabilities; D3 clips the learned weights and increases uniform audit coverage when the conservative certificate permits. All use fleet nominal alarm level 0.05 and common fine. If the uniform subset mixture probability is $\rho_k$, every owner has conditional pre-report audit probability at least $\rho_k b_k/10$. A sufficient stagewise deterrence condition is
+\[
+\rho_k b_k/10 \ge \bar G/(\bar G+f_0),\qquad
+\bar G=5(|M_1|+|M_2|).
+\]
+This follows from the 1-Lipschitz own-report export response and the expected net payoff. When infeasible, D3 falls back to uniform audit allocation, without a guarantee. The condition does not control dynamic continuation incentives or exploration.
+\section{Operational results}
+Each treatment uses 100 paired synthetic seeds and base seed 20261210. Episode results below use 50 windows unless noted. Unrecovered gain is the sum of positive unilateral gains not recovered by audit; it is not social welfare. Unused export measures physically available energy not exported, and violations measure nonzero reporting deviations.
+\begin{center}
+\small
+\begin{tabular}{lllrrrr}
+\toprule
+Policy & Defense & Scenario & Audits & Unrecovered & Viol.\ (\%) & Unused (MWh)\\
+\midrule
+belief & uniform & stationary & 50 & 34512.80 & 51.87 & 48.22 \\
+belief & D0 & stationary & 50 & 32177.07 & 49.46 & 42.92 \\
+belief & D1 & stationary & 50 & 26796.53 & 42.58 & 37.70 \\
+belief & D2 & stationary & 50 & 26875.89 & 42.91 & 36.56 \\
+belief & D3 & stationary & 50 & 34512.80 & 51.87 & 48.22 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\subsection{Nominal and contested conditions}
+\begin{center}
+\small
+\begin{tabular}{lllrrrr}
+\toprule
+Policy & Defense & Scenario & Audits & Unrecovered & Viol.\ (\%) & Unused (MWh)\\
+\midrule
+truth & D0 & nominal & 50 & 0.00 & 0.00 & 0.00 \\
+truth & D3 & nominal & 50 & 0.00 & 0.00 & 0.00 \\
+belief & D0 & stationary & 50 & 32177.07 & 49.46 & 42.92 \\
+belief & D3 & stationary & 50 & 34512.80 & 51.87 & 48.22 \\
+belief & D0 & shift & 50 & 40550.12 & 62.40 & 27.84 \\
+belief & D3 & shift & 50 & 42020.58 & 63.64 & 31.03 \\
+belief & D0 & noise & 50 & 32581.52 & 49.96 & 43.05 \\
+belief & D3 & noise & 50 & 34512.80 & 51.87 & 48.22 \\
+belief & D0 & rare & 50 & 36585.64 & 56.89 & 41.39 \\
+belief & D3 & rare & 50 & 38779.25 & 59.36 & 46.20 \\
+q & D0 & holdout & 50 & 14864.87 & 31.82 & 32.45 \\
+q & D3 & holdout & 50 & 16955.83 & 34.60 & 35.78 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The scenario shift changes margins and capacity halfway through, noise doubles halfway through, the rare event changes capacity and margins for one window, and the holdout is a different contextual learning policy. The paired contrasts and tail losses are in the reproducibility outputs. Nominal truthful owners generate no reporting gain, but auditing still consumes resources; comparing budgets quantifies defense expenditure. The prescribed quota spends the budget, so the comparison does not optimize whether to audit at all. Fines are transfers rather than social loss. The robust floor is conservative and may fail; resilience claims therefore remain conditional.
+\section{Prototype and limitations}
+The shared kernel implements the environment, clearing, private feedback, agent policies, screening, budget transitions, audit selection and metrics. Independent Python entry points 71--74 accept seed, run count and output path; Slurm-TUI jobs use unique job-ID suffixes, and gnuplot consumes annotated data. Run \texttt{python run\_all.py --fleet-only} from the repository root. No actual market behavior or prices are inferred. The model omits intertemporal storage, endogenous prices and report-dependent redispatch. We retain the earlier mathematical benchmarks as supporting evidence and distinguish the finite-horizon learning results from dynamic equilibrium. Workshop feedback and any additional team members must be verified by the authors before submission.
+{\small
+\begin{thebibliography}{99}
+	\bibitem{avenhausbattenberg1991} R.~Avenhaus, H.~P.~Battenberg, B.~J.~Falkowski, ``Optimal data verification tests,'' \emph{Oper.\ Res.}, 39(2):341--348, 1991.
+	\bibitem{avenhausjaech1981} R.~Avenhaus, J.~Jaech, ``On subdividing material balances in time and/or space,'' \emph{J.\ Inst.\ Nucl.\ Mater.\ Manag.}, 10(3):24--33, 1981.
+	\bibitem{avenhaus2005playing} R.~Avenhaus, M.~J.~Canty, ``Playing for time: A sequential inspection game,'' \emph{European J.\ Oper.\ Res.}, 167:475--492, 2005.
+	\bibitem{canty2001timely} M.~J.~Canty, D.~Rothenstein, R.~Avenhaus, ``Timely inspection and deterrence,'' \emph{European J.\ Oper.\ Res.}, 131(1):208--223, 2001.
+	\bibitem{ferc2026rockaway} Federal Energy Regulatory Commission, \emph{MPH Rockaway Peakers, LLC and Bayswater Peaking Facility, LLC}, Order Approving Stipulation and Consent Agreement, 195 FERC \P\ 61,019, Docket No.\ IN25-10-000, Apr.\ 8, 2026.
+	\bibitem{hu2025np} Y.~Hu, J.~Chen, Q.~Zhu, ``Game-theoretic Neyman--Pearson detection to combat strategic evasion,'' \emph{IEEE Trans.\ Inf.\ Forensics Security}, 20:516--530, 2025.
+	\bibitem{shan2015attestation} Y.~Shan et al., ``Generation bidding game with potentially false attestation of flexible demand,'' \emph{EURASIP J.\ Adv.\ Signal Process.}, 2015:29, 2015.
+	\bibitem{tondi2019detection} B.~Tondi, N.~Merhav, M.~Barni, ``Detection games under fully active adversaries,'' \emph{Entropy}, 21(1):23, 2019.
+	\bibitem{avenhaus2002inspection} R.~Avenhaus, B.~von Stengel, S.~Zamir, ``Inspection games,'' in \emph{Handbook of Game Theory}, vol.~3, Elsevier, 2002, pp.~1947--1987.
+	\bibitem{becker1968crime} G.~S.~Becker, ``Crime and punishment: An economic approach,'' \emph{J.\ Polit.\ Econ.}, 76(2):169--217, 1968.
+	\bibitem{glicksberg1952further} I.~L.~Glicksberg, ``A further generalization of the Kakutani fixed point theorem,'' \emph{Proc.\ AMS}, 3(1):170--174, 1952.
+	\bibitem{lehmann2005testing} E.~L.~Lehmann, J.~P.~Romano, \emph{Testing Statistical Hypotheses}, 3rd ed., Springer, 2005.
+	\bibitem{polinsky2000economic} A.~M.~Polinsky, S.~Shavell, ``The economic theory of public enforcement of law,'' \emph{J.\ Econ.\ Lit.}, 38(1):45--76, 2000.
+	\bibitem{topkis1998supermodularity} D.~M.~Topkis, \emph{Supermodularity and Complementarity}, Princeton Univ.\ Press, 1998.
+\end{thebibliography}
+}
+\end{document}
