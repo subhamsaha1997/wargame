@@ -43,6 +43,52 @@ def make_source(root):
 
 
 class HistoricalTest(unittest.TestCase):
+    def test_checkout_errors_report_the_cause(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base=Path(tmp);upstream=base/'upstream';upstream.mkdir()
+            prepare=ROOT/'historical/prepare.py'
+            result=run(prepare,'--upstream',base/'missing','--output-dir',base/'out',check=False)
+            self.assertNotEqual(result.returncode,0)
+            self.assertIn('missing or inaccessible',result.stderr)
+            result=run(prepare,'--upstream',upstream,'--output-dir',base/'out',check=False)
+            self.assertNotEqual(result.returncode,0)
+            self.assertIn('Cannot inspect Git checkout',result.stderr)
+            self.assertIn('not a git repository',result.stderr.lower())
+            result=subprocess.run([sys.executable,str(prepare),'--upstream',str(upstream),
+                                   '--output-dir',str(base/'out')],cwd=ROOT,text=True,
+                                  capture_output=True,env={**os.environ,'PATH':''})
+            self.assertNotEqual(result.returncode,0)
+            self.assertIn('Git executable was not found',result.stderr)
+
+    def test_verified_checkout_and_dirty_input(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base=Path(tmp);upstream=base/'upstream';make_source(upstream)
+            subprocess.run(['git','init','-q',str(upstream)],check=True)
+            subprocess.run(['git','-C',str(upstream),'add','.'],check=True)
+            subprocess.run(['git','-C',str(upstream),'-c','user.name=Test',
+                            '-c','user.email=test@example.invalid','commit','-qm','fixture'],check=True)
+            commit=subprocess.check_output(['git','-C',str(upstream),'rev-parse','HEAD'],text=True).strip()
+            command=('import sys; sys.path.insert(0,sys.argv.pop(1)); import prepare; '
+                     'prepare.PIN=sys.argv.pop(1); prepare.main()')
+            base_cmd=[sys.executable,'-c',command,str(ROOT/'historical'),commit,
+                      '--upstream',str(upstream)]
+            result=subprocess.run(base_cmd+['--output-dir',str(base/'prepared')],cwd=ROOT,
+                                  text=True,capture_output=True)
+            self.assertEqual(result.returncode,0,result.stderr)
+            meta=json.loads((base/'prepared/manifest.json').read_text())
+            self.assertTrue(meta['verified'])
+            nested=subprocess.run([sys.executable,str(ROOT/'historical/prepare.py'),
+                                   '--upstream',str(upstream/'results'),
+                                   '--output-dir',str(base/'nested')],cwd=ROOT,
+                                  text=True,capture_output=True)
+            self.assertIn('not the checkout root',nested.stderr)
+            with (upstream/'results/strategic_violations/hourly.csv').open('a') as f:
+                f.write('\n')
+            dirty=subprocess.run(base_cmd+['--output-dir',str(base/'dirty')],cwd=ROOT,
+                                 text=True,capture_output=True)
+            self.assertNotEqual(dirty.returncode,0)
+            self.assertIn('uncommitted changes',dirty.stderr)
+
     def test_prepare_and_all_experiments(self):
         with tempfile.TemporaryDirectory() as tmp:
             base=Path(tmp);upstream=base/'upstream';out=base/'prepared';make_source(upstream)

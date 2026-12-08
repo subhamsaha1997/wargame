@@ -60,6 +60,20 @@ slurm-tui project run historical-reserve-economics --yes
 slurm-tui project status --refresh
 ```
 
+If preparation cannot verify the upstream checkout, check the path and Git output from the project root:
+
+```sh
+printf 'WARGAME_UPSTREAM=%s\n' "${WARGAME_UPSTREAM:-<not set>}"
+ls -ld -- "$WARGAME_UPSTREAM"
+git -C "$WARGAME_UPSTREAM" rev-parse --show-toplevel
+git -C "$WARGAME_UPSTREAM" rev-parse HEAD
+git -C "$WARGAME_UPSTREAM" status --short -- code config data/processed \
+  results/strategic_violations/hourly.csv \
+  results/coordination_information/daily.csv results/matched_beliefs/daily.csv
+```
+
+The path must be the upstream checkout root, not the `wargame` checkout or the upstream `data` directory, and must be accessible on the compute node. For a sibling checkout, from the `wargame` root you can set it with `export WARGAME_UPSTREAM="$(cd ../colocated-wind-storage-wargame && pwd -P)"`. Ensure `git` is available in the job environment and that Git permits access to the checkout; a Git ownership or permission error is printed directly. The expected commit is `2c542f3d733c2d76a79e57013b801dced9c2a47c` and the checked source and input files must be clean. Inspect any local changes before switching commits or discarding anything. If you intentionally use different inputs, `--allow-unverified` records this in the manifest; it is not a fix for an inaccessible directory or missing data.
+
 Use a unique output path or job ID for new data. The `make` plotting workflow accepts the generated `.dat` files as described in `PLOTTING.md`; all 47 plots require their corresponding data to exist before `make` can build every figure.
 
 ## What the experiments show
