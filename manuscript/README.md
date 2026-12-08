@@ -59,9 +59,12 @@ supplementary; 55 is reserved for the pending operational extension (PR #2).
 | 62 canonical-hybrid-observability | 0: trajectory; 1: meter SD and feasibility | fig:sim-hybrid |
 
 Each job writes results/NN-name[-SLURM_JOB_ID].dat, with numbered columns,
-seed, draws, library versions, and a JSON summary comment. For deterministic
+seed, draws, library versions, case-specific settings, and a JSON summary comment. For deterministic
 jobs the runs flag is accepted for consistency but no Gaussian draws are
 needed. The 20,000-draw comparison uses the original random stream, seed+1.
+The six enforcement-policy bars in figure 60 follow the six rows of block 0,
+ordered as (p_A,p_N,theta): (1,0,0), (0.6,0,0), (0.6,0.1,0),
+(0.6,0,1), (0.6,0.1,1), (1,0,19).
 
 ```sh
 make paper

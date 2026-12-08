@@ -21,6 +21,7 @@ def main():
     group.add_argument('--supplementary-only', action='store_true', help='run supplementary experiments 48–54 only')
     parser.add_argument('--paper-runs', type=int, default=20000, help='reference-noise draws for experiments 48–54 and 56–62 (>=100)')
     args = parser.parse_args()
+    args.output_dir = args.output_dir.resolve()
     if args.paper_runs < 100:
         parser.error('--paper-runs must be >=100')
     scripts = sorted((ROOT/'experiments').glob('[0-9][0-9]-*.py'))

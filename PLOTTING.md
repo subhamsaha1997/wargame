@@ -107,7 +107,7 @@ Existing 36–47 `.dat` files retain their original column positions and can be 
 ## Supplementary plots 48–54
 
 These seven Lua–TikZ plots use the same Makefile and DATAFILE convention.
-Experiments 48–52 each produce a multi-panel main figure; 53–54 are appendix
+Experiments 48–52 each produce a multi-panel supplementary figure; 53–54 are supplementary
 figures. Each .dat contains annotated numeric blocks separated by two blank
 lines; plot scripts select them via gnuplot index. No Matplotlib or plotting
 on compute nodes is needed. For example:

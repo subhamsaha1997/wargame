@@ -171,7 +171,14 @@ def save(number, seed, runs, path):
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open('w', encoding='utf-8') as f:
         f.write(f'# {number}-{EXPERIMENTS[number][0]}.py numpy={np.__version__} scipy={scipy.__version__}\n')
-        f.write(f'# seed={seed} runs={runs} alpha={ALPHA} target={Q} window={N} reference_sd=5 rho={RHO}\n')
+        f.write(f'# seed={seed} runs={runs} alpha={ALPHA} target={Q}\n')
+        if number in (56,57,58,59,61):
+            f.write(f'# operating_window={N} reference_sd=5 rho={RHO}; SD sweeps are recorded in the corresponding blocks\n')
+        elif number == 60:
+            f.write('# normalized scalar enforcement; feasible gain range [0,6], conditional material range [0.05,6]\n')
+        else:
+            f.write('# hybrid_window=24 aggregate_sd=0.5 generator_sd=swept; independent observation errors\n')
+        f.write('# Gaussian draws are used only by experiment 58; other experiments are deterministic conditional on inputs\n')
         f.write('# summary='+json.dumps(summary, default=float, sort_keys=True)+'\n')
         for idx,(name,(cols,rows)) in enumerate(blocks.items()):
             if idx: f.write('\n\n')
