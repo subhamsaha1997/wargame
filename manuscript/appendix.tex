@@ -451,17 +451,24 @@ Strict negativity throughout the violation domain or a compliance tie-break is n
 	In each case $\kappa<\infty$.
 	Finally, $h\le0$ on $(0,\mu_{\max}]$ if and only if $(1+\theta)\Lambda_0\ge1$, by continuity and monotonicity of $\Lambda$.
 \end{proof}
+For perspective, the FERC MPH Rockaway settlement \cite{ferc2026rockaway} imposed total civil penalties of \$185,000, about $0.3$ times the \$626,642 in disgorgement and far below the illustrative proportional-only threshold $\underline\theta=19$ at $\alpha=0.05$, $p_A=1$ and $p_N=0$; this single case motivates considering fixed fines and nonalarm audits ($p_N>0$), but does not calibrate the model's sanction or audit parameters.
 
 % Scaling and the binding violation
 \begin{remark}
 	\label{rem:scaling}
-	By homogeneity, $f_0=\sigc\kappa$ with $\kappa$ dimensionless.
-	Holding $\mu_{\max}$ fixed in normalized units, halving the reference-error standard deviation therefore halves the deterrent fine.
-	More generally, if the monitor observes $\V{y}$ through a map $\M{H}$ as in \cref{thm:minimax}(b), the same analysis applies with $\sigc$ replaced by $\sigma_c(\M{H})$, and \cref{thm:minimax}(c) implies that the deterrent fine weakly falls as telemetry improves.
+	By homogeneity, the minimum deterrent fine is $f_0=\sigc\kappa$ with $\kappa$ dimensionless.
+	Holding $\mu_{\max}$ fixed in normalized units, halving the verification-error standard deviation (with the correlation structure and gain weights fixed) halves $\sigc$ and hence the deterrent fine.
+	If instead the physical excess-gain cap $\bar G$ is fixed, the minimum fine is
+	\begin{equation*}
+		f_{0,\min}(\sigc;\bar G)=\sup_{0<G\le\bar G}\max\left\{0,G\left[\frac{1}{\Lambda(G/\sigc)}-1-\theta\right]\right\}.
+	\end{equation*}
+	For fixed $G>0$ and fixed audit and sanction parameters, $\Lambda(G/\sigc)$ is nonincreasing in $\sigc$, so the expression inside the supremum is nondecreasing in $\sigc$.
+	Thus better telemetry weakly lowers the required fine for a fixed physical gain cap, but the reduction need not be proportional because $\mu_{\max}=\bar G/\sigc$ changes.
+	More generally, if the monitor observes $\V{y}$ through a map $\M{H}$ as in \cref{thm:minimax}(b), the same comparisons apply with $\sigc$ replaced by $\sigma_c(\M{H})$; \cref{thm:minimax}(c) implies that the deterrent fine weakly falls as information increases, holding the specified gain domain and enforcement policy fixed.
 	For the single-tail benchmark with $p_A=1$, $p_N=0$, and $\alpha=0.05$, we obtain $\underline\theta=19$.
-	With $\theta=0$, $\kappa\approx3.5$ is attained near $\mu\approx0.5$, where $\beta\approx0.13$.
+	With $\theta=0$ and $0<\mu\le6$, we obtain $\kappa\simeq3.472$, attained at $\mu\simeq0.537$, where $\beta(\mu)\simeq0.134$.
 	The binding threat is therefore a \emph{stealthy} violation.
-	Unlike in classical enforcement \cite{becker1968crime,polinsky2000economic}, the violator here chooses its own detection probability.
+	In contrast to the baseline models in \cite{becker1968crime,polinsky2000economic}, and in line with inspection games \cite{avenhaus2002inspection}, the violator here chooses its detection probability through the size of its deviation.
 	Suppose next that compliant audits cost the operator $F_{fa}$ and that $\V{\delta}^{\tau}$ is the prescribed compliant action.
 	The deterrence condition becomes $f_0\ge\sup_{0<\mu\le\mu_{\max}}\{\sigc h(\mu)+F_{fa}\Lambda_0/\Lambda(\mu)\}$, which raises the required fine by at most $F_{fa}$.
 	If the operator may instead choose any $\V{\delta}\in \Set{D}_0$, it may prefer a compliant deviation smaller than $\V{\delta}^{\tau}$ that lowers its alarm rate, and this benchmark need not apply.
@@ -675,7 +682,7 @@ An interior single-intensity equilibrium with $c_a+I_k-I_u>0$ and $\eta\sigc\mu^
 	\label{eq:eq}
 \end{equation}
 The resulting values are $V(n,m)=V^C(p^*)$ and $I(n,m)=I_k-r^*\eta\sigc\mu^*$.
-Holding continuation values fixed, $r^*$ decreases in $\mu^*$, because $\beta(\mu)(\eta\sigc\mu-I_k-c_a)$ is increasing wherever it is positive: the monitor tolerates less frequent but more intense violations with less frequent auditing pressure.
+Holding continuation values fixed, $r^*$ decreases in $\mu^*$, because $\beta(\mu)(\eta\sigc\mu-I_k-c_a)$ is increasing wherever it is positive: the monitor tolerates less frequent but more intense violations.
 
 % Commitment benchmark
 \begin{proposition}
@@ -695,6 +702,8 @@ Holding continuation values fixed, $r^*$ decreases in $\mu^*$, because $\beta(\m
 	In the last window, the operator complies if and only if the stated condition holds; backward induction then extends the conclusion to every window.
 	The audit-cost expressions follow because each window raises an alarm with probability $\alpha$ under $\V{\delta}^{\tau}$ and $\alpha_h$ under $\V{\delta}=\V{0}$.
 \end{proof}
+The commitment threshold in \cref{prop:commit}(b) uses the material-violation interval $[\underline\mu,\mu_{\max}]$, unlike the full positive-gain domain $(0,\mu_{\max}]$ in \cref{prop:penalty}.
+The constant $\kappa$ depends on the violation domain as well as the audit and sanction parameters; restricting the domain can weakly reduce the required fine, and the two thresholds coincide only if the restricted domain retains a maximizing violation (or both thresholds vanish).
 With $F_{fa}>0$ under committed compliance, $W_k=W_u=-(n-1)\alpha pF_{fa}$, and
 \begin{equation*}
 	V^V-V^C=\sigc\mu-p\beta(\mu)[(1+\theta)\sigc\mu+f_0+W_k]+\alpha pF_{fa}.

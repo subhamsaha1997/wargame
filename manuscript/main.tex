@@ -172,7 +172,9 @@ A predictable envelope and complementary omnibus check are natural safeguards; n
 A successful audit verifies physical availability and recovers the excess gain, together with a fixed fine $f_0$ and proportional fine $\theta G$.
 In the calibrated scalar benchmark, gain $G=\sigma_c\mu$ produces alarm probability $\beta(\mu)=\Phi(\mu-z_{1-\alpha})$, where $\Phi$ is the normal cdf.
 Deterrence requires nonpositive expected excess payoff.
-For a fixed normalized feasible range, the minimum fixed fine is $f_0=\sigma_c\kappa$, where $\kappa$ depends on the audit and sanction policy (\cref{prop:penalty}).
+For a fixed normalized gain cap $\mu_{\max}$, the minimum fixed fine is $f_0=\sigma_c\kappa$, where $\kappa$ depends on the audit policy, sanctions and violation domain (\cref{prop:penalty}).
+Halving the verification-error SD halves this fine only with the normalized cap held fixed.
+With a fixed physical gain cap $\bar G$, better telemetry weakly lowers the fine, but not necessarily proportionally (\cref{rem:scaling}).
 With $p_A=1$, $p_N=0$, and $0<\mu\le6$, the single-tail level $0.05$ gives $\kappa=3.472$ at $\theta=0$ and proportional-only threshold $\underline\theta=19$.
 The binding violation has $\mu\simeq0.537$ and about 13\% alarm probability.
 For Bonferroni tails at $0.025$ each, the corresponding single-tail thresholds are $\underline\theta=39$ and $\kappa\simeq6.433$ (at $\mu\simeq0.485$).\todo{RERUN in benchmark.py}
