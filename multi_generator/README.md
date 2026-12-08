@@ -89,3 +89,7 @@ See [theory.md](theory.md) for proved benchmark statements and the proposed exte
 - `plot_data.cjs` and `plots.gp`: separate reproducible figure recipe.
 
 The experiments are intentionally small and symmetric. They do not establish a general convergence theorem for Bayesian learning against adapting opponents, causal coordination in actual markets, or an equilibrium of the full repeated generator–monitor game. Further work should test heterogeneous availability, stochastic prices, partial feedback in the repeated game, report-dependent future rival behavior, and joint adaptive monitoring; subsequently add storage. Train/test periods and forecast information must be reconsidered before using historical data.
+
+## Follow-up: coupled opponent learning and adaptive surveillance
+
+See [coupled.md](coupled.md) for the ten-arm synthetic study and reproducible commands, and [coupled_theory.md](coupled_theory.md) for conditional calibration, audit-selection correction, decision regret and safety-constrained screen design. This follow-up keeps the original benchmark and its results intact.
