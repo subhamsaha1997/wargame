@@ -15,7 +15,7 @@ A reproducible set of synthetic and historical-input experiments for the wind–
 
 ## Install
 
-Use Python 3.9 or later, NumPy and SciPy. Experiments 64–70 additionally require Node.js 18+ on PATH; the original experiments do not. On a cluster where Miniforge is a module, run:
+Use Python 3.9 or later, NumPy and SciPy. All simulation experiments run in Python; experiments 64–78 require only the standard library. On a cluster where Miniforge is a module, run:
 
 ```sh
 module load miniforge
@@ -126,7 +126,7 @@ figure mapping, selecting job-ID outputs, and PDF publication.
 
 ## Multi-generator learning extension (experiments 64–70)
 
-The seven jobs are independent of each other and of historical preparation. They reuse the tested JavaScript learning kernels through Python entry points, so Node.js 18+ must be on PATH in the Miniforge job environment (for example, install nodejs into the active environment using your site's supported package workflow). No Node package install is needed. Check `node --version` before submitting. Existing experiments 01–63 do not need Node.js.
+The seven jobs are independent of each other and of historical preparation. They now use native Python kernels (standard library only), as do experiments 71–78. No Node.js runtime is required. The archived `.cjs` files are retained solely as historical numerical references; the numbered Python entry points are the supported workflow.
 
 ```sh
 slurm-tui project plan multi-stage-games multi-censored-learning multi-repeated-learning multi-monitor-coverage multi-audit-selection multi-coupled-learning multi-safe-screen
@@ -164,8 +164,12 @@ The existing analytical-power experiments sometimes sample binomial counts from 
 
 ## Finite-horizon fleet testbed (71–78)
 
-See [fleet design and limits](docs/fleet.md). Run `python run_all.py --fleet-only` (add `--runs 1000` for extended Monte Carlo) or any individual Python entry point with `--runs 100 --seed 20261210`. Node.js 18+ is required. Use `make fleet PLOTTER=tools/gnuplot2luapdf.sh` for the manuscript figures. The eight jobs are independent and use Slurm job-ID suffixes. `make final-report` compiles the separate course report source.
+See [fleet design and limits](docs/fleet.md). Run `python run_all.py --fleet-only` (add `--runs 1000` for extended Monte Carlo) or any individual Python entry point with `--runs 100 --seed 20261210`. The simulation kernel is native Python and requires no additional packages. Use `make fleet PLOTTER=tools/gnuplot2luapdf.sh` for the manuscript figures. The eight jobs are independent and use Slurm job-ID suffixes. `make final-report` compiles the separate course report source.
 
 ### Figure-driven course report
 
 Run `make final-report PLOTTER=tools/gnuplot2luapdf.sh` to generate the five composite LuaTikZ plots and compile the course report with the tracked detection figure. `make report-figures` regenerates just the report plots. See [manuscript instructions](manuscript/README.md).
+
+### Python-only learning validation
+
+Run `python multi_generator/python_checks.py` to check the archived-kernel numerical fingerprints of all 15 numbered learning experiments (one run, seed 42), and audit-propensity Monte Carlo invariants. The port preserves the xorshift32 stream, original decision and observation models, hyperparameters, DAT column order, JSON fields and Slurm command lines. For extended runs, write to a separate output directory to avoid overwriting the checked-in baselines. No Node.js executable is needed.

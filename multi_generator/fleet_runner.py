@@ -1,11 +1,12 @@
-"""Finite-horizon fleet experiments; independent Slurm entry points."""
+"""Finite-horizon fleet experiments; independent Python Slurm entry points."""
 import argparse
 import json
 from pathlib import Path
-import shutil
-import subprocess
+from fleet import campaign
 
 ROOT = Path(__file__).resolve().parents[1]
+COLS = ['id','unrecovered','raw','net','violation','audits','falseAlarm','unused','distortion','surplus','changes','certificate','p95','fine','over','under','mixed','compliantAudits','auditBel','bound','loose']
+
 
 def main(number, name):
     parser = argparse.ArgumentParser(description=name)
@@ -15,19 +16,14 @@ def main(number, name):
     args = parser.parse_args()
     if args.runs < 1 or not 0 <= args.seed < 2**32:
         parser.error('positive runs and uint32 seed required')
-    node = shutil.which('node')
-    if not node:
-        parser.error('Node.js >=18 required')
-    payload = json.loads(subprocess.check_output([node, str(ROOT/'multi_generator'/'fleet.cjs'),
-        str(number), str(args.runs), str(args.seed)], text=True))
+    payload = campaign(number,args.runs,args.seed)
     rows = payload['summary']
-    cols = ['id','unrecovered','raw','net','violation','audits','falseAlarm','unused','distortion','surplus','changes','certificate','p95','fine','over','under','mixed','compliantAudits','auditBel','bound','loose']
     lines = [f'# experiment {number} seed {args.seed} runs {args.runs}']
     lines += [f"# arm {r['id']} {r['policy']} {r['defense']} {r['scenario']} H={r['horizon']} B={r['budget']} F={r['fine']}" for r in rows]
     lines += ['# block 0 episode means']
-    lines += [f'# column {i+1} {c}' for i,c in enumerate(cols)]
+    lines += [f'# column {i+1} {c}' for i,c in enumerate(COLS)]
     for row in rows:
-        lines.append(' '.join(str(row[c]) if row[c] is not None else 'NaN' for c in cols))
+        lines.append(' '.join(str(row[c]) if row[c] is not None else 'NaN' for c in COLS))
     lines += ['', '', '# block 1 time path', '# column 1 id', '# column 2 window', '# column 3 unrecovered', '# column 4 violation', '# column 5 over', '# column 6 under', '# column 7 mixed', '# column 8 auditBel', '# column 9 audits']
     for row in rows:
         lines += [' '.join(map(str,[row['id'],*v])) for v in row['path']]

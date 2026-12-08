@@ -1,9 +1,8 @@
-"""Slurm-compatible entry point for the reproducible learning kernels."""
+"""Slurm-compatible entry point for the native Python learning kernels."""
 import argparse
 import json
 from pathlib import Path
-import shutil
-import subprocess
+from numbered import execute
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -16,13 +15,7 @@ def main(number, name):
     args = parser.parse_args()
     if args.runs < 1 or not 0 <= args.seed < 2**32:
         parser.error('positive runs and uint32 seed required')
-    node = shutil.which('node')
-    if not node:
-        parser.error('Node.js >=18 is required for experiments 64--70; install nodejs in the job environment')
-    result = subprocess.run(
-        [node, str(ROOT/'multi_generator'/'numbered.cjs'), str(number),
-         str(args.runs), str(args.seed)], check=True, stdout=subprocess.PIPE, text=True)
-    payload = json.loads(result.stdout)
+    payload = execute(number,args.runs,args.seed)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(payload['data'], encoding='utf-8')
     sidecar = args.output.with_suffix('.json')

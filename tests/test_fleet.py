@@ -1,7 +1,6 @@
 """Fleet wrapper smoke tests and budget/physical invariants."""
 import json
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -9,7 +8,6 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 
-@unittest.skipUnless(shutil.which('node'), 'Node.js required')
 class FleetTests(unittest.TestCase):
     def test_numbered_jobs(self):
         scripts = sorted((ROOT/'experiments').glob('7[1-8]-fleet-*.py'))
@@ -37,5 +35,5 @@ class FleetTests(unittest.TestCase):
                 subprocess.run(cmd,cwd=ROOT,check=True)
                 self.assertEqual(before,output.read_text())
 
-    def test_propensities(self):
-        subprocess.run(['node', str(ROOT/'multi_generator'/'fleet_checks.cjs')],cwd=ROOT,check=True)
+    def test_reference_and_propensities(self):
+        subprocess.run([sys.executable, str(ROOT/'multi_generator'/'python_checks.py')],cwd=ROOT,check=True)

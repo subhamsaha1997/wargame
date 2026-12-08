@@ -6,17 +6,15 @@ All inputs are synthetic and the study assumes two risk-neutral price-taking gen
 
 ## Reproduce
 
-Node.js 18+ is sufficient. No dependencies are required. Both programs use deterministic xorshift32 pseudorandom streams (base seed 20261208; per-replicate offsets in source). The normal CDF is approximated in JavaScript; independent SciPy calculations confirmed the displayed fine and audit comparisons.
+The supported numbered experiments (64–70) use Python's standard library only. They preserve the deterministic xorshift32 streams, original seeds, and the original normal-CDF approximation; the archived JavaScript programs are historical references, not runtime dependencies.
 
 ```sh
-node multi_generator/benchmark.cjs
-node multi_generator/diagnostics.cjs
-node multi_generator/plot_data.cjs
-cd multi_generator
-gnuplot plots.gp
+python run_all.py --multi-only
+python multi_generator/python_checks.py
+make multi-generator
 ```
 
-The first two programs write per-replicate CSVs and JSON summaries to `results/` (or a supplied output directory). The third reads those results and writes `results/plot_summary.dat`. Gnuplot writes `results/synthetic-learning.pdf`. The scripts are standalone and do not depend on the upstream wind-storage project. The recorded optimization, exhaustive enumeration and Monte Carlo runs were executed using the same JavaScript functions; the Node filesystem wrappers and Gnuplot rendering have not been exercised in a local checkout. No PDF is checked in.
+The numbered Python scripts write annotated DAT files and JSON sidecars containing the seed-level records and diagnostics. The older combined CSV/plot files in this directory are retained as archived results; use the numbered Gnuplot recipes for new runs.
 
 ## 1. Stage games
 
@@ -96,4 +94,4 @@ See [coupled.md](coupled.md) for the ten-arm synthetic study and reproducible co
 
 ## Numbered experiments and manuscript integration
 
-The original standalone commands above remain available. The same kernels are now exposed as seven independent Python/Slurm jobs (64–70) with `.dat` and JSON sidecar output. See [manuscript/README.md](../manuscript/README.md#multi-generator-learning-extension-experiments-6470) for the exact commands, plot mapping and environment requirements. Appendices M–N contain the formal multi-generator results and numerical analysis. No historical inputs are required.
+The archived JavaScript reference implementations remain in the repository but are not required. Seven independent native Python/Slurm jobs (64–70) run the corresponding protocols with `.dat` and JSON sidecar output. See [manuscript/README.md](../manuscript/README.md#multi-generator-learning-extension-experiments-6470) for the exact commands, plot mapping and environment requirements. Appendices M–N contain the formal multi-generator results and numerical analysis. No historical inputs are required.

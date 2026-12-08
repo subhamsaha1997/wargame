@@ -122,7 +122,7 @@ The last command generates the revised six-panel application figure in `manuscri
 
 ## Multi-generator learning extension (experiments 64–70)
 
-The seven jobs are independent of each other and of historical preparation. They reuse the tested JavaScript learning kernels through Python entry points, so Node.js 18+ must be on PATH in the Miniforge job environment (for example, install nodejs into the active environment using your site's supported package workflow). No Node package install is needed. Check `node --version` before submitting. Existing experiments 01–63 do not need Node.js.
+The seven jobs are independent of each other and of historical preparation. They now use native Python kernels (standard library only), as do experiments 71–78. No Node.js runtime is required. The archived `.cjs` files are retained solely as historical numerical references; the numbered Python entry points are the supported workflow.
 
 ```sh
 slurm-tui project plan multi-stage-games multi-censored-learning multi-repeated-learning multi-monitor-coverage multi-audit-selection multi-coupled-learning multi-safe-screen
@@ -186,4 +186,4 @@ The default `make final-report` builds the eight-page main body, references, and
 
 If appendices count toward the course's eight-page limit, use `make final-report-main-only` instead; this produces `manuscript/final_report_main_only.pdf` with the main body and references, omitting the proofs. Verify the instructor's appendix policy before submission.
 
-No simulations or figures were changed.
+No figures or numerical parameters were changed. The multi-generator and fleet simulations now run entirely in Python; the original Node kernels are retained for historical comparison.

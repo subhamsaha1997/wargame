@@ -105,7 +105,7 @@ To compare nominal burden and contested performance we allow optional auditing (
 The weighted optional policy saves about 30\% of nominal audits relative to D2 at cap 50 but leaves roughly 3320 more unrecovered gain. Increasing the cap can improve contested performance with fewer actual audits than the cap. At cap 100 the optional weighted rule saves 25.5 nominal audits versus the optional omnibus rule but incurs 430 more mean contested gain. For an audit cost $c_a$, compare regulatory exposure $L^{\rm unrec}+c_a A$ alongside nominal $c_a A_{\rm nominal}$; for example the stationary cap-100 optional comparison changes ordering near $c_a=430/(74.94-48.46)\simeq16.2$ monetary units per audit. This is a sensitivity calculation, not a calibrated economic optimum. Both optional policies are additionally tested under the regime shift and rare event. At cap 100 the mean rare-event gains are 2644 and 3155, respectively. A fixed risk cutoff trades protection for audit savings.
 \newpage
 \section{Prototype, verification and conclusions}
-The prototype implements a common simulation loop with modules for environment, market allocation, owner policies, surveillance, audit selection and outcome accounting. The independent Python entry points 71--78 dispatch the shared numerical kernel; each accepts a run count, seed and output path. Slurm-TUI jobs use independent job-ID output suffixes. Annotated whitespace data contain arm means and per-window paths; JSON sidecars contain arm descriptions, uncertainty summaries and paired contrasts. Gnuplot/LuaTikZ sources reproduce the experiment plots. Existing controlled theory and historical-input experiments 56--70 are retained as separate diagnostic benchmarks.
+The prototype implements a common simulation loop with modules for environment, market allocation, owner policies, surveillance, audit selection and outcome accounting. The independent Python entry points 71--78 execute the native Python numerical kernel; each accepts a run count, seed and output path. Slurm-TUI jobs use independent job-ID output suffixes. Annotated whitespace data contain arm means and per-window paths; JSON sidecars contain arm descriptions, uncertainty summaries and paired contrasts. Gnuplot/LuaTikZ sources reproduce the experiment plots. Existing controlled theory and historical-input experiments 56--70 are retained as separate diagnostic benchmarks.
 
 \begin{center}
 \small
@@ -124,11 +124,11 @@ Experiment & Operational question\\
 \bottomrule
 \end{tabular}
 \end{center}
-Run from the project root (Node.js 18+, Python):
+Run from the project root (Python):
 \begin{verbatim}
 python run_all.py --fleet-only
 python run_all.py --fleet-only --runs 1000
-node multi_generator/fleet_checks.cjs
+python multi_generator/python_checks.py
 python -m unittest discover -s tests -v
 make report-figures PLOTTER=tools/gnuplot2luapdf.sh
 make final-report

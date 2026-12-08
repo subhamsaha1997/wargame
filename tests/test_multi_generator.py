@@ -1,7 +1,6 @@
 """Independent entry-point smoke tests and checked-in numerical contracts."""
 import json
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -10,7 +9,6 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 
 
-@unittest.skipUnless(shutil.which('node'), 'Node.js is required for learning experiments')
 class MultiGeneratorTests(unittest.TestCase):
     def test_numbered_jobs(self):
         scripts = sorted(p for p in (ROOT/'experiments').glob('*-multi-*.py')

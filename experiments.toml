@@ -303,7 +303,7 @@ description = "Five Anchor owners, continuous exact and linear overstatement fro
 depends_on = ["historical-prepare"]
 command = "python experiments/63-five-farm-application.py --runs 100 --seed 20261207 --output results/63-five-farm-application-${SLURM_JOB_ID}.dat"
 
-# Synthetic multi-generator extension; independent jobs, Python wrapper invokes Node.js >=18.
+# Synthetic multi-generator extension; independent native Python jobs (standard library only).
 [experiments.multi-stage-games]
 description = "Finite reporting games and exhaustive best-response dynamics."
 command = "python experiments/64-multi-stage-games.py --runs 100 --seed 20261208 --output results/64-multi-stage-games-${SLURM_JOB_ID}.dat"

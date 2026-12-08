@@ -1,10 +1,10 @@
 # Operational fleet testbed (71--78)
 
-From the root, run `python run_all.py --fleet-only`; use `--runs 1000 --seed 20261210` for extended Monte Carlo. Jobs are independent, use Slurm-TUI job-ID naming, and require Node 18+ and Python. Baseline runs use 100 paired seeds per treatment for 71--77 and 50 for 78. The eight scripts and plotting sources use two blocks (episode means; time path). The JSON sidecar maps arm IDs to policy, scenario, horizon, budget, fine, intervals and paired contrasts. Checked-in compact summaries omit the time path because the DAT retains it.
+From the root, run `python run_all.py --fleet-only`; use `--runs 1000 --seed 20261210` for extended Monte Carlo. Jobs are independent, use Slurm-TUI job-ID naming, and require only Python (standard library). Baseline runs use 100 paired seeds per treatment for 71--77 and 50 for 78. The eight scripts and plotting sources use two blocks (episode means; time path). The JSON sidecar maps arm IDs to policy, scenario, horizon, budget, fine, intervals and paired contrasts. Checked-in compact summaries omit the time path because the DAT retains it.
 
 ```sh
 python tools/check_repository.py
-node multi_generator/fleet_checks.cjs
+python multi_generator/python_checks.py
 python -m unittest discover -s tests -v
 slurm-tui project register .
 slurm-tui project plan fleet-strategies fleet-learning fleet-audit-budget fleet-resilience fleet-feasibility fleet-ablation fleet-adaptation fleet-tradeoff

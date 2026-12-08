@@ -4,17 +4,16 @@ This is the second synthetic study, following [the initial benchmark](README.md)
 
 ## Reproduction
 
-From the repository root, with Node.js 18+:
+From the repository root (Python standard library only):
 
 ```sh
-node multi_generator/coupled.cjs
-node multi_generator/coupled_contrasts.cjs
-node multi_generator/coupled_plot_data.cjs
-cd multi_generator
-gnuplot coupled_plots.gp
+python experiments/68-multi-audit-selection.py
+python experiments/69-multi-coupled-learning.py
+python experiments/70-multi-safe-screen.py
+make multi-generator
 ```
 
-The scripts write results into `multi_generator/results/`; the first three accept an alternate output directory. The Gnuplot script uses the default results directory. No external packages are required for the computation. The computational function was executed twice (eight original arms, then ten including the guard); the original output was reproduced. Eight assertions passed in the expanded run. Independent SciPy enumeration verified the worst-case fine calculations to within 0.001 USD. Node filesystem wrappers and Gnuplot rendering were not executed locally; Gnuplot was unavailable. The earlier experiments and manuscript are unchanged.
+The Python port preserves the original inference, audit, equilibrium enumeration and paired-bootstrap procedures. Each job writes its numbered DAT and JSON sidecar. The archived combined JavaScript and CSV outputs are retained for historical comparison; no Node runtime is needed.
 
 ## 1. Model and information
 
@@ -82,7 +81,7 @@ All ten arms are myopic with no strategic continuation model, so the study does 
 
 ## 5. Outputs and next research step
 
-- `coupled.cjs`: complete simultaneous decision, observation, inference, audit and certificate computation.
+- `coupled.py`: active Python decision, observation, inference, audit and certificate computation (`coupled.cjs` is the archived reference).
 - `results/coupled_runs.csv`: 600 paired run summaries.
 - `results/coupled_trace.csv`: 20 tail snapshots for seed 0 in each of ten arms (policy signature, max gap, error and greedy violations).
 - `results/coupled_summary.json`: all treatment means, exact finite-policy equilibrium counts, and fine thresholds.
@@ -93,4 +92,4 @@ All ten arms are myopic with no strategic continuation model, so the study does 
 
 The next theoretical challenge is to characterize the feasible set of learned screens for general correlated multi-hour residuals and owner-specific budgets, then extend the pointwise guarantee to dynamic reporting incentives. Further numerical work should vary asymmetry, availability distributions, observation precision and learning rates, assess memory-based opponents with frozen-policy equilibrium diagnostics, and add audit budget state. These are open, not established results.
 
-The independent numbered experiments 68, 69 and 70 are now the manuscript workflow: see [manuscript/README.md](../manuscript/README.md). Jobs 69 and 70 each regenerate their own paired seed-bootstrap contrasts in their summary and matching JSON sidecar; the older combined script remains a compatibility entry point.
+The independent numbered experiments 68, 69 and 70 are now the manuscript workflow: see [manuscript/README.md](../manuscript/README.md). Jobs 69 and 70 each regenerate their own paired seed-bootstrap contrasts in their summary and matching JSON sidecar; the older combined script is an archived reference.
