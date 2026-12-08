@@ -15,21 +15,36 @@ set style line 4 lc rgb '#CC79A7' lw 1.7 pt 11
 set style line 5 lc rgb '#666666' lw 1.7 pt 13
 a=root."/71-fleet-strategies.dat"
 b=root."/72-fleet-learning.dat"
+# Both panels compare discrete experimental treatments.
+# Select the learning arms by record stride and use categorical horizon
+# positions, so every policy has a separate bar even at coincident values.
 set multiplot layout 1,2
 set title '(a) Strategic reporting'
 set xrange [-.6:5.6]
 set yrange [0:115]
-set xtics ('Truth' 0,'Random' 1,'Fixed' 2,'Nash' 3,'Belief' 4,'Value' 5) rotate by -35
+set xtics ('Truth' 0,'Random' 1,'Fixed' 2,'Nash' 3,'Belief' 4,'Action value' 5) rotate by 0 font ',7'
+set ytics 0,20,100
 set ylabel 'Unrecovered gain (kUSD)'
 set boxwidth .32
-set key top left
-plot a index 0 using ($1<6?$1-.17:1/0):($2/1000) with boxes ls 1 title 'No audits', '' index 0 using ($1>=6?$1-6+.17:1/0):($2/1000) with boxes ls 2 title '50 audits'
+set key top left font ',8' samplen 1.2 spacing 1
+plot a index 0 using ($1<6?$1-.17:1/0):($2/1000) with boxes ls 1 title 'No audits', \
+     a index 0 using ($1>=6?$1-6+.17:1/0):($2/1000) with boxes ls 2 title '50 audits', \
+     a index 0 using ($1==0?-.17:1/0):($2/1000):(sprintf("%.0f",$2/1000)) with labels center offset char 0,0.5 font ',8' tc rgb '#333333' notitle, \
+     a index 0 using ($1==6?.17:1/0):($2/1000):(sprintf("%.0f",$2/1000)) with labels center offset char 0,0.5 font ',8' tc rgb '#333333' notitle
+
 set title '(b) Finite-horizon learning'
-set xrange [15:105]
-set xtics (20,50,100) rotate by 0
+set xrange [-.6:2.6]
+set xtics ('20' 0,'50' 1,'100' 2) rotate by 0 font ',8'
 set xlabel 'Decision windows'
-set ylabel 'Violation fraction'
-set yrange [0:1.08]
-set key top right
-plot b index 0 using (int($1)%3==0?$6:1/0):5 with linespoints ls 1 title 'Belief', '' index 0 using (int($1)%3==1?$6:1/0):5 with linespoints ls 2 title 'Value', '' index 0 using (int($1)%3==2?$6:1/0):5 with linespoints ls 5 title 'Fixed'
+set ylabel 'Violation rate (\%)'
+set yrange [0:132]
+set ytics 0,20,100
+set boxwidth .24
+set key top center horizontal maxrows 1 font ',8' samplen 1 spacing 1
+plot b index 0 every 3::0 using (int($1/3)-.25):($5*100) with boxes ls 1 title 'Belief', \
+     b index 0 every 3::1 using (int($1/3)):($5*100) with boxes ls 2 title 'Action value', \
+     b index 0 every 3::2 using (int($1/3)+.25):($5*100) with boxes ls 5 title 'Fixed', \
+     b index 0 every 3::0 using (int($1/3)-.25):($5*100):(sprintf("%.0f",$5*100)) with labels center offset char 0,0.5 font ',8' tc rgb '#333333' notitle, \
+     b index 0 every 3::1 using (int($1/3)):($5*100):(sprintf("%.0f",$5*100)) with labels center offset char 0,0.5 font ',8' tc rgb '#333333' notitle, \
+     b index 0 every 3::2 using (int($1/3)+.25):($5*100):(sprintf("%.0f",$5*100)) with labels center offset char 0,0.5 font ',8' tc rgb '#333333' notitle
 unset multiplot
