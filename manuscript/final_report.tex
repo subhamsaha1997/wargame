@@ -1,6 +1,6 @@
 \documentclass[10pt]{article}
 \usepackage[margin=0.85in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,array}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
 \usepackage[hidelinks]{hyperref}
 \usepackage{microtype,graphicx,caption}
 \setlength{\parindent}{0pt}
@@ -14,6 +14,7 @@
 \newcommand{\V}[1]{\boldsymbol{#1}}
 \newcommand{\E}{\mathbb E}
 \newcommand{\D}{\mathcal D}
+\input{course_theory}
 \title{Strategic Availability Misreporting and Statistical Surveillance}
 \author{Subham Saha}
 \date{}
@@ -43,44 +44,27 @@ The zero-denominator convention gives zero export. The allocation is feasible an
 \end{equation*}
 The owner maximizes expected settlement net of sanctions. If audited and nontruthful, it pays $G_i^++f_0$, where $G_i^+=\max(0,G_i)$ and nominal $f_0=1200$; an honest audit incurs no owner penalty. The monitor seeks to reduce unrecovered positive gains and physical distortions with limited resources. The reference $q^{\mathrm{ref}}_{i,t}=q_{i,t}+e_{i,t}$ is obtained after reporting, with independent nominal $e_{i,t}\sim N(0,5^2)$ MW. Audits reveal true availability. The monitor sees submitted reports and references, not unaudited true capabilities.
 
-\begin{center}
-\small
-\begin{tabular}{p{0.19\linewidth}p{0.72\linewidth}}
-\toprule
-Sequence & Information and decision \\
-\midrule
-Before report & Public state; monitor commits to predictable weights and audit rule. Owner sees own capability, past settlement and audits.\\
-Simultaneous & Owners select signed reporting profiles without observing current rival reports.\\
-Clearing & Proportional allocation determines own accepted schedule, realized export and settlement.\\
-Verification & Monitor receives post-report noisy references and ranks owners.\\
-Audit & Distinct owners are selected within remaining budget; verified violations incur sanctions.\\
-Update & Owners update private beliefs or action values; monitor updates slopes using audit labels.\\
-\bottomrule
-\end{tabular}
-\end{center}
+\coursegain
+The signs of the margins and congestion determine which reporting direction is profitable locally. Since rivals' claims and true capability are not generally public before reports, the oracle gain weights are not generally known to the monitor.
+
+\textbf{Sequence of play.} The monitor commits to its policy; owners privately observe capabilities and simultaneously report; clearing determines schedules and settlement; the monitor receives noisy references and selects audits; audited violations are sanctioned; both sides update from their own feedback.
+
 
 The remaining audit budget $B_k$ evolves as $B_{k+1}=B_k-\sum_i a_{i,k}$, with $a_{i,k}\in\{0,1\}$ and $\sum_i a_{i,k}\le\min(3,B_k)$. This makes scarce defensive resources explicit. Owners cannot see current rivals or verification errors before reporting. The clearing rule is not an additional strategic player. We evaluate physical and economic outcomes separately; the positive unilateral gains are not total welfare losses.
 \newpage
 \section{Analytical solution and benchmarks}
-For a fixed-rival, single-direction benchmark, let $\V\delta\ge0$ collect deviations, $\V c\ge0$ their marginal gain weights, and $\V v\sim N(\V\delta,\V\Sigma)$ the oriented verification residual. The local gain is $\V c^\top\V\delta$. The exact nonlinear export gain is computed separately. Let $\alpha$ be the false-alarm level and $\bar q>\alpha$ a comparison detection probability. The evasion value of a test $\phi$ is the maximum gain among feasible violations with $\E_\delta\phi\le\bar q$.
-\begin{equation*}
- \sigma_c=\sqrt{\V c^\top\V\Sigma\V c},\qquad
- \mathcal E^*=\sigma_c(z_{1-\alpha}+z_{\bar q}).
-\end{equation*}
-At zero tolerance, this is the minimax evasion value if $\V\Sigma\V c\ge0$ and the least-favorable point $(z_{1-\alpha}+z_{\bar q})\V\Sigma\V c/\sigma_c$ is feasible. Indeed, the Neyman--Pearson bound makes that point blind to every level-$\alpha$ test, while the half-space test $\V c^\top\V v/\sigma_c>z_{1-\alpha}$ excludes every larger gain. If infeasible, the formula remains an upper bound for this aligned test. The oracle weights are not generally observable to the monitor. The 168-hour synthetic benchmark (AR(1) correlation 0.7, SD 5 MW, $\alpha=0.05$, $\bar q=0.8$) gives linear evasion 1564.82 versus 4494.33 for an omnibus test; exact overstatement evasion is at least 28.7\% lower under alignment. The latter comparison is certified, not an exact nonlinear minimax theorem. Missing a profitable coordinate can leave gain even with noiseless verification; mixed-sign deviations can cancel directional scores.
+For the fixed-rival linear benchmark, $\V{c}^\top\V{\delta}$ is the marginal economic gain and $z_p$ is the standard normal $p$-quantile. We allow a general observation matrix to distinguish statistical uncertainty from structural lack of information. The feasible compliant and violating sets are $\Set{D}_0,\Set{D}_1$.
 
-\reportplot{58-canonical-monitor-comparison}{2.0in}{Experiment 58: power, dimension penalty and reference-noise sensitivity (analytical curves and Monte Carlo power markers).}{fig:course-detection}
+\courseminimax
 
-With a known conditional audit probability $\Lambda_i$, the expected unilateral payoff difference is $G_i-\Lambda_i(G_i^++f_0)$ for a violation. For positive gains, a sufficient uniform stagewise deterrence requirement is
-\begin{equation*}
- f_0\ge \sup_{\D_i}\ G_i(\Lambda_i^{-1}-1),
-\end{equation*}
-where the supremum is over positive feasible gains and $\Lambda_i>0$. Strict inequality excludes indifferent profitable deviations. The certificate neither solves the dynamic game nor guarantees behavior of an imperfect learner.
+\courseomnibus
 
-In the finite fleet grid without audits, monotonicity of own export makes maximal overstatement at positive margin and maximal withholding at negative margin weakly dominant. This yields a pure stage Nash benchmark for the stationary unmonitored game, not a Nash equilibrium of the monitored repeated game. The controlled congestion-charge game in Figure~\ref{fig:course-emergent} has a different charge specification from the fleet model.
+\reportplot{58-canonical-monitor-comparison}{1.85in}{Experiment 58: power, dimension penalty and reference-noise sensitivity (analytical curves and Monte Carlo power markers).}{fig:course-detection}
+The 168-hour benchmark (AR(1) correlation 0.7, SD 5 MW, $\alpha=0.05$, $\bar q=0.8$) gives aligned and omnibus linear evasion 1564.82 and 4494.33; exact overstatement evasion is at least 28.7\% lower under alignment. These are oracle results, not nonlinear minimax or scarce-audit optimality claims. In the unmonitored finite fleet, monotonic export makes maximal overstatement at positive margins and maximal withholding at negative margins weakly dominant: a pure stage Nash benchmark, not an equilibrium under enforcement. Proofs of the formal statements are in the separate supplementary document.
+
 \newpage
 \section{Learning and strategic behavior}
-A curtailed accepted schedule reveals $S_{i,t}=K\ell_{i,t}/k_{i,t}-\ell_{i,t}$; a fully accepted schedule reveals only $S_{i,t}\le K-\ell_{i,t}$. The belief learner maintains marginal distributions on the 5 MW rival grid, regularizes each prior by 2\% uniform mass, and conditions on the exact or censored observation. It estimates action-specific audit probabilities by exponential averaging with rate 0.2. It computes expected gain from the marginal beliefs, approximates expected recovered gain by the positive part of expected gain, and chooses a myopic action using this approximate sanction-adjusted payoff. It explores uniformly with probability 0.08. The contextual action-value learner observes own realized operating settlement net of actual sanctions, uses four private capability contexts and updates its selected action by a step proportional to the inverse square root of its visit count; it explores with probability 0.12. It does not observe counterfactual payoff or current rivals. Neither learner optimizes continuation values.
+A curtailed accepted schedule reveals $S_{i,t}=K\ell_{i,t}/k_{i,t}-\ell_{i,t}$; a fully accepted schedule reveals only $S_{i,t}\le K-\ell_{i,t}$. The belief learner maintains marginal distributions on the 5 MW rival grid, regularizes each prior by 2\% uniform mass, and conditions on the exact or censored observation. It estimates action-specific audit probabilities by exponential averaging with rate 0.2. It computes expected gain from the marginal beliefs, approximates expected recovered gain by the positive part of expected gain, and chooses a myopic action using this approximate sanction-adjusted payoff. It explores uniformly with probability 0.08. The contextual action-value learner observes own realized operating settlement net of actual sanctions, uses four private capability contexts and updates its selected action by a step proportional to the inverse square root of its visit count; it explores with probability 0.12. It does not observe counterfactual payoff or current rivals. Neither learner optimizes continuation values. The monitor also learns gain weights; Proposition~\ref{prop:course-weights} explains the importance of identifying their support.
 
 \reportplot{report/02-strategic-learning}{1.75in}{Experiments 71--72: mean positive unilateral gain left unrecovered and cold-start violation frequency; 100 paired seeds.}{fig:course-learning}
 Figure~\ref{fig:course-learning}(a): The unmonitored Nash benchmark extracts gain but is not optimal under enforcement. Fixed overstatement redistributes scarce awards even with no unused energy. The no-audit Nash policy leaves 355 MWh unused; fixed overstatement leaves none. The action-value policy starts with zero values and ties favor truth; its smaller exposure is not evidence of greater learning optimality.
@@ -89,19 +73,22 @@ Figure~\ref{fig:course-learning}(a): The unmonitored Nash benchmark extracts gai
 Figure~\ref{fig:course-learning}(b): belief violation frequency falls from 73.8\% to 26.1\% as the horizon increases from 20 to 100 windows at one audit per window. This does not prove convergence. Figure~\ref{fig:course-emergent}(a) gives 38 two-cycles out of 49 simultaneous starts, versus zero sequentially. In (b), 49/50 policies yield above-Nash earnings for both owners, 21 pass the approximate on-path test and none the all-state test: not proof of collusion. In experiment 67, all 100 learners discover the profitable unmonitored direction. Experiment 65 shows that exploration resolves incorrect stationary beliefs but can incur regret.
 \newpage
 \section{Resource-constrained attack and defense}
-The generator can choose direction, timing and intensity on the signed grid. We evaluate overstatement-only, withholding-only and unrestricted agents, including adaptive mixed-sign reports. The monitor is a defender with a limited investigation budget. It randomly rounds $b_k=\min(3,B_k/(H-k+1))$ to $m_k$ slots (mean $b_k$). With probability $\rho_k$ it selects a uniform subset; otherwise it selects the highest-ranked eligible owners. Risk ties use random priorities independent of the uniform permutation. Forced policies spend the quota; optional policies can decline low-ranked audits. The mixture gives an action-independent lower bound $\rho_k b_k/N$ for forced selection. The actual inclusion probability conditional on residuals and tie priorities is obtained by integrating the two possible rounded slot counts and the independent mixture. The monitor uses discounted inverse-inclusion-weighted audit labels to estimate local gain-slope magnitudes; this corrects the inclusion equation but does not establish unbiased closed-loop decisions.
+Owners choose signed deviations on the grid; we test unrestricted, overstatement-only and withholding-only agents. The monitor randomly rounds $b_k=\min(3,B_k/(H-k+1))$ to $m_k$ slots with mean $b_k$. With probability $\rho_k$ it selects a uniform subset, otherwise the highest-ranked eligible owners. Independent tie priorities and uniform permutations yield computable conditional inclusion probabilities. Forced policies spend the quota; optional policies can decline low-ranked audits. The monitor estimates slope magnitudes from audit labels using discounted inverse-inclusion weights, not an unbiased closed-loop policy estimate.
 
-D0 uses an omnibus alarm with binary alarm priority. D1 uses fixed public absolute-margin weights and ranks weighted residual severity. D2 learns the weights from audited data. D3 clips learned weights to $[0.36,0.64]$ and protects random coverage as described below. With standardized residual components $r_1,r_2$ and weight $w$, the weighted statistic is the maximum absolute value of $(wr_1\pm(1-w)r_2)/\sqrt{w^2+(1-w)^2}$. Bonferroni across four one-sided events per owner and ten owners gives nominal fleet alarm level at most 0.05. The omnibus uses a $\chi^2_2$ threshold at owner level 0.005. The weighted scores are proxies rather than oracle gain-aligned tests; alarms and audit probabilities are distinct.
+\courseweights
+The missed-coordinate bound motivates learning gain support, but the guarantee assumes the Gaussian law and predictable weights, not arbitrary mixed-sign profiles.
 
-\reportplot{report/04-resource-allocation}{2.25in}{Experiments 73 and 76: audit-budget sensitivity and ranking ablation, 100 paired seeds. Uniform and D3 coincide at 25 and 50 audits. W denotes weighted screening; omni-risk is continuous omnibus severity.}{fig:course-resources}
-Figure~\ref{fig:course-resources}(a): D2 lowers exposure by 18.1\% relative to D0 at 50 audits. Its paired difference versus uniform is $-7727$ (95\% Monte Carlo interval $[-8663,-6791]$). Scarcity dominates at 25 audits; with 100, reporting violations fall near 7\%. The ablation at 100 audits and fine 1200 (experiment 76) gives 2164 for both uniform policies, 2072 for binary alarm ranking, 1431 for continuous omnibus severity, 1521 for fixed weighted severity and 1517 for learned weighted severity. Thus continuous prioritization is valuable, but the data do not establish superiority of economic weights or learning over continuous omnibus ranking. The paired omnibus-severity-minus-uniform difference is $-732$ with interval $[-905,-559]$. This distinguishes the oracle statistical result from implementable scarce-resource performance.
+D0 prioritizes binary omnibus alarms; D1 ranks severity with public absolute-margin weights; D2 learns weights from audits; D3 clips learned weights to $[0.36,0.64]$ and protects coverage. For standardized residuals $r_1,r_2$ and weight $w$, the weighted score is $\max_\pm |wr_1\pm(1-w)r_2|/\sqrt{w^2+(1-w)^2}$. Bonferroni over four one-sided events per owner and ten owners bounds the nominal fleet alarm level by 0.05. The omnibus threshold uses $\chi^2_2$ at owner level 0.005. These are proxy scores, not oracle aligned tests; alarms and audits differ.
+
+\reportplot{report/04-resource-allocation}{2.10in}{Experiments 73 and 76: audit-budget sensitivity and ranking ablation, 100 paired seeds. Uniform and D3 coincide at 25 and 50 audits. W denotes weighted screening; omni-risk is continuous omnibus severity.}{fig:course-resources}
+Figure~\ref{fig:course-resources}(a): at 50 audits, D2 lowers exposure by 18.1\% versus D0 and by 7727 versus uniform (paired 95\% Monte Carlo interval $[-8663,-6791]$). At 100 audits, violations are near 7\%. In (b), continuous omnibus severity gives 1431 versus 2164 under uniform (paired difference $-732$, interval $[-905,-559]$), while fixed and learned weighted scores give 1521 and 1517. Continuous prioritization helps, but neither economic weighting nor learning is established as superior to continuous omnibus ranking.
+
 \newpage
 \section{Certified and adaptive defense}
-For the forced policy, an audit floor $\underline\Lambda_i=\rho_k b_k/10$ is independent of current reporting, even when other owners generate alarms. We enumerate each interval's maximum gain over $q\in\{10,15,20,25\}$, $S\in\{45,50,\ldots,270\}$ and $\delta\in\{-5,0,5\}$. The rival grid is a conservative outer set, so summing the nonnegative maxima gives a valid bound $\bar G$ on two-hour gain. In the nominal environment it is 247.41, smaller than the Lipschitz bound $5(|M_1|+|M_2|)=325$. A sufficient strict stagewise condition is
-\begin{equation*}
- \rho_k b_k/10>\frac{\bar G}{\bar G+f_0}.
-\end{equation*}
-D3 increases $\rho_k$ to satisfy the inequality when possible and otherwise uses uniform coverage. At integer constant pacing, the minimum required expected quota fraction is $\bar G/(\bar G+f_0)$; realized budget histories must still be checked individually. The bound applies to signed profiles, including zero or negative gains when positive audit probability makes fines costly. It does not account for continuation incentives. Random exploration and approximate beliefs can produce violations despite a valid stagewise certificate.
+\coursedeterrence
+For a nonzero deviation, the expected stage payoff difference is $G_i-\Lambda_i(G_i^++f_0)$. Bounding this by $(1-\underline\Lambda_i)\bar G_i-\underline\Lambda_i f_0$ for positive gains proves the strict condition; negative and zero gains also lose under a positive audit floor.
+
+Enumerating the per-interval gains over $q\in\{10,15,20,25\}$, $S\in\{45,50,\ldots,270\}$ and $\delta\in\{-5,0,5\}$ gives a conservative two-hour bound $\bar G=247.41$ in the nominal environment, below the Lipschitz bound 325. D3 increases $\rho_k$ to satisfy Proposition~\ref{prop:course-deterrence} if feasible and uses uniform coverage otherwise. Actual budget histories must satisfy the condition separately. The certificate does not control continuation incentives or exploration.
 
 \reportplot{report/05-certified-adaptation}{2.25in}{Experiments 75 and 77: sufficient uniform-pacing frontier and simulated certification (left); mean violation frequency of the matched belief-learning arms (right). The switch occurs after window 25.}{fig:course-certified}
 Figure~\ref{fig:course-certified}(a): Certification is feasible at 100 audits and fine 1200, but D3 has higher mean unrecovered gain than D2. Protection against arbitrary unilateral stage deviations comes at a cost in risk-targeting flexibility. The protected design is a resilience option when a pointwise guarantee is required, not a universal empirical winner.

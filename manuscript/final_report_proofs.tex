@@ -1,0 +1,66 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\input{course_theory}
+\title{Strategic Availability Misreporting and Statistical Surveillance\\\large Supplementary proofs for the course report}
+\author{Subham Saha}
+\date{}
+\begin{document}
+\maketitle
+This optional supplement restates and proves the results in the eight-page course report. The numbering matches that report. It is separate from the required submission; the full research manuscript contains the more general tolerance, cone and storage extensions.
+\appendix
+\section{Reporting incentives}
+\coursegain
+\begin{proof}
+Fix one interval and suppress $t$. The realized export is $x(\ell)=\min\{q,\ell,K\ell/(\ell+S)\}$, with zero export at zero report. For $q+S>K$, the proportional term is active in a neighborhood of $q$ and its derivative is $KS/(q+S)^2$ (zero if $S=0$). For $q+S<K$, $x(\ell)=\ell$ immediately to the left of $q$ and $x(\ell)=q$ immediately to the right. At equality, the same one-sided derivatives hold: the left is one and the right zero. The positive parts of $M x'_+(q)$ and $-M x'_-(q)$ give the two expressions.
+\end{proof}
+\section{Statistical surveillance}
+\courseminimax
+\begin{proof}
+Write $g_0=\V{c}^\top\V{\delta}_0$. Since $\M{\Sigma}_y\succ0$, $\ker\M{F}=\ker\M{H}$ and $\operatorname{range}(\M{F})=\operatorname{range}(\M{H}^\top)$. If $\V{c}$ is not in this range, its orthogonal projection $\V{d}$ onto $\ker\M{H}$ is nonzero and $\V{c}^\top\V{d}=\|\V{d}\|_2^2$. The observations at $\V{\delta}_0+s\V{d}$ have exactly the compliant law, so their alarm probability is at most $\alpha$. This claim requires the point to be feasible and violating; it does not assert that the ray is feasible for all $s$.
+
+If $\V{c}\in\operatorname{range}(\M{F})$, the pseudoinverse identities give
+\begin{equation*}
+ \E_{\V{\delta}}\widehat G=\V{c}^\top\M{F}^+\M{F}\V{\delta}=\V{c}^\top\V{\delta},\qquad
+ \operatorname{Var}(\widehat G)=\V{c}^\top\M{F}^+\M{F}\M{F}^+\V{c}=\sigma_c^2.
+\end{equation*}
+The statistic is Gaussian with positive variance. Thresholding at $g_0+\sigma_c z_{1-\alpha}$ has level $\alpha$ since every compliant gain is at most $g_0$. Its power is $\Phi((\V{c}^\top\V{\delta}-g_0)/\sigma_c-z_{1-\alpha})$; thus its evasion value is at most $g_0+\sigma_c\mu^\star$.
+
+For the reverse inequality, set $\V{\delta}_1=\V{\delta}_0+\mu^\star\M{F}^+\V{c}/\sigma_c$. The Mahalanobis separation of the observed means is exactly $\mu^\star$, because $\M{F}^+\M{F}\M{F}^+=\M{F}^+$. The Neyman--Pearson lemma bounds the power of every level-$\alpha$ test at this alternative by $\Phi(\mu^\star-z_{1-\alpha})=\bar q$. Feasibility makes this a violating point of gain $g_0+\sigma_c\mu^\star$, giving equality.
+
+If $\M{F}'\succeq\M{F}\succeq0$, then $\ker\M{F}'\subseteq\ker\M{F}$, so identification persists. For $\V{c}$ in the range of a positive-semidefinite $\M{A}$,
+\begin{equation*}
+ \V{c}^\top\M{A}^+\V{c}=\sup_{\V{a}}\{2\V{c}^\top\V{a}-\V{a}^\top\M{A}\V{a}\}.
+\end{equation*}
+Completing the square on the range of $\M{A}$ proves the identity; replacing $\M{F}$ with $\M{F}'$ decreases the objective pointwise. This proves monotonicity of $\sigma_c$.
+\end{proof}
+\courseomnibus
+\begin{proof}
+Under the full-observation model, $\V{y}^\top\M{\Sigma}^{-1}\V{y}$ is noncentral chi-square with noncentrality $\V{\delta}^\top\M{\Sigma}^{-1}\V{\delta}$. Its power increases continuously and strictly with noncentrality. The set with power at most $\bar q$ therefore lies in the ellipsoid of squared radius $\bar\lambda_T$. Cauchy--Schwarz gives
+\begin{equation*}
+ \V{c}^\top\V{\delta}\le\sqrt{\V{c}^\top\M{\Sigma}\V{c}}\sqrt{\V{\delta}^\top\M{\Sigma}^{-1}\V{\delta}},
+\end{equation*}
+with equality at the assumed feasible point $\sqrt{\bar\lambda_T}\M{\Sigma}\V{c}/\sigma_c$. At this point the omnibus power is $\bar q$, so the Neyman--Pearson bound implies $\sqrt{\bar\lambda_T}\ge\mu^\star$. The nonnegative box contains the smaller aligned alternative; Theorem~\ref{thm:course-minimax} therefore yields $\mathcal E^*=\sigma_c\mu^\star$.
+
+For the asymptotic formula, the central chi-square quantile is $T+\sqrt{2T}(z_{1-\alpha}+o(1))$ by the central limit theorem. For any fixed $a\ge0$, choose $\lambda=a\sqrt{2T}$. A noncentral chi-square can be represented as $\sum_{j=1}^T Z_j^2+2\sqrt\lambda Z_1+\lambda$ for independent standard normals $Z_j$. Centering by $T$ and scaling by $\sqrt{2T}$ gives a limit $N(a,1)$, since the cross term vanishes in probability. The limiting power is $\Phi(a-z_{1-\alpha})$. Strict monotonicity sandwiches $\bar\lambda_T/\sqrt{2T}$ between $\mu^\star-\eta$ and $\mu^\star+\eta$ for every sufficiently small fixed $\eta>0$ and all large $T$. Hence $\bar\lambda_T/\sqrt{2T}\to\mu^\star$, proving the ratio.
+\end{proof}
+\section{Learning the gain weights}
+\courseweights
+\begin{proof}
+Conditional on the predictable weights, $\widehat{\V{c}}^\top\V{y}$ is Gaussian with mean $\widehat{\V{c}}^\top\V{\delta}$ and variance $\sigma_{\widehat c}^2=\widehat{\V{c}}^\top\M{\Sigma}\widehat{\V{c}}$. The test thresholds this score at $\sigma_{\widehat c}z_{1-\alpha}$, giving level $\alpha$ at the zero-tolerance null. Evasive deviations satisfy $\widehat{\V{c}}^\top\V{\delta}\le\sigma_{\widehat c}\mu^\star$. The multiplicative lower bound and nonnegative deviations imply $\V{c}^\top\V{\delta}\le(1+\varepsilon)\widehat{\V{c}}^\top\V{\delta}$. The upper bound and entrywise nonnegative covariance give $\sigma_{\widehat c}\le(1+\varepsilon)\sigma_c$. Combining them yields the first inequality. For a missed coordinate, the feasible deviation $\bar\delta_t\V{e}_t$ leaves the scalar score's mean unchanged; its power equals $\alpha$ and its true gain is $c_t\bar\delta_t$. This remains true for every positive-definite reference covariance, independently of its scale.
+\end{proof}
+\section{Limited-resource enforcement}
+\coursedeterrence
+\begin{proof}
+Fix the public state, the other owners' reports and a unilateral nonzero deviation. With conditional inclusion probability $\Lambda_i\ge\underline\Lambda_i$, the stage payoff difference relative to truth is
+\begin{equation*}
+ G_i-\Lambda_i(G_i^++f_0).
+\end{equation*}
+For $G_i>0$, this is at most $(1-\underline\Lambda_i)\bar G_i-\underline\Lambda_i f_0<0$ by the stated condition. For $G_i\le0$, it is at most $-\underline\Lambda_i f_0<0$. Thus the pointwise inequality survives expectation over unobserved rivals and other stage uncertainty; it makes truth a strict best response in the stage game.
+
+Conditional on a quota $m_k$, the uniform branch selects a given owner with probability $m_k/N$. The independent uniform-subset mixture therefore contributes $\rho_k\E[m_k]/N=\rho_k b_k/N$ to inclusion regardless of the reports and residuals. The ranked branch adds a nonnegative probability, yielding the lower bound. The pointwise argument is for fixed public history, so it does not bound changes in continuation value or guarantee that an exploratory learner follows its best response.
+\end{proof}
+\end{document}

@@ -1,0 +1,61 @@
+% Shared statements for the course report and optional proof supplement.
+% Load amsthm, amsmath and amssymb before this file.
+\providecommand{\M}[1]{\boldsymbol{#1}}
+\providecommand{\V}[1]{\boldsymbol{#1}}
+\providecommand{\Set}[1]{\mathcal{#1}}
+\providecommand{\E}{\mathbb E}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+
+\newcommand{\coursegain}{%
+\begin{lemma}[Directional gains]\label{lem:course-gain}
+Fix a rival aggregate $S_t$, capability $q_t>0$, capacity $K>0$ and margin $M_t$. Let $M_t^\pm=\max\{\pm M_t,0\}$. The positive parts of the marginal overstatement and withholding gains are
+\begin{equation*}
+ g_t^+=\begin{cases}M_t^+KS_t/(q_t+S_t)^2,&q_t+S_t>K,\\0,&q_t+S_t\le K,\end{cases}
+ \quad g_t^-=\begin{cases}M_t^-KS_t/(q_t+S_t)^2,&q_t+S_t>K,\\M_t^-,&q_t+S_t\le K.\end{cases}
+\end{equation*}
+\end{lemma}}
+
+\newcommand{\courseminimax}{%
+\begin{theorem}[Minimax gain surveillance]\label{thm:course-minimax}
+Let $\V{y}\mid\V{\delta}\sim\mathcal N(\M{H}\V{\delta},\M{\Sigma}_y)$ with $\M{\Sigma}_y\succ0$, and $\M{F}=\M{H}^\top\M{\Sigma}_y^{-1}\M{H}$. Let $\V{c}\ne\V{0}$, and let $\V{\delta}_0$ maximize $\V{c}^\top\V{\delta}$ over the compliant set $\Set{D}_0$. A level-$\alpha$ test has alarm probability at most $\alpha$ throughout $\Set{D}_0$. For $\bar q\in(\alpha,1)$, set $\mu^\star=z_{1-\alpha}+z_{\bar q}$ and define
+\begin{equation*}
+ \mathcal E(\phi;\bar q)=\sup\{\V{c}^\top\V{\delta}:\V{\delta}\in\Set{D}_1,\ \E_{\V{\delta}}\phi\le\bar q\}.
+\end{equation*}
+(i) If $\V{c}\notin\operatorname{range}(\M{H}^\top)$, its projection $\V{d}$ onto $\ker\M{H}$ satisfies $\V{c}^\top\V{d}>0$. Every violating point $\V{\delta}_0+s\V{d}\in\Set{D}_1$, $s\ge0$, is statistically indistinguishable from compliance.
+
+(ii) Otherwise, let $\sigma_c=(\V{c}^\top\M{F}^+\V{c})^{1/2}$. If $\V{\delta}_0+\mu^\star\M{F}^+\V{c}/\sigma_c\in\Set{D}_1$, then
+\begin{equation*}
+ \mathcal E^*=\inf_{\phi:\,\mathrm{level}\le\alpha}\mathcal E(\phi;\bar q)=\V{c}^\top\V{\delta}_0+\sigma_c\mu^\star,
+\end{equation*}
+attained by thresholding $\widehat G=\V{c}^\top\M{F}^+\M{H}^\top\M{\Sigma}_y^{-1}\V{y}$ at $\V{c}^\top\V{\delta}_0+\sigma_c z_{1-\alpha}$. Increasing Fisher information in the positive-semidefinite order preserves identification and weakly decreases $\sigma_c$.
+\end{theorem}}
+
+\newcommand{\courseomnibus}{%
+\begin{proposition}[Omnibus dimension penalty]\label{prop:course-omnibus}
+Under full observation $\M{H}=\M{I}$, $\M{\Sigma}_y=\M{\Sigma}$, zero tolerance $\Set{D}_0=\{\V{0}\}$, a nonnegative deviation box and $\M{\Sigma}\V{c}\ge\V{0}$, let $\bar\lambda_T$ solve $\Pr[\chi^2_T(\bar\lambda_T)>\chi^2_{T,1-\alpha}]=\bar q$. If $\sqrt{\bar\lambda_T}\M{\Sigma}\V{c}/\sigma_c$ is feasible, the omnibus test has
+\begin{equation*}
+ \frac{\mathcal E(\phi_\chi;\bar q)}{\mathcal E^*}=\frac{\sqrt{\bar\lambda_T}}{\mu^\star}\ge1,
+ \qquad \frac{\sqrt{\bar\lambda_T}}{\mu^\star}\sim\frac{(2T)^{1/4}}{\sqrt{\mu^\star}}.
+\end{equation*}
+The asymptotic comparison holds for fixed $\alpha,\bar q$ along feasible problems.
+\end{proposition}}
+
+\newcommand{\courseweights}{%
+\begin{proposition}[Misspecified gain weights]\label{prop:course-weights}
+In the full-observation, zero-tolerance nonnegative-box benchmark, suppose $\V{c},\widehat{\V{c}}\ge\V{0}$ are nonzero and the conditional Gaussian reference law holds given the predictable weights. The aligned test using $\widehat{\V{c}}$ has level $\alpha$. If $\M{\Sigma}$ is entrywise nonnegative and $(1+\varepsilon)^{-1}\V{c}\le\widehat{\V{c}}\le(1+\varepsilon)\V{c}$, $\varepsilon\ge0$, then
+\begin{equation*}
+ \mathcal E_c(\phi_{\widehat c};\bar q)\le(1+\varepsilon)^2\sigma_c\mu^\star.
+\end{equation*}
+If $c_t>0=\widehat c_t$ and the coordinate deviation $\bar\delta_t\V{e}_t$, $\bar\delta_t>0$, is feasible, then $\mathcal E_c\ge c_t\bar\delta_t$, even as reference noise vanishes.
+\end{proposition}}
+
+\newcommand{\coursedeterrence}{%
+\begin{proposition}[Strict stagewise deterrence]\label{prop:course-deterrence}
+Suppose every unilateral reporting gain satisfies $G_i^+\le\bar G_i$, an audit recovers $G_i^+$ and imposes $f_0>0$ on violations, and the conditional audit probability for every nonzero deviation is at least $\underline\Lambda_i$. Truth is a strict stage best response whenever
+\begin{equation*}
+ \underline\Lambda_i>\frac{\bar G_i}{\bar G_i+f_0}.
+\end{equation*}
+For the forced randomized audit policy with mean quota $b_k$ and uniform-subset mixture $\rho_k$, one may take $\underline\Lambda_i=\rho_k b_k/N$, provided the quota and mixture are fixed before reports and the uniform draw is independent of risk ranking.
+\end{proposition}}

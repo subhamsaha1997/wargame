@@ -113,3 +113,7 @@ manuscript/figures/report/%.pdf: plots/report/%.gp FORCE
 	test -s "$$work/figure.pdf"; \
 	mv "$$work/figure.pdf" "$$out"; \
 	printf 'Wrote %s\n' "$$out"
+
+.PHONY: final-report-proofs
+final-report-proofs:
+	cd manuscript && $(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error final_report_proofs.tex
