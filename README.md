@@ -80,3 +80,7 @@ For historical-input experiments 29–35, see [historical integration](docs/hist
 ## Interpretation
 
 The existing analytical-power experiments sometimes sample binomial counts from theoretical rejection probabilities. They illustrate sampling variation rather than independently validate the formulas. Experiments 09, 15, and 27 draw Gaussian residuals directly. The one-period plant model is a deliberately small numerical example, not a daily storage optimizer. The sequential example computes an operator response to a fixed policy, not a full equilibrium. No example establishes historical misconduct, legal liability, empirically optimal sanctions, or full model validation. See [scope and decisions](docs/decisions.md).
+
+## Manuscript-focused numerical section
+
+See [the five-figure paper suite](paper/README.md) for a self-contained synthetic week, bounded statistical frontiers, predictable weights, scalar enforcement, feasible fixed-mode storage masking, and independent Gaussian Monte Carlo checks. The original 47 experiment scripts remain unchanged.
