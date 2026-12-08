@@ -479,6 +479,12 @@ Writing $\Phi_2(\cdot,\cdot;\rho)$ for the centered standard bivariate normal cd
 \end{equation*}
 The audit probability is then $\Lambda(\mu)=p_N+(p_A-p_N)\beta_{\mathrm{union}}(\mu)$ rather than the single-tail expression.
 With $p_A=1$ and $p_N=0$, it equals the union alarm probability.
+
+The restriction is not without loss of generality.
+In strictly uncongested hours with $M_t<0$, $c_{+,t}=0$ and $x_t=\hat q_t$ for every $\ell_t\ge\hat q_t$ (\cref{app:allocation}), so overstatement there leaves both the overstatement score's mean and the exact settlement gain unchanged, while it lowers the unnormalized withholding score's mean by $\V{c}_-^\top\V{u}$.
+An operator can therefore add payoff-neutral overstatement in such hours to suppress the opposite tail, driving the union alarm probability toward the overstatement tail's alone.
+Against the full single-signed overstatement class, for $p_A=1$ and $p_N=0$ the deterrence thresholds under union-triggered audits thus approach the one-tail Bonferroni values ($\underline\theta\to1/\alpha_+-1$ and $\kappa$ tending to its single-tail value at $\alpha_+$), to the extent that the report cap allows a sufficiently large shift.
+
 The penalty calculations below use the single-tail alarm unless explicitly stated otherwise; for the same sanction and audit policy, its probability is a lower bound on the union probability, so its deterrence thresholds are sufficient for single-direction violations but need not be sharp for the union.
 The reduction does not extend to arbitrary mixed-sign profiles.
 The scalar reduction is a property of the calibrated screen for the realized observation model.
@@ -868,7 +874,7 @@ Their normalized $80\%$ detection margins are $2.486$, $2.802$, and $7.141$, res
 Splitting the level across the two tails increases the single-tail margin by $12.7\%$; this is not a claim about the power of their joint alarm.
 The omnibus margin is $2.87$ times the aligned single-tail margin at level $0.05$, and its gain-extreme alternative is feasible in the common report box.
 At equal system-level budgets, the ratio to the single Bonferroni-tail margin is $7.141/2.802\simeq2.55$.
-Because the union alarm contains the relevant directional alarm, its blind set is contained in that tail's blind set, giving a conservative comparison for single-direction gain rather than an exact joint minimax result.
+Because the union alarm contains the relevant directional alarm, its blind set is contained in that tail's blind set, so 2.55 is a lower bound on the omnibus-to-aligned ratio for single-direction deviations; because payoff-neutral overstatement can suppress the opposite tail, it is approached in the linear benchmark when the report cap permits a sufficiently large shift.
 The gain boundaries at the tolerated detection probability scale linearly with $s_e$ over the tested range $[0.1,5]$ MW, while the normalized omnibus penalty increases with dimension as predicted by \cref{prop:chi2}.
 Across the full-window power grid, the largest absolute Monte Carlo discrepancy is $0.0066$.
 
@@ -929,6 +935,7 @@ These are conservative sufficient thresholds for single-direction violations und
 For comparison, on the restricted positive-gain support described in \cref{sec:scalar}, the canonical week has $\rho\simeq-0.12847$ and $\beta_{\mathrm{union}}(0)\simeq0.049715$.
 Evaluating the union probability and maximizing the same scalar fine expression on $0<\mu\le6$ gives $\underline\theta\simeq19.115$ and $\kappa\simeq4.824$ at $\mu\simeq0.630$, for $p_A=1$, $p_N=0$ and the fixed-fine case $\theta=0$.
 These values are computed by numerical evaluation of the bivariate Gaussian cdf.
+Over payoff-neutral overstatement supported on strictly uncongested negative-margin hours, the largest attainable standardized opposite-score shift within the report cap is $\max_{\V{u}}\V{c}_-^\top\V{u}/\sigma_-=\sum_{t:\,\hat q_t+S_t<K,\,M_t<0}c_{-,t}(\bar\ell-\hat q_t)/\sigma_-$.\todo{RERUN: compute this shift and the resulting union $\kappa,\underline\theta$}
 With $p_A=0.6$ and $\theta=1$, increasing $p_N$ from $0$ to $0.1$ lowers $\kappa$ from $5.610$ to $2.413$.
 For $p_A=0.6$ and $\theta=0$, the finite-domain fixed-fine threshold is not an unbounded-domain deterrence guarantee, since $(1+\theta)p_A<1$.
 The fixed fine scales linearly as $f_0=\sigc\kappa$ for the common normalized domain.

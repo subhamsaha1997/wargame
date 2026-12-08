@@ -59,7 +59,7 @@ The proofs and full numerical protocol follow in the appendices.
 
 \noindent\textbf{Key findings.}
 \begin{enumerate}[label=(\arabic*)]
-	\item At zero tolerance and under the feasibility conditions, the linear-surrogate minimax evasion value is $\sigma_c(z_{1-\alpha}+z_{\bar q})$, where $\sigma_c$ is gain uncertainty and $z_p$ is the standard normal $p$-quantile; gain alignment beats omnibus $\chi^2$ screening by a factor of $2.87$ (at least $2.55$ at equal system budgets) that grows as $T^{1/4}$ for a $T$-hour window, and is also certified better on exact overstatement gain.
+	\item At zero tolerance and under the feasibility conditions, the linear-surrogate minimax evasion value is $\sigma_c(z_{1-\alpha}+z_{\bar q})$, where $\sigma_c$ is gain uncertainty and $z_p$ is the standard normal $p$-quantile; gain alignment beats omnibus $\chi^2$ screening by a factor of $2.87$ ($2.55$ at equal system budgets) that grows as $T^{1/4}$ for a $T$-hour window, and is also certified better on exact overstatement gain.
 	\item Over-weighting costs a bounded factor ($1.214$ in the benchmark), whereas a missed profitable hour opens a channel whose gain does not shrink to zero with better measurement.
 	\item For a fixed normalized gain domain, the deterrent fixed fine scales as $\sigma_c\kappa$, where $\kappa$ is the normalized fine, and the binding single-tail violation is stealthy (about $13\%$ alarm probability).
 	\item Correct directional weights still permit cross-tail cancellation ($88.07$ monetary units at the null alarm rate), and aggregate-only metering cannot identify component reallocation gains ($70.27$ monetary units); a generator meter restores a finite frontier that falls from $45.40$ to $27.49$ as precision improves.
@@ -158,7 +158,7 @@ For the overstatement tail, $\sigma_c=629.33$ monetary units.
 \end{table}
 At level $0.05$ each, the omnibus screen allows 2.87 times the worst-case \emph{linear} gain of the aligned single-tail screen.
 At equal system-level false-alarm budgets (two aligned tails at $0.025$ each versus one omnibus test at $0.05$), the directional comparison is $7.141/2.802=2.55$.
-Because the union alarm has a smaller blind set than either tail alone, 2.55 is a lower bound on the omnibus-to-aligned ratio for single-direction deviations, not an exact joint-system value.
+Because the union alarm has a smaller blind set than either tail alone, 2.55 is a lower bound on the omnibus-to-aligned ratio for single-direction deviations; because payoff-neutral overstatement can suppress the opposite tail, it is approached in the linear benchmark when the report cap permits a sufficiently large shift.
 Under the feasibility conditions of \cref{prop:chi2}, the ratio grows as $T^{1/4}$.
 The reason is that the omnibus detector spends sensitivity on all residual directions.
 The exact settlement gain column also exposes a limitation: proportional allocation saturates, and negative marginal gains are truncated in the surrogate.
@@ -206,13 +206,14 @@ The following table compares the deterrence thresholds for $p_A=1$, $p_N=0$, and
 		Alarm design & \shortstack{$\underline\theta$\\(proportional only)} & \shortstack{$\kappa$\\(fixed only)} & \shortstack{Binding\\$\mu$} & \shortstack{Alarm\\prob.}\\
 		\midrule
 		Single tail, $\alpha=0.05$ & 19 & 3.472 & 0.537 & 0.134\\
-		One tail of Bonferroni pair, $0.025$ (sufficient) & 39 & 6.433 & 0.485 & 0.070\\
-		Union of both tails, $0.025$ each (sharp, restricted class) & 19.115 & 4.824 & 0.630 & $\simeq0.116$\\
+		One tail of Bonferroni pair, $0.025$ (sufficient; approached by a strategic operator) & 39 & 6.433 & 0.485 & 0.070\\
+		Union of both tails, $0.025$ each (restricted to profitable-hour support) & 19.115 & 4.824 & 0.630 & $\simeq0.116$\\
 		\bottomrule
 	\end{tabular}
 
 	\smallskip
-	\parbox{\linewidth}{\footnotesize Union-triggered audits nearly recover the single-tail proportional threshold because the union false-alarm rate is approximately $\bar\alpha$.}
+	\parbox{\linewidth}{\footnotesize On the restricted class, union-triggered audits nearly recover the single-tail threshold because the union false-alarm rate is approximately $\bar\alpha$; however, payoff-neutral overstatement in uncongested loss-making hours can suppress the withholding alarm (\cref{sec:scalar}), so against a strategic operator the Bonferroni-tail row is the relevant sufficient threshold and is approached when the report cap permits a large shift.
+Scoring or auditing zero-gain deviations can close this channel.}
 \end{table}
 The union calculation uses the restricted overstatement class in \cref{sec:scalar}.
 At $p_A=0.6$, $\theta=1$, increasing $p_N$ from zero to 0.1 reduces $\kappa$ from 5.610 to 2.413.
