@@ -117,3 +117,8 @@ manuscript/figures/report/%.pdf: plots/report/%.gp FORCE
 .PHONY: final-report-proofs
 final-report-proofs:
 	cd manuscript && $(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error final_report_proofs.tex
+
+# Alternate submission build if the page limit includes appendices.
+.PHONY: final-report-main-only
+final-report-main-only: report-figures
+	cd manuscript && $(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error -jobname=final_report_main_only -usepretex='\def\CourseReportMainOnly{1}' final_report.tex

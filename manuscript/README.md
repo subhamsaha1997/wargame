@@ -180,6 +180,10 @@ The optional 01 plot script regenerates a compact detection panel if experiment
 The baseline paths are independent of job-ID outputs. No time-series confidence
 bands are fabricated: the committed time paths contain means only.
 
-## Optional theoretical supplement
+## Proof appendix
 
-The eight-page course report now states the directional gain lemma, general minimax detection theorem, omnibus dimension penalty, gain-weight misspecification proposition and finite-budget stagewise deterrence proposition. Both documents use `course_theory.tex` so numbering and statements stay identical. Build the optional three-page supplement separately with `make final-report-proofs`; submit it only if supplementary proofs are permitted. The report and references remain separate from the supplement. No simulation results were changed. The main report layout was checked at the committed figure dimensions; the actual Gnuplot render must be checked locally.
+The default `make final-report` builds the eight-page main body, references, and proof appendices A–D in a single PDF. The appendix gives proofs of the five numbered results without restating or renumbering them. The optional standalone supplement (`make final-report-proofs`) uses the same proof bodies in `course_proof_bodies.tex` and restates the results from `course_theory.tex`.
+
+If appendices count toward the course's eight-page limit, use `make final-report-main-only` instead; this produces `manuscript/final_report_main_only.pdf` with the main body and references, omitting the proofs. Verify the instructor's appendix policy before submission.
+
+No simulations or figures were changed.

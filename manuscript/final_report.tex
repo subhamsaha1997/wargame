@@ -15,6 +15,7 @@
 \newcommand{\E}{\mathbb E}
 \newcommand{\D}{\mathcal D}
 \input{course_theory}
+\input{course_proof_bodies}
 \title{Strategic Availability Misreporting and Statistical Surveillance}
 \author{Subham Saha}
 \date{}
@@ -60,7 +61,7 @@ For the fixed-rival linear benchmark, $\V{c}^\top\V{\delta}$ is the marginal eco
 \courseomnibus
 
 \reportplot{58-canonical-monitor-comparison}{1.85in}{Experiment 58: power, dimension penalty and reference-noise sensitivity (analytical curves and Monte Carlo power markers).}{fig:course-detection}
-The 168-hour benchmark (AR(1) correlation 0.7, SD 5 MW, $\alpha=0.05$, $\bar q=0.8$) gives aligned and omnibus linear evasion 1564.82 and 4494.33; exact overstatement evasion is at least 28.7\% lower under alignment. These are oracle results, not nonlinear minimax or scarce-audit optimality claims. In the unmonitored finite fleet, monotonic export makes maximal overstatement at positive margins and maximal withholding at negative margins weakly dominant: a pure stage Nash benchmark, not an equilibrium under enforcement. Proofs of the formal statements are in the separate supplementary document.
+The 168-hour benchmark (AR(1) correlation 0.7, SD 5 MW, $\alpha=0.05$, $\bar q=0.8$) gives aligned and omnibus linear evasion 1564.82 and 4494.33; exact overstatement evasion is at least 28.7\% lower under alignment. These are oracle results, not nonlinear minimax or scarce-audit optimality claims. In the unmonitored finite fleet, monotonic export makes maximal overstatement at positive margins and maximal withholding at negative margins weakly dominant: a pure stage Nash benchmark, not an equilibrium under enforcement. \ifdefined\CourseReportMainOnly Proofs are available in the full report.\else Proofs are provided in Appendix~\ref{app:course-proofs} and the subsequent appendices.\fi
 
 \newpage
 \section{Learning and strategic behavior}
@@ -152,4 +153,9 @@ The model is synthetic: it omits endogenous prices, report-dependent redispatch,
 \bibitem{shan} Y. Shan, J. Raghuram, G. Kesidis, D. J. Miller, A. Scaglione, J. Rowe, and K. Levitt, ``Generation bidding game with potentially false attestation of flexible demand,'' \emph{EURASIP Journal on Advances in Signal Processing}, 2015:29, 2015, doi:10.1186/s13634-015-0212-3.
 \bibitem{watkins} C. J. C. H. Watkins and P. Dayan, ``Q-learning,'' \emph{Machine Learning}, 8:279--292, 1992.
 \end{thebibliography}
+
+\ifdefined\CourseReportMainOnly\else
+\clearpage
+\input{course_proof_appendix}
+\fi
 \end{document}
