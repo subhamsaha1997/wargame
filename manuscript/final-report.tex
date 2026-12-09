@@ -53,6 +53,16 @@ A zero denominator gives zero export; unused awards are not redistributed. Holdi
 \begin{equation*}
  G_i=\sum_{t=1}^T M_t\bigl[x_{i,t}(\ell_{i,t},S_{i,t})-x_{i,t}(q_{i,t},S_{i,t})\bigr].
 \end{equation*}
+To interpret the local reporting incentives, fix rivals and suppress the owner index.
+Let $M_t^\pm=\max\{\pm M_t,0\}$.
+Differentiating export in each direction at truth gives the positive marginal gains of overstatement and withholding, respectively:
+\begin{equation*}
+	g_t^+=\begin{cases}M_t^+KS_t/(q_t+S_t)^2,&q_t+S_t>K,\\0,&q_t+S_t\le K,\end{cases}
+	\qquad g_t^-=\begin{cases}M_t^-KS_t/(q_t+S_t)^2,&q_t+S_t>K,\\M_t^-,&q_t+S_t\le K.\end{cases}
+\end{equation*}
+Overstatement is locally profitable when the margin is positive and the truthful allocation is congested with positive rival claims; withholding reduces operating losses at negative margins whenever it reduces export.
+These are local sensitivities at fixed rivals, not exact gains from finite deviations.
+
 The stage payoff is $U_i=\sum_t M_t x_{i,t}-a_{i,k}\mathbf{1}_{\{\V{\delta}_i\ne\V{0}\}}(G_i^++f_0)$, with $G_i^+=\max\{0,G_i\}$, audit indicator $a_{i,k}\in\{0,1\}$ (one if audited) and fine $f_0>0$. Owners maximize expected cumulative settlement net of sanctions. The monitor observes references $\V{q}_i^{\mathrm{ref}}=\V{q}_i+\V{e}_i$, with error $\V{e}_i\sim\mathcal N(\V{0},\M{\Sigma}_i)$ nominally and covariance $\M{\Sigma}_i$; only audits reveal true capability. With budget $B_k$ and per-window cap $b_{\max}$, define exposure as unrecovered positive gain $L_k$ (USD) and audit count as $A_k$:
 \begin{equation*}
  L_k=\sum_i(1-a_{i,k})G_i^+,\quad A_k=\sum_i a_{i,k},\quad
@@ -75,7 +85,8 @@ A mixed BNE exists for finite types/actions by Nash's theorem on type-contingent
 \begin{equation*}
  \E[G_i-\Lambda_i(G_i^++f_0)\mid\V{q}_i]\le0.
 \end{equation*}
-This interim payoff difference is linear in mixed deviations. A strict bound against all rivals yields stage dominance (Proposition~\ref{prop:course-deterrence}).
+This interim payoff difference is linear in mixed deviations.
+A strict bound against all rivals yields stage dominance (Section~\ref{sec:course-certified}).
 
 The monitor is a Stackelberg leader in this stage commitment benchmark. Let $\Pi_{B_k}$ be the set of feasible audit rules, $\operatorname{BNE}(\pi)$ the stage equilibrium set under $\pi$, and $c_a\ge0$ the cost per audit. A conservative commitment objective is
 \begin{equation*}
@@ -83,20 +94,33 @@ The monitor is a Stackelberg leader in this stage commitment benchmark. Let $\Pi
 \end{equation*}
 The supremum protects against adverse equilibrium selection. Changing $\pi$ changes best responses; deviations affect future beliefs and budgets. We compare commitments rather than solve dynamic equilibrium.
 \section{Solution approach and benchmarks}
-\coursegain
-The oracle gain weights need not be known before simultaneous reporting. Without audits, monotonicity of export gives maximal overstatement at positive margins and maximal withholding at negative margins as weakly dominant in the product action grid: a pure stage Nash benchmark, not an equilibrium under enforcement.
+\textbf{Economic incentives.} The directional gains derived in Section~\ref{sec:course-game} depend on private capability and rival claims, so their oracle values need not be known before simultaneous reporting.
+Without audits, monotonicity of export makes maximal overstatement at positive margins and maximal withholding at negative margins weakly dominant in the product action grid, yielding a pure stage Nash benchmark rather than an equilibrium under enforcement.
 
-For a focal owner with fixed rivals, let $\V{c}$ be gain weights (e.g., $c_t=g_t^+$ for overstatement) and $\V{\delta}$ its deviation.
-\courseminimax
-\courseomnibus
+\textbf{Statistical limits of surveillance.} For a focal owner with fixed rivals, approximate the gain by $\V{c}^\top\V{\delta}$, where $\V{c}\ne\V{0}$ contains the gain weights (e.g., $c_t=g_t^+$ for overstatement).
+Consider observations $\V{y}=\M{H}\V{\delta}+\V{e}$ with $\V{e}\sim\mathcal N(\V{0},\M{\Sigma}_y)$ and positive-definite covariance.
+If $\V{c}\notin\operatorname{range}(\M{H}^\top)$, there is a direction $\V{d}\in\ker\M{H}$ with $\V{c}^\top\V{d}>0$.
+Feasible violations along this direction from a compliant point increase gain without changing the observation law, so reducing measurement noise alone cannot resolve them.
+If the gain is identifiable, define $\M{F}=\M{H}^\top\M{\Sigma}_y^{-1}\M{H}$, its pseudoinverse $\M{F}^+$, and the gain-estimation standard deviation $\sigma_c=(\V{c}^\top\M{F}^+\V{c})^{1/2}$.
+Let $g_0$ be the maximum compliant linear gain, $\alpha$ the false-alarm level, $\bar q>\alpha$ the target rejection probability and $z_p$ the standard normal $p$-quantile.
+Among level-$\alpha$ tests, the smallest achievable maximum gain at rejection probability at most $\bar q$ (the minimax evasion value) is
+\begin{equation*}
+	\mathcal E^*=g_0+\sigma_c\mu^\star,\qquad \mu^\star=z_{1-\alpha}+z_{\bar q},
+\end{equation*}
+provided the least-favorable violation is feasible; otherwise the expression is an upper bound for the gain-aligned test.
+This test rejects when the gain estimate $\V{c}^\top\M{F}^+\M{H}^\top\M{\Sigma}_y^{-1}\V{y}$ exceeds $g_0+\sigma_c z_{1-\alpha}$.
+Increasing Fisher information preserves gain identification and reduces or leaves unchanged $\sigma_c$.
+
+Under full observation, zero tolerance and a nonnegative deviation box with $\M{\Sigma}\V{c}\ge\V{0}$, the ratio of omnibus to optimal aligned evasion values grows as $T^{1/4}$ for fixed $\alpha,\bar q$ along feasible problems.
+The omnibus test must distinguish deviations from noise in all coordinates, while the aligned test concentrates on economically relevant directions.
 \textbf{Three surveillance tests.}
-For full observation and zero tolerance, the reporting residual is $\V{y}=\V{\delta}+\V{e}$ with Gaussian residual noise $\V{e}\sim\mathcal N(\V{0},\M{\Sigma})$.
+For full observation and zero tolerance, the reporting residual is $\V{y}=\V{\delta}+\V{e}$ with Gaussian residual noise $\V{e}\sim\mathcal N(\V{0},\M{\Sigma})$ and $\sigma_c^2=\V{c}^\top\M{\Sigma}\V{c}$.
 Aligned rejects when $\V{c}^\top\V{y}/\sigma_c>z_{1-\alpha}$, emphasizing gain. Bonferroni splits $\alpha$ between overstatement and withholding: the plotted overstatement tail uses threshold $z_{1-\alpha/2}$ on the same score, not the union of alarms. Omnibus rejects when $\V{y}^\top\M{\Sigma}^{-1}\V{y}>\chi^2_{T,1-\alpha}$, detecting deviations in any direction without $\V{c}$.
 \reportplot{58-canonical-monitor-comparison}{1.85in}{Statistical limits on profitable evasion (experiment 58). Left: rejection probability versus normalized gain $\V{c}^\top\V{\delta}/\sigma_c$; markers are Monte Carlo estimates. Center: omnibus-to-aligned evasion ratio versus monitoring dimension. Right: maximum linear gain at rejection probability at most $0.8$ versus reference noise.}{fig:course-detection}
 Along the least-favorable gain direction, alignment reaches target power at lower gain (Figure~\ref{fig:course-detection}, left); the omnibus penalty grows asymptotically as $T^{1/4}$ (center).
 For the synthetic week ($T=168$, $K=40$ MW), $\V{c}=(g_t^+)_{t=1}^{168}$ uses oracle directional gains and $0\le\delta_t\le60-q_t$ MW is the overstatement box. With first-order autoregressive (AR(1)) correlation $0.7$, standard deviation (SD) 5 MW and $\alpha=0.05$, aligned and omnibus evasion values are 1564.82 and 4494.33 USD, linear in reference SD (right).
 These oracle bounds do not determine equilibrium losses under scarce audits.
-\ifdefined\CourseReportMainOnly Proofs are available in the full report.\else Full proofs are in Appendix~\ref{app:course-proofs} and subsequent appendices.\fi
+\ifdefined\CourseReportMainOnly Formal statements and proofs are available in the full report.\else Formal statements and proofs are given in Appendices~\ref{app:course-proofs}--\ref{app:course-enforcement}.\fi
 \section{Learning and strategic behavior}
 \subsection{Learning mechanisms}
 Owners do not observe current rival reports before choosing their own reports, nor do they know the action-specific probability of being audited.
@@ -188,7 +212,7 @@ We test unrestricted, overstatement-only and withholding-only agents.
 The monitor randomly rounds $b_k=\min(b_{\max},B_k/(H-k+1))$ to a quota $m_k$ with mean $b_k$; with probability $\rho_k$ it draws uniformly from all $N$ owners, otherwise selecting the highest-risk eligible owners.
 Eligibility restrictions affect only the ranked branch; random ties and permutations yield inclusion probabilities.
 Forced policies fill the quota; optional policies may skip ranked audits.
-The certificate (Proposition~\ref{prop:course-deterrence}) covers forced policies only.
+The deterrence certificate in Section~\ref{sec:course-certified} covers forced policies only.
 
 \textbf{Monitor learning.} Upon audit, set $c_{i,t}=|M_t|KS_{i,t}/(q_{i,t}+S_{i,t})^2$ if $q_{i,t}+S_{i,t}>K$, and $c_{i,t}=[-M_t]_+$ otherwise.
 With actual audit inclusion probability $p_i$ (conditional on ranking and history), initialize $u_{i,t}=v_{i,t}=1$ and update on audit:
@@ -197,7 +221,14 @@ With actual audit inclusion probability $p_i$ (conditional on ranking and histor
 \end{equation*}
 Normalize the ratios $u_{i,t}/v_{i,t}$ across intervals to obtain screening weights.
 Unaudited estimates are unchanged; inverse-inclusion weighting addresses selective audits without ensuring unbiased closed-loop estimates.
-\courseweights
+\textbf{Effect of weight errors.} In the full-observation, zero-tolerance nonnegative-deviation benchmark, predictable nonzero estimated weights preserve the nominal level under the conditional Gaussian reference law.
+For nonnegative true and estimated weights and entrywise nonnegative covariance, componentwise multiplicative error $(1+\varepsilon)^{-1}\V{c}\le\widehat{\V{c}}\le(1+\varepsilon)\V{c}$ implies the true-gain evasion bound
+\begin{equation*}
+	\mathcal E_c(\phi_{\widehat c};\bar q)\le(1+\varepsilon)^2\sigma_c\mu^\star,
+\end{equation*}
+where $\mathcal E_c$ is measured using the true gain and $\phi_{\widehat c}$ is the estimated-weight aligned test.
+In contrast, if $c_t>0=\widehat c_t$, a feasible coordinate-only deviation $\bar\delta_t\V{e}^{(t)}$ (with $\V{e}^{(t)}$ the $t$th unit vector) retains gain $c_t\bar\delta_t$ even as noise vanishes, because the score ignores it.
+This motivates learning and protecting the economic weights, but does not establish that the adaptive estimator satisfies the multiplicative error bound or that the bound applies directly to the fleet's mixed-sign ranking rule.
 D0 prioritizes binary omnibus alarms; D1 ranks weighted severity with public absolute-margin weights; D2 learns weights from audits; D3 clips weights to $[0.36,0.64]$ and protects coverage.
 Suppressing owner indices, let $r_t=(\ell_t-q_t^{\mathrm{ref}})/5$ be the residual standardized by nominal SD and $w\in[0,1]$ the normalized first-interval weight.
 The weighted score is $\max_\pm|wr_1\pm(1-w)r_2|/\sqrt{w^2+(1-w)^2}$.
@@ -205,9 +236,16 @@ Bonferroni allocates fleet level $\alpha_{\mathrm F}=0.05$ equally across owners
 These proxy scores guide audit selection.
 \reportplot{report/04-resource-allocation}{2.10in}{Experiments 73 and 76: audit budget and ranking ablation, 100 paired seeds. Uniform and D3 coincide at 25 and 50 audits. W denotes weighted screening; omni-risk is continuous omnibus severity.}{fig:course-resources}
 Figure~\ref{fig:course-resources}: at 50 audits, D2 lowers exposure by 18.1\% versus D0 and 7727 USD versus uniform (paired 95\% Monte Carlo interval $[-8663,-6791]$ USD). At 100 audits, violations are near 7\% (the belief learner's exploration floor $0.08\cdot8/9\approx7.1\%$); continuous omnibus exposure is 1431 USD versus uniform 2164 USD (difference $-732$ USD, interval $[-905,-559]$ USD); fixed and learned weighted scores yield 1521 and 1517 USD. Continuous prioritization helps; weighting and learning do not outperform continuous omnibus ranking here.
-\section{Resilient design}
+\section{Resilient design}\label{sec:course-certified}
 D0 is the original design, D1 the fixed-weight comparator, D2 the revised adaptive design and D3 the revised certified design (when coverage permits certification).
-\coursedeterrence
+\textbf{Guaranteed stagewise deterrence.} Suppose the positive unilateral gain is bounded by $\bar G_i$ and the conditional audit probability of every nonzero deviation is at least $\underline{\Lambda}_i$.
+An audited deviation forfeits its positive gain and incurs the fine $f_0$; its expected incremental stage payoff is $G_i-\Lambda_i(G_i^++f_0)$.
+The worst-case payoff is strictly negative whenever
+\begin{equation*}
+	\underline{\Lambda}_i>\frac{\bar G_i}{\bar G_i+f_0}.
+\end{equation*}
+For forced randomized audits, a uniform branch with probability $\rho_k$ and mean quota $b_k$ fixed before reporting ensures $\underline{\Lambda}_i=\rho_k b_k/N$ as a valid lower bound, independently of the risk ranking.
+The protected coverage therefore gives a sufficient deterrence condition even if strategic owners learn to avoid the ranked branch.
 If the condition holds for every owner and every feasible deviation, truth is a strictly dominant reporting rule in the stage game; the truthful BNE is unique on positive-probability types. For $\rho_k b_k>0$, the sufficient fine is $f_0>\bar G_i(N/(\rho_k b_k)-1)$, increasing with fleet size at fixed gain bound and audit resources. This guarantees stage incentives, not dynamic incentive compatibility.
 
 Enumerating capability $q\in\{10,15,20,25\}$, rival claim $S\in\{45,50,\ldots,270\}$ and deviation $\delta\in\{-5,0,5\}$ (MW) gives $\bar G_i=\bar G=247.41$ USD (Lipschitz bound 325 USD). This bound is specific to the nominal $K$ and $\V{M}$; under the Section~\ref{sec:course-resilience} shift and rare-event parameters it must be recomputed, so certification does not transfer to those conditions. D3 raises $\rho_k$ to certify when feasible, otherwise uses uniform coverage; certification is history-specific.
@@ -238,7 +276,7 @@ Optional policies use a 10\% uniform mixture and severity cutoff 2. At cap 50, o
 \subsection{Extension to colocated storage}
 Experiment 79 adds a lossless two-period battery with zero initial and terminal energy, shifting $u$ MWh to yield net capabilities $(q_1-u,q_2+u)$. We enumerate feasible 5 MW increments with known rivals and no audits. In experiment 80, opposite wind and battery claim deviations $(\V{h},-\V{h})$ with $\V{h}=(5,-5)$ MW preserve aggregate capability and terminal state of charge (SOC).
 \reportplot{report/07-storage-extension}{2.25in}{Experiments 79--80: (a) optimized reporting advantage (1,000 paired draws, margins $(-15,50)$ or $(50,-15)$ USD/MWh); (b) known-direction level-0.05 power (lines) and Monte Carlo estimates (open markers; 10,000 score draws). Aggregate-only and terminal-augmented tests coincide.}{fig:course-storage}
-Figure~\ref{fig:course-storage}(a): 5 MWh storage increases reporting advantage from 131 to 153 USD for negative-to-positive margins; the reverse regime is unchanged. In (b), independent Gaussian references (SD 5 in each channel's units) give power 0.05 under aggregate or terminal-augmented monitoring, 0.260 with the SOC trajectory and 0.639 with component references at 5 MW. This illustrates Theorem~\ref{thm:course-minimax}'s null-space condition. Neither diagnostic extends fleet deterrence to storage.
+Figure~\ref{fig:course-storage}(a): 5 MWh storage increases reporting advantage from 131 to 153 USD for negative-to-positive margins; the reverse regime is unchanged. In (b), independent Gaussian references (SD 5 in each channel's units) give power 0.05 under aggregate or terminal-augmented monitoring, 0.260 with the SOC trajectory and 0.639 with component references at 5 MW. This illustrates the structural information limit discussed in Section~4: deviations in the observation null space may retain economic gain. Neither diagnostic extends fleet deterrence to storage.
 \section{Prototype, verification and conclusions}
 The Python prototype integrates clearing/environment, owner agents (fixed, Nash, belief, action-value, restricted attackers), D0--D3 and optional audit policies, a paired-seed scenario runner, metrics and Gnuplot output. Configure \texttt{experiments.toml} for Slurm-TUI or run numbered Python scripts (IDs are filename prefixes). Outputs are DAT tables, JSON summaries and figures in \texttt{results/}; see \url{https://github.com/subhamsaha1997/wargame}. Fleet seed: 20261210 (100 paired realizations per arm for 71--77, 50 for 78). Feasibility, budget and propensity checks include independent 50,000-draw checks of forced and optional inclusion probabilities (maximum discrepancy below 0.0035). Monte Carlo intervals quantify simulation error.
 

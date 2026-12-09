@@ -224,9 +224,9 @@ paths contain means only.
 
 ## Proof appendix
 
-The default `make final-report` builds the naturally paginated main body, references, and proof appendices A–D in a single PDF. The appendix gives expanded, step-by-step proofs of the five numbered results without restating or renumbering them. It explains the active allocation constraints, statistical identification, least-favorable alternatives, asymptotic dimension scaling, weight assumptions and conditional audit coverage. The expanded proofs are not constrained to the main-body page limit.
+The default `make final-report` builds the naturally paginated main body, references, and proof appendices A–D in a single PDF. Appendices A–D contain the five numbered formal results and their expanded, step-by-step proofs; the main body discusses their mathematical conclusions. Appendix E preserves the detailed learning experiment setups and diagnostics. It explains the active allocation constraints, statistical identification, least-favorable alternatives, asymptotic dimension scaling, weight assumptions and conditional audit coverage. The expanded proofs are not constrained to the main-body page limit.
 
-If appendices count toward the course's eight-page limit, use `make final-report-main-only` instead; this produces `manuscript/final-report-main-only.pdf` with the main body and references, omitting the proofs. Check the main-body page count after generating the final figures. Verify the instructor's appendix policy before submission.
+If appendices count toward the course's eight-page limit, use `make final-report-main-only` instead; this produces `manuscript/final-report-main-only.pdf` with the main body and references, omitting the formal statements, proofs, and detailed learning appendix. Check the main-body page count after generating the final figures. Verify the instructor's appendix policy before submission.
 
 The multi-generator and fleet simulations now run entirely in Python; the original Node kernels are retained for historical comparison.
 
