@@ -133,3 +133,8 @@ storage:
 HISTORICAL_FLEET_PLOTS := $(filter 81-% 82-% 83-% 84-%,$(PLOTS))
 .PHONY: historical-fleet
 historical-fleet: $(addprefix $(FIGURE_DIR)/,$(addsuffix .pdf,$(HISTORICAL_FLEET_PLOTS)))
+
+# Historical simultaneous-report window scaling (presentation-only extension).
+HISTORICAL_WINDOW_PLOTS := $(filter 85-% 86-% 87-%,$(PLOTS))
+.PHONY: historical-window
+historical-window: $(addprefix $(FIGURE_DIR)/,$(addsuffix .pdf,$(HISTORICAL_WINDOW_PLOTS)))

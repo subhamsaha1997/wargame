@@ -27,3 +27,5 @@ Appendix N adds seven synthetic multi-generator figures:
 - 70-multi-safe-screen.pdf
 
 Generate these from the repository root with `make multi-generator`. Select job-ID datasets explicitly if multiple runs exist. The existing canonical and historical PDFs are unchanged.
+
+Experiments 85--87 extend the historical-input fleet to longer windows. Generate their figures with `make historical-window PLOTTER=tools/gnuplot2luapdf.sh`. The figure stems match the three numbered scripts; explicitly select job-ID data if multiple runs exist. Neither manuscript uses these figures.

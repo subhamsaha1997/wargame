@@ -93,3 +93,13 @@ This map uses the 7 December 2026 synthesis, *Wind, storage, and shared transmis
 | 70 | Safety-constrained predictable screening preserves uniform stagewise deterrence, not dynamic truthfulness. |
 
 See Appendices M–N and [the learning protocol](../simulation/multi-generator/coupled.md). These controlled experiments do not establish historical misconduct or a dynamic incomplete-information equilibrium.
+
+## Historical simultaneous-report window scaling (85--87)
+
+| Experiment | Claim and scope |
+| --- | --- |
+| 85 | Paired historical-input comparisons across six monitoring dimensions; learning representation and feedback frequency change relative to the earlier two-hour game. |
+| 86 | Exhaustive checks establish numerical agreement with the count-conditioned surrogate optimizer for 400 seeded cases, not optimality against the true audit law. |
+| 87 | Fixed and scaled fines change the protected audit-floor certificate and exposure; stagewise guarantees do not imply dynamic truthfulness. |
+
+See [the window-scaling protocol](historical-window-scaling.md). The same 480 historical hours are used for all dimensions; audit events, reporting horizon, feedback frequency and gain-to-fine ratios vary together. These results do not isolate the theoretical omnibus dimension penalty, validate actual misreporting, or establish an optimal monitoring window.

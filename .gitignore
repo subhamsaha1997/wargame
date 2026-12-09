@@ -24,3 +24,6 @@ results/80-storage-*.json
 # Generated PDFs in results/figures are ignored unless already tracked.
 results/figures/*.pdf
 results/figures/report/*.pdf
+
+# Window-scaling per-job diagnostics; retain canonical baseline JSON.
+results/8[5-7]-historical-window-*-[0-9]*.json

@@ -17,11 +17,11 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     project = Project.load(ROOT / 'experiments.toml')
     scripts = sorted((ROOT / 'simulation' / 'experiments').glob('[0-9][0-9]-*.py'))
-    assert len(scripts) == 83
-    assert len(project.experiments) == 84
+    assert len(scripts) == 86
+    assert len(project.experiments) == 87
     assert project.defaults['env_type'] == 'module'
     assert project.defaults['env_module'] == 'miniforge'
-    names = [p.stem[3:] for p in scripts if 48 <= int(p.name[:2]) <= 54 or 56 <= int(p.name[:2]) <= 62 or 64 <= int(p.name[:2]) <= 84]
+    names = [p.stem[3:] for p in scripts if 48 <= int(p.name[:2]) <= 54 or 56 <= int(p.name[:2]) <= 62 or 64 <= int(p.name[:2]) <= 87]
     for path in scripts:
         name = path.stem[3:]
         job = project.experiments[name]
@@ -42,7 +42,7 @@ def main():
             raw = project.experiments[name]['command']
             tokens = shlex.split(raw)
             assert tokens[0] == 'python'
-            multi = name.startswith(('multi-', 'fleet-', 'storage-', 'historical-fleet-'))
+            multi = name.startswith(('multi-', 'fleet-', 'storage-', 'historical-fleet-', 'historical-window-'))
             assert int(tokens[tokens.index('--runs')+1]) in ((50, 60, 100, 1000, 10000) if multi else (20000,))
             tokens[0] = sys.executable
             tokens[tokens.index('--runs')+1] = '1' if multi else '100'
@@ -53,9 +53,9 @@ def main():
                 tokens[tokens.index('--output')+1] = str(output)
                 subprocess.run(tokens, cwd=ROOT, check=True, env={**os.environ, 'SLURM_JOB_ID':jobid})
                 assert output.is_file() and output.stat().st_size > 0
-        assert len(list(Path(tmp).glob('*.dat'))) == 70
-        assert len(list(Path(tmp).glob('*.json'))) == 42
-    print('84 jobs, 83 scripts and plots; 35 independent jobs and 70 isolated data outputs verified.')
+        assert len(list(Path(tmp).glob('*.dat'))) == 76
+        assert len(list(Path(tmp).glob('*.json'))) == 48
+    print('87 jobs, 86 scripts and plots; 38 independent jobs and 76 isolated data outputs verified.')
 
 
 if __name__ == '__main__':

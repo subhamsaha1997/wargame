@@ -1,0 +1,33 @@
+{
+  "experiment": 86,
+  "runs": 100,
+  "seed": 20261210,
+  "source_commit": "2c542f3d733c2d76a79e57013b801dced9c2a47c",
+  "input_sha256": "32307a001b8fd502b1f23eaeb369143630e3f501fff5b4a6d822c4f59aae36bb",
+  "checks": [
+    {
+      "T": 2,
+      "profiles": 9,
+      "checks": 100,
+      "max_gap": 0.0
+    },
+    {
+      "T": 4,
+      "profiles": 81,
+      "checks": 100,
+      "max_gap": 5.684341886080802e-14
+    },
+    {
+      "T": 6,
+      "profiles": 729,
+      "checks": 100,
+      "max_gap": 1.1368683772161603e-13
+    },
+    {
+      "T": 8,
+      "profiles": 6561,
+      "checks": 100,
+      "max_gap": 1.1368683772161603e-13
+    }
+  ]
+}

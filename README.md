@@ -9,7 +9,7 @@ simulation/
   core/                 Shared physical, economic and statistical models
   historical/           Historical-input preparation and adapters
   multi-generator/      Learning and fleet kernels; archived reference code
-  experiments/          83 independent numbered Python entry points
+  experiments/          86 independent numbered Python entry points
   plots/                Numbered Gnuplot scripts and report composites
   legacy-manuscript/    Older numerical compatibility entry points
   run-all.py            Batch runner
@@ -234,3 +234,18 @@ Both jobs appear in Slurm-TUI, use native Python, and write job-ID-suffixed DAT 
 ### Historical-input simultaneous fleet (81--84)
 
 The [five-farm replay](docs/historical-fleet.md) uses 20 chronological days of pinned historical HSL and price inputs, 240 two-hour windows, five strategic owners, and 100 paired replications. Run `python simulation/run-all.py --historical-fleet-only` to reproduce the four independent jobs, and `make historical-fleet` to regenerate the plots with Gnuplot. The original batch commands retain their scope. The compact source snapshot, full DAT/JSON results and four figures are under `results/`. This is a presentation-only extension; the course report and research manuscript are unchanged.
+
+## Historical simultaneous-report window scaling (85--87)
+
+See [the window-scaling protocol](docs/historical-window-scaling.md). The same pinned five-farm inputs as 81--84 are regrouped into windows of 2, 4, 6, 8, 12 and 24 hours. A count-conditioned reporting optimizer and factored action-value learner avoid explicit enumeration of the full $3^T$ action space. The T=2 control uses the new algorithms; it is not identical to 81--84. The replay compares verified-hour coverage, fixed and scaled fines, and stagewise audit-floor certificates. These are historical-input simulations, not empirical detection or dynamic-equilibrium results. The manuscripts are unchanged.
+
+```sh
+python simulation/run-all.py --historical-window-only
+# Preserve canonical baseline results in a smoke test:
+python simulation/run-all.py --historical-window-only --runs 1 --seed 42 --output-dir results/quick-window
+slurm-tui project plan historical-window-scaling historical-window-optimizer historical-window-certification
+slurm-tui project run historical-window-scaling historical-window-optimizer historical-window-certification --yes
+make historical-window PLOTTER=tools/gnuplot2luapdf.sh
+```
+
+The baseline DAT/JSON files contain the supplied 100-replication campaigns and 400 exhaustive optimizer checks. The three jobs are independent and require only NumPy, SciPy and the tracked snapshot, with no historical preparation job. The original runner modes retain their scope. Select explicit output paths for reruns.

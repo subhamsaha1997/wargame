@@ -16,7 +16,7 @@ def main():
     assert stems == plots, (stems-plots, plots-stems)
     ids = [int(p.name[:2]) for p in scripts]
     assert len(ids) == len(set(ids)), 'duplicate experiment IDs'
-    assert set(ids) == set(range(1,55)) | set(range(56,85)), ids
+    assert set(ids) == set(range(1,55)) | set(range(56,88)), ids
     names = {p.stem[3:] for p in scripts}
     assert set(jobs) == names | {'historical-prepare'}, 'orphan/missing job'
     for path in scripts:

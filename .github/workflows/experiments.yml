@@ -76,6 +76,7 @@ jobs:
           slurm-tui project plan canonical-directional-weights canonical-blind-geometry canonical-monitor-comparison canonical-weight-misspecification canonical-enforcement canonical-mixed-masking canonical-hybrid-observability
           slurm-tui project plan multi-stage-games multi-censored-learning multi-repeated-learning multi-monitor-coverage multi-audit-selection multi-coupled-learning multi-safe-screen
           slurm-tui project plan historical-cone-geometry
+          slurm-tui project plan historical-window-scaling historical-window-optimizer historical-window-certification
   figures:
     runs-on: ubuntu-24.04
     timeout-minutes: 30

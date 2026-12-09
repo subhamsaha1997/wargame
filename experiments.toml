@@ -392,3 +392,16 @@ command = "python simulation/experiments/83-historical-fleet-ranking.py --runs 1
 [experiments.historical-fleet-certification]
 description = "Historical-input D2/D3 exposure and sufficient stagewise certification."
 command = "python simulation/experiments/84-historical-fleet-certification.py --runs 100 --seed 20261210 --output results/84-historical-fleet-certification-${SLURM_JOB_ID}.dat"
+
+# Historical simultaneous-report window scaling (presentation-only extension).
+[experiments.historical-window-scaling]
+description = "Compare reporting and audit designs at T=2,4,6,8,12,24."
+command = "python simulation/experiments/85-historical-window-scaling.py --runs 100 --seed 20261210 --output results/85-historical-window-scaling-${SLURM_JOB_ID}.dat"
+
+[experiments.historical-window-optimizer]
+description = "Exhaustive validation of the count-conditioned reporting optimizer."
+command = "python simulation/experiments/86-historical-window-optimizer.py --runs 100 --seed 20261210 --output results/86-historical-window-optimizer-${SLURM_JOB_ID}.dat"
+
+[experiments.historical-window-certification]
+description = "Compare D2/D3 under fixed and window-scaled fines."
+command = "python simulation/experiments/87-historical-window-certification.py --runs 100 --seed 20261210 --output results/87-historical-window-certification-${SLURM_JOB_ID}.dat"
