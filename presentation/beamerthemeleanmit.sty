@@ -1,0 +1,146 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerthemeleanmit}[2026/11/05 v0.3 Editorial navy-coral Beamer theme]
+
+% Compile with LuaLaTeX or XeLaTeX.  Cormorant is preferred; the fallback
+% makes the theme portable on a standard TeX installation.
+\RequirePackage{fontspec}
+\IfFontExistsTF{Cormorant Garamond}{
+	\setmainfont{Cormorant Garamond}[
+		UprightFont = *-Regular,
+		BoldFont = *-Bold,
+		ItalicFont = *-Italic,
+		BoldItalicFont = *-BoldItalic,
+		Ligatures = TeX
+	]
+}{
+	\setmainfont{Latin Modern Roman}[Ligatures=TeX]
+}
+
+\RequirePackage{ragged2e}
+\justifying
+\RequirePackage{tcolorbox}
+\tcbuselibrary{skins}
+\RequirePackage{tikz}
+
+% Editorial palette: warm paper, authoritative ink, and energetic accents.
+\definecolor{white}{HTML}{FFFFFF}
+\definecolor{espresso}{HTML}{24201E}
+\definecolor{inknavy}{HTML}{1F3855}
+\definecolor{coral}{HTML}{E05A47}
+\definecolor{saffron}{HTML}{E6A23C}
+\definecolor{slate}{HTML}{6E7780}
+\definecolor{blush}{HTML}{F8E3D8}
+\definecolor{linen}{HTML}{E9E1D8}
+
+% Backward-compatible aliases for documents already using the original theme.
+\colorlet{mitred}{coral}
+\colorlet{mitmaroon}{inknavy}
+\colorlet{mitgrey}{slate}
+
+% Quiet callout boxes: no heavy frames, only a slim left accent.
+\newtcolorbox{alertbox}[1][] {
+	colback=blush,
+	colframe=coral,
+	boxrule=0pt,
+	borderline west={1.2pt}{0pt}{coral},
+	arc=0pt,
+	left=7pt,right=7pt,top=6pt,bottom=6pt,
+	#1
+}
+\newtcolorbox{highlightbox}[1][] {
+	colback=inknavy!6!white,
+	colframe=inknavy!55!linen,
+	boxrule=0pt,
+	borderline west={1.2pt}{0pt}{inknavy!65!linen},
+	arc=0pt,
+	left=7pt,right=7pt,top=6pt,bottom=6pt,
+	#1
+}
+\newtcolorbox{examplebox}[1][] {
+	colback=saffron!12!white,
+	colframe=saffron,
+	boxrule=0pt,
+	borderline west={1.2pt}{0pt}{saffron!85!espresso},
+	arc=0pt,
+	left=7pt,right=7pt,top=6pt,bottom=6pt,
+	#1
+}
+
+\beamertemplatenavigationsymbolsempty
+
+% Section dividers deliberately use plain, unnumbered frames: transitions are
+% unmistakable without distorting the progress bar or the slide count.
+\newcommand{\leanmitsectiondivider}{%
+	\begin{frame}[plain,noframenumbering]
+		\vspace*{0.18\paperheight}
+		\begin{tikzpicture}[baseline]
+			\fill[coral] (0,0) rectangle (0.13,1.55);
+			\node[anchor=west,font=\scriptsize\sffamily\bfseries,text=coral]
+			at (0.34,1.28) {SECTION \insertsectionnumber};
+			\node[anchor=west,text width=0.78\textwidth,
+				font=\fontsize{25}{30}\selectfont\rmfamily\bfseries,
+				text=inknavy] at (0.34,0.58) {\insertsectionhead};
+		\end{tikzpicture}
+		\vfill
+	\end{frame}%
+}
+
+\newcommand{\leanmitsubsectiondivider}{%
+	\begin{frame}[plain,noframenumbering]
+		\vspace*{0.23\paperheight}
+		{\color{slate}\scriptsize\sffamily\bfseries\insertsectionhead\par}
+		\vspace{0.45cm}
+		\begin{tikzpicture}[baseline]
+			\fill[saffron] (0,0) rectangle (0.10,1.15);
+			\node[anchor=west,font=\scriptsize\sffamily\bfseries,text=saffron!80!espresso]
+			at (0.30,0.93) {SUBSECTION \insertsectionnumber.\insertsubsectionnumber};
+			\node[anchor=west,text width=0.78\textwidth,
+				font=\fontsize{21}{26}\selectfont\rmfamily\bfseries,
+				text=inknavy] at (0.30,0.38) {\insertsubsectionhead};
+		\end{tikzpicture}
+		\vfill
+	\end{frame}%
+}
+
+\AtBeginSection[]{\leanmitsectiondivider}
+\AtBeginSubsection[]{\leanmitsubsectiondivider}
+
+% A deliberately quiet progress bar; the page number is unframed.
+\setbeamertemplate{footline}{%
+	\begin{tikzpicture}[remember picture,overlay]
+		\pgfmathsetlengthmacro{\progresswidth}{%
+			\paperwidth * \insertframenumber / \inserttotalframenumber}
+		\fill[linen] (current page.south west)
+		rectangle ([yshift=1.25pt]current page.south east);
+		\fill[coral] (current page.south west)
+		rectangle ([xshift=\progresswidth,yshift=1.25pt]current page.south west);
+		\node[font=\scriptsize\color{slate},anchor=south east]
+		at ([xshift=-0.35cm,yshift=0.22cm]current page.south east)
+		{\insertframenumber};
+	\end{tikzpicture}%
+}
+
+\setbeamertemplate{itemize item}{\color{coral}$\bullet$}
+\setbeamertemplate{itemize subitem}{\color{inknavy}$\textbullet$}
+\setbeamertemplate{itemize subsubitem}{\color{saffron!85!espresso}$\rightarrow$}
+
+\setbeamercolor{normal text}{fg=espresso,bg=white}
+\setbeamercolor{structure}{fg=inknavy}
+\setbeamercolor{title}{fg=inknavy}
+\setbeamercolor{subtitle}{fg=slate}
+\setbeamercolor{author}{fg=slate}
+\setbeamercolor{institute}{fg=slate}
+\setbeamercolor{date}{fg=slate}
+\setbeamercolor{frametitle}{fg=inknavy,bg=white}
+\setbeamercolor{block title}{fg=inknavy,bg=white}
+\setbeamercolor{block body}{fg=espresso,bg=inknavy!6!white}
+\setbeamercolor{block title alerted}{fg=coral,bg=white}
+\setbeamercolor{block body alerted}{fg=espresso,bg=blush}
+\setbeamercolor{block title example}{fg=saffron!75!espresso,bg=white}
+\setbeamercolor{block body example}{fg=espresso,bg=saffron!12!white}
+\setbeamercolor{itemize item}{fg=coral}
+\setbeamercolor{itemize subitem}{fg=inknavy}
+\setbeamercolor{itemize subsubitem}{fg=saffron!85!espresso}
+\setbeamercolor{alerted text}{fg=coral}
+
+\endinput
