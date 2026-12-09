@@ -224,7 +224,7 @@ paths contain means only.
 
 ## Proof appendix
 
-The default `make final-report` builds the naturally paginated main body, references, and proof appendices A–D in a single PDF. Appendices A–D contain the five numbered formal results and their expanded, step-by-step proofs; the main body discusses their mathematical conclusions. Appendix E preserves the detailed learning experiment setups and diagnostics. It explains the active allocation constraints, statistical identification, least-favorable alternatives, asymptotic dimension scaling, weight assumptions and conditional audit coverage. The expanded proofs are not constrained to the main-body page limit.
+The default `make final-report` builds the naturally paginated main body, references, and proof appendices A–D in a single PDF. Appendices A–D contain the five numbered formal results and their expanded, step-by-step proofs; the main body discusses their mathematical conclusions. Appendix E preserves the detailed learning experiment setups and diagnostics. Appendix F contains the storage extension; Appendix G collects supplementary experimental and implementation details. It explains the active allocation constraints, statistical identification, least-favorable alternatives, asymptotic dimension scaling, weight assumptions and conditional audit coverage. The expanded proofs are not constrained to the main-body page limit.
 
 If appendices count toward the course's eight-page limit, use `make final-report-main-only` instead; this produces `manuscript/final-report-main-only.pdf` with the main body and references, omitting the formal statements, proofs, and detailed learning appendix. Check the main-body page count after generating the final figures. Verify the instructor's appendix policy before submission.
 
@@ -236,7 +236,7 @@ The course report formulates the game for arbitrary $N$ owners, $H$ surveillance
 
 ## Exploratory storage figure
 
-The storage-extension figure (Figure 6 in the main body) combines experiments 79 and 80. It is built automatically by
+The storage-extension figure in Appendix F combines experiments 79 and 80. It is built automatically by
 `make report-figures` or `make final-report`. To regenerate only this figure:
 
 ```sh
@@ -250,4 +250,4 @@ as other report figures. The individual storage plots remain available via
 
 ## Controlled learning experiments (88–89)
 
-Run `python simulation/run-all.py --learning-ablation-only` or select the `fleet-learning-factorial` and `fleet-learning-switch` Slurm-TUI jobs. Generate standalone PDFs with `make learning-ablation` and the report with `make final-report` (the default fish backend is preserved; `PLOTTER=tools/gnuplot2luapdf.sh` remains optional). Figure 2 now uses 71 and 88, and the activation figure uses 89. When multiple Slurm output files exist, select one with `DATA-88-fleet-learning-factorial=...` and `DATA-89-fleet-learning-switch=...`. During the expanded draft the main-body page limit is not enforced by default; define `\CourseReportEnforcePageLimit` before loading `final-report.tex` to restore the eight-page check. See `docs/fleet-learning-ablation.md` for the design and paired comparisons.
+Run `python simulation/run-all.py --learning-ablation-only` or select the `fleet-learning-factorial` and `fleet-learning-switch` Slurm-TUI jobs. Generate standalone PDFs with `make learning-ablation` and the report with `make final-report` (the default fish backend is preserved; `PLOTTER=tools/gnuplot2luapdf.sh` remains optional). Figure 2 now uses 71 and 88, and the activation figure uses 89. When multiple Slurm output files exist, select one with `DATA-88-fleet-learning-factorial=...` and `DATA-89-fleet-learning-switch=...`. Use `make final-report-submission` to enforce the eight-page main-body limit; `make final-report` remains available for pagination inspection. See `docs/fleet-learning-ablation.md` for the design and paired comparisons.

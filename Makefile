@@ -143,3 +143,8 @@ historical-window: $(addprefix $(FIGURE_DIR)/,$(addsuffix .pdf,$(HISTORICAL_WIND
 LEARNING_ABLATION_PLOTS := $(filter 88-% 89-%,$(PLOTS))
 .PHONY: learning-ablation
 learning-ablation: $(addprefix $(FIGURE_DIR)/,$(addsuffix .pdf,$(LEARNING_ABLATION_PLOTS)))
+
+
+.PHONY: final-report-submission
+final-report-submission: report-figures
+	cd manuscript && $(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error -jobname=final-report-submission -usepretex='\def\CourseReportEnforcePageLimit{1}' final-report.tex

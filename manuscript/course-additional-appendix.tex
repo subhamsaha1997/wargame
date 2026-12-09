@@ -1,0 +1,47 @@
+\section{Additional experimental and implementation details}\label{app:course-additional}
+\subsection{Resource-allocation and resilience comparisons}
+Experiments 73 and 76 evaluate the monitor policies in Table~\ref{tab:course-monitor-policies} against belief-based reporting agents.
+Experiment 73 compares policies across audit budgets of 25, 50 and 100, whereas experiment 76 compares alternative ranking mechanisms at a budget of 100.
+The comparisons examine statistical prioritization, continuous ranking, economic weighting and weight learning.
+In Figure~\ref{fig:course-resources}, at 50 audits, D2 lowers exposure by 18.1\% relative to D0 and by 7727 USD relative to uniform auditing (paired 95\% Monte Carlo interval $[-8663,-6791]$ USD).
+However, the D2--D0 comparison combines economic weighting, continuous ranking and weight learning.
+At 100 audits, violations approach the belief learner's exploration floor of $0.08\cdot8/9\approx7.1\%$.
+Continuous omnibus ranking reduces exposure to 1431 USD relative to 2164 USD under uniform auditing (paired difference $-732$ USD, interval $[-905,-559]$ USD).
+Fixed and learned weighted ranking yield exposures of 1521 and 1517 USD, respectively.
+Thus, continuous prioritization improves resource allocation, but neither fixed nor learned economic weighting outperforms continuous omnibus ranking in this comparison.
+The weighted and continuous omnibus rankings also differ in their treatment of alarms, so this comparison does not isolate economic weighting alone.
+Together with experiments 88 and 89, these results do not establish an additional benefit from monitor weight learning at the tested operating points.
+
+
+\textbf{Certification benchmark.}
+Enumerating capability $q\in\{10,15,20,25\}$, rival claim $S\in\{45,50,\ldots,270\}$ and deviation $\delta\in\{-5,0,5\}$ (MW), and summing the per-interval maximum gains gives $\bar G=247.41$ USD, compared with the Lipschitz bound of 325 USD.
+This bound is specific to the nominal export capacity and operating margins.
+Under the operating shifts and rare-event conditions in Section~\ref{sec:course-resilience}, the bound must be recomputed before certification.
+Certification is therefore conditional on the operating state and remaining audit resources.
+Figure~\ref{fig:course-certified}(a): D3 certifies at 100 audits and a 1200 USD fine but has higher exposure than D2: exploration violates stage best responses and uniform audits recover less than targeted audits. In (b), fixed overstatement gives identical raw gain (45893 USD) and nearly identical exposure (41303 USD rounded): actions and quota are fixed, recovery changes little. Switching D0 to D2 reduces belief exposure from 32082 to 29471 USD and action-value exposure from 13847 to 11973 USD. Belief violations fall from 49.0\% to 45.5\%; overstatement-only exposure falls from 16947 to 15613 USD, withholding-only from 446 to 435 USD. Owners learn rival claims and enforcement risk, while the monitor learns gain weights rather than owner policies.
+This is adaptation, not dynamic equilibrium; stagewise deterrence requires no learning convergence.
+D2 seeks improved empirical audit allocation through learned economic weights, whereas D3 additionally protects stage incentives through a report-independent audit probability floor.
+The deterrence certificate does not guarantee lower exposure against exploratory or misspecified reporting agents.
+
+
+\textbf{Robustness of monitor policies.}
+Table~\ref{tab:course-resilience} shows that D2 has the lowest or near-tied-lowest exposure across the contested scenarios.
+However, D1 and D2 differ by at most 0.05 kUSD under the operating shift and the alternative reporting agent at the displayed precision.
+The alternative learner generates less exposure than the belief learner (D0 exposure 13.85 vs. 32.08 kUSD), while preserving the ordering $\mathrm{D0}>\mathrm{D1}\approx\mathrm{D2}$.
+D3 cannot certify deterrence at this audit budget, and its increased uniform coverage reduces the resources available for targeted recovery.
+Figure~\ref{fig:course-resilience}(a) visualizes the contested-condition comparison.
+Under noise error, D0's pooled truthful-owner alarm rate rises from 0.46\% to 19.0\% (post-midpoint theoretical rate 26.6\%; 71.3\% of truthful reports occur after midpoint).
+
+\textbf{Resource-performance tradeoffs.}
+Unlike forced policies, optional policies may leave audit resources unused when the risk scores of the remaining owners are sufficiently low.
+We evaluate the tradeoff between reduced nominal audit burden and increased contested exposure.
+Optional policies use a 10\% uniform mixture and audit-ranking score cutoff 2. At cap 50, optional weighted ranking saves about 30\% of nominal audits versus D2 but leaves 3320 USD more contested exposure. At cap 100 it saves 25.5 nominal audits versus optional omnibus but incurs 430 USD more exposure; empirical 95th-percentile losses are 3798 versus 3190 USD, rare-event means 3155 versus 2644 USD. Figure~\ref{fig:course-resilience}(b) compares nominal audit burden and contested exposure.
+
+\subsection{Prototype and verification}\label{app:course-verification}
+The Python prototype integrates clearing/environment, owner agents (fixed, Nash, belief, action-value, restricted attackers), D0--D3 and optional audit policies, a paired-seed scenario runner, metrics and Gnuplot output. Configure \texttt{experiments.toml} for Slurm-TUI or run numbered Python scripts (IDs are filename prefixes). Outputs are DAT tables, JSON summaries and figures in \texttt{results/}; see \url{https://github.com/subhamsaha1997/wargame}. Fleet seed: 20261210 (100 paired realizations per arm for 71--77, 50 for 78). Feasibility, budget and propensity checks include independent 50,000-draw checks of forced and optional inclusion probabilities (maximum discrepancy below 0.0035). Monte Carlo intervals quantify simulation error.
+
+The fleet omits endogenous prices, redispatch, storage beyond the controlled diagnostics, imperfect audits and continuation values.
+Proxy scores and selective-label estimates lack oracle or unbiased closed-loop guarantees.
+Scaling with $N$, stronger-agent robustness and real-market calibration remain untested.
+The diagnostics establish neither component gain from ambiguity alone, social harm from private gains and fines, nor equilibrium-optimal audit costs.
+

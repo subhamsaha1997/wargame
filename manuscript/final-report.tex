@@ -23,249 +23,199 @@
 \begin{document}
 \maketitle
 \section{Setting and research questions}
-We consider $N$ independently owned wind farms selling electricity in a wholesale electricity market and sharing a common point of interconnection with export capacity $K$ MW.
-During each dispatch interval, owners report their privately known generation capacities.
-When aggregate reported availability exceeds $K$, the export capacity is allocated proportionally to the reported capacities.
-Consequently, each owner's report affects the export allocation and earnings of other owners.
-
-This allocation mechanism creates incentives to overstate availability at positive operating margins or withhold availability at negative margins.
-A monitor seeks to detect and deter such strategic misreporting using noisy reference measurements and a limited audit budget.
-Owners learn rival reporting behavior and audit probabilities, while the monitor adapts its audit priorities using information obtained through audits.
-We first study the reporting game without storage and subsequently examine how colocated storage introduces additional opportunities for manipulation.
+We consider independently owned wind farms sharing a point of interconnection with export capacity $K$ MW.
+Owners report private generation capabilities, and congested export capacity is allocated proportionally to reports.
+This creates incentives to overstate availability at positive operating margins or withhold at negative margins.
+A monitor uses noisy references and scarce audits to detect and deter misreporting, while owners learn rival reports and enforcement probabilities and the monitor learns audit priorities.
 
 We ask:
-(i) What reporting incentives and information limits determine the reporting-game equilibrium?
-(ii) Does decentralized learning converge, cycle, coordinate or exploit monitoring gaps?
-(iii) How should the monitor commit scarce audit resources?
-(iv) How robust are the induced behaviors to operational and policy changes?
-(v) Can deterrence be guaranteed at acceptable operational cost?
-We combine theoretical analysis, finite-game diagnostics and a multi-generator wargame to address these questions.
-\section{Literature and current practice}
-ISO New England requires GADS (Generating Availability Data System) reporting for conventional resources of at least 5 MW and consistent availability declarations and offers \cite{isone_gads,isone_ops}; its monitor investigates violations and may mitigate \cite{isone_monitor}. Wind plants must report GADS data at 75 MW nameplate or greater \cite{isone_pp14}; modeled owners with smaller nameplate capacities fall outside this mandatory channel. A related NYISO GADS case (two colocated 60.5 MW Rockaway units) involved an unreported 2.7 MW derate, inaccurate data and oversold capacity and reserves: civil penalties of~\$185{,}000 (\$149,649 prior NYISO tariff sanction credited;~\$35{,}351 to Treasury) and disgorgement of~\$626{,}642 \cite{ferc}. This is not evidence of wind curtailment gaming. Actual dispatch is least-cost security-constrained economic dispatch \cite{isone_dispatch}; our proportional sharing rule, private capabilities, Gaussian references, perfect audits, exogenous margins and fines are stylized assumptions.
+(i) What economic incentives and information limits govern reporting?
+(ii) Does learning converge, cycle, coordinate or exploit information gaps?
+(iii) How should scarce audits be allocated?
+(iv) How robust are the policies to operational and behavioral changes?
+(v) When is deterrence guaranteed?
+We combine theoretical analysis, finite-game diagnostics and a multi-generator wargame.
 
-Data verification and inspection games study deterrence and inspection timing \cite{avenhaus,inspection,canty}; adversarial detection studies statistical evasion \cite{hu,tondi}. False attestation in electricity markets motivates strategic reporting \cite{shan}, and action-value learning motivates our decentralized learner \cite{watkins}. We connect statistical identification to equilibrium, learning and audit commitment.
+\section{Literature and current practice}
+ISO New England requires consistent availability declarations and GADS reporting for conventional resources of at least 5 MW and wind plants of at least 75 MW nameplate \cite{isone_gads,isone_ops,isone_pp14}; its monitor investigates violations and may mitigate \cite{isone_monitor}.
+A related NYISO case involved an unreported 2.7 MW derate and oversold capacity and reserves, with civil penalties of~\$185{,}000 and disgorgement of~\$626{,}642 \cite{ferc}, not evidence of wind curtailment gaming.
+Actual dispatch is least-cost security-constrained economic dispatch \cite{isone_dispatch}; proportional sharing, private capabilities, Gaussian references, perfect audits, exogenous margins and fines are stylized assumptions.
+Inspection games study deterrence and inspection timing \cite{avenhaus,inspection,canty}; adversarial detection studies statistical evasion \cite{hu,tondi}.
+We connect these to strategic electricity reporting \cite{shan}, decentralized action-value learning \cite{watkins} and audit commitment.
+
 \section{Game formulation}\label{sec:course-game}
-There are $N$ owners indexed by $i\in\Set{N}:=\{1,\ldots,N\}$ and one monitor. The horizon comprises $H$ surveillance windows, $k=1,\ldots,H$, each with $T$ one-hour dispatch intervals, $t=1,\ldots,T$. Suppress $k$ within a window. Owner $i$ privately observes availability $\V{q}_i\in\mathbb R_+^T$ and submits report $\V{\ell}_i=\V{q}_i+\V{\delta}_i$, where $\V{\delta}_i$ is the deviation in the admissible set $\Set{D}_i(\V{q}_i)$, which permits truth and nonnegative reports. Export capacity $K>0$ and operating margins $M_t$ are public. For rival claims $S_{i,t}=\sum_{j\ne i}\ell_{j,t}$, the accepted schedule and export are
+There are $N$ owners $i\in\Set{N}:=\{1,\ldots,N\}$ and one monitor, with $H$ surveillance windows $k=1,\ldots,H$, each comprising $T$ one-hour intervals $t=1,\ldots,T$.
+Suppress $k$ within a window.
+Owner $i$ privately observes $\V{q}_i\in\mathbb R_+^T$ and reports $\V{\ell}_i=\V{q}_i+\V{\delta}_i$, with $\V{\delta}_i\in\Set{D}_i(\V{q}_i)$ permitting truth and nonnegative reports.
+Capacity $K>0$ and margins $M_t$ are public.
+Given rival claims $S_{i,t}=\sum_{j\ne i}\ell_{j,t}$, the schedule and export are
 \begin{equation*}
- k_{i,t}=\min\left\{\ell_{i,t},\frac{K\ell_{i,t}}{\ell_{i,t}+S_{i,t}}\right\},\qquad x_{i,t}=\min\{q_{i,t},k_{i,t}\}.
+	k_{i,t}=\min\left\{\ell_{i,t},\frac{K\ell_{i,t}}{\ell_{i,t}+S_{i,t}}\right\},\qquad x_{i,t}=\min\{q_{i,t},k_{i,t}\}.
 \end{equation*}
-A zero denominator gives zero export; unused awards are not redistributed. Holding rivals fixed, define the unilateral gain
+A zero denominator gives zero export; unused awards are not redistributed.
+Holding rivals fixed, unilateral gain is
 \begin{equation*}
- G_i=\sum_{t=1}^T M_t\bigl[x_{i,t}(\ell_{i,t},S_{i,t})-x_{i,t}(q_{i,t},S_{i,t})\bigr].
+	G_i=\sum_{t=1}^T M_t[x_{i,t}(\ell_{i,t},S_{i,t})-x_{i,t}(q_{i,t},S_{i,t})].
 \end{equation*}
-Fix rivals, suppress the owner index and let $M_t^\pm=\max\{\pm M_t,0\}$.
-The one-sided derivatives at truth yield the positive marginal gains of overstatement and withholding:
+Suppressing $i$ and writing $M_t^\pm=\max\{\pm M_t,0\}$, the positive marginal gains at truth from overstatement and withholding are
 \begin{equation*}
 	g_t^+=\begin{cases}M_t^+KS_t/(q_t+S_t)^2,&q_t+S_t>K,\\0,&q_t+S_t\le K,\end{cases}
 	\qquad g_t^-=\begin{cases}M_t^-KS_t/(q_t+S_t)^2,&q_t+S_t>K,\\M_t^-,&q_t+S_t\le K.\end{cases}
 \end{equation*}
-Overstatement benefits from congestion at positive margins if rivals claim positive capacity; withholding reduces losses at negative margins.
-These marginal gains need not equal gains from finite deviations.
-\ifdefined\CourseReportMainOnly\else The derivation is given in Appendix~\ref{app:course-proofs}.\fi
-
-The stage payoff is $U_i=\sum_t M_t x_{i,t}-a_{i,k}\mathbf{1}_{\{\V{\delta}_i\ne\V{0}\}}(G_i^++f_0)$, with $G_i^+=\max\{0,G_i\}$, audit indicator $a_{i,k}\in\{0,1\}$ (one if audited) and fine $f_0>0$. Owners maximize expected cumulative settlement net of sanctions. The monitor observes references $\V{q}_i^{\mathrm{ref}}=\V{q}_i+\V{e}_i$, with error $\V{e}_i\sim\mathcal N(\V{0},\M{\Sigma}_i)$ nominally and covariance $\M{\Sigma}_i$; only audits reveal true capability. With budget $B_k$ and per-window cap $b_{\max}$, define exposure as unrecovered positive gain $L_k$ (USD) and audit count as $A_k$:
+Overstatement exploits congestion at positive margins with positive rival claims, while withholding avoids negative margins.
+These are local, not finite-deviation gains.
+\ifdefined\CourseReportMainOnly\else See Appendix~\ref{app:course-proofs} for the derivation.\fi
+The stage payoff is $U_i=\sum_t M_t x_{i,t}-a_{i,k}\mathbf{1}_{\{\V{\delta}_i\ne\V{0}\}}(G_i^++f_0)$, where $G_i^+=[G_i]_+$, $a_{i,k}\in\{0,1\}$ indicates an audit and $f_0>0$ is the fine.
+Owners maximize expected cumulative net settlement.
+The monitor observes $\V{q}_i^{\mathrm{ref}}=\V{q}_i+\V{e}_i$, with nominal $\V{e}_i\sim\mathcal N(\V{0},\M{\Sigma}_i)$; audits reveal true capability.
+Exposure $L_k$ (unrecovered positive gain), audit count $A_k$ and budget satisfy
 \begin{equation*}
- L_k=\sum_i(1-a_{i,k})G_i^+,\quad A_k=\sum_i a_{i,k},\quad
- B_{k+1}=B_k-A_k,\quad A_k\le\min\{b_{\max},B_k\}.
+	L_k=\sum_i(1-a_{i,k})G_i^+,\quad A_k=\sum_i a_{i,k},\quad B_{k+1}=B_k-A_k,\quad A_k\le\min\{b_{\max},B_k\}.
 \end{equation*}
-Here $B_1$ is the initial budget. Unused energy (MWh) per window is $\sum_{t=1}^T[\min\{K,\sum_i q_{i,t}\}-\sum_i x_{i,t}]$ for one-hour intervals. Episode totals sum window metrics; we also record physical distortion. Owners use private histories without current rival reports or reference errors.
+Unused energy is $\sum_t[\min\{K,\sum_i q_{i,t}\}-\sum_i x_{i,t}]$ MWh; episode totals sum window metrics.
 
 \textbf{Sequence of events.}
-At the beginning of each surveillance window, the monitor commits to an audit policy before owners observe their private capabilities.
-Owners then submit simultaneous reports, followed by market clearing and operating settlement.
-The monitor obtains noisy reference measurements and conducts audits and imposes sanctions according to its committed policy.
-Both owners and the monitor update their estimates using the resulting feedback before the next window.
+The monitor commits to an audit policy before private capabilities are observed.
+Owners report simultaneously using private histories, without current rival reports or reference errors.
+Clearing and settlement follow, then noisy reference measurements, audits and sanctions; both sides update before the next window.
 
-\textbf{Running example (71--78).} Unless stated otherwise, $N=10$, $H=50$, $T=2$, $K=125$ MW, margin vector $\V{M}=(M_1,M_2)=(50,-15)$ USD/MWh, $\Set{D}_i=\{-5,0,5\}^2$, $B_1=50$, $b_{\max}=3$, $f_0=1200$ USD and independent errors with $\M{\Sigma}_i=25\M{I}_2$ ($\M{I}_2$: identity matrix). In interval $t$, capability is $10+5((i-1)\bmod 3)$ MW plus 5 MW with probability $0.25+0.5W_t$, where fresh common weather $W_t$ is uniform on $[0,1]$ and draws are independent conditional on $W_t$. The minimal dimension $T=2$ permits mixed-sign deviations and explicit enumeration.
+\textbf{Running example (71--78).}
+Unless stated otherwise, $N=10$, $H=50$, $T=2$, $K=125$ MW, $\V{M}=(50,-15)$ USD/MWh, $\Set{D}_i=\{-5,0,5\}^2$, $B_1=50$, $b_{\max}=3$, $f_0=1200$ USD and independent reference errors with $\M{\Sigma}_i=25\M{I}_2$.
+Capability in interval $t$ is $10+5((i-1)\bmod 3)$ MW plus 5 MW with probability $0.25+0.5W_t$, independently conditional on fresh common weather $W_t\sim\mathrm{Unif}[0,1]$.
+Two intervals permit mixed-sign deviations and explicit enumeration.
+\ifdefined\CourseReportMainOnly\else Dimensions are detailed in Appendix~\ref{app:course-dimensions}.\fi
 
-\textbf{Dimensions.} Availability and report profiles have $NT$ coordinates. With two capabilities and three deviations per interval, there are $2^{NT}=2^{20}$ joint capability profiles and $3^T=9$ actions per owner ($9^{10}$ joint actions). The budget has $B_1+1=51$ values; the monitor has at most $\sum_{j=0}^{b_{\max}}\binom Nj=176$ audit subsets (an integer quota of $m_k$ audits allows $\binom N{m_k}$). Continuous references and adaptive histories make the full information state nonfinite.
-
-\textbf{Strategic incentives and audit commitment.}
-For a committed audit policy, owners simultaneously choose reporting strategies based on their private capabilities, giving rise to a Bayesian game.
-Let $\Lambda_i$ denote the conditional audit probability of owner $i$ given the capability and report profile.
-Truthful reporting constitutes a Bayesian Nash equilibrium (BNE) if and only if, against truthful rivals, every owner of each positive-probability capability type satisfies
+\textbf{Strategic incentives and commitment.}
+For a committed audit policy, truth is a Bayesian Nash equilibrium (BNE) if and only if, against truthful rivals, every owner of each positive-probability capability type satisfies
 \begin{equation*}
 	\E[G_i-\Lambda_i(G_i^++f_0)\mid\V{q}_i]\leq 0
 \end{equation*}
-for every feasible nonzero deviation.
-This condition motivates owner learning of economic gains and enforcement probabilities, as well as monitor design to deter profitable deviations.
-Rather than optimizing over equilibrium responses, we compare feasible audit policies in Section~\ref{sec:course-defense} and establish sufficient conditions for stagewise deterrence in Section~\ref{sec:course-certified}.
-\ifdefined\CourseReportMainOnly\else The formal equilibrium and commitment benchmarks are given in Appendix~\ref{app:course-equilibrium}.\fi
+for every feasible nonzero deviation, where $\Lambda_i$ is the conditional audit probability given capabilities and reports.
+We compare feasible commitments rather than optimize over equilibrium responses, and derive a stagewise deterrence guarantee in Section~\ref{sec:course-certified}.
+\ifdefined\CourseReportMainOnly\else See Appendix~\ref{app:course-equilibrium} for the formal equilibrium and commitment benchmarks.\fi
 
 \section{Statistical surveillance: optimality and limitations}\label{sec:course-benchmarks}
-\textbf{Economic incentives.} The directional gains in Section~\ref{sec:course-game} depend on private capabilities and rival claims, so they need not be known before reporting.
-Without audits, monotonicity of export makes maximal overstatement at positive margins and maximal withholding at negative margins weakly dominant in the product action grid, yielding a pure stage Nash benchmark rather than an equilibrium under enforcement.
+\textbf{Economic incentives.}
+Without audits, maximal overstatement at positive margins and maximal withholding at negative margins are weakly dominant on the product action grid, giving a pure stage Nash benchmark.
 
-\textbf{Statistical limits of surveillance.} For fixed rivals, approximate gain by $\V{c}^\top\V{\delta}$, with nonzero gain weights $\V{c}$ (e.g., $c_t=g_t^+$ for overstatement).
-Consider observations $\V{y}=\M{H}\V{\delta}+\V{e}$ with $\V{e}\sim\mathcal N(\V{0},\M{\Sigma}_y)$ and positive-definite covariance.
-If $\V{c}\notin\operatorname{range}(\M{H}^\top)$, there is a direction $\V{d}\in\ker\M{H}$ with $\V{c}^\top\V{d}>0$.
-Feasible violations along this direction from a compliant point increase gain without changing the observation law, even as noise vanishes.
-If the gain is identifiable, define $\M{F}=\M{H}^\top\M{\Sigma}_y^{-1}\M{H}$, its pseudoinverse $\M{F}^+$, and the gain-estimation standard deviation $\sigma_c=(\V{c}^\top\M{F}^+\V{c})^{1/2}$.
-Let $g_0$ be the maximum compliant linear gain, $\alpha$ the false-alarm level, $\bar q>\alpha$ the target rejection probability and $z_p$ the standard normal $p$-quantile.
-The minimax evasion value (smallest worst-case gain at power at most $\bar q$ among level-$\alpha$ tests) is
+\textbf{Statistical limits.}
+For fixed rivals, approximate gain by $\V{c}^\top\V{\delta}$ and observe $\V{y}=\M{H}\V{\delta}+\V{e}$, with $\V{e}\sim\mathcal N(\V{0},\M{\Sigma}_y)$ and positive-definite covariance.
+If $\V{c}\notin\operatorname{range}(\M{H}^\top)$, a direction $\V{d}\in\ker\M{H}$ has $\V{c}^\top\V{d}>0$, so feasible violations along it retain gain without changing the observation law.
+Otherwise, define $\M{F}=\M{H}^\top\M{\Sigma}_y^{-1}\M{H}$ and $\sigma_c=(\V{c}^\top\M{F}^+\V{c})^{1/2}$, with $\M{F}^+$ the pseudoinverse.
+For maximum compliant linear gain $g_0$, level $\alpha$, target power $\bar q>\alpha$ and normal quantiles $z_p$, the minimax evasion value is
 \begin{equation*}
 	\mathcal E^*=g_0+\sigma_c\mu^\star,\qquad \mu^\star=z_{1-\alpha}+z_{\bar q},
 \end{equation*}
 when the least-favorable violation is feasible; otherwise this is an aligned-test upper bound.
-This test rejects when the gain estimate $\V{c}^\top\M{F}^+\M{H}^\top\M{\Sigma}_y^{-1}\V{y}$ exceeds $g_0+\sigma_c z_{1-\alpha}$.
-Increasing Fisher information preserves gain identification and reduces or leaves unchanged $\sigma_c$.
-\ifdefined\CourseReportMainOnly\else See Theorem~\ref{thm:course-minimax} and its proof in Appendix~\ref{app:course-surveillance}.\fi
+The aligned test rejects when $\V{c}^\top\M{F}^+\M{H}^\top\M{\Sigma}_y^{-1}\V{y}>g_0+\sigma_c z_{1-\alpha}$.
+Increasing Fisher information reduces or leaves unchanged $\sigma_c$.
+Under full observation, zero tolerance, a nonnegative deviation box and $\M{\Sigma}\V{c}\ge\V{0}$, omnibus-to-aligned evasion grows as $T^{1/4}$ at fixed $\alpha,\bar q$ along feasible problems.
+\ifdefined\CourseReportMainOnly\else See Theorem~\ref{thm:course-minimax}, Proposition~\ref{prop:course-omnibus} and their proofs in Appendix~\ref{app:course-surveillance}.\fi
 
-Under full observation, zero tolerance and a nonnegative deviation box with $\M{\Sigma}\V{c}\ge\V{0}$, the ratio of omnibus to optimal aligned evasion values grows as $T^{1/4}$ for fixed $\alpha,\bar q$ along feasible problems.
-Omnibus surveillance spends statistical power on all coordinates rather than the gain direction.
-\ifdefined\CourseReportMainOnly\else The exact ratio, feasibility conditions and asymptotic derivation are given in Proposition~\ref{prop:course-omnibus} in Appendix~\ref{app:course-surveillance}.\fi
-\textbf{Statistical testing mechanisms.}
-Under full observation and zero tolerance, the reporting residual is $\V{y}=\V{\delta}+\V{e}$, where $\V{e}\sim\mathcal N(\V{0},\M{\Sigma})$ and $\sigma_c^2=\V{c}^\top\M{\Sigma}\V{c}$.
-We consider three statistical tests:
-\begin{itemize}
-	\item \textit{Gain-aligned:} reject when $\V{c}^\top\V{y}/\sigma_c>z_{1-\alpha}$, concentrating statistical power along a known economic gain direction.
-	\item \textit{Bonferroni:} allocate the significance level between directional tests for overstatement and withholding.
-	\item \textit{Omnibus:} reject when $\V{y}^\top\M{\Sigma}^{-1}\V{y}>\chi^2_{T,1-\alpha}$, detecting deviations without knowledge of their economic directions.
-\end{itemize}
-In the following benchmark, the Bonferroni comparison evaluates the overstatement tail at threshold $z_{1-\alpha/2}$ rather than the union of directional alarms.
+\textbf{Statistical tests.}
+Under full observation and zero tolerance, $\V{y}=\V{\delta}+\V{e}$ with covariance $\M{\Sigma}$ and $\sigma_c^2=\V{c}^\top\M{\Sigma}\V{c}$.
+Gain alignment rejects when $\V{c}^\top\V{y}/\sigma_c>z_{1-\alpha}$; Bonferroni splits significance between overstatement and withholding, with the plotted overstatement tail using $z_{1-\alpha/2}$ rather than the union of alarms.
+Omnibus rejects when $\V{y}^\top\M{\Sigma}^{-1}\V{y}>\chi^2_{T,1-\alpha}$, without knowing the gain direction.
 \reportplot{58-canonical-monitor-comparison}{1.85in}{Statistical limits on profitable evasion (experiment 58). Left: rejection probability versus normalized gain $\V{c}^\top\V{\delta}/\sigma_c$; markers are Monte Carlo estimates. Center: omnibus-to-aligned evasion ratio versus monitoring dimension. Right: maximum linear gain at rejection probability at most $0.8$ versus reference noise.}{fig:course-detection}
-Along the least-favorable gain direction, alignment reaches target power at lower gain (Figure~\ref{fig:course-detection}, left); the omnibus penalty grows asymptotically as $T^{1/4}$ (center).
-For the synthetic week ($T=168$, $K=40$ MW), $\V{c}=(g_t^+)_{t=1}^{168}$ uses oracle directional gains and $0\le\delta_t\le60-q_t$ MW is the overstatement box. With first-order autoregressive (AR(1)) correlation $0.7$, standard deviation (SD) 5 MW and $\alpha=0.05$, aligned and omnibus evasion values are 1564.82 and 4494.33 USD, linear in reference SD (right).
-The preceding results characterize statistical detection rather than enforcement under scarce audit resources.
-Moreover, economic gain directions depend on private capabilities and rival reports, so oracle gain alignment is generally unavailable before surveillance.
-We therefore construct resource-constrained audit policies using fixed or learned economic weights in Section~\ref{sec:course-defense}.
-\ifdefined\CourseReportMainOnly Formal statements and proofs are available in the full report.\fi
+Alignment reaches target power at lower gain, with an increasing omnibus dimension penalty (Figure~\ref{fig:course-detection}, left and center).
+For a synthetic week ($T=168$, $K=40$ MW), oracle weights $c_t=g_t^+$, $0\le\delta_t\le60-q_t$ MW, AR(1) correlation $0.7$, reference SD 5 MW and $\alpha=0.05$, aligned and omnibus evasion values are 1564.82 and 4494.33 USD, linear in reference SD (right).
+Private capabilities and rival claims preclude oracle gain alignment in the fleet game; scarce audits also separate detection from enforcement.
+Section~\ref{sec:course-defense} develops practical policies using fixed or learned weights.
+
 \section{Strategic learning and adaptive surveillance}\label{sec:course-learning}
 \subsection{Owner learning}\label{sec:course-owner-learning}
-Owners do not observe current rival reports before choosing their own reports, nor do they know the action-specific probability of being audited.
-We compare a belief-based learner that estimates these quantities explicitly with an action-value learner that learns directly from realized payoffs.
-We consider unrestricted, overstatement-only and withholding-only reporting agents.
-All updates use feedback from completed surveillance windows.
+We compare belief-based and action-value learners with feedback from completed windows; reporting may be unrestricted, overstatement-only or withholding-only.
 
-\textbf{Rival learning.} Each owner maintains a marginal belief $b_{i,t}(s)$ about the aggregate rival report $S_{i,t}$ in interval $t$, initialized uniformly on $\Set{S}=\{0,5,\ldots,270\}$ MW.
-From the proportional clearing rule, a positive curtailed schedule reveals $S_{i,t}=K\ell_{i,t}/k_{i,t}-\ell_{i,t}$, whereas full acceptance of a positive report implies only $S_{i,t}\le K-\ell_{i,t}$.
-The corresponding updates, using the observed value $S_{i,t}$ in the exact case, are
+\textbf{Rival learning.}
+Owner $i$ initializes marginal beliefs $b_{i,t}$ uniformly on $\Set{S}=\{0,5,\ldots,270\}$ MW.
+A positive curtailed schedule reveals $S_{i,t}=K\ell_{i,t}/k_{i,t}-\ell_{i,t}$, while full acceptance implies only $S_{i,t}\le K-\ell_{i,t}$.
+Update and normalize to unit mass:
 \begin{equation*}
 	b_{i,t}^{+}(s)\propto\begin{cases}
 		\mathbf{1}_{\{s=S_{i,t}\}}, & 0<k_{i,t}<\ell_{i,t},\\
 		(0.98b_{i,t}(s)+0.02/55)\mathbf{1}_{\{s\le K-\ell_{i,t}\}}, & k_{i,t}=\ell_{i,t}>0.
 	\end{cases}
 \end{equation*}
-Normalize to unit mass.
-Exact feedback concentrates the belief on the latest observed rival aggregate; the uniform mixture in the censored case prevents earlier observations from permanently excluding feasible values.
-These are adaptive predictions for the next window, not a posterior over a fixed unknown rival strategy.
-They determine the estimated unilateral gain for a candidate deviation:
+The mixture prevents permanent exclusion of feasible values; these are adaptive predictions, not a posterior over a fixed rival strategy.
+Estimated unilateral gain is
 \begin{equation*}
 	\widehat G_i(\V{\delta})=\sum_{t=1}^T\sum_{s\in\Set{S}}b_{i,t}(s)M_t[x_{i,t}(q_{i,t}+\delta_t,s)-x_{i,t}(q_{i,t},s)].
 \end{equation*}
 
-\textbf{Enforcement learning.} Each owner separately estimates the audit probability $\widehat p_i(\V{\delta})$ for each of the nine deviations, initialized at the average audit coverage $B_1/(NH)$.
-After choosing $\V{\delta}_i$ and observing whether an audit occurred, it updates only that action:
+\textbf{Enforcement learning.}
+Initialize action-specific audit estimates $\widehat p_i(\V{\delta})=B_1/(NH)$ and update only the selected action after observing the audit indicator:
 \begin{equation*}
 	\widehat p_i^{+}(\V{\delta}_i)=0.8\widehat p_i(\V{\delta}_i)+0.2a_{i,k}.
 \end{equation*}
-An audit raises the estimated risk of the selected action, while no audit lowers it.
-The belief learner combines the two estimates in the approximate incremental payoff
+The belief learner maximizes the plug-in incremental payoff
 \begin{equation*}
 	J_i(\V{\delta})=\widehat G_i(\V{\delta})-\widehat p_i(\V{\delta})([\widehat G_i(\V{\delta})]_++f_0),\qquad \V{\delta}\ne\V{0}.
 \end{equation*}
-Set $J_i(\V{0})=0$ and maximize the score, except with probability 0.08 when the owner explores uniformly over the nine actions.
-The score is a plug-in approximation to the expected payoff difference, not an exact Bayesian best response, since the audit indicator and gain can be correlated.
+Set $J_i(\V{0})=0$ and explore uniformly with probability 0.08.
+This is not an exact Bayesian best response because gain and auditing may be correlated.
 
-\textbf{Action-value learning.} Alternatively, the owner partitions its capability vector into four states $s_i=\mathbf{1}_{\{q_{i,1}\ge20\}}+2\mathbf{1}_{\{q_{i,2}\ge20\}}$ and stores a value $Q_i(s_i,\V{\delta})$ and visit count $n_i(s_i,\V{\delta})$ for each of the nine actions, initially zero.
-Upon observing its own net settlement $U_i$, increment the selected state-action count and update
+\textbf{Action-value learning.}
+Alternatively, partition capabilities into four states $s_i=\mathbf{1}_{\{q_{i,1}\ge20\}}+2\mathbf{1}_{\{q_{i,2}\ge20\}}$ and initialize action values $Q_i$ and visit counts $n_i$ to zero for each state and action.
+After observing net settlement $U_i$, increment the selected count and update
 \begin{equation*}
 	Q_i^{+}(s_i,\V{\delta}_i)=Q_i(s_i,\V{\delta}_i)+\frac{U_i-Q_i(s_i,\V{\delta}_i)}{\sqrt{n_i(s_i,\V{\delta}_i)}}.
 \end{equation*}
-The owner maximizes its estimated immediate settlement except during uniform exploration with probability 0.12.
-Unlike the belief learner, it does not use explicit rival or audit estimates in its decision; it is a contextual, myopic value learner rather than discounted Q-learning.
-
-Rival learning improves estimates of economic gains, whereas enforcement learning adapts reporting decisions to the perceived risk of sanctions.
-The actual enforcement probabilities are determined by the monitor's audit policy, which we describe next.
+The owner maximizes estimated immediate settlement with uniform exploration probability 0.12.
+This is contextual, myopic value learning rather than discounted Q-learning.
+The audit policy determines the enforcement feedback these learners observe.
 
 \subsection{Monitor learning and audit allocation}\label{sec:course-defense}
-The monitor combines statistical screening, risk ranking and resource-constrained audit allocation.
-Statistical screening identifies suspicious reports, whereas audit allocation determines which owners are verified and potentially sanctioned.
-
-\textbf{Statistical screening.}
-Following Section~\ref{sec:course-benchmarks}, we construct omnibus and economically weighted surveillance statistics.
-Suppressing owner indices, let $r_t=(\ell_t-q_t^{\mathrm{ref}})/5$ denote the reporting residual standardized by the nominal reference noise SD.
-For the two-interval benchmark, define
+\textbf{Statistical screening and ranking.}
+Following Section~\ref{sec:course-benchmarks}, let $r_t=(\ell_t-q_t^{\mathrm{ref}})/5$ denote the standardized residual in the nominal two-interval fleet, suppressing owner indices.
+The omnibus and weighted statistics are
 \begin{equation*}
 	Z_{\mathrm{o}}=r_1^2+r_2^2,\qquad Z_{\mathrm{w}}=\frac{\max_{\pm}|wr_1\pm(1-w)r_2|}{\sqrt{w^2+(1-w)^2}},
 \end{equation*}
-where $w\in[0,1]$ is the normalized economic weight of the first interval.
-The omnibus statistic measures deviation magnitude, whereas the weighted statistic emphasizes economically sensitive intervals.
-Unlike the directional benchmark in Section~\ref{sec:course-benchmarks}, the weighted statistic considers four signed projections to accommodate simultaneous overstatement and withholding.
-For fleet-level significance $\alpha_{\mathrm{F}}$, the omnibus and weighted alarm thresholds are
-\begin{equation*}
-	h_{\mathrm{o}}=\chi^2_{2,1-\alpha_{\mathrm{F}}/N},\qquad h_{\mathrm{w}}=z_{1-\alpha_{\mathrm{F}}/(4N)}.
-\end{equation*}
-Under the nominal independent Gaussian reference law and predictable weights, Bonferroni correction bounds the probability of any false alarm across the fleet by $\alpha_{\mathrm{F}}=0.05$.
-
-\textbf{Risk ranking.}
-Statistical alarms alone do not determine which owners should be audited.
-We convert the surveillance statistics into audit-ranking scores:
+where $w$ is the normalized first-interval economic weight.
+The weighted test uses four signed projections for mixed-sign deviations, unlike the two-direction benchmark.
+Thresholds $h_{\mathrm{o}}=\chi^2_{2,1-\alpha_{\mathrm{F}}/N}$ and $h_{\mathrm{w}}=z_{1-\alpha_{\mathrm{F}}/(4N)}$ control fleet false alarms at $\alpha_{\mathrm{F}}=0.05$ by Bonferroni under nominal independent Gaussian noise and predictable weights.
+Audit-ranking scores are
 \begin{equation*}
 	R_{\mathrm{o}}=\mathbf{1}_{\{Z_{\mathrm{o}}>h_{\mathrm{o}}\}},\qquad R_{\mathrm{w}}=Z_{\mathrm{w}}\bigl(1+\mathbf{1}_{\{Z_{\mathrm{w}}>h_{\mathrm{w}}\}}\bigr).
 \end{equation*}
-The omnibus score distinguishes alarming from nonalarming owners, whereas the weighted score ranks owners continuously and doubles the severity of alarming reports.
-We also consider continuous omnibus ranking, $R_{\mathrm{o,c}}=\sqrt{Z_{\mathrm{o}}}$, to assess the contribution of continuous prioritization without economic weighting.
+The first ranks binary alarms; the second ranks severity continuously, doubling alarming scores.
+Continuous omnibus ranking $R_{\mathrm{o,c}}=\sqrt{Z_{\mathrm{o}}}$ isolates the change from binary to continuous omnibus ranking.
 
-\textbf{Resource-constrained audit allocation.}
-Given the remaining budget $B_k$, the monitor randomly rounds the mean quota
-\begin{equation*}
-	b_k=\min\left\{b_{\max},\frac{B_k}{H-k+1}\right\}
-\end{equation*}
-to an integer quota $m_k$ with mean $b_k$.
-With probability $\rho_k$, the monitor draws a uniform subset of $m_k$ owners; otherwise, it selects the highest-risk eligible owners.
-The quota distribution and mixture probability are determined before reports.
-Random tie breaking and permutations determine audit inclusion probabilities.
-Forced policies fill the quota, whereas optional policies may skip ranked audits.
-Eligibility restrictions affect only the ranked branch.
-Thus, an alarm does not guarantee an audit, and an owner without an alarm may still be audited.
-Only audits reveal true capabilities and trigger sanctions for violations.
+\textbf{Audit allocation.}
+Randomly round $b_k=\min\{b_{\max},B_k/(H-k+1)\}$ to quota $m_k$ with mean $b_k$.
+With probability $\rho_k$, select a uniform subset of $m_k$ owners; otherwise, select the highest-risk eligible owners, breaking ties randomly.
+Quota distribution and mixture are fixed before reports.
+Forced policies fill the quota; optional policies restrict eligibility only in the ranked branch and may skip audits.
+Alarms need not produce audits and nonalarming owners can be audited; only audits verify capability and trigger sanctions.
 
-\textbf{Economic weight selection and learning.}
-An inexpensive proxy for economic importance is the normalized absolute operating margin,
-\begin{equation*}
-	w^{\mathrm{fixed}}=\frac{|M_1|}{|M_1|+|M_2|}.
-\end{equation*}
-However, the directional gains derived in Section~\ref{sec:course-game} also depend on congestion, private capabilities and rival reports.
-The monitor therefore learns economic sensitivities from audited observations.
-Upon auditing owner $i$, compute
+\textbf{Economic weight learning.}
+The fixed proxy $w^{\mathrm{fixed}}=|M_1|/(|M_1|+|M_2|)$ ignores congestion and rivals.
+Upon auditing owner $i$, compute the favorable marginal sensitivity
 \begin{equation*}
 	c_{i,t}=\begin{cases}
 		|M_t|KS_{i,t}/(q_{i,t}+S_{i,t})^2, & q_{i,t}+S_{i,t}>K,\\
 		[-M_t]_+, & q_{i,t}+S_{i,t}\leq K.
 	\end{cases}
 \end{equation*}
-This quantity measures the positive marginal gain in the economically favorable reporting direction.
-With actual audit inclusion probability $p_i$ conditional on ranking and history, initialize $u_{i,t}=v_{i,t}=1$ and update upon audit:
+Initialize $u_{i,t}=v_{i,t}=1$ and update upon audit with actual inclusion probability $p_i$ conditional on ranking and history:
 \begin{equation*}
 	u_{i,t}^{+}=0.9u_{i,t}+0.1c_{i,t}/p_i,\qquad v_{i,t}^{+}=0.9v_{i,t}+0.1/p_i.
 \end{equation*}
-The normalized learned weight is
-\begin{equation*}
-	w_i^{\mathrm{learned}}=\frac{u_{i,1}/v_{i,1}}{u_{i,1}/v_{i,1}+u_{i,2}/v_{i,2}}.
-\end{equation*}
-Unaudited estimates remain unchanged.
-Inverse-inclusion weighting addresses selective observations without ensuring unbiased closed-loop estimates.
-The updated weights are used in subsequent surveillance windows.
+For subsequent windows normalize $w_i^{\mathrm{learned}}=(u_{i,1}/v_{i,1})/(u_{i,1}/v_{i,1}+u_{i,2}/v_{i,2})$.
+Unaudited estimates remain unchanged; inverse-inclusion weighting addresses selective observations without guaranteeing unbiased estimates.
 
 \textbf{Effect of weight errors.}
-With full observation and zero tolerance, nonzero predictable weights preserve the nominal level of the aligned test under the conditional Gaussian reference law.
-For nonnegative deviations and weights and entrywise nonnegative covariance, componentwise approximation
+Under full observation and zero tolerance, nonzero predictable weights preserve the nominal aligned-test level under the conditional Gaussian law.
+For nonnegative deviations and weights, entrywise nonnegative covariance and $(1+\varepsilon)^{-1}\V{c}\le\widehat{\V{c}}\le(1+\varepsilon)\V{c}$,
 \begin{equation*}
-	(1+\varepsilon)^{-1}\V{c}\leq\widehat{\V{c}}\leq(1+\varepsilon)\V{c}
+	\mathcal E_c(\phi_{\widehat c};\bar q)\le(1+\varepsilon)^2\sigma_c\mu^\star.
 \end{equation*}
-implies the true-gain evasion bound
-\begin{equation*}
-	\mathcal{E}_c(\phi_{\widehat c};\bar q)\leq(1+\varepsilon)^2\sigma_c\mu^\star.
-\end{equation*}
-In contrast, if $c_t>0=\widehat c_t$, a feasible deviation $\bar\delta_t\V{e}^{(t)}$ along the $t$th unit vector retains gain $c_t\bar\delta_t$ even as reference noise vanishes.
-These results motivate learning economic weights and preventing extreme weight imbalance.
-They do not establish that the learned weights satisfy the approximation condition or that the bound extends directly to weighted multi-tail screening.
-\ifdefined\CourseReportMainOnly\else See Proposition~\ref{prop:course-weights} and its proof in Appendix~\ref{app:course-weight-errors}.\fi
+If $c_t>0=\widehat c_t$, a feasible deviation $\bar\delta_t\V{e}^{(t)}$ retains gain $c_t\bar\delta_t$ even as noise vanishes.
+This motivates learning and clipping, without establishing estimator accuracy or extending the bound to multi-tail screening.
+\ifdefined\CourseReportMainOnly\else See Proposition~\ref{prop:course-weights} in Appendix~\ref{app:course-weight-errors}.\fi
 
 \textbf{Monitor policies.}
-Table~\ref{tab:course-monitor-policies} summarizes four forced policies that combine statistical screening, risk ranking, economic weight selection and uniform audit coverage.
-
+Table~\ref{tab:course-monitor-policies} summarizes the four forced policies.
 \par\noindent\begin{minipage}{\linewidth}
 	\centering
 	\captionof{table}{Resource-constrained monitor policies.}
@@ -284,109 +234,71 @@ Table~\ref{tab:course-monitor-policies} summarizes four forced policies that com
 	\end{tabular}
 \end{minipage}\par
 
-D0 provides the statistical baseline.
-D1 introduces fixed economic weights and continuous risk ranking, whereas D2 learns economic weights from audited observations.
-Both D1 and D2 clip their weights to $[0.15,0.85]$.
-D3 clips learned weights to $[0.36,0.64]$ and increases uniform audit coverage to certify stagewise deterrence when feasible (Section~\ref{sec:course-certified}).
-The clipping protects against extreme weight imbalance, whereas the uniform audit floor provides the deterrence guarantee when the certificate holds.
-We additionally compare uniform auditing ($\rho_k=1$), weighted screening with uniform auditing, and continuous omnibus ranking ($\rho_k=0.1$) to distinguish the effects of statistical screening from those of audit prioritization.
-
-Together, owner and monitor learning produce an adaptive feedback loop in which reporting behavior determines surveillance observations, audits determine enforcement feedback, and audited capabilities inform subsequent screening weights.
-None of these adaptive mechanisms establishes equilibrium convergence.
+D1 introduces economic weighting and continuous ranking relative to D0; D2 replaces fixed weights with learned weights.
+D1 and D2 clip weights to $[0.15,0.85]$.
+D3 clips to $[0.36,0.64]$ and raises uniform coverage for stage deterrence when feasible (Section~\ref{sec:course-certified}).
+Coverage, not clipping, provides the certificate.
+Comparators include uniform auditing ($\rho_k=1$) with omnibus or weighted screening, and continuous omnibus ranking ($\rho_k=0.1$).
+None of the learning rules ensures equilibrium convergence.
 
 \subsection{Numerical findings}\label{sec:course-learning-findings}
-\textbf{Competing effects of learning.} Experiment 71 compares six reporting policies over 50 windows with zero or 50 audits under D0.
-Audits recover gains from fixed policies without changing their reports, but reduce the belief learner's violation frequency from 99.08\% to 49.03\% and unrecovered gain from 94.89 to 32.08 kUSD (Figure~\ref{fig:course-learning}(a)).
-Fixed overstatement leaves no unused energy, whereas the no-audit Nash benchmark leaves 355 MWh unused.
+\textbf{Competing effects of learning.}
+Experiment 71 compares six reporting policies over 50 windows with zero or 50 audits under D0.
+Audits recover gains from fixed policies without changing reports, but reduce belief-learner violations from 99.08\% to 49.03\% and exposure from 94.89 to 32.08 kUSD (Figure~\ref{fig:course-learning}(a)).
+Fixed overstatement leaves no unused energy; the no-audit Nash benchmark leaves 355 MWh.
 \reportplot{report/02-strategic-learning}{1.75in}{Experiments 71 and 88 (100 paired realizations each): (a) episode exposure under D0; (b) ten-window mean violation frequencies under D2, with generator updates toggled.}{fig:course-learning}
-Experiment 88 isolates the three learning updates in a $2^3$ factorial design with 200 windows and one audit per window; disabled updates freeze the common initial estimates (uniform rival beliefs, audit probability 0.1, equal monitor weights).
-With monitor learning enabled, rival learning alone raises episode violation frequency from 7.07\% to 98.64\% relative to neither owner update: clearing feedback reveals profitable deviations that the conservative prior obscures.
-Adding enforcement learning reduces violations to 17.68\% (paired change $[-81.21,-80.71]$ percentage points, 95\% Monte Carlo interval) and raw positive gain from 377.47 to 41.93 kUSD, not merely increasing recovery.
+Experiment 88 uses a $2^3$ factorial design over 200 windows with one audit per window, freezing disabled updates at uniform rival beliefs, audit probability 0.1 and equal weights.
+With monitor learning enabled, rival learning alone raises violations from 7.07\% to 98.64\% by revealing gains obscured by the prior.
+Adding enforcement learning reduces violations to 17.68\% (paired 95\% Monte Carlo interval for change $[-81.21,-80.71]$ percentage points) and raw positive gain from 377.47 to 41.93 kUSD.
 Late violations approach the 7.11\% exploration floor (9.22\% in the last 100 windows; Figure~\ref{fig:course-learning}(b)).
-With both owner updates enabled, adapting monitor weights changes exposure by $-618$ USD (interval $[-1272,37]$); midpoint activation in experiment 89 gives $+167$ USD ($[-111,444]$) over the second half.
-Neither comparison establishes additional benefit from weight learning at this operating point, and the effects of rival learning depend on initialization.
+With both owner updates, adapting monitor weights changes exposure by $-618$ USD (interval $[-1272,37]$); midpoint activation (89) changes second-half exposure by $+167$ USD ($[-111,444]$).
+Neither establishes additional benefit from weight learning.
+\ifdefined\CourseReportMainOnly\else See Appendices~\ref{app:course-strategy-comparison}--\ref{app:course-monitor-switch} for setups and ablations.\fi
 
-\textbf{Effect of audit allocation and economic weighting.}
-Experiments 73 and 76 evaluate the monitor policies in Table~\ref{tab:course-monitor-policies} against belief-based reporting agents.
-Experiment 73 compares policies across audit budgets of 25, 50 and 100, whereas experiment 76 compares alternative ranking mechanisms at a budget of 100.
-The comparisons examine statistical prioritization, continuous ranking, economic weighting and weight learning.
+\textbf{Audit allocation and weighting.}
+Experiments 73 and 76 compare belief learners across budgets of 25, 50 and 100 and alternative rankings at budget 100, respectively.
 \reportplot{report/04-resource-allocation}{2.10in}{Experiments 73 and 76: audit budget and ranking ablation, 100 paired seeds. Uniform and D3 coincide at 25 and 50 audits. W denotes weighted screening; omni-risk is continuous omnibus severity.}{fig:course-resources}
-In Figure~\ref{fig:course-resources}, at 50 audits, D2 lowers exposure by 18.1\% relative to D0 and by 7727 USD relative to uniform auditing (paired 95\% Monte Carlo interval $[-8663,-6791]$ USD).
-However, the D2--D0 comparison combines economic weighting, continuous ranking and weight learning.
-At 100 audits, violations approach the belief learner's exploration floor of $0.08\cdot8/9\approx7.1\%$.
-Continuous omnibus ranking reduces exposure to 1431 USD relative to 2164 USD under uniform auditing (paired difference $-732$ USD, interval $[-905,-559]$ USD).
-Fixed and learned weighted ranking yield exposures of 1521 and 1517 USD, respectively.
-Thus, continuous prioritization improves resource allocation, but neither fixed nor learned economic weighting outperforms continuous omnibus ranking in this comparison.
-The weighted and continuous omnibus rankings also differ in their treatment of alarms, so this comparison does not isolate economic weighting alone.
-Together with experiments 88 and 89, these results do not establish an additional benefit from monitor weight learning at the tested operating points.
+At 50 audits, D2 lowers exposure by 18.1\% versus D0 and 7727 USD versus uniform (paired interval $[-8663,-6791]$ USD).
+At 100 audits, violations approach 7.1\% (the exploration floor); continuous omnibus exposure is 1431 USD versus uniform 2164 USD (paired difference $-732$ USD, interval $[-905,-559]$ USD).
+Fixed and learned weighted rankings yield 1521 and 1517 USD.
+Continuous ranking helps, but weighted rankings do not outperform continuous omnibus here and differ also in alarm enhancement.
 
-\textbf{Collective strategic behavior.}
-Controlled two-owner games illustrate collective losses, cycling and fragile coordination under modified payoff and information structures.
-Under an overstatement fee (experiment 64), individually optimal reporting reduces joint owner payoff by 16\% relative to truth, despite unchanged dispatch; this is a fee transfer, not a demonstrated social welfare loss.
-Under a shared congestion charge, simultaneous exact best responses can cycle, even with perfect information.
-With memory-one Q-learning (experiment 66), both owners earn above the stage Nash payoff in 49 of 50 frozen policy pairs, but only 21 also pass the 1 USD normalized unilateral deviation test on the recurrent orbit and none pass it at every state.
-These diagnostics illustrate possible strategic behavior rather than establish cycling, collusion or convergence in the fleet game.
-\ifdefined\CourseReportMainOnly\else The game formulations, learning rule and deviation tests are detailed in Appendix~\ref{app:course-collective} and Figure~\ref{fig:course-emergent}.\fi
-
-\textbf{Information gaps.} In experiment 65, a focal owner updates a Bayesian belief over two possible rival-report distributions.
-The initially preferred report produces identical censored feedback under both models, leaving all 100 nonexploring learners unable to correct their initial beliefs.
-With 2\% uniform exploration, all 100 assign the incorrect model probability below 0.05 by the end, and mean expected regret falls from 425 to 25.67 USD per round.
-In the alarm-triggered sanction game (67), all 100 frozen policy pairs report truthfully under two-interval screening but overstate in the omitted interval under partial screening, leaving 292.50 USD expected unrecovered gain per window.
-These results motivate surveillance that accounts for adaptive responses and information gaps, without assuming equilibrium convergence.
-\ifdefined\CourseReportMainOnly\else
-Appendices~\ref{app:course-strategy-comparison}--\ref{app:course-monitor-switch} detail the strategy comparison, factorial design and monitor activation experiment.
-Appendix~\ref{app:course-information-gaps} details the information-gap experiments.
-\fi
+\textbf{Collective behavior and information gaps.}
+Controlled games with modified payoff and information structures show a 16\% joint owner-payoff reduction despite unchanged dispatch (64, fee transfers), cycling under simultaneous exact best responses (64), and above-Nash earnings in 49 of 50 frozen memory-one Q-policy pairs but no all-state stable above-Nash pair at the 1 USD deviation tolerance (66).
+With censored feedback, exploration enables correction of an erroneous rival belief (65); omitting an interval from screening induces violations in all 100 learned pairs with 292.50 USD expected unrecovered gain (67).
+These diagnostics illustrate possible mechanisms, not convergence or collusion in the fleet.
+\ifdefined\CourseReportMainOnly\else See Appendix~\ref{app:course-collective}, Figure~\ref{fig:course-emergent} and Appendix~\ref{app:course-information-gaps} for formulations and detailed results.\fi
 
 \section{Certified deterrence}\label{sec:course-certified}
-The monitor policies introduced in Section~\ref{sec:course-defense} use statistical evidence to prioritize scarce audits.
-However, an economically important deviation may receive a low ranking and consequently face insufficient enforcement.
-D3 addresses this limitation by protecting audit inclusion probabilities independently of the surveillance score.
-
 \textbf{Guaranteed stagewise deterrence.}
-Suppose the positive unilateral gain of owner $i$ is bounded by $\bar G_i$ and the conditional audit probability of every nonzero deviation is at least $\underline{\Lambda}_i$.
-Since an audit recovers positive gains and imposes a fine, the expected incremental stage payoff of a deviation is $G_i-\Lambda_i(G_i^++f_0)$.
-Truth is a strict stage best response whenever
+A deviation has expected incremental payoff $G_i-\Lambda_i(G_i^++f_0)$.
+For positive gain bounded by $\bar G_i$ and conditional audit probability bounded below by $\underline{\Lambda}_i$, truth is strictly preferred if $\underline{\Lambda}_i>\bar G_i/(\bar G_i+f_0)$.
+The forced uniform audit branch guarantees the floor $\underline{\Lambda}_i=\rho_k b_k/N$ independently of ranking, so for all owners it suffices that
 \begin{equation*}
-	\underline{\Lambda}_i>\frac{\bar G_i}{\bar G_i+f_0}.
+	\frac{\rho_k b_k}{N}>\frac{\bar G}{\bar G+f_0},
 \end{equation*}
-Under the forced randomized audit policy in Section~\ref{sec:course-defense}, the uniform branch guarantees the audit probability floor $\underline{\Lambda}_i=\rho_k b_k/N$.
-Consequently, a sufficient condition for strict deterrence is
-\begin{equation*}
-	\frac{\rho_k b_k}{N}>\frac{\bar G_i}{\bar G_i+f_0}.
-\end{equation*}
-If this condition holds for every owner and every feasible deviation, truthful reporting is strictly dominant in the stage game, and the truthful BNE is unique on positive-probability capability types.
-For $\rho_k b_k>0$, the corresponding sufficient fine is $f_0>\bar G_i(N/(\rho_k b_k)-1)$, increasing with fleet size at fixed gain bound and audit resources.
-The guarantee concerns stage incentives rather than dynamic incentive compatibility and applies to forced audit policies.
-\ifdefined\CourseReportMainOnly\else The formal result and its proof are given in Appendix~\ref{app:course-enforcement}.\fi
+where $\bar G$ bounds every owner's positive unilateral gain.
+Then truth is strictly dominant in the stage game and the truthful BNE is unique on positive-probability types; the sufficient fine is $f_0>\bar G(N/(\rho_k b_k)-1)$ for positive coverage.
+This is not dynamic incentive compatibility.
+\ifdefined\CourseReportMainOnly\else See Appendix~\ref{app:course-enforcement} for the formal guarantee.\fi
 
 \textbf{Protected audit coverage.}
-Let $\bar G$ be a common upper bound on positive unilateral gains.
 For $b_k>0$, D3 sets
 \begin{equation*}
 	\rho_k=\min\left\{1,\max\left\{0.1,\frac{N}{b_k}\left(\frac{\bar G}{\bar G+f_0}+10^{-6}\right)\right\}\right\}.
 \end{equation*}
-The positive slack places the desired audit probability above the strict deterrence threshold.
-If the desired coverage exceeds available resources, D3 uses uniform auditing and checks certification against the actual audit floor.
-When $b_k=0$, D3 sets $\rho_k=1$ but conducts no audits, and the certificate cannot hold.
-Increasing protected coverage reduces the resources available for targeted auditing, creating a tradeoff between guaranteed deterrence and empirical recovery.
-
-\textbf{Certification benchmark.}
-Enumerating capability $q\in\{10,15,20,25\}$, rival claim $S\in\{45,50,\ldots,270\}$ and deviation $\delta\in\{-5,0,5\}$ (MW), and summing the per-interval maximum gains gives $\bar G=247.41$ USD, compared with the Lipschitz bound of 325 USD.
-This bound is specific to the nominal export capacity and operating margins.
-Under the operating shifts and rare-event conditions in Section~\ref{sec:course-resilience}, the bound must be recomputed before certification.
-Certification is therefore conditional on the operating state and remaining audit resources.
+If desired coverage exceeds resources, D3 uses uniform auditing and checks the actual floor; no certification is possible at $b_k=0$.
+Enumerating $q\in\{10,15,20,25\}$, $S\in\{45,50,\ldots,270\}$ and $\delta\in\{-5,0,5\}$ MW and summing per-interval maxima gives $\bar G=247.41$ USD (Lipschitz bound 325 USD).
+Certification is conditional on remaining resources and public operating conditions; changed conditions require recomputation.
 \reportplot{report/05-certified-adaptation}{2.25in}{Experiments 75 and 77: sufficient uniform-pacing frontier and simulated certification (left); mean violation frequency of matched belief learners (right), with defense switch after window 25.}{fig:course-certified}
-Figure~\ref{fig:course-certified}(a): D3 certifies at 100 audits and a 1200 USD fine but has higher exposure than D2: exploration violates stage best responses and uniform audits recover less than targeted audits. In (b), fixed overstatement gives identical raw gain (45893 USD) and nearly identical exposure (41303 USD rounded): actions and quota are fixed, recovery changes little. Switching D0 to D2 reduces belief exposure from 32082 to 29471 USD and action-value exposure from 13847 to 11973 USD. Belief violations fall from 49.0\% to 45.5\%; overstatement-only exposure falls from 16947 to 15613 USD, withholding-only from 446 to 435 USD. Owners learn rival claims and enforcement risk, while the monitor learns gain weights rather than owner policies.
-This is adaptation, not dynamic equilibrium; stagewise deterrence requires no learning convergence.
-D2 seeks improved empirical audit allocation through learned economic weights, whereas D3 additionally protects stage incentives through a report-independent audit probability floor.
-The deterrence certificate does not guarantee lower exposure against exploratory or misspecified reporting agents.
+D3 certifies at 100 audits and a 1200 USD fine but has higher exposure than D2 because exploration persists and uniform auditing sacrifices targeting (Figure~\ref{fig:course-certified}(a)).
+Switching D0 to D2 after window 25 leaves fixed overstatement raw gain and exposure essentially unchanged (45893 and 41303 USD) but reduces belief exposure from 32082 to 29471 USD and action-value exposure from 13847 to 11973 USD.
+Belief violations fall from 49.0\% to 45.5\%; overstatement-only exposure falls from 16947 to 15613 USD and withholding-only from 446 to 435 USD.
+Stage deterrence requires no learning convergence and does not guarantee lower exposure against exploratory agents.
 
 \section{Resilience under contested conditions}\label{sec:course-resilience}
 \textbf{Contested scenarios.}
-We evaluate whether the monitor policies in Table~\ref{tab:course-monitor-policies} remain effective when operating conditions, reference accuracy or reporting strategies differ from the nominal benchmark.
-The paired scenarios include nominal truthful reporting, stationary strategic behavior, a midpoint operating shift to $K=90$ MW and $\V{M}=(-15,55)$ USD/MWh, a midpoint doubling of reference noise SD without recalibration, a rare window with $K=65$ MW and $\V{M}=(100,80)$ USD/MWh, and an alternative action-value learner.
-
+Paired scenarios include nominal truth, stationary strategic behavior, midpoint shift to $K=90$ MW and $\V{M}=(-15,55)$ USD/MWh, midpoint doubling of reference SD without recalibration, a rare window with $K=65$ MW and $\V{M}=(100,80)$ USD/MWh, and an alternative action-value learner.
 \par\noindent\begin{minipage}{\linewidth}\centering
 \captionof{table}{Experiment 74: nominal audits used and truthful false-alarm rate (FA); mean contested episode exposure (kUSD), 100 paired seeds, budget 50.}\label{tab:course-resilience}
 \small\setlength{\tabcolsep}{4pt}
@@ -402,33 +314,37 @@ D3 & 50 & 0.458 & 34.00 & 41.55 & 34.00 & 38.24 & 15.94 \\
 \end{tabular}
 \end{minipage}\par
 
-\textbf{Robustness of monitor policies.}
-Table~\ref{tab:course-resilience} shows that D2 has the lowest or near-tied-lowest exposure across the contested scenarios.
-However, D1 and D2 differ by at most 0.05 kUSD under the operating shift and the alternative reporting agent at the displayed precision.
-The alternative learner generates less exposure than the belief learner (D0 exposure 13.85 vs. 32.08 kUSD), while preserving the ordering $\mathrm{D0}>\mathrm{D1}\approx\mathrm{D2}$.
-D3 cannot certify deterrence at this audit budget, and its increased uniform coverage reduces the resources available for targeted recovery.
+D2 has the lowest or near-tied-lowest exposure across scenarios (Table~\ref{tab:course-resilience}); D1 and D2 differ by at most 0.05 kUSD under shift and the alternative agent.
+The alternative agent generates less exposure while preserving $\mathrm{D0}>\mathrm{D1}\approx\mathrm{D2}$.
+D3 cannot certify at budget 50.
 \reportplot{report/06-resilience-tradeoff}{2.3in}{Experiments 74 and 78: contested-condition losses (100 paired seeds, 50 audits) and nominal audits versus stationary contested losses (50 paired seeds; caps 25, 50, 100). Nominal truthful losses are zero.}{fig:course-resilience}
-Figure~\ref{fig:course-resilience}(a) visualizes the contested-condition comparison.
-Under noise error, D0's pooled truthful-owner alarm rate rises from 0.46\% to 19.0\% (post-midpoint theoretical rate 26.6\%; 71.3\% of truthful reports occur after midpoint).
+Under noise error, D0's pooled truthful-owner alarm rate increases from 0.46\% to 19.0\% (post-midpoint theoretical rate 26.6\%; 71.3\% of truthful reports occur after midpoint).
 
 \textbf{Resource-performance tradeoffs.}
-Unlike forced policies, optional policies may leave audit resources unused when the risk scores of the remaining owners are sufficiently low.
-We evaluate the tradeoff between reduced nominal audit burden and increased contested exposure.
-Optional policies use a 10\% uniform mixture and audit-ranking score cutoff 2. At cap 50, optional weighted ranking saves about 30\% of nominal audits versus D2 but leaves 3320 USD more contested exposure. At cap 100 it saves 25.5 nominal audits versus optional omnibus but incurs 430 USD more exposure; empirical 95th-percentile losses are 3798 versus 3190 USD, rare-event means 3155 versus 2644 USD. Figure~\ref{fig:course-resilience}(b) compares nominal audit burden and contested exposure.
-\subsection{Extension to colocated storage}\label{sec:course-storage}
-Experiment 79 adds a lossless two-period battery with zero initial and terminal energy, shifting $u$ MWh to yield net capabilities $(q_1-u,q_2+u)$. We enumerate feasible 5 MW increments with known rivals and no audits. In experiment 80, opposite wind and battery claim deviations $(\V{h},-\V{h})$ with $\V{h}=(5,-5)$ MW preserve aggregate capability and terminal state of charge (SOC).
-\reportplot{report/07-storage-extension}{2.25in}{Experiments 79--80: (a) optimized reporting advantage (1,000 paired draws, margins $(-15,50)$ or $(50,-15)$ USD/MWh); (b) known-direction level-0.05 power (lines) and Monte Carlo estimates (open markers; 10,000 score draws). Aggregate-only and terminal-augmented tests coincide.}{fig:course-storage}
-Figure~\ref{fig:course-storage}(a): 5 MWh storage increases reporting advantage from 131 to 153 USD for negative-to-positive margins; the reverse regime is unchanged. In (b), independent Gaussian references (SD 5 in each channel's units) give power 0.05 under aggregate or terminal-augmented monitoring, 0.260 with the SOC trajectory and 0.639 with component references at 5 MW. This illustrates the structural information limit discussed in Section~\ref{sec:course-benchmarks}: deviations in the observation null space may retain economic gain. Neither diagnostic extends fleet deterrence to storage.
+Optional policies use a 10\% uniform mixture and ranked-score cutoff 2.
+At cap 50, optional weighted ranking saves about 30\% of nominal audits versus D2 but leaves 3320 USD more contested exposure.
+At cap 100, it saves 25.5 nominal audits versus optional omnibus at 430 USD additional exposure; empirical 95th-percentile losses are 3798 versus 3190 USD and rare-event means 3155 versus 2644 USD (Figure~\ref{fig:course-resilience}(b)).
+
+\textbf{Colocated storage.}
+In controlled experiments 79--80, a 5 MWh battery increases reporting advantage from 131 to 153 USD under negative-to-positive margins; aggregate and terminal measurements cannot detect certain component deviations, illustrating the null-space limitation in Section~\ref{sec:course-benchmarks}.
+\ifdefined\CourseReportMainOnly\else See Appendix~\ref{app:course-storage} and Figure~\ref{fig:course-storage} for the setup and power comparison.\fi
+These results do not extend fleet deterrence to storage.
+
 \section{Prototype, verification and conclusions}
-The Python prototype integrates clearing/environment, owner agents (fixed, Nash, belief, action-value, restricted attackers), D0--D3 and optional audit policies, a paired-seed scenario runner, metrics and Gnuplot output. Configure \texttt{experiments.toml} for Slurm-TUI or run numbered Python scripts (IDs are filename prefixes). Outputs are DAT tables, JSON summaries and figures in \texttt{results/}; see \url{https://github.com/subhamsaha1997/wargame}. Fleet seed: 20261210 (100 paired realizations per arm for 71--77, 50 for 78). Feasibility, budget and propensity checks include independent 50,000-draw checks of forced and optional inclusion probabilities (maximum discrepancy below 0.0035). Monte Carlo intervals quantify simulation error.
+The reproducible Python prototype implements clearing, reporting agents, D0--D3, paired experiments and Gnuplot figures (\url{https://github.com/subhamsaha1997/wargame}).
+Fleet experiments 71--77 use 100 paired realizations per arm and 78 uses 50, with seed 20261210.
+Feasibility, budget and propensity checks include 50000-draw inclusion-probability tests (maximum discrepancy below 0.0035).
+\ifdefined\CourseReportMainOnly\else See Appendix~\ref{app:course-verification} for implementation details.\fi
 
 \textbf{Answers to research questions.}
-(i) Congestion and margins determine profitable directions; gain alignment limits evasion, but equilibrium depends on sanctions (Figure~\ref{fig:course-detection} and Section~\ref{sec:course-learning}).
-(ii) Rival learning exposes profitable deviations, whereas enforcement learning suppresses their exploitation in the factorial benchmark (Figure~\ref{fig:course-learning}); the controlled diagnostics in Section~\ref{sec:course-learning} establish neither fleet convergence nor collusion.
-(iii) Continuous ranking improves on binary alarms; learned weights need not beat continuous omnibus ranking (Figure~\ref{fig:course-resources}).
-(iv) Operating shifts, noise error and agent changes affect exposure or calibration; D2 improves on D0 in tested cases (Figure~\ref{fig:course-resilience}).
-(v) Protected coverage certifies stage deterrence when feasible, at a targeting cost; optional audits trade nominal burden for contested exposure (Figures~\ref{fig:course-certified}, \ref{fig:course-resilience}).
-Optimal dynamic commitment remains open. Limitations: the fleet omits endogenous prices, redispatch, storage (beyond the Section~\ref{sec:course-storage} diagnostics), imperfect audits and continuation values; proxy scores and selective-label estimates lack oracle or unbiased closed-loop guarantees, scaling with $N$, stronger-agent robustness and real-market calibration are untested, and the diagnostics establish neither component gain from ambiguity alone, social harm from private gains and fines, nor equilibrium-optimal audit costs.
+Congestion and margins determine profitable directions, while gain identification limits evasion.
+Rival learning reveals profitable deviations; enforcement learning suppresses their exploitation in the factorial benchmark, without establishing fleet convergence or collusion.
+Continuous ranking improves audit allocation, but learned weights need not outperform continuous omnibus.
+Operating shifts and noise errors affect exposure and calibration; protected coverage certifies stage deterrence when feasible at a targeting cost.
+Optional auditing trades nominal audit burden for contested exposure.
+Limitations include exogenous prices, no redispatch or imperfect audits, myopic fleet learners, unverified estimator accuracy and scaling, and lack of real-market calibration.
+The controlled diagnostics establish neither social welfare loss from fees nor equilibrium-optimal audit costs.
+Optimal dynamic commitment remains open.
 \clearpage
 % Optional main-body page limit for the submission version.
 \ifdefined\CourseReportEnforcePageLimit
@@ -457,5 +373,9 @@ Optimal dynamic commitment remains open. Limitations: the fleet omits endogenous
 \input{course-proof-appendix}
 \clearpage
 \input{course-learning-appendix}
+\clearpage
+\input{course-storage-appendix}
+\clearpage
+\input{course-additional-appendix}
 \fi
 \end{document}
