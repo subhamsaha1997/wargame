@@ -2,7 +2,7 @@
 
 The main text is the research progress report, using a running wind-generator example, a co-located battery extension, a fixed-rival five-farm case study and a controlled multi-generator learning extension. Appendices A–L retain the single-generator results and fixed-rival application; M–N develop the multi-generator theory and numerical study; O contains supplementary controlled figures. Pagination changes with the added material. The previous longer manuscript is retained in Git history (commit 955e863). The original formal model, theorem statements, proofs, numerical
 protocol, sequential audit game and notation are retained in appendix.tex.
-The original single-generator main text contains three figure environments, and the supplementary appendix contains four more that load your simulation-produced gnuplot PDFs when available; a source-only build shows a small pending-file notice instead. The manuscript is compiled locally by the author; GitHub Actions does not compile or publish main.pdf. LaTeX auxiliaries and intermediate simulation outputs are ignored. The final manuscript figure PDFs belong in manuscript/figures/ and are tracked when added to Git.
+The original single-generator main text contains three figure environments, and the supplementary appendix contains four more that load your simulation-produced gnuplot PDFs when available; a source-only build shows a small pending-file notice instead. The manuscript is compiled locally by the author; GitHub Actions does not compile or publish main.pdf. LaTeX auxiliaries and intermediate simulation outputs are ignored. All figure PDFs belong in the repository's results/figures/; LaTeX resolves them via ../results/figures/. New generated PDFs can be tracked explicitly with git add -f.
 
 ## Build
 
@@ -34,12 +34,12 @@ Job-ID output suffixes preserve independent reruns.
 ## Local alternative
 
 ```sh
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python run_all.py --paper-only --paper-runs 20000
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python simulation/run-all.py --paper-only --paper-runs 20000
 ```
 
-The older manuscript/benchmark.py --seed 20261207 --draws 20000 command is a
-compatibility wrapper around the same core/canonical.py functions. It writes
-the previous twelve separate datasets and summary.json under manuscript/results/.
+The older simulation/legacy-manuscript/benchmark.py --seed 20261207 --draws 20000 command is a
+compatibility wrapper around the same simulation/core/canonical.py functions. It writes
+the previous twelve separate datasets and summary.json under results/canonical-legacy/.
 There is no longer a duplicate numerical model. Experiments 48–54 are
 supplementary; 55 is reserved for the pending operational extension (PR #2).
 
@@ -68,17 +68,17 @@ make paper
 # If not using the fish gnuplot2luapdf function:
 make paper PLOTTER=tools/gnuplot2luapdf.sh
 # Select a particular Slurm output when several runs exist:
-make manuscript/figures/58-canonical-monitor-comparison.pdf FIGURE_DIR=manuscript/figures DATA-58-canonical-monitor-comparison=results/58-canonical-monitor-comparison-12345.dat
+make results/figures/58-canonical-monitor-comparison.pdf FIGURE_DIR=results/figures DATA-58-canonical-monitor-comparison=results/58-canonical-monitor-comparison-12345.dat
 ```
 
 The figure environments load the matching PDFs only from
-`manuscript/figures/`. By default, `make paper` writes the seven canonical
-plots directly there. If your original PDFs already exist in
-`results/figures/`, copy them without regenerating:
+`results/figures/`. By default, `make paper` writes the seven canonical
+plots directly there. If the PDFs already exist in `results/figures/`, no
+copy is needed. To reuse canonical PDFs from a separate directory:
 
 ```sh
-make paper-copy
-git add manuscript/figures/*.pdf
+make paper-copy FIGURE_DIR=path/to/figures PAPER_FIGURE_DIR=results/figures
+git add -f results/figures/*.pdf
 git commit -m "Include simulation figures with manuscript"
 ```
 
@@ -86,7 +86,7 @@ The copy target checks that all required figures exist before copying.
 Alternatively, generate them with `make paper` (or the existing portable
 plotter override). Keep the exact experiment filenames and commit the
 seven PDFs. Once they are present, the LaTeX manuscript builds from its own
-directory without the repository's results or plots directories.
+directory together with the repository's results/figures directory.
 A missing PDF produces a pending-file notice, not a generated plot.
 Do not compare runs with different seeds as if they shared one operating
 trajectory. Compile locally after generating or copying the figure PDFs.
@@ -111,14 +111,14 @@ The canonical 56–62 experiments and their figures remain unchanged; Appendix K
 The checked-in dataset is an independent numerical evaluation of the pinned upstream records; the Python runner reproduces the continuous programs using SciPy. To rerun it against prepared historical inputs:
 
 ```sh
-python experiments/63-five-farm-application.py --input-dir results/historical/baseline --output results/63-five-farm-application.dat
+python simulation/experiments/63-five-farm-application.py --input-dir results/historical/baseline --output results/63-five-farm-application.dat
 # Or through Slurm:
 slurm-tui project run five-farm-application --yes
 # Plot the checked-in or locally regenerated baseline:
 make five-farm DATA-63-five-farm-application=results/63-five-farm-application.dat
 ```
 
-The last command generates the revised six-panel application figure in `manuscript/figures/`. The plot requires the extended blocks 2–6; the checked-in dataset already includes them. Re-run experiment 63 if using an older job-ID dataset. The six panels examine operating conditions, directional incentives, equal-budget screening, proxy-weight uncertainty, tail status and monetary fines. If you use a job-ID dataset instead, specify that exact path. The manuscript remains locally compiled.
+The last command generates the revised six-panel application figure in `results/figures/`. The plot requires the extended blocks 2–6; the checked-in dataset already includes them. Re-run experiment 63 if using an older job-ID dataset. The six panels examine operating conditions, directional incentives, equal-budget screening, proxy-weight uncertainty, tail status and monetary fines. If you use a job-ID dataset instead, specify that exact path. The manuscript remains locally compiled.
 
 ## Multi-generator learning extension (experiments 64–70)
 
@@ -128,9 +128,9 @@ The seven jobs are independent of each other and of historical preparation. They
 slurm-tui project plan multi-stage-games multi-censored-learning multi-repeated-learning multi-monitor-coverage multi-audit-selection multi-coupled-learning multi-safe-screen
 slurm-tui project run multi-stage-games multi-censored-learning multi-repeated-learning multi-monitor-coverage multi-audit-selection multi-coupled-learning multi-safe-screen --yes
 # Local alternative, reproducing the manuscript's per-experiment seeds and run counts:
-python run_all.py --multi-only
+python simulation/run-all.py --multi-only
 # Quick smoke check:
-python run_all.py --multi-only --runs 1 --seed 42 --output-dir results/quick-multi
+python simulation/run-all.py --multi-only --runs 1 --seed 42 --output-dir results/quick-multi
 ```
 
 Each job writes a job-ID-suffixed .dat and a matching .json sidecar containing the seed-level records, parameters and summary. Experiments 64–67 use seed 20261208 and 100 runs where applicable (66 uses 50 for its longer budget); experiments 68–70 use seed 20261209 and 60 runs per treatment. The 69/70 arms share the same random-number convention but are disjoint. Both numbered jobs also recompute their within-job paired seed-bootstrap contrasts (5000 resamples) and store them in the summary and JSON sidecar. The checked-in baseline data are formatted from the existing recorded runs; the new split scripts execute only the matching protocols.
@@ -149,21 +149,21 @@ Each job writes a job-ID-suffixed .dat and a matching .json sidecar containing t
 # Uses the committed data unless you have other matching job files:
 make multi-generator
 # Choose a particular output when both baseline and job-ID files exist:
-make manuscript/figures/70-multi-safe-screen.pdf FIGURE_DIR=manuscript/figures DATA-70-multi-safe-screen=results/70-multi-safe-screen-12345.dat
+make results/figures/70-multi-safe-screen.pdf FIGURE_DIR=results/figures DATA-70-multi-safe-screen=results/70-multi-safe-screen-12345.dat
 ```
 
-The new PDFs are expected in manuscript/figures/. The original make paper and make five-farm targets remain separate. The manuscript uses pending-file notices until you generate the new PDFs; compile main.tex locally as before. See [initial benchmark](../multi_generator/README.md) and [coupled experiments](../multi_generator/coupled.md) for the full protocols.
+The new PDFs are expected in results/figures/. The original make paper and make five-farm targets remain separate. The manuscript uses pending-file notices until you generate the new PDFs; compile main.tex locally as before. See [initial benchmark](../simulation/multi-generator/README.md) and [coupled experiments](../simulation/multi-generator/coupled.md) for the full protocols.
 
 ## Operational fleet extension
 
-Experiments 71–78 use a shared ten-generator finite-horizon engine. Run `python run_all.py --fleet-only`, then `make fleet PLOTTER=tools/gnuplot2luapdf.sh` (or the default fish backend). `make final-report` builds the separate course-report source. The results in the text use the checked-in seed summaries, not an empirical calibration. See `docs/fleet.md`.
+Experiments 71–78 use a shared ten-generator finite-horizon engine. Run `python simulation/run-all.py --fleet-only`, then `make fleet PLOTTER=tools/gnuplot2luapdf.sh` (or the default fish backend). `make final-report` builds the separate course-report source. The results in the text use the checked-in seed summaries, not an empirical calibration. See `docs/fleet.md`.
 
 The course report targets at most eight main-body pages with natural pagination and a separate references section, with simulation figures (build with make report-figures). The baseline results use 100 seeds for 71--77 and 50 for 78. The full research manuscript remains separate. The project authors are Ziqi Wei, Nicolas Acevedo V, and Subham Saha. Verify Workshop 1 feedback before submission.
 
 ## Course report figures
 
 The report uses the tracked canonical experiment 58 PDF plus six compact
-two-panel Gnuplot/LuaTikZ figures in `plots/report/`. These accept baseline DAT files or Slurm job-ID-suffixed DAT files. From the project root:
+two-panel Gnuplot/LuaTikZ figures in `simulation/plots/report/`. These accept baseline DAT files or Slurm job-ID-suffixed DAT files. From the project root:
 
 ```sh
 make report-figures PLOTTER=tools/gnuplot2luapdf.sh
@@ -182,7 +182,7 @@ or multiple matches, the build prints the candidates and stops. Use the same
 `DATA-<experiment-stem>` override as the regular plot targets, for example:
 
 ```sh
-make manuscript/figures/report/05-certified-adaptation.pdf \
+make results/figures/report/05-certified-adaptation.pdf \
     DATA-75-fleet-feasibility=results/75-fleet-feasibility-12345.dat \
     DATA-77-fleet-adaptation=results/77-fleet-adaptation-23456.dat
 ```
@@ -196,9 +196,9 @@ paths contain means only.
 
 ## Proof appendix
 
-The default `make final-report` builds the naturally paginated main body, references, and proof appendices A–D in a single PDF. The appendix gives expanded, step-by-step proofs of the five numbered results without restating or renumbering them. It explains the active allocation constraints, statistical identification, least-favorable alternatives, asymptotic dimension scaling, weight assumptions and conditional audit coverage. The expanded proofs are not constrained to the main-body page limit. The optional standalone supplement (`make final-report-proofs`) uses the same proof bodies in `course_proof_bodies.tex` and restates the results from `course_theory.tex`.
+The default `make final-report` builds the naturally paginated main body, references, and proof appendices A–D in a single PDF. The appendix gives expanded, step-by-step proofs of the five numbered results without restating or renumbering them. It explains the active allocation constraints, statistical identification, least-favorable alternatives, asymptotic dimension scaling, weight assumptions and conditional audit coverage. The expanded proofs are not constrained to the main-body page limit. The optional standalone supplement (`make final-report-proofs`) uses the same proof bodies in `course-proof-bodies.tex` and restates the results from `course-theory.tex`.
 
-If appendices count toward the course's eight-page limit, use `make final-report-main-only` instead; this produces `manuscript/final_report_main_only.pdf` with the main body and references, omitting the proofs. Check the main-body page count after generating the final figures. Verify the instructor's appendix policy before submission.
+If appendices count toward the course's eight-page limit, use `make final-report-main-only` instead; this produces `manuscript/final-report-main-only.pdf` with the main body and references, omitting the proofs. Check the main-body page count after generating the final figures. Verify the instructor's appendix policy before submission.
 
 The multi-generator and fleet simulations now run entirely in Python; the original Node kernels are retained for historical comparison.
 
@@ -212,7 +212,7 @@ Figure 7 combines experiments 79 and 80. It is built automatically by
 `make report-figures` or `make final-report`. To regenerate only this figure:
 
 ```sh
-make manuscript/figures/report/07-storage-extension.pdf
+make results/figures/report/07-storage-extension.pdf
 ```
 
 If multiple runs are present, specify `DATA-79-storage-incentives` and

@@ -7,7 +7,7 @@ import numpy as np
 from scipy.stats import norm
 
 ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT/'historical'))
+sys.path.insert(0,str(ROOT/'simulation'/'historical'))
 from market_game import slopes, exact_gain, candidates, aligned_power, chi_power, best_response, cone_direction
 from sequential_game import solve
 
@@ -19,7 +19,7 @@ def window():
 
 class MarketGameTest(unittest.TestCase):
     def test_evasion_witness_reports_maximizer_and_empty_case(self):
-        p=ROOT/'experiments/38-historical-screen-comparison.py'
+        p=ROOT/'simulation/experiments/38-historical-screen-comparison.py'
         spec=importlib.util.spec_from_file_location('screen_comparison',p)
         mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
         actions=np.array([[0.,0.],[1.,0.],[0.,2.],[2.,2.]])
@@ -76,7 +76,7 @@ class MarketGameTest(unittest.TestCase):
             self.assertAlmostEqual(c@d,np.max(rays@c),places=5)
 
     def test_joint_tail_null_controls_false_alarms(self):
-        p=ROOT/'experiments/40-historical-mixed-masking.py'
+        p=ROOT/'simulation/experiments/40-historical-mixed-masking.py'
         spec=importlib.util.spec_from_file_location('mixed_game',p)
         mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
         noise=np.random.default_rng(12).normal(0,1,(100000,4))

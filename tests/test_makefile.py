@@ -15,10 +15,10 @@ class MakefileTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             shutil.copyfile(ROOT / 'Makefile', root / 'Makefile')
-            (root / 'plots').mkdir()
+            (root / 'simulation' / 'plots').mkdir(parents=True)
             (root / 'results').mkdir()
             stem = '56-canonical-directional-weights'
-            (root / 'plots' / (stem + '.gp')).write_text('plot x\n')
+            (root / 'simulation' / 'plots' / (stem + '.gp')).write_text('plot x\n')
             data = root / 'results' / (stem + '-12345.dat')
             data.write_text('1 2\n')
             target = 'results/figures/' + stem + '.pdf'
@@ -41,7 +41,7 @@ printf 'mock pdf\\n' > "$2"
 ''')
             mock.chmod(0o755)
             env = dict(os.environ, EXPECTED_DATA=str(data),
-                       EXPECTED_PLOT=str(root / 'plots' / (stem + '.gp')))
+                       EXPECTED_PLOT=str(root / 'simulation' / 'plots' / (stem + '.gp')))
             for backend in ('FISH', 'PLOTTER'):
                 with self.subTest(backend=backend):
                     subprocess.run(['make', target, f'{backend}={mock}'],
@@ -49,18 +49,20 @@ printf 'mock pdf\\n' > "$2"
                     self.assertEqual((root / target).read_text(), 'mock pdf\n')
                     (root / target).unlink()
 
-            # Paper plots default to the manuscript, while explicit overrides
-            # retain the previous workflow and copy preserves existing PDFs.
-            paper_target = root / 'manuscript' / 'figures' / (stem + '.pdf')
+            # Paper plots and report plots now share the central results tree.
+            paper_target = root / target
             subprocess.run(['make', 'paper', f'PLOTTER={mock}'], cwd=root, env=env, check=True)
             self.assertEqual(paper_target.read_text(), 'mock pdf\n')
-            paper_target.unlink()
-            subprocess.run(['make', 'paper', 'FIGURE_DIR=results/figures', f'PLOTTER={mock}'],
-                           cwd=root, env=env, check=True)
-            self.assertFalse(paper_target.exists())
             subprocess.run(['make', 'paper-copy'], cwd=root, env=env, check=True)
-            self.assertEqual(paper_target.read_bytes(), (root / target).read_bytes())
-            (root / target).unlink()
+            self.assertEqual(paper_target.read_text(), 'mock pdf\n')
+            # Copy from a custom figure directory without changing its contents.
+            alternate = root / 'alternate'
+            alternate.mkdir()
+            (alternate / (stem + '.pdf')).write_text('alternate pdf')
+            subprocess.run(['make', 'paper-copy', 'FIGURE_DIR=alternate',
+                            'PAPER_FIGURE_DIR=results/figures'], cwd=root, env=env, check=True)
+            self.assertEqual(paper_target.read_text(), 'alternate pdf')
+            self.assertEqual((alternate / (stem + '.pdf')).read_text(), 'alternate pdf')
             paper_target.unlink()
             result = subprocess.run(['make', 'paper-copy'], cwd=root, env=env, capture_output=True)
             self.assertNotEqual(result.returncode, 0)

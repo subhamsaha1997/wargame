@@ -1,8 +1,8 @@
 # Plotting the simulation data
 
-The `plots/` directory contains one gnuplot script per simulation.
+The `simulation/plots/` directory contains one gnuplot script per simulation.
 All scripts use the Lua–TikZ standalone terminal and write TeX to standard output.
-The Makefile calls your fish function `gnuplot2luapdf` for each script. Ordinary plots go to `results/figures/`; `make paper` writes the seven canonical manuscript PDFs directly to `manuscript/figures/`.
+The Makefile calls your fish function `gnuplot2luapdf` for each script. All plot PDFs go to `results/figures/` (report composites to `results/figures/report/`).
 
 ## Prerequisites
 
@@ -47,7 +47,7 @@ For a single script without make, from the project root in fish:
 
 ```fish
 set -gx DATAFILE results/03-evasion-frontier-12345.dat
-gnuplot2luapdf plots/03-evasion-frontier.gp results/figures/frontier.pdf
+gnuplot2luapdf simulation/plots/03-evasion-frontier.gp results/figures/frontier.pdf
 set -e DATAFILE
 ```
 
@@ -124,14 +124,14 @@ standard errors of raw-noise Monte Carlo estimates, not monthly replications.
 ## Canonical manuscript plots 56–62
 
 Run only the manuscript simulations locally with
-`python run_all.py --paper-only --paper-runs 20000`, or submit the
+`python simulation/run-all.py --paper-only --paper-runs 20000`, or submit the
 seven canonical jobs in experiments.toml via slurm-tui. Each produces
 one indexed .dat file. Then use:
 
 ```sh
 make paper
 make paper PLOTTER=tools/gnuplot2luapdf.sh
-make manuscript/figures/58-canonical-monitor-comparison.pdf FIGURE_DIR=manuscript/figures \
+make results/figures/58-canonical-monitor-comparison.pdf FIGURE_DIR=results/figures \
   DATA-58-canonical-monitor-comparison=results/58-canonical-monitor-comparison-12345.dat
 ```
 
@@ -140,13 +140,12 @@ fish function; both use gnuplot's Lua-TikZ terminal and LuaLaTeX. Use the
 first command if you prefer your existing workflow. The Makefile refuses
 ambiguous run selections. The seven PDFs correspond to the active figure environments in the manuscript.
 Run `make manuscript` after plotting: LaTeX reads the exact filenames in
-`manuscript/figures/` only. If you previously generated the seven PDFs
-under `results/figures/`, use `make paper-copy` to copy them unchanged.
-Track the final PDFs with Git so the LaTeX manuscript can travel independently.
+`results/figures/` only. If you generated PDFs in a separate directory, use `make paper-copy FIGURE_DIR=path/to/figures PAPER_FIGURE_DIR=results/figures` to copy canonical figures unchanged.
+Track the final figure PDFs together with the manuscript source (use `git add -f` for new ignored PDFs).
 Missing files are marked pending in source-only builds. No replacement
 graphics are generated.
 `make supplementary` builds only the older 48–54 figures.
 
 ## Multi-generator figures (64–70)
 
-Use `make multi-generator` to build all seven new Lua–TikZ PDFs into `manuscript/figures/`, or individual existing Makefile targets with explicit `DATA-<stem>` paths. These figures use the same job-ID selection rule as the earlier plots. The `.dat` baseline files are checked in; per-run JSON sidecars are not needed for plotting. The separate legacy `multi_generator/*.gp` plots remain optional.
+Use `make multi-generator` to build all seven new Lua–TikZ PDFs into `results/figures/`, or individual existing Makefile targets with explicit `DATA-<stem>` paths. These figures use the same job-ID selection rule as the earlier plots. The `.dat` baseline files are checked in; per-run JSON sidecars are not needed for plotting. The separate legacy `simulation/multi-generator/*.gp` plots remain optional.

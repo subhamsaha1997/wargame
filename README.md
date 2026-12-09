@@ -4,14 +4,42 @@ A reproducible set of synthetic and historical-input experiments for the wind–
 
 ## Layout
 
-- `core/`: shared physical, economic, statistical, and monitoring functions.
-- `experiments/`: one named Python script for each experiment.
-- `results/`: generated data and example outputs included with this repository.
-- `tests/`: physical, economic, statistical, optimization, and budget checks.
-- `plots/`: gnuplot scripts for all 77 experiments; see [plot instructions](PLOTTING.md).
-- `experiments.toml`: example Slurm job definitions for `slurm-tui`.
-- `docs/`: claim map, implementation decisions, and known gaps.
-- `historical/`: adapter for a separately pinned upstream dispatch repository.
+```text
+simulation/
+  core/                 Shared physical, economic and statistical models
+  historical/           Historical-input preparation and adapters
+  multi-generator/      Learning and fleet kernels; archived reference code
+  experiments/          79 independent numbered Python entry points
+  plots/                Numbered Gnuplot scripts and report composites
+  legacy-manuscript/    Older numerical compatibility entry points
+  run-all.py            Batch runner
+manuscript/             Research manuscript, course report and proof sources/PDFs
+results/
+  figures/              All generated plots, including report/
+  multi-generator/      Archived learning data and fleet summaries
+  historical/           Prepared upstream inputs (local, ignored)
+  canonical-legacy/     Compatibility-run outputs (local, ignored)
+  *.dat, *.json          Numbered experiment outputs and job sidecars
+docs/                   Research notes, claims and protocols
+tests/                  Regression and model tests
+tools/                  Repository checks and plotting helpers
+presentation/           Companion presentation
+experiments.toml        Slurm-TUI configuration (project root)
+Makefile                Plotting and manuscript builds (project root)
+```
+
+Use hyphens in script, document and result filenames. Importable Python modules
+and unittest-discovered test modules retain underscores where Python requires
+valid identifiers. Internal column names, JSON fields, and upstream input
+paths are unchanged to preserve compatibility.
+
+All commands below run from the repository root unless stated otherwise.
+Existing root `results/` files and Slurm job-ID suffixes remain valid.
+The reorganization moves tracked files with Git; ignored or untracked files
+from older checkouts may remain in `manuscript/results/`,
+`manuscript/figures/` or `multi_generator/results/`. Review and migrate these
+local files without overwriting existing results; see
+[the migration guide](docs/repository-layout.md).
 
 ## Install
 
@@ -27,23 +55,23 @@ On a machine without environment modules, omit the `module load` line. Install r
 
 ## Run
 
-From the repository root, run the 49 standalone synthetic experiments (01–28, 48–54, 56–62 and 64–70):
+From the repository root, run the 59 standalone synthetic experiments (01–28, 48–54, 56–62 and 64–80):
 
 ```sh
-.venv/bin/python run_all.py
+.venv/bin/python simulation/run-all.py
 ```
 
 Or run one experiment, with an explicit output path to preserve previous runs:
 
 ```sh
-.venv/bin/python experiments/15-cone-comparison.py --days 30 --runs 100 \
+.venv/bin/python simulation/experiments/15-cone-comparison.py --days 30 --runs 100 \
   --seed 42 --output results/cone-seed42.dat
 ```
 
 A quick execution check uses fewer samples:
 
 ```sh
-.venv/bin/python run_all.py --days 1 --runs 2 --paper-runs 100 --output-dir results/quick
+.venv/bin/python simulation/run-all.py --days 1 --runs 2 --paper-runs 100 --output-dir results/quick
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
@@ -75,7 +103,7 @@ slurm-tui project status --refresh
 
 The plan command previews without submitting; the run command submits. The standalone experiments are independent; historical experiments depend on a cached-data preparation job. Jobs can be previewed together with `slurm-tui project plan`. The names follow the descriptive script names without their numeric prefixes; for example, `03-evasion-frontier.py` is registered as `evasion-frontier`. This replaces the older numbered experiment names. The job-ID suffix in each output name avoids overwriting results from a different Slurm job.
 
-For historical-input experiments 29–35, see [historical integration](docs/historical.md). Experiments 36–47 implement the reporting and monitoring games described in [generator–monitor experiments](docs/generator-monitor.md). Their Slurm jobs require `WARGAME_UPSTREAM`; planning or running all jobs includes the historical preparation step. To run all 69 locally, prepare the input and pass `--historical-input results/historical/baseline` to `run_all.py`.
+For historical-input experiments 29–35, see [historical integration](docs/historical.md). Experiments 36–47 implement the reporting and monitoring games described in [generator–monitor experiments](docs/generator-monitor.md). Their Slurm jobs require `WARGAME_UPSTREAM`; planning or running all jobs includes the historical preparation step. To run all 79 locally, prepare the input and pass `--historical-input results/historical/baseline` to `simulation/run-all.py`.
 
 ## Supplementary numerical experiments (48–54)
 
@@ -84,7 +112,7 @@ and Lua–TikZ workflows. See [the manuscript experiment guide](docs/manuscript-
 for their assumptions and data blocks. They are supplementary, not the current manuscript figures.
 
 ```sh
-python run_all.py --supplementary-only --paper-runs 20000 --output-dir results
+python simulation/run-all.py --supplementary-only --paper-runs 20000 --output-dir results
 slurm-tui project plan predictable-weight-comparison
 slurm-tui project run predictable-weight-comparison --yes
 ```
@@ -109,7 +137,7 @@ Experiment 55 is reserved for the separate long-horizon operational extension
 on PR #2; it is not part of this checkout.
 
 ```sh
-python run_all.py --paper-only --paper-runs 20000
+python simulation/run-all.py --paper-only --paper-runs 20000
 slurm-tui project plan canonical-directional-weights canonical-blind-geometry canonical-monitor-comparison canonical-weight-misspecification canonical-enforcement canonical-mixed-masking canonical-hybrid-observability
 slurm-tui project run canonical-directional-weights canonical-blind-geometry canonical-monitor-comparison canonical-weight-misspecification canonical-enforcement canonical-mixed-masking canonical-hybrid-observability --yes
 make paper
@@ -120,7 +148,7 @@ Use either the local or Slurm workflow; do not run both unless you want
 separate data files. See [manuscript/README.md](manuscript/README.md) for
 figure mapping, selecting job-ID outputs, and PDF publication.
 
-`python tools/check_repository.py` checks the job/script/plot/output mapping
+`python tools/check-repository.py` checks the job/script/plot/output mapping
 (Python 3.11+ for TOML parsing).
 
 
@@ -132,9 +160,9 @@ The seven jobs are independent of each other and of historical preparation. They
 slurm-tui project plan multi-stage-games multi-censored-learning multi-repeated-learning multi-monitor-coverage multi-audit-selection multi-coupled-learning multi-safe-screen
 slurm-tui project run multi-stage-games multi-censored-learning multi-repeated-learning multi-monitor-coverage multi-audit-selection multi-coupled-learning multi-safe-screen --yes
 # Local alternative, reproducing the manuscript's per-experiment seeds and run counts:
-python run_all.py --multi-only
+python simulation/run-all.py --multi-only
 # Quick smoke check:
-python run_all.py --multi-only --runs 1 --seed 42 --output-dir results/quick-multi
+python simulation/run-all.py --multi-only --runs 1 --seed 42 --output-dir results/quick-multi
 ```
 
 Each job writes a job-ID-suffixed .dat and a matching .json sidecar containing the seed-level records, parameters and summary. Experiments 64–67 use seed 20261208 and 100 runs where applicable (66 uses 50 for its longer budget); experiments 68–70 use seed 20261209 and 60 runs per treatment. The 69/70 arms share the same random-number convention but are disjoint. The checked-in baseline data are formatted from the existing recorded runs; the new split scripts execute only the matching protocols.
@@ -153,10 +181,10 @@ Each job writes a job-ID-suffixed .dat and a matching .json sidecar containing t
 # Uses the committed data unless you have other matching job files:
 make multi-generator
 # Choose a particular output when both baseline and job-ID files exist:
-make manuscript/figures/70-multi-safe-screen.pdf FIGURE_DIR=manuscript/figures DATA-70-multi-safe-screen=results/70-multi-safe-screen-12345.dat
+make results/figures/70-multi-safe-screen.pdf FIGURE_DIR=results/figures DATA-70-multi-safe-screen=results/70-multi-safe-screen-12345.dat
 ```
 
-The new PDFs are expected in manuscript/figures/. The original make paper and make five-farm targets remain separate. The manuscript uses pending-file notices until you generate the new PDFs; compile main.tex locally as before. See [initial benchmark](multi_generator/README.md) and [coupled experiments](multi_generator/coupled.md) for the full protocols.
+The new PDFs are expected in results/figures/. The original make paper and make five-farm targets remain separate. The manuscript uses pending-file notices until you generate the new PDFs; compile main.tex locally as before. See [initial benchmark](simulation/multi-generator/README.md) and [coupled experiments](simulation/multi-generator/coupled.md) for the full protocols.
 
 ## Interpretation
 
@@ -164,7 +192,7 @@ The existing analytical-power experiments sometimes sample binomial counts from 
 
 ## Finite-horizon fleet testbed (71–78)
 
-See [fleet design and limits](docs/fleet.md). Run `python run_all.py --fleet-only` (add `--runs 1000` for extended Monte Carlo) or any individual Python entry point with `--runs 100 --seed 20261210`. The simulation kernel is native Python and requires no additional packages. Use `make fleet PLOTTER=tools/gnuplot2luapdf.sh` for the manuscript figures. The eight jobs are independent and use Slurm job-ID suffixes. `make final-report` compiles the separate course report source.
+See [fleet design and limits](docs/fleet.md). Run `python simulation/run-all.py --fleet-only` (add `--runs 1000` for extended Monte Carlo) or any individual Python entry point with `--runs 100 --seed 20261210`. The simulation kernel is native Python and requires no additional packages. Use `make fleet PLOTTER=tools/gnuplot2luapdf.sh` for the manuscript figures. The eight jobs are independent and use Slurm job-ID suffixes. `make final-report` compiles the separate course report source.
 
 ### Figure-driven course report
 
@@ -172,7 +200,7 @@ Run `make final-report PLOTTER=tools/gnuplot2luapdf.sh` to generate the six comp
 
 ### Python-only learning validation
 
-Run `python multi_generator/python_checks.py` to check the archived-kernel numerical fingerprints of all 15 numbered learning experiments (one run, seed 42), and audit-propensity Monte Carlo invariants. The port preserves the xorshift32 stream, original decision and observation models, hyperparameters, DAT column order, JSON fields and Slurm command lines. For extended runs, write to a separate output directory to avoid overwriting the checked-in baselines. No Node.js executable is needed.
+Run `python simulation/multi-generator/python_checks.py` to check the archived-kernel numerical fingerprints of all 15 numbered learning experiments (one run, seed 42), and audit-propensity Monte Carlo invariants. The port preserves the xorshift32 stream, decision and observation models, hyperparameters, DAT column order, JSON fields and Slurm job settings. For extended runs, write to a separate output directory to avoid overwriting the checked-in baselines. No Node.js executable is needed.
 
 
 To reproduce and compare every numeric row of the original default-run
@@ -180,9 +208,9 @@ datasets (including the fleet's per-window paths), keep the original seed and
 run counts:
 
 ```sh
-python run_all.py --multi-only --output-dir results/python-baseline
-python run_all.py --fleet-only --output-dir results/python-baseline
-python multi_generator/check_baselines.py results/python-baseline
+python simulation/run-all.py --multi-only --output-dir results/python-baseline
+python simulation/run-all.py --fleet-only --output-dir results/python-baseline
+python simulation/multi-generator/check-baselines.py results/python-baseline
 ```
 
 The comparison fingerprints numeric rows after rounding to 1e-5; it ignores
@@ -197,7 +225,7 @@ Report figure builds accept Slurm-suffixed data files automatically when exactly
 These are independent synthetic diagnostics, not part of the fleet-learning game. Experiment 79 enumerates one owner's lossless two-hour storage dispatch and report actions with known fixed rival claims, no audits, and zero initial/terminal SOC. Wind is independently sampled from {10,15,20,25} MW and rival claims from {85,90,...,150} MW in both hours. It compares optimal strategic settlement with optimal truthful settlement at the same storage capacity, using paired draws. Experiment 80 compares the Gaussian power of oracle known-direction tests for feasible component claims with identical net capability and terminal SOC. A component discrepancy is not assigned a monetary gain. The score draws are paired across observation models; this is not a learned or unknown-direction detector.
 
 ```sh
-python run_all.py --storage-only
+python simulation/run-all.py --storage-only
 make storage
 ```
 

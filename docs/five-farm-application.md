@@ -50,14 +50,14 @@ The original comparison of three single-tail screening values, overlapping daily
 
 Panels (a) and (b) are illustrative, not representative by construction. All other summaries use the full 20-day sample. Appendix K is exclusively the controlled numerical benchmark, Appendix L the historical-input application; the two use different horizons, report limits and covariance assumptions.
 
-See `results/63-five-farm-application.dat` (600 24-hour monitoring window/parameter rows; five owner means in block 1; selected-day inputs and weights in blocks 2–3; owner means, precision sensitivity and dated tail status in blocks 4–6) and `docs/five-farm-summary.json` for numerical provenance and additional sensitivity results.
+See `results/63-five-farm-application.dat` (600 24-hour monitoring window/parameter rows; five owner means in block 1; selected-day inputs and weights in blocks 2–3; owner means, precision sensitivity and dated tail status in blocks 4–6) and `results/five-farm-summary.json` for numerical provenance and additional sensitivity results.
 
 ## Reproduction and validation
 
 Prepare the pinned upstream records using the existing historical pipeline. Then:
 
 ```sh
-python experiments/63-five-farm-application.py --input-dir results/historical/baseline --output results/63-five-farm-application.dat
+python simulation/experiments/63-five-farm-application.py --input-dir results/historical/baseline --output results/63-five-farm-application.dat
 python -m unittest discover -s tests -p test_five_farm.py -v
 make five-farm DATA-63-five-farm-application=results/63-five-farm-application.dat
 ```

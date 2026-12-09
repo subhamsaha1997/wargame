@@ -4,8 +4,8 @@
 
 Seven independently executable synthetic experiments complement 01–47. Five
 main figures and two appendix checks use the original project conventions:
-`experiments/NN-name.py`, `plots/NN-name.gp`,
-`results/NN-name[-SLURM_JOB_ID].dat`, `core/manuscript.py`,
+`simulation/experiments/NN-name.py`, `simulation/plots/NN-name.gp`,
+`results/NN-name[-SLURM_JOB_ID].dat`, `simulation/core/manuscript.py`,
 and `tests/test_manuscript.py`. The old separate paper/ suite is superseded.
 
 | Number | Job | Numeric blocks (zero-based gnuplot index) |
@@ -26,7 +26,7 @@ on the compute node. The job-ID output suffix preserves independent runs.
 ## Run
 
 ```sh
-python run_all.py --supplementary-only --paper-runs 20000 --seed 20261207 --output-dir results
+python simulation/run-all.py --supplementary-only --paper-runs 20000 --seed 20261207 --output-dir results
 python -m unittest discover -s tests -p 'test_manuscript.py' -v
 ```
 
@@ -173,7 +173,7 @@ the point forecast 3.165–3.835 and the deliberately missed coordinate
 profitable windows. Other operating-state components remain fixed, so this
 does not establish robustness over changing market conditions.
 
-Reproduce with `python tools/check_manuscript_convergence.py`. The
+Reproduce with `python tools/check-manuscript-convergence.py`. The
 pre-merge GitHub Actions workflow runs the full unit suite (including
 historical fixtures), synthetic smoke runs, full manuscript runs, pinned
 slurm-tui v0.11.0 schema/plan checks, isolated job commands, and all seven

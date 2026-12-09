@@ -2,7 +2,7 @@
 
 This map uses the 7 December 2026 synthesis, *Wind, storage, and shared transmission: from operational evidence to the Generator–Monitor game*, sections 3–8. The claim wording here describes **model behavior under stated assumptions**. See each `.dat` header for parameters and scope. Every row names one script and its same-stem result file. Numerical examples illustrate mathematical claims; they are not proofs.
 
-| Script in `experiments/` | Model claim or experiment | Synthesis |
+| Script in `simulation/experiments/` | Model claim or experiment | Synthesis |
 |---|---|---|
 | `01-physical-capability.py` | Power, energy, and line headroom can each limit capability. | §5.1 |
 | `02-proportional-allocation.py` | Compare exact reporting gains and one-sided local slopes across congestion regimes. | §5.4 |
@@ -92,4 +92,4 @@ This map uses the 7 December 2026 synthesis, *Wind, storage, and shared transmis
 | 69 | Coupled myopic learning can reduce economic gain with adaptive scores but does not establish asymptotic convergence. |
 | 70 | Safety-constrained predictable screening preserves uniform stagewise deterrence, not dynamic truthfulness. |
 
-See Appendices M–N and [the learning protocol](../multi_generator/coupled.md). These controlled experiments do not establish historical misconduct or a dynamic incomplete-information equilibrium.
+See Appendices M–N and [the learning protocol](../simulation/multi-generator/coupled.md). These controlled experiments do not establish historical misconduct or a dynamic incomplete-information equilibrium.

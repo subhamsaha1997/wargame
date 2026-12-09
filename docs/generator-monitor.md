@@ -66,15 +66,15 @@ The full theory includes continuous deviations, composite-null tolerances, cone-
 Prepare a pinned upstream checkout once as in `historical.md`. Run an individual experiment:
 
 ```sh
-python experiments/36-strategic-soc-trajectory.py \
+python simulation/experiments/36-strategic-soc-trajectory.py \
   --input-dir results/historical/baseline --runs 100 --seed 20261207 \
   --output results/36-strategic-soc-trajectory.dat
 
-python experiments/39-historical-strategic-response.py \
+python simulation/experiments/39-historical-strategic-response.py \
   --input-dir results/historical/baseline --runs 100 --seed 20261207 \
   --output results/39-historical-strategic-response.dat
 ```
 
 For 36, `--day YYYY-MM-DD` selects a day with a shortfall; otherwise the day with the most shortfall hours is selected. `--report-reward`, `--fine`, `--audit-p`, `--sigma` and `--alpha` change the assumed one-day policy. Experiment 40 uses at least 1,000 training and 4,000 holdout Gaussian draws, regardless of a smaller `--runs` value. Re-running with an existing output path overwrites that file.
 
-`python run_all.py --historical-input results/historical/baseline` runs all 61 registered scripts; without `--historical-input` it runs the 42 standalone synthetic experiments (01–28, 48–54 and 56–62). Use `--paper-only` for the seven canonical manuscript jobs. The new Slurm definitions depend on `historical-prepare`, use the same `WARGAME_UPSTREAM` setup, and include the Slurm job ID in result names. `make` can plot the resulting `.dat` files; all 47 datasets must exist to build every plot. Select an individual Slurm dataset via `DATA-<experiment-name>=...` when there are multiple matches, as described in `PLOTTING.md`.
+`python simulation/run-all.py --historical-input results/historical/baseline` runs all 79 registered scripts; without `--historical-input` it runs the 59 standalone synthetic experiments. Use `--paper-only` for the seven canonical manuscript jobs. The new Slurm definitions depend on `historical-prepare`, use the same `WARGAME_UPSTREAM` setup, and include the Slurm job ID in result names. `make` can plot the resulting `.dat` files; all 79 datasets must exist to build every plot. Select an individual Slurm dataset via `DATA-<experiment-name>=...` when there are multiple matches, as described in `PLOTTING.md`.

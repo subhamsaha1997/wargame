@@ -3,7 +3,7 @@ import io
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'historical'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'simulation' / 'historical'))
 import numpy as np
 from scipy.optimize import minimize
 from five_farm import (K, exact_program, exports, evaluate, maximum_fine, weights,

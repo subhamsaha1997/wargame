@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 from scipy.stats import norm
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'core'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'simulation'/'core'))
 from plant import Plant, optimize, shared_control
 from policy import deterrence_policy, continuous_residual, sequential
 from economics import capability, export

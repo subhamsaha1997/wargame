@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'core'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'simulation' / 'core'))
 from canonical import EXPERIMENTS, collect, save, calculate, SEED, N, MU
 
 

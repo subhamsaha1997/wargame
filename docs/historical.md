@@ -17,7 +17,7 @@ cd /path/to/wargame
 
 module load miniforge
 python -c 'import numpy, scipy'
-python historical/prepare.py --mode cached
+python simulation/historical/prepare.py --mode cached
 ```
 
 Replace `/path/to/wargame` with your checkout. `cached` uses committed upstream outputs, **not a fresh solver run**. It prepares `results/historical/baseline/` containing `hourly.csv`, `coordination.csv`, `beliefs.csv`, and `manifest.json`. It refuses to overwrite different data. A repeat with identical, verified files reuses the prepared directory. The experiment scripts check each input file against its manifest before processing it. These prepared files are excluded from Git.
@@ -30,7 +30,7 @@ The alternative `simulate` mode runs the upstream coordination, opponent-learnin
 module load miniforge
 python3.13 -m venv .venv-historical
 .venv-historical/bin/python -m pip install -r "$WARGAME_UPSTREAM/requirements.txt"
-.venv-historical/bin/python historical/prepare.py --mode simulate \
+.venv-historical/bin/python simulation/historical/prepare.py --mode simulate \
   --output-dir results/historical/recomputed-001
 ```
 
@@ -41,15 +41,15 @@ Run this on an appropriately resourced compute node, not a login node. The upstr
 Each experiment reads a prepared directory and writes its own annotated `.dat` file. For example:
 
 ```sh
-python experiments/29-historical-reserve-economics.py \
+python simulation/experiments/29-historical-reserve-economics.py \
   --input-dir results/historical/baseline \
   --output results/29-historical-reserve-economics.dat
-python experiments/31-historical-reference-sensitivity.py \
+python simulation/experiments/31-historical-reference-sensitivity.py \
   --input-dir results/historical/baseline --runs 100 --seed 20261207 \
   --output results/31-historical-reference-sensitivity.dat
 ```
 
-The input defaults to `results/historical/baseline`; the environment variable `WARGAME_HISTORICAL_INPUT` or `--input-dir` selects another prepared directory. `--runs` is the number of independently generated measurement-noise/audit replications, not the number of operating days. `--sigma`, `--alpha`, `--tolerance`, `--fine`, and `--audit-cost` control the synthetic monitoring examples. Experiment 31 varies `sigma` internally. Setting `--historical-input` on `run_all.py` runs all 47 experiments; without it `run_all.py` runs 01–28.
+The input defaults to `results/historical/baseline`; the environment variable `WARGAME_HISTORICAL_INPUT` or `--input-dir` selects another prepared directory. `--runs` is the number of independently generated measurement-noise/audit replications, not the number of operating days. `--sigma`, `--alpha`, `--tolerance`, `--fine`, and `--audit-cost` control the synthetic monitoring examples. Experiment 31 varies `sigma` internally. Setting `--historical-input` on `simulation/run-all.py` runs all 79 experiments; without it the historical jobs are skipped.
 
 For Slurm, export `WARGAME_UPSTREAM` in the shell before using `slurm-tui`. The seven historical experiments depend on `historical-prepare`, which prepares or reuses the cached baseline. The commands preserve job-ID-suffixed result files. Set `WARGAME_HISTORICAL_INPUT` before submission if you want them to read a separately prepared directory; preparation still checks the baseline checkout.
 
@@ -74,7 +74,7 @@ git -C "$WARGAME_UPSTREAM" status --short -- code config data/processed \
 
 The path must be the upstream checkout root, not the `wargame` checkout or the upstream `data` directory, and must be accessible on the compute node. For a sibling checkout, from the `wargame` root you can set it with `export WARGAME_UPSTREAM="$(cd ../colocated-wind-storage-wargame && pwd -P)"`. Ensure `git` is available in the job environment and that Git permits access to the checkout; a Git ownership or permission error is printed directly. The expected commit is `2c542f3d733c2d76a79e57013b801dced9c2a47c` and the checked source and input files must be clean. Inspect any local changes before switching commits or discarding anything. If you intentionally use different inputs, `--allow-unverified` records this in the manifest; it is not a fix for an inaccessible directory or missing data.
 
-Use a unique output path or job ID for new data. The `make` plotting workflow accepts the generated `.dat` files as described in `PLOTTING.md`; all 61 plots require their corresponding data before `make` can build every figure. Use `make paper` for only the seven canonical manuscript plots or explicit targets for historical plots.
+Use a unique output path or job ID for new data. The `make` plotting workflow accepts the generated `.dat` files as described in `PLOTTING.md`; all 79 plots require their corresponding data before `make` can build every figure. Use `make paper` for only the seven canonical manuscript plots or explicit targets for historical plots.
 
 ## What the experiments show
 

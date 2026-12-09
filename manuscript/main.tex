@@ -44,7 +44,7 @@
 % Fixed height preserves the four-page report layout before plots are available.
 \newcommand{\reportfigure}[2]{%
   \begin{minipage}[c][#2][c]{\linewidth}\centering
-  \IfFileExists{figures/#1.pdf}{\includegraphics[width=\linewidth,height=#2,keepaspectratio]{figures/#1.pdf}}{%
+  \IfFileExists{../results/figures/#1.pdf}{\includegraphics[width=\linewidth,height=#2,keepaspectratio]{../results/figures/#1.pdf}}{%
     \fbox{\parbox{0.85\linewidth}{\centering\small Simulation PDF pending.\\[2pt]\texttt{\detokenize{#1.pdf}}}}}
   \end{minipage}%
 }
@@ -346,7 +346,7 @@ Exact nonlinear minimax optimization, a joint mixed-sign detector, a full dynami
 \clearpage
 \label{report:appendix-start}
 \input{appendix}
-\input{multi_generator}
+\input{multi-generator}
 
 \clearpage
 \section{Supplementary figures for the controlled benchmarks}\label{app:report-figures}

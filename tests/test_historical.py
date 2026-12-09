@@ -46,7 +46,7 @@ class HistoricalTest(unittest.TestCase):
     def test_checkout_errors_report_the_cause(self):
         with tempfile.TemporaryDirectory() as tmp:
             base=Path(tmp);upstream=base/'upstream';upstream.mkdir()
-            prepare=ROOT/'historical/prepare.py'
+            prepare=ROOT/'simulation/historical/prepare.py'
             result=run(prepare,'--upstream',base/'missing','--output-dir',base/'out',check=False)
             self.assertNotEqual(result.returncode,0)
             self.assertIn('missing or inaccessible',result.stderr)
@@ -70,14 +70,14 @@ class HistoricalTest(unittest.TestCase):
             commit=subprocess.check_output(['git','-C',str(upstream),'rev-parse','HEAD'],text=True).strip()
             command=('import sys; sys.path.insert(0,sys.argv.pop(1)); import prepare; '
                      'prepare.PIN=sys.argv.pop(1); prepare.main()')
-            base_cmd=[sys.executable,'-c',command,str(ROOT/'historical'),commit,
+            base_cmd=[sys.executable,'-c',command,str(ROOT/'simulation'/'historical'),commit,
                       '--upstream',str(upstream)]
             result=subprocess.run(base_cmd+['--output-dir',str(base/'prepared')],cwd=ROOT,
                                   text=True,capture_output=True)
             self.assertEqual(result.returncode,0,result.stderr)
             meta=json.loads((base/'prepared/manifest.json').read_text())
             self.assertTrue(meta['verified'])
-            nested=subprocess.run([sys.executable,str(ROOT/'historical/prepare.py'),
+            nested=subprocess.run([sys.executable,str(ROOT/'simulation/historical/prepare.py'),
                                    '--upstream',str(upstream/'results'),
                                    '--output-dir',str(base/'nested')],cwd=ROOT,
                                   text=True,capture_output=True)
@@ -92,7 +92,7 @@ class HistoricalTest(unittest.TestCase):
     def test_prepare_and_all_experiments(self):
         with tempfile.TemporaryDirectory() as tmp:
             base=Path(tmp);upstream=base/'upstream';out=base/'prepared';make_source(upstream)
-            prepare=ROOT/'historical/prepare.py'
+            prepare=ROOT/'simulation/historical/prepare.py'
             denied=run(prepare,'--upstream',upstream,'--output-dir',out,check=False)
             self.assertNotEqual(denied.returncode,0)
             run(prepare,'--upstream',upstream,'--output-dir',out,'--allow-unverified')
@@ -100,7 +100,7 @@ class HistoricalTest(unittest.TestCase):
             self.assertFalse(meta['verified']);self.assertEqual(meta['mode'],'cached')
             self.assertIn('Reusing',run(prepare,'--upstream',upstream,'--output-dir',out,'--allow-unverified').stdout)
             for n in range(29,36):
-                script=next((ROOT/'experiments').glob(f'{n}-*.py'))
+                script=next((ROOT/'simulation'/'experiments').glob(f'{n}-*.py'))
                 target=base/f'{n}.dat'
                 run(script,'--input-dir',out,'--runs','2','--output',target)
                 text=target.read_text()
@@ -117,7 +117,7 @@ class HistoricalTest(unittest.TestCase):
                         self.assertLessEqual(used,budget)
                         self.assertAlmostEqual(used,detected+cleared)
             for n in range(36,48):
-                script=next((ROOT/'experiments').glob(f'{n}-*.py'))
+                script=next((ROOT/'simulation'/'experiments').glob(f'{n}-*.py'))
                 target=base/f'{n}.dat'
                 run(script,'--input-dir',out,'--runs','2','--output',target)
                 lines=target.read_text().splitlines()
@@ -141,7 +141,7 @@ class HistoricalTest(unittest.TestCase):
                             self.assertTrue(any(x>0 for x in row[14:18]))
                             self.assertTrue(any(x<0 for x in row[14:18]))
             with (out/'hourly.csv').open('a') as f:f.write('tamper\n')
-            script=ROOT/'experiments/29-historical-reserve-economics.py'
+            script=ROOT/'simulation/experiments/29-historical-reserve-economics.py'
             failure=run(script,'--input-dir',out,'--output',base/'bad.dat',check=False)
             self.assertNotEqual(failure.returncode,0)
             self.assertIn('hash does not match',failure.stderr)
@@ -159,10 +159,10 @@ class HistoricalTest(unittest.TestCase):
                 content=(upstream/relative).read_text()
                 (scripts/name).write_text("from pathlib import Path\np=Path("+repr(relative)+")\np.parent.mkdir(parents=True,exist_ok=True)\np.write_text("+repr(content)+")\n")
             prepared=base/'recomputed'
-            run(ROOT/'historical/prepare.py','--upstream',upstream,'--output-dir',prepared,'--mode','simulate','--allow-unverified')
+            run(ROOT/'simulation/historical/prepare.py','--upstream',upstream,'--output-dir',prepared,'--mode','simulate','--allow-unverified')
             meta=json.loads((prepared/'manifest.json').read_text())
             self.assertEqual(meta['mode'],'simulate');self.assertEqual(len(meta['files']),3)
-            again=run(ROOT/'historical/prepare.py','--upstream',upstream,'--output-dir',prepared,'--mode','simulate','--allow-unverified',check=False)
+            again=run(ROOT/'simulation/historical/prepare.py','--upstream',upstream,'--output-dir',prepared,'--mode','simulate','--allow-unverified',check=False)
             self.assertNotEqual(again.returncode,0)
 
 

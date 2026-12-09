@@ -24,353 +24,353 @@ env_module = "miniforge"
 
 [experiments.physical-capability]
 description = "Wind-storage state of charge and reserve capability."
-command = "python experiments/01-physical-capability.py --days 30 --runs 100 --seed 20261207 --output results/01-physical-capability-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/01-physical-capability.py --days 30 --runs 100 --seed 20261207 --output results/01-physical-capability-${SLURM_JOB_ID}.dat"
 
 [experiments.proportional-allocation]
 description = "Exact directional gains and boundary slopes."
-command = "python experiments/02-proportional-allocation.py --days 30 --runs 100 --seed 20261207 --output results/02-proportional-allocation-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/02-proportional-allocation.py --days 30 --runs 100 --seed 20261207 --output results/02-proportional-allocation-${SLURM_JOB_ID}.dat"
 
 [experiments.evasion-frontier]
 description = "Power along the payoff-aligned least-favorable direction."
-command = "python experiments/03-evasion-frontier.py --days 30 --runs 100 --seed 20261207 --output results/03-evasion-frontier-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/03-evasion-frontier.py --days 30 --runs 100 --seed 20261207 --output results/03-evasion-frontier-${SLURM_JOB_ID}.dat"
 
 [experiments.cone-frontier]
 description = "Cone-constrained frontier under negative correlation."
-command = "python experiments/04-cone-frontier.py --days 30 --runs 100 --seed 20261207 --output results/04-cone-frontier-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/04-cone-frontier.py --days 30 --runs 100 --seed 20261207 --output results/04-cone-frontier-${SLURM_JOB_ID}.dat"
 
 [experiments.tolerance-safe-harbor]
 description = "Tolerance and equivalent zero-tolerance screening."
-command = "python experiments/05-tolerance-safe-harbor.py --days 30 --runs 100 --seed 20261207 --output results/05-tolerance-safe-harbor-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/05-tolerance-safe-harbor.py --days 30 --runs 100 --seed 20261207 --output results/05-tolerance-safe-harbor-${SLURM_JOB_ID}.dat"
 
 [experiments.omnibus-comparison]
 description = "Chi-square versus payoff-aligned screening."
-command = "python experiments/06-omnibus-comparison.py --days 30 --runs 100 --seed 20261207 --output results/06-omnibus-comparison-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/06-omnibus-comparison.py --days 30 --runs 100 --seed 20261207 --output results/06-omnibus-comparison-${SLURM_JOB_ID}.dat"
 
 [experiments.penalty-design]
 description = "Expected utility and fines for a one-window audit."
-command = "python experiments/07-penalty-design.py --days 30 --runs 100 --seed 20261207 --output results/07-penalty-design-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/07-penalty-design.py --days 30 --runs 100 --seed 20261207 --output results/07-penalty-design-${SLURM_JOB_ID}.dat"
 
 [experiments.stealth-substitution]
 description = "Conditional violating best response to audit intensity."
-command = "python experiments/08-stealth-substitution.py --days 30 --runs 100 --seed 20261207 --output results/08-stealth-substitution-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/08-stealth-substitution.py --days 30 --runs 100 --seed 20261207 --output results/08-stealth-substitution-${SLURM_JOB_ID}.dat"
 
 [experiments.mixed-sign-masking]
 description = "Masking through offsetting reporting deviations."
-command = "python experiments/09-mixed-sign-masking.py --days 30 --runs 100 --seed 20261207 --output results/09-mixed-sign-masking-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/09-mixed-sign-masking.py --days 30 --runs 100 --seed 20261207 --output results/09-mixed-sign-masking-${SLURM_JOB_ID}.dat"
 
 [experiments.gain-calibration-error]
 description = "Bounded error between modeled and true gain."
-command = "python experiments/10-gain-calibration-error.py --days 30 --runs 100 --seed 20261207 --output results/10-gain-calibration-error-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/10-gain-calibration-error.py --days 30 --runs 100 --seed 20261207 --output results/10-gain-calibration-error-${SLURM_JOB_ID}.dat"
 
 [experiments.audit-budget]
 description = "Fixed-policy finite-budget audit illustration."
-command = "python experiments/11-audit-budget.py --days 30 --runs 100 --seed 20261207 --output results/11-audit-budget-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/11-audit-budget.py --days 30 --runs 100 --seed 20261207 --output results/11-audit-budget-${SLURM_JOB_ID}.dat"
 
 [experiments.signed-aligned]
 description = "Signed payoff-aligned test for a smooth gain."
-command = "python experiments/12-signed-aligned.py --days 30 --runs 100 --seed 20261207 --output results/12-signed-aligned-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/12-signed-aligned.py --days 30 --runs 100 --seed 20261207 --output results/12-signed-aligned-${SLURM_JOB_ID}.dat"
 
 [experiments.reserve-report]
 description = "Reserve reporting and automatic deficiency charges."
-command = "python experiments/13-reserve-report.py --days 30 --runs 100 --seed 20261207 --output results/13-reserve-report-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/13-reserve-report.py --days 30 --runs 100 --seed 20261207 --output results/13-reserve-report-${SLURM_JOB_ID}.dat"
 
 [experiments.score-calibration]
 description = "False alarms under score bias and variance errors."
-command = "python experiments/14-score-calibration.py --days 30 --runs 100 --seed 20261207 --output results/14-score-calibration-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/14-score-calibration.py --days 30 --runs 100 --seed 20261207 --output results/14-score-calibration-${SLURM_JOB_ID}.dat"
 
 [experiments.cone-comparison]
 description = "Compare gain-aligned and cone-aligned screens."
-command = "python experiments/15-cone-comparison.py --days 30 --runs 100 --seed 20261207 --output results/15-cone-comparison-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/15-cone-comparison.py --days 30 --runs 100 --seed 20261207 --output results/15-cone-comparison-${SLURM_JOB_ID}.dat"
 
 [experiments.compliance-opportunity]
 description = "Opportunity cost of a fixed reserve commitment."
-command = "python experiments/16-compliance-opportunity.py --days 30 --runs 100 --seed 20261207 --output results/16-compliance-opportunity-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/16-compliance-opportunity.py --days 30 --runs 100 --seed 20261207 --output results/16-compliance-opportunity-${SLURM_JOB_ID}.dat"
 
 [experiments.participation]
 description = "Forced versus flexible reserve participation."
-command = "python experiments/17-participation.py --days 30 --runs 100 --seed 20261207 --output results/17-participation-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/17-participation.py --days 30 --runs 100 --seed 20261207 --output results/17-participation-${SLURM_JOB_ID}.dat"
 
 [experiments.award-stage]
 description = "Compare flexible and binding reserve awards."
-command = "python experiments/18-award-stage.py --days 30 --runs 100 --seed 20261207 --output results/18-award-stage-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/18-award-stage.py --days 30 --runs 100 --seed 20261207 --output results/18-award-stage-${SLURM_JOB_ID}.dat"
 
 [experiments.shared-control]
 description = "Shared control, liability and compensation."
-command = "python experiments/19-shared-control.py --days 30 --runs 100 --seed 20261207 --output results/19-shared-control-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/19-shared-control.py --days 30 --runs 100 --seed 20261207 --output results/19-shared-control-${SLURM_JOB_ID}.dat"
 
 [experiments.unavoidable-deficiency]
 description = "Separate unavoidable and discretionary shortages."
-command = "python experiments/20-unavoidable-deficiency.py --days 30 --runs 100 --seed 20261207 --output results/20-unavoidable-deficiency-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/20-unavoidable-deficiency.py --days 30 --runs 100 --seed 20261207 --output results/20-unavoidable-deficiency-${SLURM_JOB_ID}.dat"
 
 [experiments.report-delivery]
 description = "Distinguish reporting, capability and delivery."
-command = "python experiments/21-report-delivery.py --days 30 --runs 100 --seed 20261207 --output results/21-report-delivery-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/21-report-delivery.py --days 30 --runs 100 --seed 20261207 --output results/21-report-delivery-${SLURM_JOB_ID}.dat"
 
 [experiments.exact-gain]
 description = "Exact reporting gains and local approximations."
-command = "python experiments/22-exact-gain.py --days 30 --runs 100 --seed 20261207 --output results/22-exact-gain-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/22-exact-gain.py --days 30 --runs 100 --seed 20261207 --output results/22-exact-gain-${SLURM_JOB_ID}.dat"
 
 [experiments.closest-means]
 description = "Closest feasible means for a convex Gaussian test."
-command = "python experiments/23-closest-means.py --days 30 --runs 100 --seed 20261207 --output results/23-closest-means-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/23-closest-means.py --days 30 --runs 100 --seed 20261207 --output results/23-closest-means-${SLURM_JOB_ID}.dat"
 
 [experiments.audit-policy]
 description = "Expected-budget audit policy for deterrence."
-command = "python experiments/24-audit-policy.py --days 30 --runs 100 --seed 20261207 --output results/24-audit-policy-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/24-audit-policy.py --days 30 --runs 100 --seed 20261207 --output results/24-audit-policy-${SLURM_JOB_ID}.dat"
 
 [experiments.sequential-budget]
 description = "Operator response under a hard sequential audit budget."
-command = "python experiments/25-sequential-budget.py --days 30 --runs 100 --seed 20261207 --output results/25-sequential-budget-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/25-sequential-budget.py --days 30 --runs 100 --seed 20261207 --output results/25-sequential-budget-${SLURM_JOB_ID}.dat"
 
 [experiments.commitment]
 description = "Committed audits and one-window incentives."
-command = "python experiments/26-commitment.py --days 30 --runs 100 --seed 20261207 --output results/26-commitment-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/26-commitment.py --days 30 --runs 100 --seed 20261207 --output results/26-commitment-${SLURM_JOB_ID}.dat"
 
 [experiments.integrated-pipeline]
 description = "Connect physical capability, reporting and monitoring."
-command = "python experiments/27-integrated-pipeline.py --days 30 --runs 100 --seed 20261207 --output results/27-integrated-pipeline-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/27-integrated-pipeline.py --days 30 --runs 100 --seed 20261207 --output results/27-integrated-pipeline-${SLURM_JOB_ID}.dat"
 
 [experiments.scarcity]
 description = "Effect of shared-line scarcity on opportunity cost."
-command = "python experiments/28-scarcity.py --days 30 --runs 100 --seed 20261207 --output results/28-scarcity-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/28-scarcity.py --days 30 --runs 100 --seed 20261207 --output results/28-scarcity-${SLURM_JOB_ID}.dat"
 
 # Set WARGAME_UPSTREAM to the pinned upstream checkout on shared storage.
 # Preparation copies the committed upstream trajectory; see docs/historical.md.
 [experiments.historical-prepare]
 description = "Prepare paired historical-input dispatch trajectories."
-command = "python historical/prepare.py --mode cached"
+command = "python simulation/historical/prepare.py --mode cached"
 
 [experiments.historical-reserve-economics]
 description = "Historical-input experiment historical-reserve-economics."
 depends_on = ["historical-prepare"]
-command = "python experiments/29-historical-reserve-economics.py --runs 100 --seed 20261207 --output results/29-historical-reserve-economics-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/29-historical-reserve-economics.py --runs 100 --seed 20261207 --output results/29-historical-reserve-economics-${SLURM_JOB_ID}.dat"
 
 [experiments.historical-soc-screen]
 description = "Historical-input experiment historical-soc-screen."
 depends_on = ["historical-prepare"]
-command = "python experiments/30-historical-soc-screen.py --runs 100 --seed 20261207 --output results/30-historical-soc-screen-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/30-historical-soc-screen.py --runs 100 --seed 20261207 --output results/30-historical-soc-screen-${SLURM_JOB_ID}.dat"
 
 [experiments.historical-reference-sensitivity]
 description = "Historical-input experiment historical-reference-sensitivity."
 depends_on = ["historical-prepare"]
-command = "python experiments/31-historical-reference-sensitivity.py --runs 100 --seed 20261207 --output results/31-historical-reference-sensitivity-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/31-historical-reference-sensitivity.py --runs 100 --seed 20261207 --output results/31-historical-reference-sensitivity-${SLURM_JOB_ID}.dat"
 
 [experiments.historical-audit-budget]
 description = "Historical-input experiment historical-audit-budget."
 depends_on = ["historical-prepare"]
-command = "python experiments/32-historical-audit-budget.py --runs 100 --seed 20261207 --output results/32-historical-audit-budget-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/32-historical-audit-budget.py --runs 100 --seed 20261207 --output results/32-historical-audit-budget-${SLURM_JOB_ID}.dat"
 
 [experiments.historical-coordination]
 description = "Historical-input experiment historical-coordination."
 depends_on = ["historical-prepare"]
-command = "python experiments/33-historical-coordination.py --runs 100 --seed 20261207 --output results/33-historical-coordination-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/33-historical-coordination.py --runs 100 --seed 20261207 --output results/33-historical-coordination-${SLURM_JOB_ID}.dat"
 
 [experiments.historical-rival-information]
 description = "Historical-input experiment historical-rival-information."
 depends_on = ["historical-prepare"]
-command = "python experiments/34-historical-rival-information.py --runs 100 --seed 20261207 --output results/34-historical-rival-information-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/34-historical-rival-information.py --runs 100 --seed 20261207 --output results/34-historical-rival-information-${SLURM_JOB_ID}.dat"
 
 [experiments.historical-opponent-learning]
 description = "Historical-input experiment historical-opponent-learning."
 depends_on = ["historical-prepare"]
-command = "python experiments/35-historical-opponent-learning.py --runs 100 --seed 20261207 --output results/35-historical-opponent-learning-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/35-historical-opponent-learning.py --runs 100 --seed 20261207 --output results/35-historical-opponent-learning-${SLURM_JOB_ID}.dat"
 
 [experiments.strategic-soc-trajectory]
 description = "Generator-monitor experiment strategic-soc-trajectory."
 depends_on = ["historical-prepare"]
-command = "python experiments/36-strategic-soc-trajectory.py --runs 100 --seed 20261207 --output results/36-strategic-soc-trajectory-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/36-strategic-soc-trajectory.py --runs 100 --seed 20261207 --output results/36-strategic-soc-trajectory-${SLURM_JOB_ID}.dat"
 
 [experiments.historical-gain-weights]
 description = "Generator-monitor experiment historical-gain-weights."
 depends_on = ["historical-prepare"]
-command = "python experiments/37-historical-gain-weights.py --runs 100 --seed 20261207 --output results/37-historical-gain-weights-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/37-historical-gain-weights.py --runs 100 --seed 20261207 --output results/37-historical-gain-weights-${SLURM_JOB_ID}.dat"
 
 [experiments.historical-screen-comparison]
 description = "Generator-monitor experiment historical-screen-comparison."
 depends_on = ["historical-prepare"]
-command = "python experiments/38-historical-screen-comparison.py --runs 100 --seed 20261207 --output results/38-historical-screen-comparison-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/38-historical-screen-comparison.py --runs 100 --seed 20261207 --output results/38-historical-screen-comparison-${SLURM_JOB_ID}.dat"
 
 [experiments.historical-strategic-response]
 description = "Generator-monitor experiment historical-strategic-response."
 depends_on = ["historical-prepare"]
-command = "python experiments/39-historical-strategic-response.py --runs 100 --seed 20261207 --output results/39-historical-strategic-response-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/39-historical-strategic-response.py --runs 100 --seed 20261207 --output results/39-historical-strategic-response-${SLURM_JOB_ID}.dat"
 
 [experiments.historical-mixed-masking]
 description = "Generator-monitor experiment historical-mixed-masking."
 depends_on = ["historical-prepare"]
-command = "python experiments/40-historical-mixed-masking.py --runs 100 --seed 20261207 --output results/40-historical-mixed-masking-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/40-historical-mixed-masking.py --runs 100 --seed 20261207 --output results/40-historical-mixed-masking-${SLURM_JOB_ID}.dat"
 
 [experiments.historical-sequential-budget]
 description = "Generator-monitor experiment historical-sequential-budget."
 depends_on = ["historical-prepare"]
-command = "python experiments/41-historical-sequential-budget.py --runs 100 --seed 20261207 --output results/41-historical-sequential-budget-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/41-historical-sequential-budget.py --runs 100 --seed 20261207 --output results/41-historical-sequential-budget-${SLURM_JOB_ID}.dat"
 
 [experiments.historical-component-masking]
 description = "Generator-monitor experiment historical-component-masking."
 depends_on = ["historical-prepare"]
-command = "python experiments/42-historical-component-masking.py --runs 100 --seed 20261207 --output results/42-historical-component-masking-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/42-historical-component-masking.py --runs 100 --seed 20261207 --output results/42-historical-component-masking-${SLURM_JOB_ID}.dat"
 
 [experiments.historical-learning-weights]
 description = "Generator-monitor experiment historical-learning-weights."
 depends_on = ["historical-prepare"]
-command = "python experiments/43-historical-learning-weights.py --runs 100 --seed 20261207 --output results/43-historical-learning-weights-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/43-historical-learning-weights.py --runs 100 --seed 20261207 --output results/43-historical-learning-weights-${SLURM_JOB_ID}.dat"
 
 [experiments.historical-weight-robustness]
 description = "Generator-monitor experiment historical-weight-robustness."
 depends_on = ["historical-prepare"]
-command = "python experiments/44-historical-weight-robustness.py --runs 100 --seed 20261207 --output results/44-historical-weight-robustness-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/44-historical-weight-robustness.py --runs 100 --seed 20261207 --output results/44-historical-weight-robustness-${SLURM_JOB_ID}.dat"
 
 [experiments.historical-monitor-design]
 description = "Generator-monitor experiment historical-monitor-design."
 depends_on = ["historical-prepare"]
-command = "python experiments/45-historical-monitor-design.py --runs 100 --seed 20261207 --output results/45-historical-monitor-design-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/45-historical-monitor-design.py --runs 100 --seed 20261207 --output results/45-historical-monitor-design-${SLURM_JOB_ID}.dat"
 
 [experiments.terminal-neutral-masking]
 description = "Generator-monitor experiment terminal-neutral-masking."
 depends_on = ["historical-prepare"]
-command = "python experiments/46-terminal-neutral-masking.py --runs 100 --seed 20261207 --output results/46-terminal-neutral-masking-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/46-terminal-neutral-masking.py --runs 100 --seed 20261207 --output results/46-terminal-neutral-masking-${SLURM_JOB_ID}.dat"
 
 [experiments.historical-cone-geometry]
 description = "Cone-constrained test with historical-input gain weights."
 depends_on = ["historical-prepare"]
-command = "python experiments/47-historical-cone-geometry.py --runs 100 --seed 20261207 --output results/47-historical-cone-geometry-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/47-historical-cone-geometry.py --runs 100 --seed 20261207 --output results/47-historical-cone-geometry-${SLURM_JOB_ID}.dat"
 
 # Supplementary controlled experiments (48-54), not the canonical manuscript benchmark.
 # Fixed scenarios; --runs specifies Gaussian reference-noise draws where applicable.
 # No historical preparation or plotting dependencies.
 [experiments.reporting-incentives]
 description = "Exact and local reporting incentives."
-command = "python experiments/48-reporting-incentives.py --runs 20000 --seed 20261207 --output results/48-reporting-incentives-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/48-reporting-incentives.py --runs 20000 --seed 20261207 --output results/48-reporting-incentives-${SLURM_JOB_ID}.dat"
 
 [experiments.observability-frontier]
 description = "Bounded aligned, omnibus and cone frontiers."
-command = "python experiments/49-observability-frontier.py --runs 20000 --seed 20261207 --output results/49-observability-frontier-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/49-observability-frontier.py --runs 20000 --seed 20261207 --output results/49-observability-frontier-${SLURM_JOB_ID}.dat"
 
 [experiments.predictable-weight-comparison]
 description = "True-gain evasion with predictable weights."
-command = "python experiments/50-predictable-weight-comparison.py --runs 20000 --seed 20261207 --output results/50-predictable-weight-comparison-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/50-predictable-weight-comparison.py --runs 20000 --seed 20261207 --output results/50-predictable-weight-comparison-${SLURM_JOB_ID}.dat"
 
 [experiments.scalar-enforcement]
 description = "Scalar enforcement and deterrent fines."
-command = "python experiments/51-scalar-enforcement.py --runs 20000 --seed 20261207 --output results/51-scalar-enforcement-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/51-scalar-enforcement.py --runs 20000 --seed 20261207 --output results/51-scalar-enforcement-${SLURM_JOB_ID}.dat"
 
 [experiments.feasible-storage-masking]
 description = "Feasible fixed-mode storage masking."
-command = "python experiments/52-feasible-storage-masking.py --runs 20000 --seed 20261207 --output results/52-feasible-storage-masking-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/52-feasible-storage-masking.py --runs 20000 --seed 20261207 --output results/52-feasible-storage-masking-${SLURM_JOB_ID}.dat"
 
 [experiments.tolerance-sensitivity]
 description = "Tolerance and honest-point alarm sensitivity."
-command = "python experiments/53-tolerance-sensitivity.py --runs 20000 --seed 20261207 --output results/53-tolerance-sensitivity-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/53-tolerance-sensitivity.py --runs 20000 --seed 20261207 --output results/53-tolerance-sensitivity-${SLURM_JOB_ID}.dat"
 
 [experiments.costly-mixed-sign-masking]
 description = "Mixed-sign masking with costly offset."
-command = "python experiments/54-costly-mixed-sign-masking.py --runs 20000 --seed 20261207 --output results/54-costly-mixed-sign-masking-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/54-costly-mixed-sign-masking.py --runs 20000 --seed 20261207 --output results/54-costly-mixed-sign-masking-${SLURM_JOB_ID}.dat"
 
 # Canonical manuscript figures, 168-hour AR(1) benchmark (56-62).
 # ID 55 is reserved for the separate operational-storage extension.
 # These jobs are independent; use the same seed and draws for manuscript comparisons.
 [experiments.canonical-directional-weights]
 description = "Full 168-hour operating trajectory and directional gain weights."
-command = "python experiments/56-canonical-directional-weights.py --runs 20000 --seed 20261207 --output results/56-canonical-directional-weights-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/56-canonical-directional-weights.py --runs 20000 --seed 20261207 --output results/56-canonical-directional-weights-${SLURM_JOB_ID}.dat"
 
 [experiments.canonical-blind-geometry]
 description = "Whitened common blind region and sharp gain-aligned tangency."
-command = "python experiments/57-canonical-blind-geometry.py --runs 20000 --seed 20261207 --output results/57-canonical-blind-geometry-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/57-canonical-blind-geometry.py --runs 20000 --seed 20261207 --output results/57-canonical-blind-geometry-${SLURM_JOB_ID}.dat"
 
 [experiments.canonical-monitor-comparison]
 description = "Full-window AR(1) aligned, Bonferroni and omnibus comparison with Gaussian holdout draws."
-command = "python experiments/58-canonical-monitor-comparison.py --runs 20000 --seed 20261207 --output results/58-canonical-monitor-comparison-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/58-canonical-monitor-comparison.py --runs 20000 --seed 20261207 --output results/58-canonical-monitor-comparison-${SLURM_JOB_ID}.dat"
 
 [experiments.canonical-weight-misspecification]
 description = "Controlled weight misspecification and the missed-coordinate gain floor."
-command = "python experiments/59-canonical-weight-misspecification.py --runs 20000 --seed 20261207 --output results/59-canonical-weight-misspecification-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/59-canonical-weight-misspecification.py --runs 20000 --seed 20261207 --output results/59-canonical-weight-misspecification-${SLURM_JOB_ID}.dat"
 
 [experiments.canonical-enforcement]
 description = "Scalar fixed/proportional sanctions, audit and conditional stealth substitution."
-command = "python experiments/60-canonical-enforcement.py --runs 20000 --seed 20261207 --output results/60-canonical-enforcement-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/60-canonical-enforcement.py --runs 20000 --seed 20261207 --output results/60-canonical-enforcement-${SLURM_JOB_ID}.dat"
 
 [experiments.canonical-mixed-masking]
 description = "Exact payoff-neutral mixed-sign cancellation and joint directional power."
-command = "python experiments/61-canonical-mixed-masking.py --runs 20000 --seed 20261207 --output results/61-canonical-mixed-masking-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/61-canonical-mixed-masking.py --runs 20000 --seed 20261207 --output results/61-canonical-mixed-masking-${SLURM_JOB_ID}.dat"
 
 [experiments.canonical-hybrid-observability]
 description = "24-hour terminal-neutral hybrid gain identification and meter precision."
-command = "python experiments/62-canonical-hybrid-observability.py --runs 20000 --seed 20261207 --output results/62-canonical-hybrid-observability-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/62-canonical-hybrid-observability.py --runs 20000 --seed 20261207 --output results/62-canonical-hybrid-observability-${SLURM_JOB_ID}.dat"
 
 # Five-farm historical-input application; deterministic continuous optimization.
 [experiments.five-farm-application]
 description = "Five Anchor owners, continuous exact and linear overstatement frontiers, predictable weights and strategic union enforcement."
 depends_on = ["historical-prepare"]
-command = "python experiments/63-five-farm-application.py --runs 100 --seed 20261207 --output results/63-five-farm-application-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/63-five-farm-application.py --runs 100 --seed 20261207 --output results/63-five-farm-application-${SLURM_JOB_ID}.dat"
 
 # Synthetic multi-generator extension; independent native Python jobs (standard library only).
 [experiments.multi-stage-games]
 description = "Finite reporting games and exhaustive best-response dynamics."
-command = "python experiments/64-multi-stage-games.py --runs 100 --seed 20261208 --output results/64-multi-stage-games-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/64-multi-stage-games.py --runs 100 --seed 20261208 --output results/64-multi-stage-games-${SLURM_JOB_ID}.dat"
 
 [experiments.multi-censored-learning]
 description = "Censored settlement feedback and Bayesian learning."
-command = "python experiments/65-multi-censored-learning.py --runs 100 --seed 20261208 --output results/65-multi-censored-learning-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/65-multi-censored-learning.py --runs 100 --seed 20261208 --output results/65-multi-censored-learning-${SLURM_JOB_ID}.dat"
 
 [experiments.multi-repeated-learning]
 description = "Independent repeated-game learning and frozen-policy diagnostics."
-command = "python experiments/66-multi-repeated-learning.py --runs 100 --seed 20261208 --output results/66-multi-repeated-learning-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/66-multi-repeated-learning.py --runs 100 --seed 20261208 --output results/66-multi-repeated-learning-${SLURM_JOB_ID}.dat"
 
 [experiments.multi-monitor-coverage]
 description = "Monitoring coverage ablation with sampled audits."
-command = "python experiments/67-multi-monitor-coverage.py --runs 100 --seed 20261208 --output results/67-multi-monitor-coverage-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/67-multi-monitor-coverage.py --runs 100 --seed 20261208 --output results/67-multi-monitor-coverage-${SLURM_JOB_ID}.dat"
 
 [experiments.multi-audit-selection]
 description = "Audit selection bias and inverse-probability weighting."
-command = "python experiments/68-multi-audit-selection.py --runs 60 --seed 20261209 --output results/68-multi-audit-selection-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/68-multi-audit-selection.py --runs 60 --seed 20261209 --output results/68-multi-audit-selection-${SLURM_JOB_ID}.dat"
 
 [experiments.multi-coupled-learning]
 description = "Simultaneous opponent learning and adaptive surveillance."
-command = "python experiments/69-multi-coupled-learning.py --runs 60 --seed 20261209 --output results/69-multi-coupled-learning-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/69-multi-coupled-learning.py --runs 60 --seed 20261209 --output results/69-multi-coupled-learning-${SLURM_JOB_ID}.dat"
 
 [experiments.multi-safe-screen]
 description = "Uniform fine certificates and safety-constrained adaptive screening."
-command = "python experiments/70-multi-safe-screen.py --runs 60 --seed 20261209 --output results/70-multi-safe-screen-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/70-multi-safe-screen.py --runs 60 --seed 20261209 --output results/70-multi-safe-screen-${SLURM_JOB_ID}.dat"
 
 # Independent operational fleet episodes (71--74).
 [experiments.fleet-strategies]
 description = "Finite-horizon fleet-strategies comparison."
-command = "python experiments/71-fleet-strategies.py --runs 100 --seed 20261210 --output results/71-fleet-strategies-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/71-fleet-strategies.py --runs 100 --seed 20261210 --output results/71-fleet-strategies-${SLURM_JOB_ID}.dat"
 
 [experiments.fleet-learning]
 description = "Finite-horizon fleet-learning comparison."
-command = "python experiments/72-fleet-learning.py --runs 100 --seed 20261210 --output results/72-fleet-learning-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/72-fleet-learning.py --runs 100 --seed 20261210 --output results/72-fleet-learning-${SLURM_JOB_ID}.dat"
 
 [experiments.fleet-audit-budget]
 description = "Finite-horizon fleet-audit-budget comparison."
-command = "python experiments/73-fleet-audit-budget.py --runs 100 --seed 20261210 --output results/73-fleet-audit-budget-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/73-fleet-audit-budget.py --runs 100 --seed 20261210 --output results/73-fleet-audit-budget-${SLURM_JOB_ID}.dat"
 
 [experiments.fleet-resilience]
 description = "Finite-horizon fleet-resilience comparison."
-command = "python experiments/74-fleet-resilience.py --runs 100 --seed 20261210 --output results/74-fleet-resilience-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/74-fleet-resilience.py --runs 100 --seed 20261210 --output results/74-fleet-resilience-${SLURM_JOB_ID}.dat"
 
 # Submission validation campaigns.
 [experiments.fleet-feasibility]
 description = "Fleet feasibility validation."
-command = "python experiments/75-fleet-feasibility.py --runs 100 --seed 20261210 --output results/75-fleet-feasibility-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/75-fleet-feasibility.py --runs 100 --seed 20261210 --output results/75-fleet-feasibility-${SLURM_JOB_ID}.dat"
 
 [experiments.fleet-ablation]
 description = "Fleet ablation validation."
-command = "python experiments/76-fleet-ablation.py --runs 100 --seed 20261210 --output results/76-fleet-ablation-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/76-fleet-ablation.py --runs 100 --seed 20261210 --output results/76-fleet-ablation-${SLURM_JOB_ID}.dat"
 
 [experiments.fleet-adaptation]
 description = "Fleet adaptation validation."
-command = "python experiments/77-fleet-adaptation.py --runs 100 --seed 20261210 --output results/77-fleet-adaptation-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/77-fleet-adaptation.py --runs 100 --seed 20261210 --output results/77-fleet-adaptation-${SLURM_JOB_ID}.dat"
 
 [experiments.fleet-tradeoff]
 description = "Fleet tradeoff validation."
-command = "python experiments/78-fleet-tradeoff.py --runs 50 --seed 20261210 --output results/78-fleet-tradeoff-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/78-fleet-tradeoff.py --runs 50 --seed 20261210 --output results/78-fleet-tradeoff-${SLURM_JOB_ID}.dat"
 
 # Independent exploratory storage experiments.
 [experiments.storage-incentives]
 description = "Two-period storage and reporting incentives."
-command = "python experiments/79-storage-incentives.py --runs 1000 --seed 20261210 --output results/79-storage-incentives-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/79-storage-incentives.py --runs 1000 --seed 20261210 --output results/79-storage-incentives-${SLURM_JOB_ID}.dat"
 
 [experiments.storage-observability]
 description = "Terminal-neutral component-report ambiguity and observation channels."
-command = "python experiments/80-storage-observability.py --runs 10000 --seed 20261210 --output results/80-storage-observability-${SLURM_JOB_ID}.dat"
+command = "python simulation/experiments/80-storage-observability.py --runs 10000 --seed 20261210 --output results/80-storage-observability-${SLURM_JOB_ID}.dat"

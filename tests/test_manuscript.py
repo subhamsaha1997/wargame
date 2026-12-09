@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'core'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'simulation' / 'core'))
 from manuscript import collect, save, week, weights, export, ALPHA, M, K, T
 from scipy.optimize import brentq
 from scipy.stats import chi2, ncx2

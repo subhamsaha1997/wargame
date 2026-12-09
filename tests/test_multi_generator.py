@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class MultiGeneratorTests(unittest.TestCase):
     def test_numbered_jobs(self):
-        scripts = sorted(p for p in (ROOT/'experiments').glob('*-multi-*.py')
+        scripts = sorted(p for p in (ROOT/'simulation'/'experiments').glob('*-multi-*.py')
                          if 64 <= int(p.name[:2]) <= 70)
         self.assertEqual(len(scripts), 7)
         with tempfile.TemporaryDirectory() as tmp:

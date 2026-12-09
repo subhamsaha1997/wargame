@@ -1,17 +1,13 @@
 # Run from the wargame project root.
 # Fish must be able to autoload gnuplot2luapdf (see PLOTTING.md).
 DATA_DIR ?= results
-ifeq ($(origin FIGURE_DIR),undefined)
-PAPER_FIGURE_DIR ?= manuscript/figures
-else
-PAPER_FIGURE_DIR ?= $(FIGURE_DIR)
-endif
 FIGURE_DIR ?= results/figures
+PAPER_FIGURE_DIR ?= $(FIGURE_DIR)
 FISH ?= fish
 # Optional portable plotter; default preserves the user's fish function.
 PLOTTER ?=
 LATEXMK ?= latexmk
-PLOTS := $(sort $(notdir $(basename $(wildcard plots/*.gp))))
+PLOTS := $(sort $(notdir $(basename $(wildcard simulation/plots/*.gp))))
 FIGURES := $(addprefix $(FIGURE_DIR)/,$(addsuffix .pdf,$(PLOTS)))
 MULTI_PLOTS := $(filter 64-% 65-% 66-% 67-% 68-% 69-% 70-%,$(PLOTS))
 PAPER_PLOTS := $(filter 56-% 57-% 58-% 59-% 60-% 61-% 62-%,$(PLOTS))
@@ -49,7 +45,7 @@ list:
 # The user's function uses fixed temp.tex names. Recipes are serialized and
 # each runs in its own temporary directory to protect unrelated files.
 .NOTPARALLEL:
-$(FIGURE_DIR)/%.pdf: plots/%.gp FORCE
+$(FIGURE_DIR)/%.pdf: simulation/plots/%.gp FORCE
 	@set -eu; \
 	data='$(DATA-$*)'; \
 	if [ -z "$$data" ]; then \
@@ -66,7 +62,7 @@ $(FIGURE_DIR)/%.pdf: plots/%.gp FORCE
 	data="$$data_dir/$$(basename "$$data")"; \
 	mkdir -p "$(FIGURE_DIR)"; \
 	figure_dir=$$(cd "$(FIGURE_DIR)" && pwd); \
-	plot="$$(pwd)/plots/$*.gp"; \
+	plot="$$(pwd)/simulation/plots/$*.gp"; \
 	work=$$(mktemp -d); \
 	trap 'rm -r -- "$$work"' EXIT HUP INT TERM; \
 	cd "$$work"; \
@@ -86,7 +82,7 @@ FLEET_PLOTS := $(filter 71-% 72-% 73-% 74-% 75-% 76-% 77-% 78-%,$(PLOTS))
 fleet:
 	$(MAKE) FIGURE_DIR="$(PAPER_FIGURE_DIR)" $(addprefix $(PAPER_FIGURE_DIR)/,$(addsuffix .pdf,$(FLEET_PLOTS)))
 final-report: report-figures
-	cd manuscript && $(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error final_report.tex
+	cd manuscript && $(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error final-report.tex
 
 # Resolve report inputs with the same explicit-selection policy as regular plots.
 # A temporary directory supplies canonical aliases to the existing plot scripts.
@@ -100,19 +96,19 @@ REPORT_INPUTS_05-certified-adaptation := 75-fleet-feasibility 77-fleet-adaptatio
 REPORT_INPUTS_06-resilience-tradeoff := 74-fleet-resilience 78-fleet-tradeoff
 REPORT_INPUTS_07-storage-extension := 79-storage-incentives 80-storage-observability
 REPORT_STEMS := 02-strategic-learning 03-emergent-behavior 04-resource-allocation 05-certified-adaptation 06-resilience-tradeoff 07-storage-extension
-REPORT_PDFS := $(addprefix manuscript/figures/report/,$(addsuffix .pdf,$(REPORT_STEMS)))
+REPORT_PDFS := $(addprefix $(FIGURE_DIR)/report/,$(addsuffix .pdf,$(REPORT_STEMS)))
 .PHONY: report-figures
 report-figures: $(REPORT_PDFS)
 
-manuscript/figures/report/%.pdf: plots/report/%.gp FORCE
+$(FIGURE_DIR)/report/%.pdf: simulation/plots/report/%.gp FORCE
 	@set -eu; \
 	root="$(abspath $(REPORT_DATA_DIR))"; \
-	plot="$(abspath plots/report/$*.gp)"; \
-	mkdir -p manuscript/figures/report; \
-	out="$(abspath manuscript/figures/report/$*.pdf)"; \
+	plot="$(abspath simulation/plots/report/$*.gp)"; \
+	mkdir -p "$(FIGURE_DIR)/report"; \
+	out="$(abspath $(FIGURE_DIR)/report/$*.pdf)"; \
 	work=$$(mktemp -d); \
 	trap 'rm -r -- "$$work"' EXIT HUP INT TERM; \
-	$(PYTHON) tools/stage_report_data.py "$$root" "$$work/data" $(foreach stem,$(REPORT_INPUTS_$*),--dataset "$(stem)" "$(DATA-$(stem))"); \
+	$(PYTHON) tools/stage-report-data.py "$$root" "$$work/data" $(foreach stem,$(REPORT_INPUTS_$*),--dataset "$(stem)" "$(DATA-$(stem))"); \
 	data="$$work/data/$(firstword $(REPORT_INPUTS_$*)).dat"; \
 	cd "$$work"; \
 	if [ -n "$(PLOTTER)" ]; then \
@@ -126,12 +122,12 @@ manuscript/figures/report/%.pdf: plots/report/%.gp FORCE
 
 .PHONY: final-report-proofs
 final-report-proofs:
-	cd manuscript && $(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error final_report_proofs.tex
+	cd manuscript && $(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error final-report-proofs.tex
 
 # Alternate submission build if the page limit includes appendices.
 .PHONY: final-report-main-only
 final-report-main-only: report-figures
-	cd manuscript && $(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error -jobname=final_report_main_only -usepretex='\def\CourseReportMainOnly{1}' final_report.tex
+	cd manuscript && $(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error -jobname=final-report-main-only -usepretex='\def\CourseReportMainOnly{1}' final-report.tex
 
 .PHONY: storage
 storage:

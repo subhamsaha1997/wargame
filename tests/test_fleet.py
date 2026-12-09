@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class FleetTests(unittest.TestCase):
     def test_numbered_jobs(self):
-        scripts = sorted((ROOT/'experiments').glob('7[1-8]-fleet-*.py'))
+        scripts = sorted((ROOT/'simulation'/'experiments').glob('7[1-8]-fleet-*.py'))
         self.assertEqual(len(scripts), 8)
         with tempfile.TemporaryDirectory() as tmp:
             for script in scripts:
@@ -36,4 +36,4 @@ class FleetTests(unittest.TestCase):
                 self.assertEqual(before,output.read_text())
 
     def test_reference_and_propensities(self):
-        subprocess.run([sys.executable, str(ROOT/'multi_generator'/'python_checks.py')],cwd=ROOT,check=True)
+        subprocess.run([sys.executable, str(ROOT/'simulation'/'multi-generator'/'python_checks.py')],cwd=ROOT,check=True)

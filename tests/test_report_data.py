@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 
-SCRIPT = Path(__file__).resolve().parents[1] / 'tools' / 'stage_report_data.py'
+SCRIPT = Path(__file__).resolve().parents[1] / 'tools' / 'stage-report-data.py'
 STEM = '75-fleet-feasibility'
 
 

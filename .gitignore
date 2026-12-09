@@ -2,7 +2,8 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
-results/figures/
+
+results/canonical-legacy/
 
 # Prepared upstream trajectories and manifests may be large and run-specific.
 results/historical/
@@ -14,8 +15,12 @@ results/*-[0-9]*.dat
 results/6[4-9]-multi-*.json
 results/70-multi-*.json
 
-# Fleet per-job JSON diagnostics; committed summary files are under multi_generator/results.
+# Fleet per-job JSON diagnostics; committed summaries are under results/multi-generator.
 results/7[1-8]-fleet-*.json
 
 results/79-storage-*.json
 results/80-storage-*.json
+
+# Generated PDFs in results/figures are ignored unless already tracked.
+results/figures/*.pdf
+results/figures/report/*.pdf
