@@ -148,3 +148,13 @@ learning-ablation: $(addprefix $(FIGURE_DIR)/,$(addsuffix .pdf,$(LEARNING_ABLATI
 .PHONY: final-report-submission
 final-report-submission: report-figures
 	cd manuscript && $(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error -jobname=final-report-submission -usepretex='\def\CourseReportEnforcePageLimit{1}' final-report.tex
+
+# Pinned compact plot inputs from the independent 100-pair campaigns.
+DATA-90-fleet-enforcement-risk ?= results/learning-extension/90-fleet-enforcement-risk.dat
+DATA-91-fleet-rival-prediction ?= results/learning-extension/91-fleet-rival-prediction.dat
+DATA-92-fleet-decision-quality ?= results/learning-extension/92-fleet-decision-quality.dat
+EXTENDED_LEARNING_PLOTS := $(filter 90-% 91-% 92-%,$(PLOTS))
+EXTENDED_LEARNING_PDFS := $(addprefix $(FIGURE_DIR)/,$(addsuffix .pdf,$(EXTENDED_LEARNING_PLOTS)))
+.PHONY: extended-learning
+extended-learning: $(EXTENDED_LEARNING_PDFS)
+report-figures: $(EXTENDED_LEARNING_PDFS)

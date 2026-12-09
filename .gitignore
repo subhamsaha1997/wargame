@@ -30,3 +30,6 @@ results/8[5-7]-historical-window-*-[0-9]*.json
 
 # Factorial/switch per-job diagnostics (canonical summaries are tracked separately).
 results/8[89]-fleet-learning-*-[0-9]*.json
+
+# Per-job extended-learning diagnostics; pinned compact summaries are separate.
+results/9[0-2]-fleet-*-[0-9]*.json

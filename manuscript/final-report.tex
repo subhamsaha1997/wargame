@@ -152,7 +152,8 @@ The belief learner maximizes the plug-in incremental payoff
 	J_i(\V{\delta})=\widehat G_i(\V{\delta})-\widehat p_i(\V{\delta})([\widehat G_i(\V{\delta})]_++f_0),\qquad \V{\delta}\ne\V{0}.
 \end{equation*}
 Set $J_i(\V{0})=0$ and explore uniformly with probability 0.08.
-This is not an exact Bayesian best response because gain and auditing may be correlated.
+The plug-in score replaces $\E[G_i^+]$ by $[\E[G_i]]_+$ and neglects dependence between gain and auditing.
+\ifdefined\CourseReportMainOnly\else Appendix~\ref{app:course-decision-quality} quantifies these approximations and Appendix~\ref{app:course-rival-prediction} specifies a likelihood-based alternative to tracking.\fi
 
 \textbf{Action-value learning.}
 Alternatively, partition capabilities into four states $s_i=\mathbf{1}_{\{q_{i,1}\ge20\}}+2\mathbf{1}_{\{q_{i,2}\ge20\}}$ and initialize action values $Q_i$ and visit counts $n_i$ to zero for each state and action.
@@ -255,6 +256,14 @@ With both owner updates enabled, adapting monitor weights changes exposure by $-
 Neither establishes additional benefit from weight learning.
 \ifdefined\CourseReportMainOnly\else See Appendices~\ref{app:course-strategy-comparison}--\ref{app:course-monitor-switch} for setups and ablations.\fi
 
+\textbf{Enforcement beliefs and decision quality.}
+With uniform audit probability 0.1 over 200 windows (90), known risk yields 98.62\% violations versus 23.33\% under exponential risk learning (paired change $[-75.79,-74.80]$ percentage points); pooled estimation yields 91.58\%.
+Mean exponential estimates are 0.092 for selected and 0.135 for unselected actions, indicating selection-dependent miscalibration.
+At $K=175$ MW, the controlled Bayesian rival model reduces CRPS from 20.63 to 8.85 MW versus empirical learning (91).
+With endogenous reports, Bayesian CRPS improves from 22.62 to 6.18 MW but greedy stage regret rises from 1.17 to 1.73 USD per owner (92).
+Correcting the positive-part approximation changes little here.
+\ifdefined\CourseReportMainOnly\else See Appendices~\ref{app:course-enforcement-risk}--\ref{app:course-decision-quality} for methods, results and qualifications.\fi
+
 \textbf{Audit allocation and weighting.}
 Experiments 73 and 76 compare belief learners across budgets of 25, 50 and 100 and alternative rankings at budget 100, respectively.
 \reportplot{report/04-resource-allocation}{2.10in}{Experiments 73 and 76: audit budget and ranking ablation, 100 paired seeds. Uniform and D3 coincide at 25 and 50 audits. W denotes weighted screening; omni-risk is continuous omnibus severity.}{fig:course-resources}
@@ -265,9 +274,7 @@ Continuous ranking helps, but weighted rankings do not outperform continuous omn
 \ifdefined\CourseReportMainOnly\else See Appendix~\ref{app:course-additional} for supplementary comparisons.\fi
 
 \textbf{Collective behavior and information gaps.}
-Controlled games with modified payoff and information structures show a 16\% joint owner-payoff reduction despite unchanged dispatch (64, fee transfers), cycling under simultaneous exact best responses (64), and above-Nash earnings in 49 of 50 frozen memory-one Q-policy pairs but no all-state stable above-Nash pair at the 1 USD deviation tolerance (66).
-With censored feedback, exploration enables correction of an erroneous rival belief (65); omitting an interval from screening induces violations in all 100 learned pairs with 292.50 USD expected unrecovered gain (67).
-These diagnostics illustrate possible mechanisms, not convergence or collusion in the fleet.
+Controlled games exhibit fee-induced collective owner-payoff losses and exact best-response cycling (64), fragile above-Nash coordination (66), persistent censored beliefs (65) and exploitation of omitted monitoring channels (67), not convergence or collusion in the fleet.
 \ifdefined\CourseReportMainOnly\else See Appendix~\ref{app:course-collective}, Figure~\ref{fig:course-emergent} and Appendix~\ref{app:course-information-gaps} for formulations and detailed results.\fi
 
 \section{Certified deterrence}\label{sec:course-certified}
@@ -295,7 +302,8 @@ Certification is conditional on remaining resources and public operating conditi
 D3 certifies at 100 audits and a 1200 USD fine but has higher exposure than D2 because exploration persists and uniform auditing sacrifices targeting (Figure~\ref{fig:course-certified}(a)).
 Switching D0 to D2 after window 25 leaves fixed overstatement raw gain and exposure essentially unchanged (45893 and 41303 USD) but reduces belief exposure from 32082 to 29471 USD and action-value exposure from 13847 to 11973 USD.
 Belief violations fall from 49.0\% to 45.5\%; overstatement-only exposure falls from 16947 to 15613 USD and withholding-only from 446 to 435 USD.
-Stage deterrence requires no learning convergence and does not guarantee lower exposure against exploratory agents.
+Experiment 90 shows that subjective compliance can arise below the sufficient audit threshold; known risk 0.2 certifies stage deterrence but exploration still produces violations.
+Stage guarantees require no learning convergence and need not lower exposure.
 
 \section{Resilience under contested conditions}\label{sec:course-resilience}
 \textbf{Contested scenarios.}
@@ -339,8 +347,8 @@ Feasibility, budget and propensity checks include 50000-draw inclusion-probabili
 
 \textbf{Answers to research questions.}
 Congestion and margins determine profitable directions, while gain identification limits evasion.
-Rival learning reveals profitable deviations; enforcement learning suppresses their exploitation in the factorial benchmark, without establishing fleet convergence or collusion.
-Continuous ranking improves audit allocation, but learned weights need not outperform continuous omnibus.
+Rival learning reveals profitable deviations; enforcement learning may suppress them through miscalibrated risk rather than objective deterrence.
+Predictive accuracy need not improve decisions; continuous ranking helps, but learned weights need not outperform continuous omnibus.
 Operating shifts and noise errors affect exposure and calibration; protected coverage certifies stage deterrence when feasible at a targeting cost.
 Optional auditing trades nominal audit burden for contested exposure.
 Limitations include exogenous prices, no redispatch or imperfect audits, myopic fleet learners, unverified estimator accuracy and scaling, and lack of real-market calibration.

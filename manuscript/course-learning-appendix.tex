@@ -198,3 +198,119 @@ When the second interval is omitted, both owners learn to overstate in that inte
 Each owner's unilateral gain is then 150 USD and the expected unrecovered joint gain is $2(1-0.025)\cdot150=292.50$ USD per two-interval window.
 The comparison isolates a coverage gap that adaptive owners can exploit; it is not a claim that every partially observed fleet game has the same equilibrium or exposure.
 
+
+\subsection{Known and learned enforcement risk}\label{app:course-enforcement-risk}
+Experiments 90--92 use the fleet capability process, action grid and unilateral gain function of Section~\ref{sec:course-game}, with a separate vectorized engine and independent capability, exploration and audit streams.
+All principal treatments use 100 paired realizations with seed 20261211, distinct from the original fleet seed.
+The existing experiments are unchanged.
+Metrics are computed per episode before forming paired normal-approximation 95\% Monte Carlo intervals.
+Monetary quantities here are mean fleet-window totals unless specified per owner; multiply by $H$ for episode totals.
+
+Experiment 90 isolates enforcement learning with report-independent uniform audits, the original tracking learner and horizons 50 and 200.
+At true risk $p=0.1$, exactly one of ten owners is audited per window, independently of reporting and pre-report history; $p=0$ and $p=0.2$ use zero and two audits, respectively.
+For the sensitivity case $p=0.05$, an independent fair coin selects quota zero or one, so the expected budget is $H/2$ and the hard cap is $H$.
+All quotas satisfy the original per-window cap of three.
+The known-risk control fixes each estimate to $p$; the original exponential estimator updates only the chosen action.
+Let $n_i(\V{\delta})$ count visits and $h_i(\V{\delta})$ count audits for that action.
+The empirical estimate is $h_i/n_i$ for visited actions and $p$ otherwise.
+The Beta--Bernoulli posterior mean is $(10p+h_i)/(10+n_i)$, with prior strength ten and the same initial mean.
+The pooled estimator replaces $h_i,n_i$ by their sums over all actions, justified by report-independent selection.
+Exploration is uniform with probability 0.08 unless varied to 0, 0.02 or 0.20.
+
+\par\noindent\begin{minipage}{\linewidth}
+	\centering
+	\captionof{table}{Experiment 90: violation frequencies (\%) under uniform audit risk 0.1; 100 paired realizations.}
+	\label{tab:course-risk-learning}
+	\small
+	\begin{tabular}{lrrr}
+		\toprule
+		Estimator & $H=50$ & $H=200$ & Greedy, $H=200$\\
+		\midrule
+		Known & 97.22 & 98.62 & 99.49\\
+		Exponential & 51.34 & 23.33 & 17.67\\
+		Empirical & 76.13 & 67.59 & 65.75\\
+		Beta--Bernoulli & 79.50 & 74.91 & 73.71\\
+		Pooled & 83.72 & 91.58 & 91.83\\
+		\bottomrule
+	\end{tabular}
+\end{minipage}\par
+\reportplot{90-fleet-enforcement-risk}{2.35in}{Experiment 90: ten-window means of violation frequency and estimated audit probabilities under exponential updating ($H=200$, $p=0.1$, 100 paired realizations).}{fig:course-enforcement-risk}
+Table~\ref{tab:course-risk-learning} and Figure~\ref{fig:course-enforcement-risk} show that the reduction in violations depends strongly on the risk estimator.
+Relative to known risk, the exponential estimator reduces violations by 75.29 percentage points over 200 windows (paired interval $[-75.79,-74.80]$); empirical, Beta--Bernoulli and pooled estimation reduce violations by 31.03, 23.71 and 7.05 percentage points.
+For exponential learning, selected and unselected action estimates average 0.092 and 0.135, respectively, despite true risk 0.1 for all actions.
+The final estimate of the profitable mixed-sign action $(5,-5)$ averages 0.223, with 14.7 visits per owner compared with 185.0 visits under known risk.
+Among previously chosen greedy violations, the next greedy choice differs in all 3337 audited cases versus 188 of 29524 unaudited cases.
+The results are consistent with action selection sustaining elevated risk estimates for avoided actions; they do not establish a self-confirming equilibrium.
+At risk 0.2, above the sufficient deterrence threshold of approximately 0.171, the known-risk greedy policy is truthful throughout, with 7.02\% realized violations from exploration.
+Below the certificate threshold, lower observed violations are not evidence of strict stage dominance.
+
+\subsection{Learning rival distributions from censored feedback}\label{app:course-rival-prediction}
+Experiment 91 compares tracking, empirical fractional-count learning and a discrete parametric Bayesian learner.
+The empirical learner starts with total count one uniformly distributed over $\Set{S}$.
+It adds one count at an exact observation, or distributes one fractional count according to its current distribution conditional on the censored event.
+Normalizing counts gives the next predictive distribution; this is a heuristic, not an exact censored maximum-likelihood estimator.
+
+The Bayesian model assumes known nominal capability classes and the common weather law.
+Let $h_i\in\{0,1\}$ indicate the owner's high capability and $P=0.25+0.5W$ be the latent probability of high capability in the current interval.
+The density of $P$ conditional on $h_i$ is proportional to $P^{h_i}(1-P)^{1-h_i}$ on $[0.25,0.75]$.
+Conditional on $P$, each rival's capability increment is Bernoulli with probability $P$.
+The model assumes independent report deviations in units of 5 MW, with probabilities $\theta_-$, $1-\theta_--\theta_+$ and $\theta_+$ for $-1,0,1$, independent of capability given the parameters.
+The admissible parameter set is
+\begin{equation*}
+	\Set{\Theta}=\{(a/4,b/4):a,b\in\{0,\ldots,4\},\ a+b\leq4\}\cup\{(1/3,1/3)\}.
+\end{equation*}
+Each owner and interval maintains a uniform initial posterior on $\Set{\Theta}$.
+Convolution of nine rival increment distributions and integration over $P$ using ten-point Gauss--Legendre quadrature yield the predictive mass $f_\theta(s\mid h_i)$.
+With posterior $\pi_i(\theta)$, the prediction is $b_i(s)=\sum_{\theta\in\Set{\Theta}}\pi_i(\theta)f_\theta(s\mid h_i)$.
+For exact and censored feedback, respectively, update
+\begin{equation*}
+	\pi_i^+(\theta)\propto\pi_i(\theta)\begin{cases}
+		f_\theta(S_i\mid h_i),&0<k_i<\ell_i,\\
+		\sum_{s\leq K-\ell_i}f_\theta(s\mid h_i),&k_i=\ell_i>0,\\
+		1,&\ell_i=0.
+	\end{cases}
+\end{equation*}
+The model observes the owner's own capability and clearing feedback, not rival capabilities, reports or realized weather.
+Its structural prior and capability conditioning supply information not used by tracking and empirical learning, so the comparison is not purely an algorithm ablation.
+The stationary independent-deviation model can be misspecified under endogenous learning.
+
+In the controlled benchmark, all three predictors see identical exogenously generated reports (uniform deviations) and capabilities at $K=100,125,150,175,200$ MW.
+Predictions precede current clearing feedback.
+For predictive CDF $F_b$ and realized aggregate $S_i$, the continuous ranked probability score (CRPS) on the grid is $5\sum_{s\in\Set{S}}(F_b(s)-\mathbf{1}_{\{S_i\leq s\}})^2$ MW.
+We also record absolute mean prediction error, 90\% equal-tailed interval coverage and exact-observation frequency.
+\reportplot{91-fleet-rival-prediction}{2.75in}{Experiment 91: pre-feedback CRPS versus censoring under common exogenous reports, 100 paired realizations of 200 windows.}{fig:course-rival-prediction}
+At $K=100$ MW, exact feedback is universal and empirical and Bayesian CRPS are 9.11 and 8.79 MW.
+At $K=175$ MW, 67.36\% of observations are censored and the corresponding scores are 20.63 and 8.85 MW (paired difference $-11.78$, interval $[-12.23,-11.33]$ MW).
+At $K=200$ MW, 97.60\% are censored and the scores are 35.52 and 9.82 MW.
+The model's structural restrictions are especially valuable under censoring, but these results do not imply Bayesian superiority under other priors or rival processes.
+The endogenous comparison uses $K=125,175$ MW and known uniform risk 0.1; changing capacity also changes the reporting incentives.
+
+\subsection{Predictive and economic decision quality}\label{app:course-decision-quality}
+Condition on an owner's information and a nonzero candidate deviation, suppressing conditioning notation.
+The exact expected incremental payoff is $J=\E[G]-\E[\Lambda(G^++f_0)]$.
+If the mean audit probability $p=\E[\Lambda]$ is known, the plug-in objective $\widehat J=\E[G]-p([\E[G]]_++f_0)$ satisfies
+\begin{equation*}
+	\widehat J-J=p(\E[G^+]-[\E[G]]_+)+\operatorname{Cov}(\Lambda,G^+).
+\end{equation*}
+Jensen's inequality makes the first term nonnegative, while the covariance term need not have a fixed sign.
+If $\widehat p$ replaces $p$, the additional error is $(p-\widehat p)([\E[G]]_++f_0)$.
+In the uniform-risk control the covariance term vanishes, so correcting the expected positive gain isolates the first approximation.
+We integrate the positive part of the sum of interval gains over the product of predictive marginals; this independence assumption is not a claim of exact joint beliefs in the fleet.
+
+For evaluation only, hold the realized rivals fixed, enumerate all nine unilateral deviations and define the full-information myopic regret as the maximum true conditional expected incremental stage payoff minus that of the selected action.
+Under uniform auditing, every counterfactual audit probability equals $p$, so the evaluator computes these payoffs exactly.
+We separately evaluate the greedy action before exploration, against the same realized rivals.
+This is neither dynamic regret nor an equilibrium test.
+The evaluator's rival information is not supplied to the learning agents.
+
+Experiment 92 crosses frozen beliefs, tracking, empirical and Bayesian predictors with known and exponential risk and original and corrected payoff objectives, for $K=125,175$ MW.
+All configurations run for 200 windows with 100 paired realizations.
+\reportplot{92-fleet-decision-quality}{2.35in}{Experiment 92: predictive CRPS and full-information greedy stage regret under known uniform risk 0.1 and the original payoff objective; each panel uses its own regret scale.}{fig:course-decision-quality}
+At $K=125$ MW, Bayesian prediction reduces CRPS relative to tracking (7.49 versus 19.42 MW) and greedy regret (0 versus 0.30 USD per owner per window), but total fleet settlement decreases by 5.89 USD per window (paired interval $[-6.29,-5.50]$).
+At $K=175$ MW, empirical and Bayesian CRPS are 22.62 and 6.18 MW, while greedy regret is 1.17 and 1.73 USD (paired increase 0.56 USD, interval $[0.13,1.00]$).
+The corresponding fleet-settlement difference is $-11.67$ USD per window (interval $[-28.14,4.80]$).
+These are endogenous homogeneous-fleet comparisons, not individual values of information under fixed opponents.
+Correcting the positive-part objective leaves all principal known-risk trajectories unchanged; with exponential risk the changes are negligible at the tested parameters.
+For Bayesian prediction at $K=125$ MW, exponential risk updating still lowers violations from 99.09\% to 22.85\%, confirming that the risk-estimator effect is not specific to rival tracking.
+The observed differences do not imply that more accurate information is intrinsically harmful, nor that Bayesian learning is universally superior.
+Targeted-audit counterfactual regret, public-weather comparisons, heterogeneous populations, strategic nonstationarity and availability-based monitoring remain extensions.
