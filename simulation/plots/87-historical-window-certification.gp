@@ -19,7 +19,7 @@ set xlabel 'Window length (hours)'
 set xtics (2,4,6,8,12,24)
 set grid ytics lc rgb '#dddddd'
 set key top left font ',8'
-set ylabel 'D3 certified windows (percent)'
+set ylabel 'Certified windows (percent)'
 set yrange [0:100]
 # smooth unique filters undefined rows and sorts each selected series by T.
 # Each selected series has one row per T, so no data are averaged.
@@ -27,6 +27,6 @@ plot file index 0 using ($4==5 && $5==.2 && $7==0?$2:1/0):(100*$12) smooth uniqu
      file index 0 using ($4==5 && $5==.2 && ($7==1 || $2==2)?$2:1/0):(100*$12) smooth unique with linespoints ls 9 title 'Scaled fine'
 set ylabel 'Exposure (kUSD per episode)'
 set yrange [0:*]
-plot for [i=4:5] file index 0 using ($4==i && $5==.2 && $7==0?$2:1/0):($8/1000) smooth unique with linespoints ls (i+1) dt 2 title sprintf('D%d fixed',i-2), \
-     for [i=4:5] file index 0 using ($4==i && $5==.2 && ($7==1 || $2==2)?$2:1/0):($8/1000) smooth unique with linespoints ls (i+1) dt 1 title sprintf('D%d scaled',i-2)
+plot for [i=4:5] file index 0 using ($4==i && $5==.2 && $7==0?$2:1/0):($8/1000) smooth unique with linespoints ls (i+1) dt 2 title (i==4?"Adaptive weighted, fixed fine":"Protected weighted, fixed fine"), \
+     for [i=4:5] file index 0 using ($4==i && $5==.2 && ($7==1 || $2==2)?$2:1/0):($8/1000) smooth unique with linespoints ls (i+1) dt 1 title (i==4?"Adaptive weighted, scaled fine":"Protected weighted, scaled fine")
 unset multiplot

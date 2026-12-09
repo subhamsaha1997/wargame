@@ -26,6 +26,6 @@ plot for [i=1:3] datafile index 0 every 6::(2*i-1) using ($9/12):($8*100) w lp l
 set ylabel 'Exposure (kUSD/episode)'
 set yrange [0:*]
 set key top right
-plot datafile index 0 every 6::2 using ($9/12):($2/1000) w lp ls 5 title 'D2', \
-     datafile index 0 every 6::3 using ($9/12):($2/1000) w lp ls 6 title 'D3'
+plot datafile index 0 every 6::2 using ($9/12):($2/1000) w lp ls 5 title 'Adaptive weighted', \
+     datafile index 0 every 6::3 using ($9/12):($2/1000) w lp ls 6 title 'Protected weighted'
 unset multiplot

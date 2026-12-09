@@ -21,8 +21,8 @@ set grid ytics lc rgb '#dddddd'
 set key top left font ',8'
 set ylabel 'Exposure (kUSD per episode)'
 # Each dimension has 12 arms; select one contiguous curve by stride.
-plot for [i=1:4] file index 0 every 12::i using 2:($8/1000) with linespoints ls (i+1) title word('D0 Omnibus D1 D2',i)
+plot for [i=1:4] file index 0 every 12::i using 2:($8/1000) with linespoints ls (i+1) title (i==1?"Binary omnibus":i==2?"Continuous omnibus":i==3?"Fixed weighted":"Adaptive weighted")
 set ylabel 'Hourly violation fraction'
 set yrange [0:1]
-plot for [i=1:4] file index 0 every 12::i using 2:10 with linespoints ls (i+1) title word('D0 Omnibus D1 D2',i)
+plot for [i=1:4] file index 0 every 12::i using 2:10 with linespoints ls (i+1) title (i==1?"Binary omnibus":i==2?"Continuous omnibus":i==3?"Fixed weighted":"Adaptive weighted")
 unset multiplot

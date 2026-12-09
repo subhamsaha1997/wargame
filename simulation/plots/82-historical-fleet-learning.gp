@@ -20,9 +20,9 @@ set xrange [1:20]
 set yrange [0:100]
 set xtics 5
 set grid ytics lc rgb '#dddddd'
-set key top right font ',7'
+set key outside top center vertical maxrows 4 font ',7'
 # Defense = hue; learner = marker fill and line style.
-plot datafile index 1 every ::200::219 using 2:($4*100) w lp ls 2 title 'Belief/D0', \
-     datafile index 1 every ::240::259 using 2:($4*100) w lp ls 5 title 'Belief/D2', \
-     datafile index 1 every ::220::239 using 2:($4*100) w lp ls 2 dt 2 pt 4 title 'Action value/D0', \
-     datafile index 1 every ::260::279 using 2:($4*100) w lp ls 5 dt 2 pt 6 title 'Action value/D2'
+plot datafile index 1 every ::200::219 using 2:($4*100) w lp ls 2 title 'Belief: Binary omnibus', \
+     datafile index 1 every ::240::259 using 2:($4*100) w lp ls 5 title 'Belief: Adaptive weighted', \
+     datafile index 1 every ::220::239 using 2:($4*100) w lp ls 2 dt 2 pt 4 title 'Action value: Binary omnibus', \
+     datafile index 1 every ::260::279 using 2:($4*100) w lp ls 5 dt 2 pt 6 title 'Action value: Adaptive weighted'

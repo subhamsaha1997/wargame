@@ -30,7 +30,7 @@ plot a index 0 using ($1<6?$1-.17:1/0):($2/1000) with boxes ls 1 title 'No audit
      a index 0 using ($1==0?-.17:1/0):($2/1000):(sprintf("%.0f",$2/1000)) with labels center offset char 0,0.5 font ',8' tc rgb '#333333' notitle, \
      a index 0 using ($1==6?.17:1/0):($2/1000):(sprintf("%.0f",$2/1000)) with labels center offset char 0,0.5 font ',8' tc rgb '#333333' notitle
 
-set title '(b) Generator learning ablation'
+set title '(b) Owner learning ablation'
 set xrange [0:200]
 set xtics 0,50,200 font ',8'
 set xlabel 'Surveillance window'
@@ -39,8 +39,8 @@ set yrange [0:108]
 set ytics 0,20,100
 set key center right vertical maxrows 4 font ',8' samplen 1 spacing .9
 # Aggregate nonoverlapping ten-window means, not cumulative rates.
-plot b index 1 using (floor(($2-1)/10)*10+5.5):($3*100) smooth unique with lines ls 5 title 'Neither', \
-     b index 3 using (floor(($2-1)/10)*10+5.5):($3*100) smooth unique with lines ls 1 title 'Audit only', \
-     b index 5 using (floor(($2-1)/10)*10+5.5):($3*100) smooth unique with lines ls 2 title 'Rival only', \
-     b index 7 using (floor(($2-1)/10)*10+5.5):($3*100) smooth unique with lines ls 3 title 'Both'
+plot b index 1 using (floor(($2-1)/10)*10+5.5):($3*100) smooth unique with lines ls 5 title 'Frozen estimates', \
+     b index 3 using (floor(($2-1)/10)*10+5.5):($3*100) smooth unique with lines ls 1 title 'Enforcement only', \
+     b index 5 using (floor(($2-1)/10)*10+5.5):($3*100) smooth unique with lines ls 2 title 'Rival tracking only', \
+     b index 7 using (floor(($2-1)/10)*10+5.5):($3*100) smooth unique with lines ls 3 title 'Joint owner learning'
 unset multiplot

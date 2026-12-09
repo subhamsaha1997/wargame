@@ -39,7 +39,7 @@ unset ylabel
 set xrange [0:2.5]
 set xtics 0,.5,2.5
 set yrange [6.6:-.6]
-set ytics ('Uniform' 0,'Alarm' 1,'Continuous omnibus' 2,'Weighted uniform' 3,'W-fixed' 4,'W-learned' 5,'Protected' 6) font ',8'
+set ytics ('Uniform' 0,'Binary omnibus' 1,'Continuous omnibus' 2,'Weighted uniform' 3,'Fixed weighted' 4,'Adaptive weighted' 5,'Protected weighted' 6) font ',8'
 set grid noytics xtics
 unset key
 # Horizontal bars: explicit x/y bounds avoid rotated LuaTikZ tick labels.
