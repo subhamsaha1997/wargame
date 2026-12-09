@@ -1,8 +1,8 @@
 \section{Experimental details for learning and strategic behavior}\label{app:course-learning-experiments}
-This appendix documents the controlled comparisons summarized in Section~5.
+This appendix documents the controlled comparisons summarized in Section~\ref{sec:course-learning}.
 The generator learning rules are defined there; the monitor update is defined in Section~\ref{sec:course-defense}.
 
-\subsection{Strategic reporting under enforcement}
+\subsection{Strategic reporting under enforcement}\label{app:course-strategy-comparison}
 Experiment 71 compares six homogeneous fleets: truthful reporting, uniform random reporting, fixed overstatement $(5,5)$ MW, the no-audit Nash benchmark $(5,-5)$ MW, belief learning, and action-value learning.
 We simulate $H=50$ windows under D0 with $B_1=0$ or $50$ audits, using 100 paired realizations of the capability process, reference errors, exploration draws and audit randomization.
 The outcome is total unrecovered positive unilateral gain $\sum_{k=1}^H L_k$.
@@ -12,7 +12,7 @@ The belief learner instead reduces its violation frequency from 99.08\% to 49.03
 Fixed overstatement redistributes awards without unused energy, whereas the no-audit Nash benchmark leaves 355 MWh unused.
 We do not compute an enforced-game BNE.
 
-\subsection{Isolating the learning mechanisms}
+\subsection{Isolating the learning mechanisms}\label{app:course-factorial}
 Experiment 88 uses a $2^3$ factorial design to separate rival learning, enforcement learning and monitor learning.
 Each factor enables or disables the corresponding update throughout the episode; disabling a factor freezes its estimate at the common initialization.
 The frozen rival beliefs are uniform on $\Set{S}$, the frozen audit probability is $B_1/(NH)=0.1$ for every action, and the frozen monitor weights are $(0.5,0.5)$.
@@ -62,7 +62,7 @@ With both owner updates enabled, violation frequency is 9.22\% over the last 100
 Enabling monitor learning in this treatment changes cumulative unrecovered gain by $-618$ USD (paired interval $[-1272,37]$ USD), so the incremental benefit is inconclusive at this operating point.
 The factorial contrasts identify the effects of enabling the updates conditional on the common initialization; their generalization to other initial beliefs and equilibrium convergence remain open.
 
-\subsection{Activation of monitor learning}
+\subsection{Activation of monitor learning}\label{app:course-monitor-switch}
 Experiment 89 repeats the paired design, but freezes monitor weights at $(0.5,0.5)$ for the first 100 windows in every treatment.
 In the switched arms, the monitor begins updating after the audit in window 101, so the first audit ranking affected by an update is in window 102.
 The matched control keeps its weights frozen throughout; generator states are not reset and the ranking rule, audit budget and exploration rate do not change.
@@ -75,7 +75,7 @@ The paired change is $+0.07$ percentage points (interval $[-0.13,0.28]$), and th
 Figure~\ref{fig:course-learning-switch} therefore provides no clear evidence of additional behavioral deterrence from late activation of weight learning.
 This experiment isolates activation of the estimator rather than a change from binary to continuous ranking, as in experiment 77.
 
-\subsection{Joint owner-payoff loss and cycling}
+\subsection{Joint owner-payoff loss and cycling}\label{app:course-collective}
 We now use controlled two-owner games to examine phenomena that cannot be inferred from aggregate violation frequencies alone: individually rational but collectively costly reporting, cycling under best responses, coordination through repeated interaction, and exploitation of information gaps.
 These diagnostics retain proportional clearing but introduce simplified payoff and information structures to isolate each mechanism.
 They are not simulations of the full resource-constrained fleet game.
@@ -135,7 +135,7 @@ Figure~\ref{fig:course-emergent}(a) shows that simultaneous updates reach fixed 
 Thus, even exact best responses can cycle in this game; imperfect learning is not necessary for nonconvergence.
 The result concerns this particular congestion-charge benchmark and does not imply that sequential learning always converges in the fleet game.
 
-\subsubsection{Coordination and deviation tests for repeated learning}
+\subsubsection{Coordination and deviation tests for repeated learning}\label{app:course-coordination}
 Experiment 66 returns to the overstatement-fee game and repeats it with independent memory-one Q-learning.
 Unlike the private-feedback fleet learners, both owners observe the previous joint report profile $s=(\ell_1,\ell_2)\in\Set{A}^2$; the 25 possible profiles constitute the state space.
 Each owner maintains 25-by-5 action values, initially zero, and receives its own realized net payoff.
@@ -172,7 +172,7 @@ Figure~\ref{fig:course-emergent}(b) shows that 49 of 50 learned policy pairs yie
 The results indicate that repeated interaction can support mutually beneficial reporting behavior, but that the learned coordination can be fragile when an owner deviates or the joint state changes.
 They do not establish collusion, convergence of the training dynamics or a subgame-perfect equilibrium.
 
-\subsubsection{Information gaps and exploration}
+\subsubsection{Information gaps and exploration}\label{app:course-information-gaps}
 Experiment 65 uses the congestion-charge payoff from experiment 64, but replaces the strategic rival by an independently drawn report of 10 or 20 MW in each round.
 The true model assigns probabilities $(0.9,0.1)$ to these reports, while an alternative model assigns $(0.1,0.9)$.
 The focal owner initially assigns probability 0.95 to the alternative model and updates that probability using Bayes' rule after observing its clearing outcome.

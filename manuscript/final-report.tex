@@ -61,6 +61,7 @@ The one-sided derivatives at truth yield the positive marginal gains of overstat
 \end{equation*}
 Overstatement benefits from congestion at positive margins if rivals claim positive capacity; withholding reduces losses at negative margins.
 These marginal gains need not equal gains from finite deviations.
+\ifdefined\CourseReportMainOnly\else The derivation is given in Appendix~\ref{app:course-proofs}.\fi
 
 The stage payoff is $U_i=\sum_t M_t x_{i,t}-a_{i,k}\mathbf{1}_{\{\V{\delta}_i\ne\V{0}\}}(G_i^++f_0)$, with $G_i^+=\max\{0,G_i\}$, audit indicator $a_{i,k}\in\{0,1\}$ (one if audited) and fine $f_0>0$. Owners maximize expected cumulative settlement net of sanctions. The monitor observes references $\V{q}_i^{\mathrm{ref}}=\V{q}_i+\V{e}_i$, with error $\V{e}_i\sim\mathcal N(\V{0},\M{\Sigma}_i)$ nominally and covariance $\M{\Sigma}_i$; only audits reveal true capability. With budget $B_k$ and per-window cap $b_{\max}$, define exposure as unrecovered positive gain $L_k$ (USD) and audit count as $A_k$:
 \begin{equation*}
@@ -109,9 +110,11 @@ The minimax evasion value (smallest worst-case gain at power at most $\bar q$ am
 when the least-favorable violation is feasible; otherwise this is an aligned-test upper bound.
 This test rejects when the gain estimate $\V{c}^\top\M{F}^+\M{H}^\top\M{\Sigma}_y^{-1}\V{y}$ exceeds $g_0+\sigma_c z_{1-\alpha}$.
 Increasing Fisher information preserves gain identification and reduces or leaves unchanged $\sigma_c$.
+\ifdefined\CourseReportMainOnly\else See Theorem~\ref{thm:course-minimax} and its proof in Appendix~\ref{app:course-surveillance}.\fi
 
 Under full observation, zero tolerance and a nonnegative deviation box with $\M{\Sigma}\V{c}\ge\V{0}$, the ratio of omnibus to optimal aligned evasion values grows as $T^{1/4}$ for fixed $\alpha,\bar q$ along feasible problems.
 Omnibus surveillance spends statistical power on all coordinates rather than the gain direction.
+\ifdefined\CourseReportMainOnly\else The exact ratio, feasibility conditions and asymptotic derivation are given in Proposition~\ref{prop:course-omnibus} in Appendix~\ref{app:course-surveillance}.\fi
 \textbf{Three surveillance tests.}
 For full observation and zero tolerance, the reporting residual is $\V{y}=\V{\delta}+\V{e}$ with Gaussian residual noise $\V{e}\sim\mathcal N(\V{0},\M{\Sigma})$ and $\sigma_c^2=\V{c}^\top\M{\Sigma}\V{c}$.
 Aligned rejects when $\V{c}^\top\V{y}/\sigma_c>z_{1-\alpha}$, emphasizing gain. Bonferroni splits $\alpha$ between overstatement and withholding: the plotted overstatement tail uses threshold $z_{1-\alpha/2}$ on the same score, not the union of alarms. Omnibus rejects when $\V{y}^\top\M{\Sigma}^{-1}\V{y}>\chi^2_{T,1-\alpha}$, detecting deviations in any direction without $\V{c}$.
@@ -119,8 +122,8 @@ Aligned rejects when $\V{c}^\top\V{y}/\sigma_c>z_{1-\alpha}$, emphasizing gain. 
 Along the least-favorable gain direction, alignment reaches target power at lower gain (Figure~\ref{fig:course-detection}, left); the omnibus penalty grows asymptotically as $T^{1/4}$ (center).
 For the synthetic week ($T=168$, $K=40$ MW), $\V{c}=(g_t^+)_{t=1}^{168}$ uses oracle directional gains and $0\le\delta_t\le60-q_t$ MW is the overstatement box. With first-order autoregressive (AR(1)) correlation $0.7$, standard deviation (SD) 5 MW and $\alpha=0.05$, aligned and omnibus evasion values are 1564.82 and 4494.33 USD, linear in reference SD (right).
 These oracle bounds do not determine equilibrium losses under scarce audits.
-\ifdefined\CourseReportMainOnly Formal statements and proofs are available in the full report.\else Formal statements and proofs are given in Appendices~\ref{app:course-proofs}--\ref{app:course-enforcement}.\fi
-\section{Learning and strategic behavior}
+\ifdefined\CourseReportMainOnly Formal statements and proofs are available in the full report.\fi
+\section{Learning and strategic behavior}\label{sec:course-learning}
 \subsection{Learning mechanisms}
 Owners do not observe current rival reports before choosing their own reports, nor do they know the action-specific probability of being audited.
 We compare a belief-based learner that estimates these quantities explicitly with an action-value learner that learns directly from realized payoffs.
@@ -204,7 +207,10 @@ The initially preferred report produces identical censored feedback under both m
 With 2\% uniform exploration, all 100 assign the incorrect model probability below 0.05 by the end, and mean expected regret falls from 425 to 25.67 USD per round.
 In the alarm-triggered sanction game (67), all 100 frozen policy pairs report truthfully under two-interval screening but overstate in the omitted interval under partial screening, leaving 292.50 USD expected unrecovered gain per window.
 These results motivate surveillance that accounts for adaptive responses and information gaps, without assuming equilibrium convergence.
-\ifdefined\CourseReportMainOnly\else Detailed experimental designs and diagnostics are in Appendix~\ref{app:course-learning-experiments}.\fi
+\ifdefined\CourseReportMainOnly\else
+Appendices~\ref{app:course-strategy-comparison}--\ref{app:course-monitor-switch} detail the strategy comparison, factorial design and monitor activation experiment.
+Appendix~\ref{app:course-collective} gives the payoff games, repeated-learning diagnostics and information-gap experiments.
+\fi
 
 \section{Resource-constrained attack and defense}\label{sec:course-defense}
 We test unrestricted, overstatement-only and withholding-only agents.
@@ -228,6 +234,7 @@ For nonnegative deviations and weights and entrywise nonnegative covariance, com
 for the aligned test $\phi_{\widehat c}$, measuring evasion using the true gain.
 If $c_t>0=\widehat c_t$, a feasible deviation $\bar\delta_t\V{e}^{(t)}$ along the $t$th unit vector retains gain $c_t\bar\delta_t$ even as noise vanishes.
 This motivates learning and protecting weights without guaranteeing the approximation condition for our estimator or extending the bound to mixed-sign ranking.
+\ifdefined\CourseReportMainOnly\else See Proposition~\ref{prop:course-weights} and its proof in Appendix~\ref{app:course-weight-errors}.\fi
 D0 prioritizes binary omnibus alarms; D1 ranks weighted severity with public absolute-margin weights; D2 learns weights from audits; D3 clips weights to $[0.36,0.64]$ and protects coverage.
 Suppressing owner indices, let $r_t=(\ell_t-q_t^{\mathrm{ref}})/5$ be the residual standardized by nominal SD and $w\in[0,1]$ the normalized first-interval weight.
 The weighted score is $\max_\pm|wr_1\pm(1-w)r_2|/\sqrt{w^2+(1-w)^2}$.
@@ -245,6 +252,7 @@ The worst-case payoff is strictly negative whenever
 \end{equation*}
 For forced randomized audits, a uniform branch with probability $\rho_k$ and mean quota $b_k$ fixed before reporting ensures $\underline{\Lambda}_i=\rho_k b_k/N$ as a valid lower bound, independently of the risk ranking.
 Protected coverage therefore deters even deviations that evade ranked audits, when the inequality holds.
+\ifdefined\CourseReportMainOnly\else The formal guarantee and its proof are given in Appendix~\ref{app:course-enforcement}.\fi
 If the condition holds for every owner and every feasible deviation, truth is a strictly dominant reporting rule in the stage game; the truthful BNE is unique on positive-probability types. For $\rho_k b_k>0$, the sufficient fine is $f_0>\bar G_i(N/(\rho_k b_k)-1)$, increasing with fleet size at fixed gain bound and audit resources. This guarantees stage incentives, not dynamic incentive compatibility.
 
 Enumerating capability $q\in\{10,15,20,25\}$, rival claim $S\in\{45,50,\ldots,270\}$ and deviation $\delta\in\{-5,0,5\}$ (MW) gives $\bar G_i=\bar G=247.41$ USD (Lipschitz bound 325 USD). This bound is specific to the nominal $K$ and $\V{M}$; under the Section~\ref{sec:course-resilience} shift and rare-event parameters it must be recomputed, so certification does not transfer to those conditions. D3 raises $\rho_k$ to certify when feasible, otherwise uses uniform coverage; certification is history-specific.
