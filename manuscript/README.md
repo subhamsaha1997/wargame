@@ -255,3 +255,20 @@ Run `python simulation/run-all.py --learning-ablation-only` or select the `fleet
 ### Extended owner-learning controls (90--92)
 
 Run `python simulation/run-all.py --extended-learning-only` and `python tools/summarize-extended-learning.py`, then `make extended-learning` or `make final-report-submission`. The pinned compact plot inputs are under `results/learning-extension/`; see `docs/extended-learning.md` for configurations, units and verification. Appendix E documents the additional owner-learning results without introducing a new principal monitor policy.
+
+### Manuscript policy names
+
+The manuscript and plots use descriptive monitor policy names. Internal simulator identifiers and existing result schemas are unchanged:
+
+| Manuscript and plot label | Internal policy ID |
+| --- | --- |
+| Binary omnibus | `D0` |
+| Fixed weighted | `D1` |
+| Adaptive weighted | `D2` |
+| Protected weighted | `D3` |
+| Continuous omnibus | `omnibus-risk` |
+| Weighted uniform | `weighted-uniform` |
+| Optional omnibus | `optional-omnibus` |
+| Optional weighted | `optional-economic` |
+
+Nominal learning and surveillance parameters are collected in Appendix E; the original experiment filenames and commands remain the reproducibility identifiers.

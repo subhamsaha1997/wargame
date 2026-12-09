@@ -148,13 +148,13 @@ Initialize action-specific audit estimates $\widehat p_i(\V{\delta})=B_1/(NH)$ a
 \begin{equation*}
 	\widehat p_i^{+}(\V{\delta}_i)=(1-\eta_{\mathrm{e}})\widehat p_i(\V{\delta}_i)+\eta_{\mathrm{e}}a_{i,k}.
 \end{equation*}
-For nonzero deviations, the exact conditional expected incremental payoff is $J_i(\V{\delta})=\E[G_i-\Lambda_i(G_i^++f_0)\mid\V{q}_i,\text{history}]$.
+For nonzero deviations, let $J_i(\V{\delta})$ denote the expectation of $G_i-\Lambda_i(G_i^++f_0)$ given the owner's pre-report information.
 The belief learner instead maximizes the plug-in score
 \begin{equation*}
 	\widehat J_i(\V{\delta})=\widehat G_i(\V{\delta})-\widehat p_i(\V{\delta})([\widehat G_i(\V{\delta})]_++f_0),\qquad \V{\delta}\ne\V{0}.
 \end{equation*}
-Set $\widehat J_i(\V{0})=0$ and explore uniformly with the prescribed probability.
-The plug-in score replaces $\E[G_i^+]$ by $[\E[G_i]]_+$ and neglects dependence between gain and auditing.
+Set $J_i(\V{0})=\widehat J_i(\V{0})=0$ and explore uniformly with the prescribed probability.
+Even with correct gain beliefs, the score replaces $\E[G_i^+]$ by $[\E[G_i]]_+$ and neglects dependence between gain and auditing.
 \ifdefined\CourseReportMainOnly\else Appendix~\ref{app:course-decision-quality} quantifies these approximations and Appendix~\ref{app:course-rival-prediction} specifies a likelihood-based alternative to tracking.\fi
 
 \textbf{Action-value learning.}
@@ -200,7 +200,7 @@ Upon auditing owner $i$, compute the favorable marginal sensitivity
 		[-M_t]_+, & q_{i,t}+S_{i,t}\leq K.
 	\end{cases}
 \end{equation*}
-Initialize $u_{i,t}=v_{i,t}=1$ and update upon audit with learning rate $\eta_{\mathrm{m}}\in(0,1]$ and actual inclusion probability $p_i$ conditional on ranking and history:
+Initialize $u_{i,t}=v_{i,t}=1$ and update upon audit with learning rate $\eta_{\mathrm{m}}\in(0,1)$ and actual inclusion probability $p_i$ conditional on ranking and history:
 \begin{equation*}
 	u_{i,t}^{+}=(1-\eta_{\mathrm{m}})u_{i,t}+\eta_{\mathrm{m}}c_{i,t}/p_i,\qquad v_{i,t}^{+}=(1-\eta_{\mathrm{m}})v_{i,t}+\eta_{\mathrm{m}}/p_i.
 \end{equation*}
@@ -218,7 +218,7 @@ This motivates learning and clipping, without establishing estimator accuracy or
 \ifdefined\CourseReportMainOnly\else See Proposition~\ref{prop:course-weights} in Appendix~\ref{app:course-weight-errors}.\fi
 
 \textbf{Monitor policies.}
-Table~\ref{tab:course-monitor-policies} summarizes the four forced policies.
+Table~\ref{tab:course-monitor-policies} summarizes the four forced policies, where $\rho_0$ is the baseline uniform mixture probability.
 \par\noindent\begin{minipage}{\linewidth}
 	\centering
 	\captionof{table}{Resource-constrained monitor policies.}
@@ -249,7 +249,7 @@ None of the learning rules ensures equilibrium convergence.
 The reporting strategy comparison evaluates six reporting policies over 50 windows with zero or 50 audits under the binary omnibus policy.
 Audits recover gains from fixed policies without changing reports, but reduce belief-learner violations from 99.08\% to 49.03\% and exposure from 94.89 to 32.08 kUSD (Figure~\ref{fig:course-learning}(a)).
 Fixed overstatement leaves no unused energy; the no-audit Nash benchmark leaves 355 MWh.
-\reportplot{report/02-strategic-learning}{1.75in}{Reporting strategies and factorial learning (100 paired realizations each): (a) episode exposure under the binary omnibus policy; (b) ten-window mean violation frequencies under the adaptive weighted policy, with generator updates toggled.}{fig:course-learning}
+\reportplot{report/02-strategic-learning}{1.75in}{Reporting strategies and factorial learning (100 paired realizations each): (a) episode exposure under the binary omnibus policy; (b) ten-window mean violation frequencies under the adaptive weighted policy, with owner updates toggled.}{fig:course-learning}
 The learning ablation uses a $2^3$ factorial design over 200 windows with one audit per window, freezing disabled updates at uniform rival beliefs, audit probability 0.1 and equal weights.
 With monitor learning enabled, rival tracking alone raises violations from 7.07\% to 98.64\% by revealing gains obscured by the prior.
 Adding enforcement learning reduces violations to 17.68\% (paired 95\% Monte Carlo interval for change $[-81.21,-80.71]$ percentage points) and raw positive gain from 377.47 to 41.93 kUSD.
@@ -261,7 +261,7 @@ Neither establishes additional benefit from weight learning.
 \textbf{Enforcement beliefs and decision quality.}
 With uniform audit probability 0.1 over 200 windows, known risk yields 98.62\% violations versus 23.33\% under exponential risk learning (paired change $[-75.79,-74.80]$ percentage points); pooled estimation yields 91.58\%.
 Mean exponential estimates are 0.092 for selected and 0.135 for unselected actions, indicating selection-dependent miscalibration.
-At $K=175$ MW, the controlled Bayesian rival model reduces CRPS from 20.63 to 8.85 MW versus empirical learning in the controlled prediction comparison.
+At $K=175$ MW, Bayesian prediction reduces CRPS from 20.63 to 8.85 MW relative to empirical learning under exogenous reports.
 With endogenous reports, Bayesian CRPS improves from 22.62 to 6.18 MW but greedy stage regret rises from 1.17 to 1.73 USD per owner.
 Correcting the positive-part approximation changes little here.
 \ifdefined\CourseReportMainOnly\else See Appendices~\ref{app:course-enforcement-risk}--\ref{app:course-decision-quality} for methods, results and qualifications.\fi
@@ -271,7 +271,7 @@ We compare audit policies against belief learners across budgets of 25, 50 and 1
 \reportplot{report/04-resource-allocation}{2.10in}{Audit budget and ranking ablation, 100 paired seeds. Uniform and protected weighted coincide at 25 and 50 audits.}{fig:course-resources}
 At 50 audits, adaptive weighted lowers exposure by 18.1\% versus binary omnibus and 7727 USD versus uniform (paired interval $[-8663,-6791]$ USD).
 At 100 audits, violations approach 7.1\% (the exploration floor); continuous omnibus exposure is 1431 USD versus uniform 2164 USD (paired difference $-732$ USD, interval $[-905,-559]$ USD).
-Fixed and learned weighted rankings yield 1521 and 1517 USD.
+Fixed and adaptive weighted rankings yield 1521 and 1517 USD.
 Continuous ranking helps, but weighted rankings do not outperform continuous omnibus here and differ also in alarm enhancement.
 \ifdefined\CourseReportMainOnly\else See Appendix~\ref{app:course-additional} for supplementary comparisons.\fi
 
@@ -297,7 +297,7 @@ For $b_k>0$, the protected weighted policy uses baseline uniform mixture $\rho_0
 \begin{equation*}
 	\rho_k=\min\left\{1,\max\left\{\rho_0,\frac{N}{b_k}\left(\frac{\bar G}{\bar G+f_0}+\xi\right)\right\}\right\}.
 \end{equation*}
-If desired coverage exceeds resources, protected weighted uses uniform auditing and checks the actual floor; no certification is possible at $b_k=0$.
+If desired coverage exceeds resources, the protected weighted policy uses uniform auditing and checks the actual floor; no certification is possible at $b_k=0$.
 Enumerating $q\in\{10,15,20,25\}$, $S\in\{45,50,\ldots,270\}$ and $\delta\in\{-5,0,5\}$ MW and summing per-interval maxima gives $\bar G=247.41$ USD (Lipschitz bound 325 USD).
 Certification is conditional on remaining resources and public operating conditions; changed conditions require recomputation.
 \reportplot{report/05-certified-adaptation}{2.25in}{Deterrence feasibility and monitor policy switch: sufficient uniform-pacing frontier and simulated certification (left); mean violation frequency of matched belief learners (right), with monitor policy switch after window 25.}{fig:course-certified}
@@ -329,10 +329,10 @@ Adaptive weighted has the lowest or near-tied-lowest exposure across scenarios (
 The alternative agent generates less exposure, with binary omnibus still exceeding both fixed and adaptive weighted policies.
 Protected weighted cannot certify at budget 50.
 \reportplot{report/06-resilience-tradeoff}{2.3in}{Contested-condition losses (100 paired seeds, 50 audits) and nominal audits versus stationary contested losses (50 paired seeds; caps 25, 50, 100). Nominal truthful losses are zero.}{fig:course-resilience}
-Under noise error, binary omnibus's pooled truthful-owner alarm rate increases from 0.46\% to 19.0\% (post-midpoint theoretical rate 26.6\%; 71.3\% of truthful reports occur after midpoint).
+Under noise error, the pooled truthful-owner alarm rate under binary omnibus increases from 0.46\% to 19.0\% (post-midpoint theoretical rate 26.6\%; 71.3\% of truthful reports occur after midpoint).
 
 \textbf{Resource-performance tradeoffs.}
-Optional policies use a 10\% uniform mixture and ranked-score cutoff 2.
+Optional policies use the baseline uniform mixture $\rho_0$ and ranked-score cutoff 2.
 At cap 50, optional weighted ranking saves about 30\% of nominal audits versus adaptive weighted but leaves 3320 USD more contested exposure.
 At cap 100, it saves 25.5 nominal audits versus optional omnibus at 430 USD additional exposure; empirical 95th-percentile losses are 3798 versus 3190 USD and rare-event means 3155 versus 2644 USD (Figure~\ref{fig:course-resilience}(b)).
 

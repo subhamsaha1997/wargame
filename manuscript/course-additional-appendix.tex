@@ -7,7 +7,7 @@ In Figure~\ref{fig:course-resources}, at 50 audits, adaptive weighted lowers exp
 However, the adaptive weighted versus binary omnibus comparison combines economic weighting, continuous ranking and weight learning.
 At 100 audits, violations approach the belief learner's exploration floor of $0.08\cdot8/9\approx7.1\%$.
 Continuous omnibus ranking reduces exposure to 1431 USD relative to 2164 USD under uniform auditing (paired difference $-732$ USD, interval $[-905,-559]$ USD).
-Fixed and learned weighted ranking yield exposures of 1521 and 1517 USD, respectively.
+Fixed and adaptive weighted ranking yield exposures of 1521 and 1517 USD, respectively.
 Thus, continuous prioritization improves resource allocation, but neither fixed nor learned economic weighting outperforms continuous omnibus ranking in this comparison.
 The weighted and continuous omnibus rankings also differ in their treatment of alarms, so this comparison does not isolate economic weighting alone.
 Together with the factorial learning and monitor activation comparisons, these results do not establish an additional benefit from monitor weight learning at the tested operating points.
@@ -34,12 +34,12 @@ However, fixed weighted and adaptive weighted differ by at most 0.05 kUSD under 
 The alternative learner generates less exposure than the belief learner (binary omnibus exposure 13.85 vs. 32.08 kUSD), while preserving the higher exposure of binary omnibus relative to both weighted policies.
 Protected weighted cannot certify deterrence at this audit budget, and its increased uniform coverage reduces the resources available for targeted recovery.
 Figure~\ref{fig:course-resilience}(a) visualizes the contested-condition comparison.
-Under noise error, binary omnibus's pooled truthful-owner alarm rate rises from 0.46\% to 19.0\% (post-midpoint theoretical rate 26.6\%; 71.3\% of truthful reports occur after midpoint).
+Under noise error, the pooled truthful-owner alarm rate under binary omnibus rises from 0.46\% to 19.0\% (post-midpoint theoretical rate 26.6\%; 71.3\% of truthful reports occur after midpoint).
 
 \textbf{Resource-performance tradeoffs.}
 Unlike forced policies, optional policies may leave audit resources unused when the risk scores of the remaining owners are sufficiently low.
 We evaluate the tradeoff between reduced nominal audit burden and increased contested exposure.
-Optional policies use a 10\% uniform mixture and audit-ranking score cutoff 2.
+Optional policies use the baseline uniform mixture $\rho_0$ and audit-ranking score cutoff 2.
 At cap 50, optional weighted ranking saves about 30\% of nominal audits versus adaptive weighted but leaves 3320 USD more contested exposure.
 At cap 100 it saves 25.5 nominal audits versus optional omnibus but incurs 430 USD more exposure; empirical 95th-percentile losses are 3798 versus 3190 USD, rare-event means 3155 versus 2644 USD.
 Figure~\ref{fig:course-resilience}(b) compares nominal audit burden and contested exposure.
