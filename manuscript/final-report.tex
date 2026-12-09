@@ -53,15 +53,14 @@ A zero denominator gives zero export; unused awards are not redistributed. Holdi
 \begin{equation*}
  G_i=\sum_{t=1}^T M_t\bigl[x_{i,t}(\ell_{i,t},S_{i,t})-x_{i,t}(q_{i,t},S_{i,t})\bigr].
 \end{equation*}
-To interpret the local reporting incentives, fix rivals and suppress the owner index.
-Let $M_t^\pm=\max\{\pm M_t,0\}$.
-Differentiating export in each direction at truth gives the positive marginal gains of overstatement and withholding, respectively:
+Fix rivals, suppress the owner index and let $M_t^\pm=\max\{\pm M_t,0\}$.
+The one-sided derivatives at truth yield the positive marginal gains of overstatement and withholding:
 \begin{equation*}
 	g_t^+=\begin{cases}M_t^+KS_t/(q_t+S_t)^2,&q_t+S_t>K,\\0,&q_t+S_t\le K,\end{cases}
 	\qquad g_t^-=\begin{cases}M_t^-KS_t/(q_t+S_t)^2,&q_t+S_t>K,\\M_t^-,&q_t+S_t\le K.\end{cases}
 \end{equation*}
-Overstatement is locally profitable when the margin is positive and the truthful allocation is congested with positive rival claims; withholding reduces operating losses at negative margins whenever it reduces export.
-These are local sensitivities at fixed rivals, not exact gains from finite deviations.
+Overstatement benefits from congestion at positive margins if rivals claim positive capacity; withholding reduces losses at negative margins.
+These marginal gains need not equal gains from finite deviations.
 
 The stage payoff is $U_i=\sum_t M_t x_{i,t}-a_{i,k}\mathbf{1}_{\{\V{\delta}_i\ne\V{0}\}}(G_i^++f_0)$, with $G_i^+=\max\{0,G_i\}$, audit indicator $a_{i,k}\in\{0,1\}$ (one if audited) and fine $f_0>0$. Owners maximize expected cumulative settlement net of sanctions. The monitor observes references $\V{q}_i^{\mathrm{ref}}=\V{q}_i+\V{e}_i$, with error $\V{e}_i\sim\mathcal N(\V{0},\M{\Sigma}_i)$ nominally and covariance $\M{\Sigma}_i$; only audits reveal true capability. With budget $B_k$ and per-window cap $b_{\max}$, define exposure as unrecovered positive gain $L_k$ (USD) and audit count as $A_k$:
 \begin{equation*}
@@ -94,25 +93,25 @@ The monitor is a Stackelberg leader in this stage commitment benchmark. Let $\Pi
 \end{equation*}
 The supremum protects against adverse equilibrium selection. Changing $\pi$ changes best responses; deviations affect future beliefs and budgets. We compare commitments rather than solve dynamic equilibrium.
 \section{Solution approach and benchmarks}
-\textbf{Economic incentives.} The directional gains derived in Section~\ref{sec:course-game} depend on private capability and rival claims, so their oracle values need not be known before simultaneous reporting.
+\textbf{Economic incentives.} The directional gains in Section~\ref{sec:course-game} depend on private capabilities and rival claims, so they need not be known before reporting.
 Without audits, monotonicity of export makes maximal overstatement at positive margins and maximal withholding at negative margins weakly dominant in the product action grid, yielding a pure stage Nash benchmark rather than an equilibrium under enforcement.
 
-\textbf{Statistical limits of surveillance.} For a focal owner with fixed rivals, approximate the gain by $\V{c}^\top\V{\delta}$, where $\V{c}\ne\V{0}$ contains the gain weights (e.g., $c_t=g_t^+$ for overstatement).
+\textbf{Statistical limits of surveillance.} For fixed rivals, approximate gain by $\V{c}^\top\V{\delta}$, with nonzero gain weights $\V{c}$ (e.g., $c_t=g_t^+$ for overstatement).
 Consider observations $\V{y}=\M{H}\V{\delta}+\V{e}$ with $\V{e}\sim\mathcal N(\V{0},\M{\Sigma}_y)$ and positive-definite covariance.
 If $\V{c}\notin\operatorname{range}(\M{H}^\top)$, there is a direction $\V{d}\in\ker\M{H}$ with $\V{c}^\top\V{d}>0$.
-Feasible violations along this direction from a compliant point increase gain without changing the observation law, so reducing measurement noise alone cannot resolve them.
+Feasible violations along this direction from a compliant point increase gain without changing the observation law, even as noise vanishes.
 If the gain is identifiable, define $\M{F}=\M{H}^\top\M{\Sigma}_y^{-1}\M{H}$, its pseudoinverse $\M{F}^+$, and the gain-estimation standard deviation $\sigma_c=(\V{c}^\top\M{F}^+\V{c})^{1/2}$.
 Let $g_0$ be the maximum compliant linear gain, $\alpha$ the false-alarm level, $\bar q>\alpha$ the target rejection probability and $z_p$ the standard normal $p$-quantile.
-Among level-$\alpha$ tests, the smallest achievable maximum gain at rejection probability at most $\bar q$ (the minimax evasion value) is
+The minimax evasion value (smallest worst-case gain at power at most $\bar q$ among level-$\alpha$ tests) is
 \begin{equation*}
 	\mathcal E^*=g_0+\sigma_c\mu^\star,\qquad \mu^\star=z_{1-\alpha}+z_{\bar q},
 \end{equation*}
-provided the least-favorable violation is feasible; otherwise the expression is an upper bound for the gain-aligned test.
+when the least-favorable violation is feasible; otherwise this is an aligned-test upper bound.
 This test rejects when the gain estimate $\V{c}^\top\M{F}^+\M{H}^\top\M{\Sigma}_y^{-1}\V{y}$ exceeds $g_0+\sigma_c z_{1-\alpha}$.
 Increasing Fisher information preserves gain identification and reduces or leaves unchanged $\sigma_c$.
 
 Under full observation, zero tolerance and a nonnegative deviation box with $\M{\Sigma}\V{c}\ge\V{0}$, the ratio of omnibus to optimal aligned evasion values grows as $T^{1/4}$ for fixed $\alpha,\bar q$ along feasible problems.
-The omnibus test must distinguish deviations from noise in all coordinates, while the aligned test concentrates on economically relevant directions.
+Omnibus surveillance spends statistical power on all coordinates rather than the gain direction.
 \textbf{Three surveillance tests.}
 For full observation and zero tolerance, the reporting residual is $\V{y}=\V{\delta}+\V{e}$ with Gaussian residual noise $\V{e}\sim\mathcal N(\V{0},\M{\Sigma})$ and $\sigma_c^2=\V{c}^\top\M{\Sigma}\V{c}$.
 Aligned rejects when $\V{c}^\top\V{y}/\sigma_c>z_{1-\alpha}$, emphasizing gain. Bonferroni splits $\alpha$ between overstatement and withholding: the plotted overstatement tail uses threshold $z_{1-\alpha/2}$ on the same score, not the union of alarms. Omnibus rejects when $\V{y}^\top\M{\Sigma}^{-1}\V{y}>\chi^2_{T,1-\alpha}$, detecting deviations in any direction without $\V{c}$.
@@ -221,14 +220,14 @@ With actual audit inclusion probability $p_i$ (conditional on ranking and histor
 \end{equation*}
 Normalize the ratios $u_{i,t}/v_{i,t}$ across intervals to obtain screening weights.
 Unaudited estimates are unchanged; inverse-inclusion weighting addresses selective audits without ensuring unbiased closed-loop estimates.
-\textbf{Effect of weight errors.} In the full-observation, zero-tolerance nonnegative-deviation benchmark, predictable nonzero estimated weights preserve the nominal level under the conditional Gaussian reference law.
-For nonnegative true and estimated weights and entrywise nonnegative covariance, componentwise multiplicative error $(1+\varepsilon)^{-1}\V{c}\le\widehat{\V{c}}\le(1+\varepsilon)\V{c}$ implies the true-gain evasion bound
+\textbf{Effect of weight errors.} With full observation and zero tolerance, nonzero predictable weights preserve the nominal level under the conditional Gaussian law.
+For nonnegative deviations and weights and entrywise nonnegative covariance, componentwise error $(1+\varepsilon)^{-1}\V{c}\le\widehat{\V{c}}\le(1+\varepsilon)\V{c}$ implies the true-gain evasion bound
 \begin{equation*}
 	\mathcal E_c(\phi_{\widehat c};\bar q)\le(1+\varepsilon)^2\sigma_c\mu^\star,
 \end{equation*}
-where $\mathcal E_c$ is measured using the true gain and $\phi_{\widehat c}$ is the estimated-weight aligned test.
-In contrast, if $c_t>0=\widehat c_t$, a feasible coordinate-only deviation $\bar\delta_t\V{e}^{(t)}$ (with $\V{e}^{(t)}$ the $t$th unit vector) retains gain $c_t\bar\delta_t$ even as noise vanishes, because the score ignores it.
-This motivates learning and protecting the economic weights, but does not establish that the adaptive estimator satisfies the multiplicative error bound or that the bound applies directly to the fleet's mixed-sign ranking rule.
+for the aligned test $\phi_{\widehat c}$, measuring evasion using the true gain.
+If $c_t>0=\widehat c_t$, a feasible deviation $\bar\delta_t\V{e}^{(t)}$ along the $t$th unit vector retains gain $c_t\bar\delta_t$ even as noise vanishes.
+This motivates learning and protecting weights without guaranteeing the approximation condition for our estimator or extending the bound to mixed-sign ranking.
 D0 prioritizes binary omnibus alarms; D1 ranks weighted severity with public absolute-margin weights; D2 learns weights from audits; D3 clips weights to $[0.36,0.64]$ and protects coverage.
 Suppressing owner indices, let $r_t=(\ell_t-q_t^{\mathrm{ref}})/5$ be the residual standardized by nominal SD and $w\in[0,1]$ the normalized first-interval weight.
 The weighted score is $\max_\pm|wr_1\pm(1-w)r_2|/\sqrt{w^2+(1-w)^2}$.
@@ -245,7 +244,7 @@ The worst-case payoff is strictly negative whenever
 	\underline{\Lambda}_i>\frac{\bar G_i}{\bar G_i+f_0}.
 \end{equation*}
 For forced randomized audits, a uniform branch with probability $\rho_k$ and mean quota $b_k$ fixed before reporting ensures $\underline{\Lambda}_i=\rho_k b_k/N$ as a valid lower bound, independently of the risk ranking.
-The protected coverage therefore gives a sufficient deterrence condition even if strategic owners learn to avoid the ranked branch.
+Protected coverage therefore deters even deviations that evade ranked audits, when the inequality holds.
 If the condition holds for every owner and every feasible deviation, truth is a strictly dominant reporting rule in the stage game; the truthful BNE is unique on positive-probability types. For $\rho_k b_k>0$, the sufficient fine is $f_0>\bar G_i(N/(\rho_k b_k)-1)$, increasing with fleet size at fixed gain bound and audit resources. This guarantees stage incentives, not dynamic incentive compatibility.
 
 Enumerating capability $q\in\{10,15,20,25\}$, rival claim $S\in\{45,50,\ldots,270\}$ and deviation $\delta\in\{-5,0,5\}$ (MW) gives $\bar G_i=\bar G=247.41$ USD (Lipschitz bound 325 USD). This bound is specific to the nominal $K$ and $\V{M}$; under the Section~\ref{sec:course-resilience} shift and rare-event parameters it must be recomputed, so certification does not transfer to those conditions. D3 raises $\rho_k$ to certify when feasible, otherwise uses uniform coverage; certification is history-specific.
