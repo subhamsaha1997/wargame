@@ -1,8 +1,8 @@
 \section{Extension to colocated storage}\label{app:course-storage}
-Experiment 79 adds a lossless two-period battery with zero initial and terminal energy, shifting $u$ MWh to yield net capabilities $(q_1-u,q_2+u)$.
+The storage-incentive benchmark adds a lossless two-period battery with zero initial and terminal energy, shifting $u$ MWh to yield net capabilities $(q_1-u,q_2+u)$.
 We enumerate feasible 5 MW increments with known rivals and no audits.
-In experiment 80, opposite wind and battery claim deviations $(\V{h},-\V{h})$ with $\V{h}=(5,-5)$ MW preserve aggregate capability and terminal state of charge (SOC).
-\reportplot{report/07-storage-extension}{2.25in}{Experiments 79--80: (a) optimized reporting advantage (1,000 paired draws, margins $(-15,50)$ or $(50,-15)$ USD/MWh); (b) known-direction level-0.05 power (lines) and Monte Carlo estimates (open markers; 10,000 score draws). Aggregate-only and terminal-augmented tests coincide.}{fig:course-storage}
+In the storage-observability benchmark, opposite wind and battery claim deviations $(\V{h},-\V{h})$ with $\V{h}=(5,-5)$ MW preserve aggregate capability and terminal state of charge (SOC).
+\reportplot{report/07-storage-extension}{2.25in}{Storage incentives and observability: (a) optimized reporting advantage (1,000 paired draws, margins $(-15,50)$ or $(50,-15)$ USD/MWh); (b) known-direction level-0.05 power (lines) and Monte Carlo estimates (open markers; 10,000 score draws). Aggregate-only and terminal-augmented tests coincide.}{fig:course-storage}
 Figure~\ref{fig:course-storage}(a): 5 MWh storage increases reporting advantage from 131 to 153 USD for negative-to-positive margins; the reverse regime is unchanged.
 In (b), independent Gaussian references (SD 5 in each channel's units) give power 0.05 under aggregate or terminal-augmented monitoring, 0.260 with the SOC trajectory and 0.639 with component references at 5 MW.
 This illustrates the structural information limit discussed in Section~\ref{sec:course-benchmarks}: deviations in the observation null space may retain economic gain.
