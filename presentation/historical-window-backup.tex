@@ -1,0 +1,30 @@
+% Presentation-only backup: Experiment 86 and the learner comparison in 85.
+\begin{frame}[t]{B6 --- Scalable reporting optimization and learner sensitivity}
+\begin{columns}[T,onlytextwidth]
+\column{.47\textwidth}
+\begin{highlightbox}
+\small $3^T$ nominal actions: $9$ at $T=2$, over $282$ billion at $T=24$.
+\end{highlightbox}
+{\small For each nonzero count $m$, sort the best nonzero hourly gains, take the top $m$, and maximize
+\[
+ g_m-p_m\bigl(\max\{g_m,0\}+F\bigr)
+\]
+against truth. Sorting and prefix sums: $O(T\log T)$.}
+\begin{itemize}\setlength{\itemsep}{2pt}\small
+\item 400 exhaustive checks ($T=2,4,6,8$).
+\item Maximum gap $<1.2\times10^{-13}$.
+\end{itemize}
+\column{.50\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=4.8cm,xlabel={Window length $T$ (hours)},ylabel={D2 exposure (kUSD)},xmin=1,xmax=25,ymin=0,ymax=50,xtick={2,4,6,8,12,24},ytick={0,10,20,30,40,50},grid=major,grid style={slate!20},tick label style={font=\scriptsize},label style={font=\scriptsize},legend style={font=\tiny,at={(.97,.45)},anchor=east,draw=none,fill=white},line width=.9pt]
+\addplot[inknavy,mark=square*] coordinates {(2,7.985343) (4,21.845650) (6,28.058668) (8,33.000132) (12,37.945027) (24,43.652261)}; \addlegendentry{Belief learner}
+\addplot[coral,mark=*] coordinates {(2,5.646457) (4,5.114943) (6,4.662687) (8,4.175159) (12,3.879661) (24,3.018875)}; \addlegendentry{Factored action-value}
+\end{axis}
+\end{tikzpicture}
+\par{\tiny\color{slate}Experiment 85: 10\% coverage; fixed fine.}
+\end{columns}
+\vspace{2mm}
+{\scriptsize Exact for the surrogate score only; different learning representations need not yield the same behavior.}
+\note{At a fixed number of nonzero deviations the estimated audit probability p_m is fixed. The surrogate score is nondecreasing in the sum of expected gains, so selecting the largest feasible nonzero hourly gains is exact for this surrogate, including negative gains when required. Checking every m by prefix sums costs O(T log T) rather than enumerating the exponential action space. Experiment 86 checks 100 instances per dimension at T=2,4,6,8. This is not an exact best response to the true audit law. The factored action-value learner uses separate hourly values, a local capability and price-sign context, and an equal share of window sanctions; that credit assignment is heuristic. At T=24 its D2 exposure is about 3019 USD versus 43652 USD for the belief learner; frequent window violations persist. These comparisons establish algorithm sensitivity, not convergence, dominance or equilibrium.\par\medskip\scriptsize Sources: Experiments 85--86; docs/historical-window-scaling.md.}
+\end{frame}

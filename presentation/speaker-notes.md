@@ -1,6 +1,6 @@
 # Wargame presentation — speaker notes
 
-21 main slides (18 original plus three historical-input slides); 5 backup topics (B1 is split into four frames). The Beamer source contains the exact titles, slide content, original figure references and the same notes. The original 12–15 minute talk can be supplemented with the three historical-input slides; backup frames are for questions.
+22 main slides (18 original plus four historical-input slides); 6 backup topics (B1 is split into four frames, nine backup frames total). The Beamer source contains slide content, figure references and per-frame notes. The original 12–15 minute talk can be supplemented with the four historical-input slides; backup frames are for questions.
 
 ## 1. Strategic Availability Misreporting and Statistical Surveillance
 
@@ -104,29 +104,35 @@
 
 **Source:** Experiments 82--83, 100 paired replications; fixed historical trajectory.
 
-## 18. Price variability makes a full deterrence certificate costly ★
+## 18. Longer windows weaken the benefit of adaptive surveillance ★
 
-**Speaker notes.** This experiment uses the conservative Lipschitz gain bound, computed from the public two-hour price proxy before reports. The coverage requirement varies with prices, so a fixed fine and budget need not certify every window. At twenty-percent coverage and the original fine, D3 certifies about two thirds of windows, yet it leaves more positive gain unrecovered than D2. A higher fine improves the fraction without guaranteeing every window. The result concerns sufficient stagewise deterrence under the stylized allocation, not actual market fines or a solved dynamic equilibrium.
+**Speaker notes.** Experiment 85 reuses the same five farms and 480 historical hours, regrouped into nonoverlapping windows of 2, 4, 6, 8, 12 and 24 hours. All reports within a window precede feedback. The 100 paired tapes vary simulation randomness, not the historical sample. The ten-percent comparison holds verified owner-hours fixed, not audit-event counts. The new algorithms are used even at T=2, so do not combine absolute outcomes from experiments 81–84 with the new curve. The D2 exposure reduction relative to D0 falls from 30.2% to 1.3%, with paired Monte Carlo intervals excluding zero at all six dimensions. Continuous omnibus remains competitive. The curve is not an empirical measurement of the theoretical fourth-root penalty: reporting horizon, feedback frequency and gain-to-fine ratio change together. The 24-hour replay has only twenty decision windows.
 
-**Source:** Experiment 84; Proposition 3.
+**Source:** Experiment 85; docs/historical-window-scaling.md.
 
-## 19. Prototype
+## 19. Enforcement must scale with the reporting opportunity ★
+
+**Speaker notes.** Experiment 84 established a targeting cost for D3: at 20% coverage and a 1200 USD fine, 64.6% of two-hour windows were certified; exposure was 2129 USD versus 1504 USD for D2. Experiment 87 uses the new scalable policies for all dimensions. The conservative gain bound is five times the sum of absolute margins, so it grows with T at approximately constant average absolute margins. Scaling the fine to 600T USD offsets the rising inclusion requirement. At T=24 and 20% verified-hour coverage, the fixed fine certifies no windows; the scaled fine of 14400 USD certifies 65% and reduces D3 exposure from 36937 to 109 USD (D2: 93 USD with the scaled fine). D3 has higher exposure than D2 in every tested arm. This is a sufficient stagewise certificate, not dynamic truthfulness, an optimal window or a real-world fine recommendation.
+
+**Source:** Experiments 84 and 87; Proposition 3; docs/historical-window-scaling.md.
+
+## 20. Prototype
 
 **Speaker notes.** The repository contains the Python clearing environment, fixed and learning agents, original and revised monitors, scenario definitions, and a paired-seed runner. The experiment IDs correspond to numbered scripts, and experiments.toml provides the Slurm-TUI configuration for cluster runs. Results are stored centrally as numerical DAT tables, JSON diagnostics and Gnuplot-generated figures. We check physical feasibility, audit budgets and conditional inclusion probabilities, including the independent Monte Carlo check shown here. The QR code opens the repository, where the course report and reproducible numerical protocol are available.
 
 **Source:** Course report §9; repository README and experiment configuration.
 
-## 20. Five surprises ★
+## 21. Five surprises ★
 
 **Speaker notes.** The first two surprises are statistical: a multidimensional anomaly test can be expensive in economic terms, and measuring an uninformative channel more accurately cannot resolve an unidentified direction. The third and fourth concern resource allocation. Continuous ranking is powerful, while uniform coverage is valuable for guarantees but may cost recovery. The fifth concerns learning: high payoffs and recurrent behavior are not sufficient evidence of equilibrium or collusion. Together they suggest designing the detector, audit allocation and strategic incentives as a coupled system rather than separate modules.
 
 **Source:** Course report Figs. 1–7 and conclusions.
 
-## 21. Answers and open problem
+## 22. Answers and open problem
 
-**Speaker notes.** The main lesson is that statistical power, audit recovery and equilibrium incentives are different objectives. The theory identifies when economic gain is observable and when a coverage floor is sufficient for strict stage deterrence. The experiments show adaptation, cycles and exploitable monitoring gaps, and they support continuous prioritization under scarce resources in the studied setting. We recommend calibration checks and protected coverage when formal guarantees are required. The remaining theoretical problem is optimal dynamic commitment with forward-looking owners who can manipulate both future beliefs and remaining audit resources.
+**Speaker notes.** The main lesson is that statistical power, audit recovery and equilibrium incentives are different objectives. The theory identifies when economic gain is observable and when a coverage floor is sufficient for strict stage deterrence. The experiments show adaptation, cycles and exploitable monitoring gaps, and they support continuous prioritization under scarce resources in the studied setting. We recommend calibration checks and protected coverage when formal guarantees are required. Longer reporting windows weaken the improvement from adaptive scores relative to binary alarms, and scaling the fine with the window restores much of the stagewise certificate at matched verified-hour coverage. These experiments do not isolate the dimension penalty or establish an optimal window or real-world fine. The remaining theoretical problem is optimal dynamic commitment with forward-looking owners who can manipulate both future beliefs and remaining audit resources.
 
-**Source:** Course report §9; Figs. 1–7.
+**Source:** Course report §9; Figs. 1–7; Experiments 85 and 87.
 
 
 ---
@@ -181,3 +187,8 @@
 
 **Source:** Course report §5; simulation/multi-generator/fleet.py.
 
+## B6 — Scalable reporting optimization and learner sensitivity
+
+**Speaker notes.** With a fixed nonzero count m, the empirical audit probability is fixed. The count-conditioned surrogate is nondecreasing in summed expected gain, so sorting the best feasible nonzero hourly actions and evaluating prefix sums gives an exact surrogate optimizer in O(T log T), rather than enumerating 3^T actions. Experiment 86 checked 100 seeded instances each at T=2,4,6,8 (400 total); maximum numerical gap below 1.2e-13. This is not an exact best response to the true audit law. The factored action-value learner allocates window sanctions equally across hours and uses local capability/price contexts. At T=24 under D2, its exposure is about 3019 USD compared with 43652 USD for the belief learner, despite frequent window violations. This is sensitivity to learning representation and credit assignment, not convergence or equilibrium.
+
+**Source:** Experiments 85–86; docs/historical-window-scaling.md.

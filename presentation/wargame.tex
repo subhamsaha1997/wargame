@@ -1,6 +1,7 @@
 \documentclass[aspectratio=169,11pt,notheorems,xcolor=table]{beamer}
 \usepackage{booktabs,amsmath,amssymb,amsthm,graphicx,qrcode}
-\usepackage{pgfpages}
+\usepackage{pgfpages,pgfplots}
+\pgfplotsset{compat=1.18}
 \usetheme{leanmit}
 \usefonttheme{serif}
 \AtBeginSection[]{}
@@ -368,10 +369,10 @@ D3 & 50 & 0.458 & 34.00 & 41.55 & 34.00 & 38.24 & 15.94\\
 \medskip\scriptsize Sources: Course report Fig. 7; Experiments 79--80.}
 \end{frame}
 
-% Historical-input extension: three frames (experiments 81--84).
+% Historical-input extension: four frames (experiments 81--85, 87).
 \input{historical-fleet-slides}
 
-% Slide 19
+% Slide 20
 \begin{frame}[t]{Prototype}
 \begin{columns}[T,onlytextwidth]
 \column{.67\textwidth}
@@ -396,25 +397,25 @@ Paired-seed scenario runner $\to$ metrics $\to$ Gnuplot
 \medskip\scriptsize Sources: Course report Section 9; repository README and experiment configuration.}
 \end{frame}
 
-% Slide 20
+% Slide 21
 \begin{frame}[t]{Five surprises\surprise}
 \begin{enumerate}\setlength{\itemsep}{8pt}
 \item Generic detection lets evasion grow with dimension ($\propto T^{1/4}$): align with gain.
 \item Better sensors cannot catch blind directions: missed hours or storage.
 \item Continuous ranking captures the benefit; learned weights add little here.
-\item Guaranteed deterrence costs exposure; required fines grow with $N$.
+\item Guaranteed deterrence costs exposure; sanctions must reflect $N$ and the window gain bound.
 \item Above-Nash play and cycling do not establish collusion or convergence.
 \end{enumerate}
 \vfill
 \begin{alertbox}
-Design surveillance around incentives, information and scarce enforcement.
+Align tests with gain, prioritize scarce audits, and scale enforcement with the reporting opportunity.
 \end{alertbox}
 \note{The first two surprises are statistical: a multidimensional anomaly test can be expensive in economic terms, and measuring an uninformative channel more accurately cannot resolve an unidentified direction. The third and fourth concern resource allocation. Continuous ranking is powerful, while uniform coverage is valuable for guarantees but may cost recovery. The fifth concerns learning: high payoffs and recurrent behavior are not sufficient evidence of equilibrium or collusion. Together they suggest designing the detector, audit allocation and strategic incentives as a coupled system rather than separate modules.
 
 \medskip\scriptsize Sources: Course report Figs. 1--7 and conclusions.}
 \end{frame}
 
-% Slide 21
+% Slide 22
 \begin{frame}[t]{Answers and open problem}
 \begin{enumerate}[(i)]\setlength{\itemsep}{3pt}
 \item Congestion and margins determine profitable directions; sanctions determine incentives.
@@ -424,13 +425,13 @@ Design surveillance around incentives, information and scarce enforcement.
 \item Protected coverage certifies stage deterrence when feasible, at a targeting cost.
 \end{enumerate}
 \begin{alertbox}
-\textbf{Recommendation:} continuous prioritization, protected coverage for guarantees, calibration checks.\\
+\textbf{Recommendation:} continuous prioritization, protected coverage, calibration checks and window-scaled enforcement.\\
 \textbf{Open problem:} optimal dynamic audit commitment against forward-looking learners.
 \end{alertbox}
-{\scriptsize Limitations: stylized dispatch, perfect audits, $N=10$.}
-\note{The main lesson is that statistical power, audit recovery and equilibrium incentives are different objectives. The theory identifies when economic gain is observable and when a coverage floor is sufficient for strict stage deterrence. The experiments show adaptation, cycles and exploitable monitoring gaps, and they support continuous prioritization under scarce resources in the studied setting. We recommend calibration checks and protected coverage when formal guarantees are required. The remaining theoretical problem is optimal dynamic commitment with forward-looking owners who can manipulate both future beliefs and remaining audit resources.
+{\scriptsize Limitations: stylized dispatch, perfect audits, one 20-day historical-input trajectory.}
+\note{The main lesson is that statistical power, audit recovery and equilibrium incentives are different objectives. The theory identifies when economic gain is observable and when a coverage floor is sufficient for strict stage deterrence. The experiments show adaptation, cycles and exploitable monitoring gaps, and they support continuous prioritization under scarce resources in the studied setting. We recommend calibration checks and protected coverage when formal guarantees are required. Experiments 85 and 87 show that longer reporting windows weaken the improvement from adaptive scores relative to binary alarms, and scaling the fine with the window restores much of the stagewise certificate at matched verified-hour coverage. The results do not isolate the statistical dimension penalty, establish an optimal window or recommend actual fines. The remaining theoretical problem is optimal dynamic commitment with forward-looking owners who can manipulate both future beliefs and remaining audit resources.
 
-\medskip\scriptsize Sources: Course report Section 9; Figs. 1--7.}
+\medskip\scriptsize Sources: Course report Section 9; Figs. 1--7; Experiments 85 and 87.}
 \end{frame}
 
 \appendix
@@ -563,4 +564,7 @@ After SD doubles, $Q\sim4\chi^2_2$:
 
 \medskip\scriptsize Sources: Course report Section 5; simulation/multi-generator/fleet.py.}
 \end{frame}
+% Backup 9: scalable historical-window optimizer.
+\input{historical-window-backup}
+
 \end{document}

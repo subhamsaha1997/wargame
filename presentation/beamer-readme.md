@@ -1,6 +1,6 @@
 # Course presentation (Beamer)
 
-The original 18-slide main talk and five backup topics follow the supplied slide plan. Three historical-input slides (experiments 81--84) follow the storage slide, giving 21 main frames plus eight backup frames.
+The original 18-slide main talk and five backup topics follow the supplied slide plan. Four historical-input slides (experiments 81--85 and 87) follow the storage slide, giving 22 main frames plus nine backup frames, including the new optimizer and learner-sensitivity backup (B6).
 B1 is split across four frames to show the complete theorem and proposition
 statements legibly. The existing interactive HTML presentation is unchanged.
 
@@ -35,4 +35,8 @@ Run the notes build to obtain side-by-side slide and speaker-note pages
 
 ## Historical-input extension
 
-The three additional frames are in `historical-fleet-slides.tex` and included automatically by `wargame.tex`. Their figures are under `../results/figures/81-*.pdf` through `84-*.pdf`. Build only these three slides with `make -C presentation historical-preview`. See [the five-farm protocol](../docs/historical-fleet.md) for the data provenance, results and limitations. The extra slides can be skipped if time is tight; they do not modify either manuscript.
+The four historical frames are included through `historical-fleet-slides.tex`; the first two use the existing Experiment 81--83 PDFs. The new window-scaling and certification frames are in `historical-window-slides.tex`, and the optimizer/learner backup is in `historical-window-backup.tex`.
+
+The new charts use PGFPlots with coordinates taken from the committed baseline DAT files (rounded to six decimals in plot units). They compile directly with LuaLaTeX and do not require Gnuplot or generated figure PDFs. For alternative runs regenerate the independent Gnuplot diagnostics with `make historical-window` at the repository root; update the presentation coordinates and annotations together if replacing the baseline.
+
+Build only the four historical main slides with `make -C presentation historical-preview`. See [the five-farm protocol](../docs/historical-fleet.md) and [the window-scaling protocol](../docs/historical-window-scaling.md) for the provenance, results and limitations. The two-hour control in Experiment 85 uses different learning and score representations from 81--84; the plots do not combine those outcomes. Verified-hour coverage, rather than audit-event count, is held fixed in the window-length comparison. Neither manuscript nor the interactive HTML presentation is changed.

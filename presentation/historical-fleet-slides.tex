@@ -1,4 +1,4 @@
-% Three presentation-only extensions, based on experiments 81--84.
+% Four presentation-only historical frames, based on experiments 81--85 and 87.
 % Source: historical availability and price replay; strategic decisions are simulated.
 \begin{frame}[t]{Historical operation creates both congestion and profitable withholding}
 \reportfig{81-historical-fleet-regimes}{Experiment 81: historical inputs and signed unilateral gains}{4.7cm}{.98\linewidth}
@@ -24,12 +24,5 @@
 \note{Each arm replays the same operating hours with one hundred paired random tapes. The daily plot illustrates behavior, not asymptotic convergence. Without audits the belief learner violates frequently; D0 and D2 reduce this substantially. The no-audit Nash and fixed policies retain much greater exposure under auditing. At matched ten-percent coverage, D2 improves on D0, with a paired exposure difference of minus 1883 USD and a Monte Carlo interval from minus 2225 to minus 1541 USD. Continuous omnibus ranking remains competitive; the learned weights do not establish an advantage over it.\par\medskip\scriptsize Sources: Experiments 82--83, 100 paired replications; fixed historical trajectory.}
 \end{frame}
 
-\begin{frame}[t]{Price variability makes a full deterrence certificate costly\surprise}
-\reportfig{84-historical-fleet-certification}{Experiment 84: certified-window fraction and exposure}{4.25cm}{.98\linewidth}
-\begin{itemize}\setlength{\itemsep}{3pt}
-\item Predictable bound: $\bar G_k\leq 5\sum_{t=1}^2 |M_{k,t}|$; it varies with the historical price.
-\item 240 audits, 1200 USD fine: D3 certifies 64.6\% of windows; exposure 2129 USD vs. \hi{1504 USD} for D2.
-\item Raising the fine to 2400 USD gives 93.3\% certification at the same coverage.
-\end{itemize}
-\note{This experiment uses the conservative Lipschitz gain bound, computed from the public two-hour price proxy before reports. The coverage requirement varies with prices, so a fixed fine and budget need not certify every window. At twenty-percent coverage and the original fine, D3 certifies about two thirds of windows, yet it leaves more positive gain unrecovered than D2. A higher fine improves the fraction without guaranteeing every window. The result concerns sufficient stagewise deterrence under the stylized allocation, not actual market fines or a solved dynamic equilibrium.\par\medskip\scriptsize Sources: Experiment 84; Proposition 3.}
-\end{frame}
+% Replace the former two-hour certificate frame with the window-scaling comparison.
+\input{historical-window-slides}
