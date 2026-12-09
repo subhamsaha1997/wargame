@@ -76,23 +76,18 @@ Here $B_1$ is the initial budget. Unused energy (MWh) per window is $\sum_{t=1}^
 
 \textbf{Dimensions.} Availability and report profiles have $NT$ coordinates. With two capabilities and three deviations per interval, there are $2^{NT}=2^{20}$ joint capability profiles and $3^T=9$ actions per owner ($9^{10}$ joint actions). The budget has $B_1+1=51$ values; the monitor has at most $\sum_{j=0}^{b_{\max}}\binom Nj=176$ audit subsets (an integer quota of $m_k$ audits allows $\binom N{m_k}$). Continuous references and adaptive histories make the full information state nonfinite.
 
-\subsection{Equilibrium and audit commitment}
-Fix the public operating state and a committed feasible audit rule $\pi$ for the current window. With the common capability prior, a stage reporting strategy $\sigma_i(\cdot\mid\V{q}_i)$ is a distribution over admissible deviations. Write $\sigma=(\sigma_i)_{i\in\Set{N}}$ for the strategy profile, $\sigma_{-i}$ for rivals' strategies and $\tau_i$ for an alternative admissible distribution. A Bayesian Nash equilibrium (BNE) satisfies, for every owner and positive-probability capability type,
+\textbf{Strategic incentives and audit commitment.}
+For a committed audit policy, owners simultaneously choose reporting strategies based on their private capabilities, giving rise to a Bayesian game.
+Let $\Lambda_i$ denote the conditional audit probability of owner $i$ given the capability and report profile.
+Truthful reporting constitutes a Bayesian Nash equilibrium (BNE) if and only if, against truthful rivals, every owner of each positive-probability capability type satisfies
 \begin{equation*}
- \sigma_i(\cdot\mid\V{q}_i)\in\arg\max_{\tau_i}\E_{\tau_i,\sigma_{-i},\pi}[U_i\mid\V{q}_i].
+	\E[G_i-\Lambda_i(G_i^++f_0)\mid\V{q}_i]\leq 0
 \end{equation*}
-A mixed BNE exists for finite types/actions by Nash's theorem on type-contingent plans. Let $\Lambda_i$ be audit probability conditional on the full type and report profile, averaging over references and audit randomization. Against truthful rivals, truth is a BNE if and only if for every type and feasible nonzero deviation
-\begin{equation*}
- \E[G_i-\Lambda_i(G_i^++f_0)\mid\V{q}_i]\le0.
-\end{equation*}
-This interim payoff difference is linear in mixed deviations.
-A strict bound against all rivals yields stage dominance (Section~\ref{sec:course-certified}).
+for every feasible nonzero deviation.
+This condition motivates owner learning of economic gains and enforcement probabilities, as well as monitor design to deter profitable deviations.
+Rather than optimizing over equilibrium responses, we compare feasible audit policies in Section~\ref{sec:course-defense} and establish sufficient conditions for stagewise deterrence in Section~\ref{sec:course-certified}.
+\ifdefined\CourseReportMainOnly\else The formal equilibrium and commitment benchmarks are given in Appendix~\ref{app:course-equilibrium}.\fi
 
-The monitor is a Stackelberg leader in this stage commitment benchmark. Let $\Pi_{B_k}$ be the set of feasible audit rules, $\operatorname{BNE}(\pi)$ the stage equilibrium set under $\pi$, and $c_a\ge0$ the cost per audit. A conservative commitment objective is
-\begin{equation*}
- \inf_{\pi\in\Pi_{B_k}}\ \sup_{\sigma\in\operatorname{BNE}(\pi)}\E_{\sigma,\pi}[L_k+c_a A_k].
-\end{equation*}
-The supremum protects against adverse equilibrium selection. Changing $\pi$ changes best responses; deviations affect future beliefs and budgets. We compare commitments rather than solve dynamic equilibrium.
 \section{Solution approach and benchmarks}
 \textbf{Economic incentives.} The directional gains in Section~\ref{sec:course-game} depend on private capabilities and rival claims, so they need not be known before reporting.
 Without audits, monotonicity of export makes maximal overstatement at positive margins and maximal withholding at negative margins weakly dominant in the product action grid, yielding a pure stage Nash benchmark rather than an equilibrium under enforcement.

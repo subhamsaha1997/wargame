@@ -5,6 +5,33 @@
 \coursegainproof
 \end{proof}
 
+\subsection{Equilibrium and audit commitment}\label{app:course-equilibrium}
+Fix the public operating state and a committed feasible audit rule $\pi$ for the current window.
+With the common capability prior, a stage reporting strategy $\sigma_i(\cdot\mid\V{q}_i)$ is a distribution over admissible deviations.
+Write $\sigma=(\sigma_i)_{i\in\Set{N}}$ for the strategy profile, $\sigma_{-i}$ for rivals' strategies and $\tau_i$ for an alternative admissible distribution.
+A Bayesian Nash equilibrium satisfies, for every owner and positive-probability capability type,
+\begin{equation*}
+	\sigma_i(\cdot\mid\V{q}_i)\in\arg\max_{\tau_i}\E_{\tau_i,\sigma_{-i},\pi}[U_i\mid\V{q}_i].
+\end{equation*}
+A mixed BNE exists for finite types and actions by Nash's theorem on type-contingent plans.
+Let $\Lambda_i$ be the audit probability conditional on the full type and report profile, averaging over references and audit randomization.
+Against truthful rivals, truth is a BNE if and only if for every owner, positive-probability capability type and feasible nonzero deviation,
+\begin{equation*}
+	\E[G_i-\Lambda_i(G_i^++f_0)\mid\V{q}_i]\leq 0.
+\end{equation*}
+This interim payoff difference is linear in mixed deviations.
+A strict bound against all rivals yields stage dominance (Section~\ref{sec:course-certified}).
+
+The monitor is a Stackelberg leader in this stage commitment benchmark.
+Let $\Pi_{B_k}$ be the set of feasible audit rules, $\operatorname{BNE}(\pi)$ the stage equilibrium set under $\pi$, and $c_a\geq 0$ the cost per audit.
+A conservative commitment objective is
+\begin{equation*}
+	\inf_{\pi\in\Pi_{B_k}}\ \sup_{\sigma\in\operatorname{BNE}(\pi)}\E_{\sigma,\pi}[L_k+c_a A_k].
+\end{equation*}
+The supremum protects against adverse equilibrium selection.
+Changing $\pi$ changes best responses; deviations affect future beliefs and budgets.
+We compare feasible commitments rather than solve this optimization problem or a dynamic equilibrium.
+
 \section{Statistical surveillance}\label{app:course-surveillance}
 \courseminimax
 \begin{proof}[Proof of Theorem~\ref{thm:course-minimax}]
