@@ -13,10 +13,10 @@ set ylabel 'Violation rate (\%)'
 set key font ',8'
 set multiplot layout 1,2
 set arrow from H/2,0 to H/2,100 nohead dt 2 lc rgb '#777777'
-set title 'Rival learning only'
-plot datafile index 4 using (floor(($2-1)/10)*10+5.5):($3*100) smooth unique with lines lw 1.5 lc rgb '#777777' title 'Frozen', \
-     datafile index 5 using (floor(($2-1)/10)*10+5.5):($3*100) smooth unique with lines lw 1.5 lc rgb '#E69F00' title 'Switch'
-set title 'Rival and audit learning'
-plot datafile index 6 using (floor(($2-1)/10)*10+5.5):($3*100) smooth unique with lines lw 1.5 lc rgb '#777777' title 'Frozen', \
-     datafile index 7 using (floor(($2-1)/10)*10+5.5):($3*100) smooth unique with lines lw 1.5 lc rgb '#E69F00' title 'Switch'
+set title 'Rival tracking only'
+plot datafile index 4 using (floor(($2-1)/10)*10+5.5):($3*100) smooth unique with lines lw 1.5 lc rgb '#777777' title 'Frozen weights', \
+     datafile index 5 using (floor(($2-1)/10)*10+5.5):($3*100) smooth unique with lines lw 1.5 lc rgb '#E69F00' title 'Activate weight learning'
+set title 'Joint owner learning'
+plot datafile index 6 using (floor(($2-1)/10)*10+5.5):($3*100) smooth unique with lines lw 1.5 lc rgb '#777777' title 'Frozen weights', \
+     datafile index 7 using (floor(($2-1)/10)*10+5.5):($3*100) smooth unique with lines lw 1.5 lc rgb '#E69F00' title 'Activate weight learning'
 unset multiplot

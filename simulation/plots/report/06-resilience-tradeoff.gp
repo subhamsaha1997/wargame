@@ -20,7 +20,7 @@ b=root."/78-fleet-tradeoff.dat"
 # No dependency on STATS_* variables or plot ranges during preprocessing.
 trade_text = system("LC_ALL=C awk '/^# block 1/ {exit} $1 ~ /^[0-9]+$/ && NF >= 21 && $1<72 {j=int($1/4); if ($1%4==0) x[j]=$6; if ($1%4==1) y[j]=$2/1000} END {for (j=0;j<18;j++) if (!(j in x) || !(j in y)) exit 1; for (j=0;j<18;j++) printf \"%.17g %.17g \", x[j], y[j]}' \"${REPORT_DATA_DIR:-results}/78-fleet-tradeoff.dat\"")
 if (GPVAL_SYSTEM_ERRNO != 0 || words(trade_text)!=36) {
-    exit error "Cannot read matched nominal and contested arms from experiment 78; check REPORT_DATA_DIR."
+    exit error "Cannot read matched nominal and contested arms from optional-auditing comparison; check REPORT_DATA_DIR."
 }
 set print $trade
 do for [j=0:5] {
