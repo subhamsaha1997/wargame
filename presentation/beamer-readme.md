@@ -1,10 +1,11 @@
 # Course presentation (Beamer)
 
-The original 18-slide main talk and five backup topics follow the supplied slide plan. Four historical-input slides (experiments 81--85 and 87) follow the storage slide, giving 22 main frames plus nine backup frames, including the new optimizer and learner-sensitivity backup (B6).
+The opening now separates the title and general strategic-reporting schematic. Four historical-input slides (experiments 81--85 and 87) follow the storage slide, giving 23 main frames plus nine backup frames, including the optimizer and learner-sensitivity backup (B6).
 B1 is split across four frames to show the complete theorem and proposition
 statements legibly. The existing interactive HTML presentation is unchanged.
 
 - wargame.tex — Beamer slide content, original report figure references and per-frame notes.
+- opening-slides.tex — title page and conceptual schematic; optional local Flaticon PNGs are documented in [icons/README.md](icons/README.md).
 - beamerthemeleanmit.sty — supplied navy/coral theme, unchanged.
 - speaker-notes.md — presentation-order speaker notes, including backups.
 - Makefile — LuaLaTeX builds for the regular deck and presenter notes.
@@ -23,8 +24,7 @@ entries, with D2 highlighted. Missing figure PDFs produce labeled placeholders.
 The backup theorem statements are loaded directly from ../manuscript/course-theory.tex.
 Both Beamer entry points inherit the current LeanMIT theme's progress bar,
 frame numbering, title styling, margins and section/subsection hooks without
-local overrides. The slide numbers include the backup frames. The existing
-frame sequence is unchanged; no new section-divider frames are inserted.
+local overrides. The slide numbers include the backup frames. No section-divider frames are inserted. The title and schematic occupy separate numbered frames, followed by the original motivation and subsequent content.
 Serif mode activates the main font selected by the theme (Cormorant Garamond,
 with the Latin Modern fallback).
 

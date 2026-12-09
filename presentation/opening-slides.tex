@@ -1,0 +1,100 @@
+% The first two slides; conceptual diagram, not a literal network.
+\title{Strategic Availability Misreporting and Statistical Surveillance}
+\subtitle{A game-theoretic study of wind generation and market surveillance}
+\author{Ziqi Wei \and Nicolas Acevedo V \and Subham Saha}
+\date{}
+
+\begin{frame}
+\titlepage
+\note{Introduce the research topic and authors. The next slide establishes the physical system, market mechanism and monitoring relationship before discussing incentives.}
+\end{frame}
+
+% Locally downloaded Flaticon PNGs are optional; keep the public repo buildable.
+\newcommand{\setupwindicon}{%
+  \IfFileExists{icons/wind-turbine.png}{\includegraphics[width=.85cm,height=.85cm,keepaspectratio]{icons/wind-turbine.png}}{%
+    \tikz[x=.36cm,y=.36cm,baseline=(current bounding box.center),inknavy,line width=.65pt,line join=round]{%
+      \draw (-.12,.04)--(-.2,-1.02)--(.2,-1.02)--(.12,.04);
+      \draw (-.07,.12)--(-.16,.85) to[out=90,in=90] (.04,.87)--(.15,.14);
+      \draw (.13,.04)--(.83,-.31) to[out=-35,in=0] (.73,-.44)--(.05,-.12);
+      \draw (-.12,-.04)--(-.78,-.42) to[out=200,in=230] (-.84,-.22)--(-.19,.1);
+      \draw[fill=white] (0,0) circle (.13); \draw (-.38,-1.02)--(.38,-1.02);
+    }}}
+\newcommand{\setupmonitoricon}{%
+  \IfFileExists{icons/monitoring.png}{\includegraphics[width=.8cm,height=.7cm,keepaspectratio]{icons/monitoring.png}}{%
+    \tikz[x=.4cm,y=.4cm,baseline=(current bounding box.center),inknavy,line width=.65pt,line join=round]{%
+      \draw[rounded corners=1pt] (0,0) rectangle (1.25,.83);
+      \draw (.62,0)--(.62,-.24) (.27,-.24)--(.97,-.24);
+      \draw (.13,.25)--(.42,.55)--(.65,.39)--(.95,.69);
+      \draw[fill=white] (1.13,.18) circle (.25); \draw (1.31,0)--(1.51,-.2);
+    }}}
+\newcommand{\setupgridicon}{%
+  \IfFileExists{icons/electric-tower.png}{\includegraphics[width=.85cm,height=.9cm,keepaspectratio]{icons/electric-tower.png}}{%
+    \tikz[x=.43cm,y=.43cm,baseline=(current bounding box.center),inknavy,line width=.65pt,line join=round]{%
+      \draw (0,.98)--(-.48,-.92)--(.48,-.92)--cycle;
+      \draw (-.19,.23)--(.19,.23) (-.35,-.42)--(.35,-.42);
+      \draw (-.48,-.92)--(.35,-.42)--(-.19,.23) (.48,-.92)--(-.35,-.42)--(.19,.23);
+      \draw (-.63,.36)--(.63,.36) (-.63,.36)--(-.63,.18) (.63,.36)--(.63,.18);
+      \draw (-.77,-.15)--(.77,-.15) (-.77,-.15)--(-.77,-.33) (.77,-.15)--(.77,-.33);
+    }}}
+
+\begin{frame}[t]{Strategic reporting at a shared export connection}
+\centering
+\begin{tikzpicture}[x=.96cm,y=.92cm,>=stealth,font=\scriptsize,
+  flow/.style={->,inknavy,line width=1.1pt},
+  info/.style={->,slate,dashed,line width=.7pt},
+  enforce/.style={->,coral,dashed,line width=.9pt},
+  heading/.style={font=\small\bfseries,text=inknavy,align=center},
+  detail/.style={text=slate,align=center},
+  msg/.style={font=\scriptsize,text=slate,fill=white,inner sep=1pt}]
+  % Physical cables lie behind the group label and connect at the owner icons.
+  \filldraw[fill=inknavy!3!white,draw=linen,rounded corners=2pt] (.05,1.76) rectangle (4.68,3.65);
+  \filldraw[fill=inknavy!5!white,draw=inknavy!60,rounded corners=2pt] (5.75,1.76) rectangle (8.83,3.65);
+  \filldraw[fill=blush!65!white,draw=coral!85,rounded corners=2pt] (10.0,1.76) rectangle (13.72,3.65);
+  \node[heading] at (2.36,3.40) {Strategic wind owners};
+  \node[detail] at (2.36,3.07) {Private capabilities};
+  \foreach \x in {.76,1.96,4.02} {
+    \node[inner sep=0pt] at (\x,2.48) {\setupwindicon};
+    \draw[inknavy,line width=.65pt] (\x,2.01)--(\x,.62);
+  }
+  \node[text=slate,font=\large] at (2.99,2.43) {$\cdots$};
+  % Market clearing and monitor are distinct functions, not separate institutions.
+  \begin{scope}[shift={(7.29,3.04)},x=.34cm,y=.34cm,inknavy,line width=.65pt]
+    \draw[rounded corners=1pt] (-.6,-.5) rectangle (.35,.6);
+    \draw (-.42,.32)--(.16,.32) (-.42,.05)--(.16,.05) (-.42,-.22)--(-.05,-.22);
+    \draw[->] (.53,-.4)--(.53,.46);
+  \end{scope}
+  \node[heading] at (7.29,2.50) {Market clearing};
+  \node[detail] at (7.29,2.09) {Proportional allocation};
+  \node[inner sep=0pt] at (11.86,3.10) {\setupmonitoricon};
+  \node[heading] at (11.86,2.50) {Market monitor};
+  \node[detail] at (11.86,2.09) {Limited audit budget};
+  % Forward report messages and feedback.
+  \draw[info] (4.68,2.79)--node[msg,above]{Reports} (5.75,2.79);
+  \draw[info] (8.83,2.79)--node[msg,above]{Reports} (10,2.79);
+  \draw[info] (6.30,3.65)--(6.30,4.28)--node[msg,above]{Accepted schedules and settlements} (2.36,4.28)--(2.36,3.65);
+  \node[heading] at (8.08,4.70) {Market price};
+  \draw[info] (8.08,4.43)--(8.08,3.65);
+  \node[heading] at (11.86,4.70) {Noisy references};
+  \draw[info] (11.86,4.43)--(11.86,3.65);
+  \draw[enforce] (11.86,1.76)--(11.86,1.40)--node[above,text=coral,fill=white,inner sep=1pt]{Audits and sanctions} (4.87,1.40)--(4.87,1.99)--(4.68,1.99);
+  % Actual power flow, independent of the information arrows.
+  \draw[flow] (.76,.62)--(12.55,.62);
+  \node[draw=coral,fill=white,rounded corners=1pt,text=coral,font=\small\bfseries,inner xsep=7pt,inner ysep=2pt] at (8.07,.62) {Capacity $K$};
+  \node[detail] at (8.07,.16) {Shared export line};
+  \node[inner sep=0pt] at (13.07,.62) {\setupgridicon};
+  \node[heading] at (13.07,-.03) {Grid};
+  % Compact legend.
+  \draw[inknavy,line width=1pt] (1.13,-.45)--(1.70,-.45); \node[anchor=west,text=slate] at (1.76,-.45) {Power flow};
+  \draw[slate,dashed,line width=.7pt] (5.06,-.45)--(5.63,-.45); \node[anchor=west,text=slate] at (5.69,-.45) {Information};
+  \draw[coral,dashed,line width=.9pt] (9.11,-.45)--(9.68,-.45); \node[anchor=west,text=slate] at (9.74,-.45) {Enforcement};
+\end{tikzpicture}
+\par\vspace{1mm}
+{\tiny\color{slate}%
+  \IfFileExists{icons/wind-turbine.png}{Wind turbine designed by IdeaGrafc from Flaticon.\quad}{}%
+  \IfFileExists{icons/monitoring.png}{Monitor designed by HAJICON from Flaticon.\quad}{}%
+  \IfFileExists{icons/electric-tower.png}{Electric tower designed by Designing Hub from Flaticon.}{}\par}
+\begin{alertbox}[top=3pt,bottom=3pt]
+\small Owners can influence their economic payoffs through strategic availability reports.
+\end{alertbox}
+\note{We study a strategic reporting problem at a shared, capacity-constrained export connection. Wind owners privately know their availability. Simultaneous reports determine proportional allocation, subject to the physical capability and export limit. The market price (or net margin) determines the settlement incentives. Accepted schedules and settlement provide owners with feedback about other reports; audits and sanctions also affect subsequent decisions. The monitor receives reports and noisy verification references and commits scarce audit resources. The schematic distinguishes physical flows, information and enforcement. It is a conceptual model, not an actual grid or a prescribed number of owners; market clearing and monitoring are distinct functions, not necessarily distinct institutions.\par\medskip\scriptsize Sources: Course report Sections 1--3; study schematic.}
+\end{frame}

@@ -1,0 +1,4 @@
+# Licensed assets are local only; do not redistribute standalone Flaticon files.
+*
+!.gitignore
+!README.md
