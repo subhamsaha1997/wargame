@@ -1,42 +1,60 @@
 \section{Finite-horizon fleet wargame}\label{sec:fleet}
-We integrate simultaneous reporting, incomplete rival information, learning and a shared audit budget in a separate synthetic operational benchmark.
-Ten heterogeneous owners compete for a common export link over $H=50$ two-hour windows; the learning sensitivity uses $H\in\{20,50,100\}$.
-Availability lies in $\{10,15,20,25\}$ MW, with correlated weather via a common window-specific probability and private draws.
-The nominal capacity is $125$ MW and the hourly margins are $(50,-15)$ USD/MWh.
-The owners choose $\V{\delta}_i\in\{-5,0,5\}^2$ MW simultaneously, and the monitor observes noisy post-report references, with nominal independent Gaussian SD $5$ MW.
-The exact export and unilateral incremental gain are as in the proportional allocation benchmark.
-An audit verifies availability and recovers positive gain plus a fixed fine of $1200$ monetary units for a nonzero deviation; the fine is illustrative.
-The monitor ranks the fleet using only reports, references, and past audits; it does not observe unaudited capabilities.
+The controlled two-owner experiments isolate distinct learning failures. We now combine simultaneous private-information reporting, signed deviations, economic learning and shared audit resources in the finite-horizon game of \cref{sec:general-game}. The objective is not simply to compare classifiers: it is to assess how different commitments change the behavior and payoffs of decentralized learning owners.
 
-Let $B_k$ be the remaining total audit budget.
-At each window we randomly round $b_k=\min\{3,B_k/(H-k+1)\}$ to an integer $m_k$, with mean $b_k$, and choose $m_k$ distinct owners.
-The budget evolves as $B_{k+1}=B_k-m_k$.
-Forced policies spend the prescribed budget and isolate target allocation from expenditure decisions. Optional policies may decline ranked audits below the severity cutoff; their slot count is a cap.
-A mixture chooses a uniformly random subset with probability $\rho_k$ and a risk-ranked subset otherwise.
-The inclusion probability conditional on the residuals and tie order is computable by integrating over the two rounded slot counts.
-The audit-only learner uses inverse inclusion probabilities and discounted gain-slope estimates; this is not a claim of unbiased closed-loop policy estimation.
-The generator belief policy uses exact rival aggregate when its accepted schedule is curtailed and a censored likelihood otherwise, with a small uniform hazard.
-It chooses a myopic action using expected incremental gains and an action-specific empirical audit probability.
-A contextual action-value learner instead updates from observed operating settlement net of actual sanctions; neither learner solves the dynamic game.
-A fixed unmonitored Nash benchmark follows directly from monotonicity of the allocation: maximal overstatement at positive margin and maximal withholding at negative margin are weakly dominant on the finite grid.
-This policy is not claimed to be a Nash equilibrium under monitoring.
+\subsection{Operating environment and dimensions}
+Unless stated otherwise, $N=10$, $H=50$, $T=2$, $B_1=50$, $b_{\max}=3$, $K=125$ MW, common margin vector $\V{M}=(50,-15)$ USD/MWh, fine $f_0=1200$ USD and $\Set{D}_i=\{-5,0,5\}^2$ MW. The opposite-sign margins allow both profitable overstatement and profitable withholding; $T=2$ is the smallest dimension that exhibits competing directional incentives and keeps the finite action space easy to enumerate. Each interval has fresh common weather $W_t$ uniform on $[0,1]$. The availability of owner $i$ is $10+5((i-1)\bmod3)$ MW plus 5 MW with probability $0.25+0.5W_t$, with independent private draws conditional on weather. Reference errors are nominally independent Gaussian with covariance $25\M{I}_2$ in squared MW. The monitor cannot see unaudited capability.
 
-D0 uses a two-dimensional omnibus test and alarm-prioritized audits; D1 uses two weighted Gaussian contrasts and public absolute margins; D2 uses learned weights; D3 clips learned weights to $[0.36,0.64]$ and reserves randomized audit coverage. Optional policies in experiment 78 can decline low-ranked audits; the conditional inclusion probabilities integrate the eligible ranked subset and the independent uniform subset.
-For the weighted contrasts, a Bonferroni bound allocates the fleet nominal level $0.05$ across ten owners and four one-sided events per owner.
-With independent tie priorities and uniform audit permutations, the audit budget imposes an action-independent inclusion lower bound $\underline{\Lambda}_i=\rho_k b_k/10$.
-Enumerate the per-interval maxima on the outer grid $q\in\{10,15,20,25\}$ and $S\in\{45,50,\ldots,270\}$ and sum them to obtain $\bar G$; in the nominal environment this is $247.41$, below the Lipschitz bound $325$.
-Consequently the sufficient stagewise condition is $\underline{\Lambda}_i\ge \bar G/(\bar G+f_0)$.
-D3 increases the uniform fraction to meet this bound if feasible and uses uniform allocation otherwise; a failed sufficient test is not evidence that deterrence is impossible.
-This conservative signed-profile certificate does not imply dynamic deterrence or constrain random exploration.
-The nominal false-alarm bound concerns alarms, not audit incidence.
+There are $2^{NT}=2^{20}$ joint capability profiles in a window and $3^T=9$ reports per owner, or $9^{10}$ joint deviation profiles. The remaining budget has $B_1+1$ possible values; there are at most $\sum_{j=0}^{b_{\max}}\binom Nj=176$ audit subsets ($\binom{N}{m_k}$ at a fixed quota $m_k$). Continuous reference data and adaptive histories make the full information state nonfinite. The learning policies below use local compressed representations, not a sufficient state for the repeated game. The campaign varies the horizon between 20 and 100 windows, budgets between 25 and 150 audits (also zero in the unmonitored benchmark), and fines between 600 and 2400 USD.
 
+\subsection{Reporting policies and feedback}
+The fixed policies are truthful reporting, uniformly random actions, maximal overstatement in both hours, and the unmonitored stage Nash benchmark $(5,-5)$ MW (by monotonicity, \cref{prop:multi-aggregate}). That benchmark is not a Nash equilibrium under enforcement. In experiment 77, restricted belief agents also use only nonnegative or only nonpositive deviations.
 
-\paragraph{Revised operational campaign.}
-Experiments 71--77 use 100 paired seeds each and experiment 78 uses 50 (base seed 20261210).
-The corrected simulation uses independent risk tie-breaks and uniform permutations; the action-value learner receives observed operating settlement after sanctions, not an oracle incremental gain.
-The new results supersede the original 71--74 outputs.
-The following tables report episode means; monetary units are synthetic and unrecovered gains are not social welfare.
-\paragraph{Experiment 71.}
+The belief learner maintains a marginal probability distribution $d_{i,k,t}(s)$ over the 55-point rival aggregate grid $\Set{S}=\{0,5,\ldots,270\}$ MW in each hour. A prior mixture adds 2\% uniform mass before conditioning on the observation, avoiding permanent zero probability for a currently feasible rival aggregate. Under positive curtailed acceptance, \cref{prop:multi-feedback} recovers $S_{i,t}$ exactly and the posterior is a point mass; under full acceptance the likelihood is the indicator of $s+\ell_{i,t}\le K$. Thus the censored update is
+\begin{equation*}
+ d_{i,k+1,t}(s)=
+ \frac{[0.98d_{i,k,t}(s)+0.02/|\Set{S}|]\ind\{s+\ell_{i,t}\le K\}}
+ {\sum_{s'\in\Set{S}}[0.98d_{i,k,t}(s')+0.02/|\Set{S}|]\ind\{s'+\ell_{i,t}\le K\}}.
+\end{equation*}
+Write $\widetilde G_i(\V{\xi})$ for the predicted expected incremental gain, obtained by averaging the exact per-hour gain in \cref{eq:fleet-gain} under these marginals. Each action has an estimated audit probability $\widehat p_{i,k}(\V{\xi})$, initialized at $B_1/(NH)$ and updated only when that action is chosen, by $\widehat p\leftarrow0.8\widehat p+0.2a_{i,k}$. A nonzero action receives the myopic score
+\begin{equation*}
+ \widetilde G_i(\V{\xi})-\widehat p_{i,k}(\V{\xi})\bigl[\max(0,\widetilde G_i(\V{\xi}))+f_0\bigr].
+\end{equation*}
+Truth has score zero; an action maximizes this approximate expected payoff with probability 0.92, and an action is sampled uniformly otherwise. This score uses the positive part of expected gain in place of expected positive gain and an action-specific average in place of the true conditional audit law. Both are approximations; no counterfactual gain or future payoff is observed.
+
+The contextual action-value learner uses the two binary indicators $\ind\{\hat q_{i,t}\ge20\}$ as a four-state representation and stores $4\times9$ action values and visit counts. At the visited state-action pair, let $v$ be the new visit count and $U_i$ the observed net settlement in \cref{eq:fleet-stage-payoff}. Its update is $Q\leftarrow Q+v^{-1/2}(U_i-Q)$, with uniform exploration probability 0.12. Initialization is zero and ties favor the first listed action, truth. The two policies use distinct information and exploration rules; neither computes a dynamic equilibrium.
+
+\subsection{Audit pacing, risk scores and weight learning}
+At window $k$ the monitor computes the target $b_k=\min\{b_{\max},B_k/(H-k+1)\}$ before reports, then rounds it to an integer quota $m_k$ with mean $b_k$. Write $l_k=\lfloor b_k\rfloor$ and $\epsilon_k=b_k-l_k$. With probability $\rho_k$, it draws $m_k$ distinct owners uniformly from all $N$ owners; otherwise it ranks by risk, breaking ties with independent random priorities. Forced policies fill the quota. Optional policies may skip low-ranked owners in the ranked branch only. Conditional on risk scores and tie priorities, let $r_i^{\mathrm{rank}}$ be the zero-based rank among eligible owners. The exact conditional inclusion probability is
+\begin{equation*}
+ p_i^{\mathrm{inc}}=\rho_k\frac{b_k}{N}+(1-\rho_k)\left[(1-\epsilon_k)\ind\{r_i^{\mathrm{rank}}<l_k\}+\epsilon_k\ind\{r_i^{\mathrm{rank}}<l_k+1\}\right],
+\end{equation*}
+with the second term zero for ineligible owners. This follows by conditioning on the two possible rounded quotas and the mixture branch; it also explains why the uniform branch protects an owner even when the risk ranking excludes it. Summing the inclusion probabilities gives expected audits, a useful implementation invariant.
+
+With standardized reporting residuals $r_t=(\ell_{i,t}-q_{i,t}^{\mathrm{ref}})/5$, the nominal owner-level omnibus statistic is $r_1^2+r_2^2$ and rejects above $\chi^2_{2,1-0.005}$. For the normalized first-hour weight $w\in[0,1]$, the weighted severity is
+\begin{equation*}
+ R_i(w)=\frac{\max\{|wr_1+(1-w)r_2|,\,|wr_1-(1-w)r_2|\}}{\sqrt{w^2+(1-w)^2}}.
+\end{equation*}
+A Bonferroni allocation of the fleet level 0.05 across ten owners and four one-sided events per owner gives threshold $z_{1-0.05/(4N)}$. These scores are economic proxies, not the oracle minimax score of \cref{thm:minimax}. They include contrasts sensitive to mixed signs; the nominal calibration bounds alarms rather than audit incidence.
+
+\begin{description}[leftmargin=*,style=nextline]
+ \item[D0: original binary-alarm design.] Rank owners by the omnibus alarm indicator, with randomized ties.
+ \item[D1: fixed-weight comparator.] Use the public absolute-margin ratio $w=|M_1|/(|M_1|+|M_2|)$ clipped to $[0.15,0.85]$; rank by weighted severity, doubled for alarming owners.
+ \item[D2: revised adaptive design.] Replace the public weight by an audit-estimated weight, with the same clipping and ranking.
+ \item[D3: revised coverage-protected design.] Clip adaptive weights to $[0.36,0.64]$ and increase the uniform component to satisfy \cref{prop:fleet-floor} whenever feasible.
+\end{description}
+Except for D3 and the uniform ablations, $\rho_k=0.1$. Uniform policies set $\rho_k=1$. The continuous-omnibus ablation ranks by $\sqrt{r_1^2+r_2^2}$ instead of the binary alarm; weighted-uniform retains the weighted alarm but removes targeting.
+
+For an audited owner, compute the true magnitude label $c_{i,t}=g_t^++g_t^-$ from \cref{lem:gain}, using its audited availability and realized rival aggregate. With numerator $n_{i,t}$ and denominator $d_{i,t}^{\mathrm{inc}}$ initialized to one, update
+\begin{equation*}
+ n_{i,t}\leftarrow0.9n_{i,t}+0.1c_{i,t}/p_i^{\mathrm{inc}},\quad
+ d_{i,t}^{\mathrm{inc}}\leftarrow0.9d_{i,t}^{\mathrm{inc}}+0.1/p_i^{\mathrm{inc}}.
+\end{equation*}
+Both are unchanged for unaudited owners. The next score normalizes the two ratios $n_{i,t}/d_{i,t}^{\mathrm{inc}}$ to sum to one. The inverse-inclusion identity in \cref{prop:multi-ipw} motivates this update; the discounted, audit-only ratio is not an unbiased estimate of closed-loop policy performance. All weights used at a given window are selected before the report and reference realization.
+
+\subsection{Reporting strategies and finite-horizon learning}
+Experiments 71--77 use 100 paired seeds per arm; experiment 78 uses 50 (base seed 20261210). The same per-replication random tape pairs operating conditions and noise across arms. We record episode exposure, raw positive unilateral gain, violation rate, audit counts, truthful-owner alarm rate, unused energy, dispatch distortion and net incremental reporting gain after sanctions. Simulation intervals are descriptive Monte Carlo uncertainty, not real-market uncertainty.
+
+Experiment 71 compares reporting strategies with no audits and with 50 D0 audits. The entries below are mean episode exposure in USD and unused energy in MWh.
 \begin{center}\small
 \begin{tabular}{lrrr}\toprule
 Policy & No audits & 50 audits & Unused no audits (MWh) \\
@@ -51,7 +69,9 @@ q & 34157 & 13847 & 50 \\
 \end{tabular}
 \end{center}
 
-\paragraph{Experiment 72.}
+Fixed overstatement redistributes scarce awards even with no unused energy; the unmonitored Nash policy instead exploits negative margins and leaves 355 MWh unused. A zero exposure does not imply accurate reports, and low unused energy does not imply truthful allocation.
+
+Experiment 72 uses D2 and one audit per window on average, with cold starts at each horizon. Violation frequencies are:
 \begin{center}\small
 \begin{tabular}{rrrr}\toprule
 Horizon & Belief (\%) & Action value (\%) & Fixed (\%) \\
@@ -62,8 +82,17 @@ Horizon & Belief (\%) & Action value (\%) & Fixed (\%) \\
 \bottomrule
 \end{tabular}
 \end{center}
+\begin{figure}[H]
+	\centering
+	\reportfigure{report/02-strategic-learning}{2.15in}
+	\caption{Experiments 71--72: exposure under no auditing and 50 D0 audits (left); violations across cold-start horizons under D2 (right). The fixed policy always overstates.}
+	\label{fig:fleet-strategy-learning}
+\end{figure}
 
-\paragraph{Experiment 73.}
+Belief violations decrease from 73.8\% to 26.1\% between 20 and 100 windows, whereas contextual action values start with ties favoring truth. The comparison indicates adaptation over the finite horizon, not asymptotic convergence or an equilibrium of the repeated game.
+
+\subsection{Resource allocation and ranking ablations}
+Experiment 73 varies the shared budget; the following entries are mean episode exposure (USD).
 \begin{center}\small
 \begin{tabular}{lrrr}\toprule
 Design & 25 audits & 50 audits & 100 audits \\
@@ -77,22 +106,43 @@ D3 & 60151 & 34004 & 1976 \\
 \end{tabular}
 \end{center}
 
-\paragraph{Experiment 74.}
+At 50 audits, D2 reduces exposure by 18.1\% relative to D0 and 7727 USD relative to uniform allocation (paired 95\% Monte Carlo interval $[-8663,-6791]$ USD for D2 minus uniform). Experiment 76 separates binary alarms, continuous severity and targeting at 100 audits:
 \begin{center}\small
-\begin{tabular}{lrrrr}\toprule
-Scenario & D0 & D1 & D2 & D3 \\
+\begin{tabular}{lrr}\toprule
+Policy & Unrecovered & Violation (\%) \\
 \midrule
-nominal & 0 & 0 & 0 & 0 \\
-stationary & 32082 & 26667 & 26278 & 34004 \\
-shift & 39910 & 36511 & 36563 & 41547 \\
-noise & 32028 & 28384 & 27758 & 34004 \\
-rare & 36116 & 31075 & 30692 & 38237 \\
-holdout & 13847 & 9558 & 9549 & 15945 \\
+uniform & 2164 & 7.4 \\
+D0 & 2072 & 7.3 \\
+omnibus-risk & 1431 & 7.0 \\
+weighted-uniform & 2164 & 7.4 \\
+D1 & 1521 & 7.0 \\
+D2 & 1517 & 7.0 \\
+D3 & 1976 & 7.3 \\
 \bottomrule
 \end{tabular}
 \end{center}
+\begin{figure}[H]
+	\centering
+	\reportfigure{report/04-resource-allocation}{2.3in}
+	\caption{Experiments 73 and 76: budget sensitivity (left) and ranking ablation (right). Uniform and D3 coincide at budgets 25 and 50. W denotes weighted screening; omni-risk denotes continuous omnibus severity.}
+	\label{fig:fleet-ranking}
+\end{figure}
 
-\paragraph{Experiment 75.}
+The continuous omnibus ranking lowers exposure to 1431 USD compared with 2164 USD under uniform allocation (paired difference about $-732$ USD, 95\% interval $[-905,-559]$ USD). Fixed and learned weighted rankings yield 1521 and 1517 USD. The effect of continuous prioritization must therefore be separated from the effect of economic weighting: these data do not establish that learning weights improves on all non-economic rankings.
+
+\subsection{Certification and the response to changed enforcement}\label{sec:fleet-operational-certificate}
+For the signed action grid, compute the outer gain bound
+\begin{equation}
+ \bar G(K,\V{M})=\sum_{t=1}^2 \max_{\substack{q\in\{10,15,20,25\}\\S\in\{45,50,\ldots,270\}\\\xi\in\{-5,0,5\}}} M_t[x(q+\xi;S)-x(q;S)],
+ \label{eq:fleet-bound-grid}
+\end{equation}
+where $x(\ell;S)=\min\{q,\ell,K\ell/(\ell+S)\}$ holds physical capability $q$ fixed. The nominal value is 247.41 USD, below the Lipschitz bound $5(|M_1|+|M_2|)=325$ USD. The grid contains the realized possibilities; independent per-interval maximization may enlarge the actual joint feasible set, which is safe for an upper bound. D3 computes the bound at the current public $K,\V{M}$, and selects
+\begin{equation*}
+ \rho_k=\min\left\{1,\max\left\{0.1,\frac{\bar G/(\bar G+f_0)+10^{-6}}{b_k/N}\right\}\right\},
+\end{equation*}
+with $\rho_k=1$ when $b_k=0$. The small positive slack enforces a strict inequality when feasible. Its certificate indicator checks $\rho_k b_k/N>\bar G/(\bar G+f_0)$; clipping to one does not imply certification.
+
+Experiment 75 reports exposure under D2 and D3 and the fraction of windows certified under D3 (USD for gains).
 \begin{center}\small
 \begin{tabular}{rrrrr}\toprule
 Fine & Budget & D2 gain & D3 gain & Certified (\%) \\
@@ -110,23 +160,9 @@ Fine & Budget & D2 gain & D3 gain & Certified (\%) \\
 \end{tabular}
 \end{center}
 
-\paragraph{Experiment 76.}
-\begin{center}\small
-\begin{tabular}{lrr}\toprule
-Policy & Unrecovered & Violation (\%) \\
-\midrule
-uniform & 2164 & 7.4 \\
-D0 & 2072 & 7.3 \\
-omnibus-risk & 1431 & 7.0 \\
-weighted-uniform & 2164 & 7.4 \\
-D1 & 1521 & 7.0 \\
-D2 & 1517 & 7.0 \\
-D3 & 1976 & 7.3 \\
-\bottomrule
-\end{tabular}
-\end{center}
+At 100 audits and a 1200 USD fine, D3 certifies every stationary window yet leaves more exposure than D2: exploratory actions and approximate audit beliefs need not implement stage best responses, and reserving uniform coverage can recover less from actual violators than targeted audits. The certificate addresses incentives even under arbitrary contemporaneous rival reports; it does not guarantee that the implemented learners obey those incentives.
 
-\paragraph{Experiment 77.}
+Experiment 77 switches D0 to D2 after window 25, comparing paired no-switch trajectories. All monetary columns below are exposure in USD.
 \begin{center}\small
 \begin{tabular}{lrrrr}\toprule
 Policy & No switch & Switch & Paired difference & 95\% interval \\
@@ -139,8 +175,60 @@ under & 446 & 435 & -11 & $[-29,7]$ \\
 \bottomrule
 \end{tabular}
 \end{center}
+\begin{figure}[H]
+	\centering
+	\reportfigure{report/05-certified-adaptation}{2.35in}
+	\caption{Experiments 75 and 77: uniform-pacing sufficient frontier and achieved certification (left); mean violation frequency of paired belief learners with a midpoint defense switch (right).}
+	\label{fig:fleet-certification}
+\end{figure}
 
-\paragraph{Experiment 78.}
+Fixed overstatement has the same raw gain of 45893 USD in both arms because actions and operating conditions are fixed. Exposure is only approximately unchanged (41303 USD rounded), since audit recovery differs slightly. The intervention reduces belief violations from 49.0\% to 45.5\% and decreases belief and action-value exposure. The withholding-only contrast has an interval spanning zero. Thus changing enforcement changes learning paths, but this is not a proof of dynamic equilibrium or uniform deterrence.
+
+\subsection{Contested conditions and resilience}\label{sec:fleet-contested}
+Experiment 74 compares stationary strategic behavior with a midpoint operating shift to $K=90$ MW and $\V{M}=(-15,55)$ USD/MWh; doubling reference SD from 5 to 10 MW after the midpoint without recalibration; a single midpoint rare event at $K=65$ MW and $\V{M}=(100,80)$ USD/MWh; and the alternative contextual action-value agent. The nominal arm has truthful owners. The alternative is a different cold-start algorithm, not a pretrained holdout or a stronger adversary by construction.
+
+The nominal certificate cannot simply be transferred to a disrupted regime. Re-enumerating \cref{eq:fleet-bound-grid} gives:
+\begin{table}[H]
+\centering\small
+\caption{Regime-specific gain bounds and required audit floors for fine 1200 USD. The last column is the strict threshold in \cref{eq:fleet-floor}, not a guaranteed audit probability.}\label{tab:fleet-regime-bound}
+\begin{tabular}{lrrr}
+\toprule
+Regime & $K$ (MW) & $\bar G$ (USD) & Required floor (\%)\\
+\midrule
+Nominal & 125 & 247.41 & 17.09\\
+Shift & 90 & 254.35 & 17.49\\
+Rare event & 65 & 535.29 & 30.85\\
+\bottomrule
+\end{tabular}
+\end{table}
+Since at most three of ten owners can be audited in a window, the uniform-coverage certificate at fine 1200 USD cannot hold during the rare event even with a full quota and $\rho_k=1$. This is a limitation of the sufficient certificate, not a general impossibility of deterrence.
+
+\begin{table}[H]
+\centering\small
+\caption{Experiment 74: nominal audits, nominal truthful-owner false-alarm rate (FA), and mean contested episode exposure (kUSD), 100 paired seeds at budget 50. Nominal exposure is zero.}\label{tab:fleet-resilience}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Design & Audits & FA (\%) & Stationary & Shift & Noise & Rare & Alt. agent\\
+\midrule
+D0 & 50 & 0.462 & 32.08 & 39.91 & 32.03 & 36.12 & 13.85 \\
+D1 & 50 & 0.396 & 26.67 & 36.51 & 28.38 & 31.08 & 9.56 \\
+D2 & 50 & 0.416 & 26.28 & 36.56 & 27.76 & 30.69 & 9.55 \\
+D3 & 50 & 0.458 & 34.00 & 41.55 & 34.00 & 38.24 & 15.94 \\
+\bottomrule
+\end{tabular}
+\end{table}
+D2 has the lowest or near-tied-lowest exposure in every tested contested case at this budget: D1 is slightly better under shift (unrounded difference 0.052 kUSD), and the alternative-agent difference is only 0.009 kUSD. D2's exposure is lower against the tested alternative learner than against the belief learner, but this does not certify robustness against a stronger or forward-looking adversary. D3 cannot certify at budget 50 and reduces to uniform allocation in the nominal stationary regime.
+
+\paragraph{Interpreting the false alarms under doubled noise.}
+For a truthful report with nominal owner-level $\alpha_i=0.005$, the omnibus statistic at SD 5 is $\chi_2^2$ and the rejection threshold is $-2\log(0.005)=10.5966$. At SD 10, the statistic becomes $4\chi_2^2$. Consequently the theoretical post-shift alarm rate is
+\begin{equation*}
+ \Pr(4\chi_2^2>10.5966)=\exp(-10.5966/8)\simeq0.266.
+\end{equation*}
+The observed 19.0\% is a pooled rate among truthful owner-windows before and after the midpoint, not a post-shift conditional rate. The diagnostic replay in \texttt{simulation/multi-generator/check-report-numbers.py} gives 7353 truthful reports before and 18232 after the midpoint, with 4859 alarms out of 25585 truthful owner-windows. The post-midpoint fraction 71.3\% weights the theoretical rates 0.5\% and 26.6\%, predicting approximately 19.1\%. References are not clipped at zero. This example distinguishes statistical misspecification from changes in the strategic population contributing to the alarm-rate denominator.
+
+\subsection{Optional auditing and the protection-cost tradeoff}
+Experiment 78 compares forced policies with optional continuous omnibus or weighted ranking. Optional policies use the 10\% uniform mixture and skip ranked candidates whose risk score is below 2; the quota is a cap rather than a mandatory expenditure. The table compares nominal auditing and stationary contested performance, including the empirical 95th-percentile episode exposure (USD).
 \begin{center}\small
 \begin{tabular}{lrrrr}\toprule
 Policy (cap) & Nominal audits & Contested audits & Gain & $P_{95}$ \\
@@ -156,14 +244,29 @@ optional-economic (100) & 44.5 & 48.5 & 2125 & 3798 \\
 \bottomrule
 \end{tabular}
 \end{center}
+\begin{figure}[H]
+	\centering
+	\reportfigure{report/06-resilience-tradeoff}{2.35in}
+	\caption{Experiments 74 and 78: mean contested exposure across operating regimes (left) and the nominal-auditing versus stationary-exposure tradeoff across budget caps 25, 50 and 100 (right).}
+	\label{fig:fleet-resilience}
+\end{figure}
 
-At 50 audits, weighted continuous ranking improves on binary alarm priority, but the ablation at 100 audits shows that continuous omnibus severity is at least as effective.
-The evidence does not establish a universal advantage of economic weighting or learning.
-With 100 audits and fine 1200, the protected rule satisfies its strict stagewise certificate in every stationary window.
-Realized violations need not vanish because the learner explores and misestimates audit probabilities.
-The protection is infeasible at smaller budgets for that fine; failure of this sufficient test is not impossibility of deterrence.
-The defense-switch experiment tests changes after window 25 against matched no-switch controls.
-Optional policies can save nominal auditing resources with higher exposure in some scenarios; the threshold is illustrative, not an optimal policy.
-All outputs record descriptive Monte Carlo mean intervals, empirical upper-tail losses and paired contrasts.
-The weighted scores are public-margin and audit-estimated slope proxies, not oracle aligned tests.
-The fleet model is stylized and price-taking, without intertemporal storage or redispatch of unused awards.
+At cap 50, optional weighted ranking saves approximately 30\% of nominal audits compared with D2 but leaves about 3320 USD more stationary contested exposure. At cap 100, the optional omnibus and weighted policies use 69.94 and 44.46 nominal audits on average, respectively; the weighted policy saves 25.48 audits but incurs about 430 USD more mean stationary exposure. Their empirical 95th percentiles are 3190 and 3798 USD, and rare-event mean exposures are 2644 and 3155 USD. These comparisons separate nominal burden and contested risk, not a solution of the equilibrium-dependent cost objective in \cref{eq:stage-commitment-objective}. A cutoff that reduces workload in nominal operation may sacrifice recovery under attack.
+
+\subsection{Exploratory extension to colocated storage}\label{sec:fleet-storage}
+The fleet above has no intertemporal physical state. To see how storage changes the reporting problem, introduce a lossless two-hour battery with zero initial and terminal energy, energy limit $E\in\{0,5,10\}$ MWh and a 10 MW power limit. A charge of $u$ MWh in hour 1 is discharged in hour 2, so net capabilities are $(\hat q_1-u,\hat q_2+u)$ MW. For one focal owner with known fixed rivals and no auditing, experiment 79 enumerates feasible 5 MW increments of $u$ and signed reporting deviations. Wind availability is sampled independently from $\{10,15,20,25\}$ MW and rival claims from $\{85,90,\ldots,150\}$ MW. We compare maximum strategic settlement with maximum truthful settlement at the same storage capacity, rather than comparing against a truthful owner forbidden to operate the battery.
+
+Experiment 80 instead isolates observability. Starting from wind claims $(20,20)$ MW and zero battery power, an alternative pair of component claims changes wind by $\V{h}=(d,-d)$ and battery by $-\V{h}$, for $d\in\{0,5,10\}$ MW. Net claims and terminal state of charge are identical; an intermediate state of charge differs by $d$ MWh. With independent Gaussian reference errors of SD 5 in each channel's units, the aggregate-only and terminal-augmented known-direction tests cannot distinguish the alternatives. Observing the state-of-charge trajectory or separate components adds identifiable directions, as in \cref{thm:minimax,cor:agg}.
+\begin{figure}[H]
+	\centering
+	\reportfigure{report/07-storage-extension}{2.5in}
+	\caption{Experiments 79--80: optimized reporting advantage for two margin sequences (left, 1000 paired draws); known-direction level-0.05 detection power under alternative observation channels (right, lines are analytic, markers use 10000 score draws). Aggregate-only and terminal-augmented curves coincide.}
+	\label{fig:fleet-storage}
+\end{figure}
+
+For the negative-to-positive margin sequence $(-15,50)$ USD/MWh, adding 5 MWh of storage raises the mean reporting advantage from about 131 to 153 USD; the reverse margin sequence $(50,-15)$ is unchanged in this forward-shifting benchmark. At $d=5$ MW, power is 0.05 with aggregate or terminal-augmented observation, 0.260 with the SOC trajectory and 0.639 with separate components. The second experiment assigns no monetary gain to the component ambiguity: if settlement depends only on aggregate export, opposite component reports need not produce economic gain. These idealized fixed-rival and known-direction examples motivate storage-aware reporting actions and telemetry. Experiment 79 imposes the charge-discharge transfer at the capability level and does not reoptimize storage against report-dependent curtailment or provide delivery recourse. Neither experiment extends the fleet equilibrium or certificate to an intertemporal dispatch game.
+
+\subsection{Reproducibility and remaining limitations}
+The native Python prototype implements the reporting, clearing, audit and decentralized learning policies; numbered experiments 71--80 and their plotting recipes are in \texttt{simulation/}, with recorded data and figures in \texttt{results/}. The base seeds are 20261210 for these campaigns, 100 replications for 71--77, 50 for 78, and 1000 and 10000 for 79 and 80 respectively. Feasibility, budget and propensity invariants are checked in the kernel. Independent 50000-draw propensity checks for forced and optional policies reported maximum discrepancy below 0.0035. These are simulation and implementation checks, not empirical verification of reference errors, fines or market behavior.
+
+The fleet uses a stylized proportional allocation, exogenous margins, perfect audits and no joint redispatch of unused awards or endogenous prices. The belief policy learns marginals and approximate audit probabilities, and the action-value policy has no continuation value. Optimal dynamic audit commitment, equilibrium selection with adapting rivals, statistical robustness under calibration error, and physically coupled storage remain open research questions.

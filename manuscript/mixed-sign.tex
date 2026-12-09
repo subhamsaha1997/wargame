@@ -1,0 +1,65 @@
+\section{Mixed-sign profiles: masking}\label{sec:mixed}
+The tailwise analysis assumed single-signed deviations.
+An operator who can overstate in some intervals and withhold in others may, however, exploit the fact that the two directional tests share the same residual.
+Let $\V{\xi}=\V{u}-\V{w}$ be the signed deviation, with componentwise parts $\V{\xi}^+=\V{u}$ and $\V{\xi}^-=\V{w}$, and let $\Set{X}=\{\V{\xi}:-\hat{\V{q}}\le\V{\xi}\le\bar{\V{\ell}}-\hat{\V{q}}\}$ be the signed report box.
+Then $\V{r}\sim\mathcal N(\V{\xi},\M{\Sigma})$.
+For mixed profiles, the linear reduced form takes the total gain to be $\pi^+(\V{u})+\pi^-(\V{w})$, which we write as the convex, piecewise-linear gain $g(\V{\xi})=\V{c}_{+}^\top\V{\xi}^++\V{c}_{-}^\top\V{\xi}^-$.
+Let $\tau_\pm=0$ and $\bar\mu^\star=z_{1-\bar\alpha}+z_{\bar q}$ with $\bar q\in(\bar\alpha,1)$.
+Joint tests $\phi(\V{r})$ of $\V{\xi}=\V{0}$, together with their blind sets and evasion values over $\Set{X}\setminus\{\V{0}\}$, are defined as in \cref{eq:G} with gain $g$.
+
+The geometry of \cref{sec:geometry} still supplies a lower bound.
+Let $\tilde\sigma_{c_\pm}$ denote the constant $\tsigc$ of \cref{thm:cone} computed for $\V{c}_{+}$ and $\V{c}_{-}$, let $\Gamma=\sup\{g(\V{\xi}):\nrm{\V{\xi}}\le1\}$, and assume that some maximizer, scaled by $\bar\mu^\star$, lies in $\Set{X}$.
+Because $g$ is positively homogeneous, \cref{lem:master}(a) with $\V{b}_0=\V{0}$ implies that every level-$\bar\alpha$ joint test has evasion value at least $\bar\mu^\star\Gamma$.
+Restricting $\V{\xi}$ to $\V{\xi}\ge\V{0}$ or $\V{\xi}\le\V{0}$ shows $\Gamma\ge\max\{\tilde\sigma_{c_+},\tilde\sigma_{c_-}\}$.
+A single half-space test need not attain $\bar\mu^\star\Gamma$, because $g$ is linear only within each orthant.
+The Bonferroni pair can do much worse, as the following example shows.
+
+% Zero-cost masking in the benchmark
+\begin{remark}
+	\label{rem:mask}
+	Let intervals $1$ and $2$ be strictly uncongested ($\hat q_t+S_t<K$) with $M_1,M_2<0$, so $c_{+,t}=0$ and $c_{-,t}=|M_t|$ there, and let all other deviations be zero.
+	Withhold $w_1=x\le\hat q_1$, and overstate $u_2=|M_1|x/|M_2|$, with $x$ small enough that $u_2\le\bar\ell-\hat q_2$.
+	Interval $2$ satisfies $k_2(\ell)\ge\hat q_2$ for every $\ell\ge\hat q_2$ (\cref{lem:gain}), so $x_2=\hat q_2$ and the overstatement leg is payoff-neutral.
+	The exact settlement gain is therefore $|M_1|x$, which equals $g(\V{\xi})$.
+	However, $\V{c}_{+}^\top(\V{u}-\V{w})=0$ and $\V{c}_{-}^\top(\V{w}-\V{u})=|M_1|x-|M_2|u_2=0$.
+	Each directional statistic thus has its null distribution, each test rejects with probability exactly its level, and the alarm probability is at most $\bar\alpha<\bar q$ for every feasible $x$.
+	The mechanism is cancellation: the withholding statistic weights interval~2 by $c_{-,2}>0$, so a payoff-neutral overstatement there offsets the withholding in interval~1.
+	The leg is costless because the payoff ignores shortfall settlement.
+	If shortfalls are settled at an imbalance price, the untruncated slope satisfies $a^+_2<0$, and the masking leg becomes costly; the truncation $\max\{0,\cdot\}$ in $c_{+,2}$ would hide exactly this cost.
+\end{remark}
+
+The example suggests that masking is a consequence of truncating a signed incentive into two directional ones.
+When the incentive is smooth, no truncation is needed, and a single signed test is optimal.
+
+% Signed aligned test at smooth points
+\begin{proposition}
+	\label{prop:signed}
+	Suppose $a^+_t=a^-_t=:a_t$ for every $t$, so that each $\widetilde\pi_t$ is differentiable at $\hat q_t$.
+	Measure the gain of $\V{\xi}$ by the signed linearization $\V{a}^\top\V{\xi}$, which counts losses.
+	Let $\V{a}\ne\V{0}$, $\sigma_a=(\V{a}^\top\M{\Sigma}\V{a})^{1/2}$, and $\tau_\pm=0$, and assume $\bar\mu^\star\M{\Sigma}\V{a}/\sigma_a\in\Set{X}$.
+	Then $\phi_a(\V{r})=\ind\{\V{a}^\top\V{r}/\sigma_a>z_{1-\bar\alpha}\}$ has level $\bar\alpha$ and attains the minimal evasion value $\sigma_a\bar\mu^\star$ over all level-$\bar\alpha$ tests of $\V{\xi}=\V{0}$, with no Bonferroni split.
+	In the benchmark, the condition holds in strictly congested intervals and in intervals with $M_t=0$.
+	Equality $c_{+,t}=c_{-,t}$ alone does not suffice, because it yields the kinked gain $c_{+,t}|\xi_t|$.
+\end{proposition}
+\begin{proof}
+	The signed linearization counts losses as well as profits. A single signed gain score can therefore use the same least-favorable Gaussian construction as the single-tail theorem.
+	\Cref{lem:master}(a) with $\V{b}_0=\V{0}$ and $\V{b}_1=\bar\mu^\star\M{\Sigma}\V{a}/\sigma_a$, together with \cref{lem:master}(b), gives the lower bound $\sigma_a\bar\mu^\star$.
+	Since $\V{a}^\top\V{r}\sim\mathcal N(\V{a}^\top\V{\xi},\sigma_a^2)$, $\phi_a$ has level $\bar\alpha$, and its blind set is $\{\V{\xi}\in\Set{X}\setminus\{\V{0}\}:\V{a}^\top\V{\xi}\le\sigma_a\bar\mu^\star\}$, which attains the bound.
+\end{proof}
+
+\subsection{Worked example: cross-tail cancellation}
+\textbf{Correct directional weights do not rule out cancellation.} In two uncongested hours with margins $-20$ and $-10$, withholding 2 MW in the first saves 40 monetary units.
+A payoff-neutral overstatement of 4 MW in the second cancels the withholding score; the overstatement score also has zero mean.
+The pair in our week has margins of approximately $-8.9$ and $-17.6$ (hours 20 and 21).
+At system budget $\bar\alpha=0.05$ ($0.025$ per tail), the exact settlement gain reaches 88.07 monetary units while the joint alarm probability remains 0.0497.
+Omnibus power reaches 0.279, so it helps but does not eliminate evasion.
+This construction depends on a settlement that does not charge for the offsetting shortfall (\Cref{rem:mask}; \cref{fig:report-masking}).
+
+\begin{figure}[H]
+	\centering
+	\reportfigure{61-canonical-mixed-masking}{1.65in}
+	\caption{Exact settlement gain (monetary units) and joint directional/omnibus alarm probabilities for withholding in hour 20 and overstatement in hour 21.}
+	\label{fig:report-masking}
+\end{figure}
+
+

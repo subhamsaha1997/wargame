@@ -1,0 +1,483 @@
+\section{Observation model and directional reduction}\label{sec:obs}
+We specify the information structure and the two directional Gaussian problems used in the main text.
+
+Let $\Set{I}$ denote the operator's pre-report information, including its physical availability and private gain weights.
+The public operating state and announced enforcement policy are available to both parties, but neither party is assumed to observe the other's private information.
+In particular, the reference-error covariance (denoted by $\M{\Sigma}$ below) and the realized screening weights may be private to the monitor.
+Write $\Set{J}=\Set{G}\vee\Set{I}$ for the joint pre-report information, used to state the conditional statistical model, not as an information set available to either party.
+
+% Conditionally calibrated verification reference
+\begin{assumption}
+	\label{ass:ref}
+	After the report is fixed, the monitor obtains the noisy verification reference $q^{\mathrm{ref}}_t=\hat q_t+e_t$.
+	The realized reference is not part of the pre-report information $\Set{G}$ or $\Set{I}$.
+	The covariance $\M{\Sigma}\succ0$ is $\Set{G}$-measurable and known to the monitor.
+	Conditional on $\Set{J}$, the reference error satisfies $\V{e}\sim\mathcal N(\V{0},\M{\Sigma})$, and the error law is unaffected by the deviation being tested.
+	The operator does not observe the reference-error realization before reporting and need not know $\M{\Sigma}$.
+	An audit verifies $\hat q_t$, the physical availability at the reporting interval.
+\end{assumption}
+The residual $\V{r}=\V{\ell}-\V{q}^{\mathrm{ref}}=\V{u}-\V{w}-\V{e}$ is built from the report rather than from realized output, so it is not censored by the $\min$ in \cref{eq:alloc}.
+Fix an overall level $\bar\alpha$, tolerances $\tau_\pm\ge0$, and tail levels $\alpha_\pm>0$ with $\alpha_++\alpha_-\le\bar\alpha$.
+With $\bar{\V{\ell}}=\bar\ell\V{1}$, the two tails are
+\begin{equation*}
+	\begin{aligned}
+		\zeta=+:&\ (\V{\delta},\V{c},\tau,\alpha,\V{v},\bar{\V{\delta}})=(\V{u},\V{c}_{+},\tau_+,\alpha_+,\V{r},\bar{\V{\ell}}-\hat{\V{q}}) , \\
+		\zeta=-:&\ (\V{\delta},\V{c},\tau,\alpha,\V{v},\bar{\V{\delta}})=(\V{w},\V{c}_{-},\tau_-,\alpha_-,-\V{r},\hat{\V{q}}).
+	\end{aligned}
+\end{equation*}
+For a single-signed profile, that is, $\V{w}=\V{0}$ in the $+$ tail and $\V{u}=\V{0}$ in the $-$ tail, the oriented residual satisfies $\V{v}\mid\V{\delta}\sim\mathcal N(\V{\delta},\M{\Sigma})$.
+We analyze each tail under this restriction through \cref{sec:scalar} and return to mixed-sign profiles in \cref{sec:mixed}.
+For any $\V{b}\in\mathbb R^T$, $\E_{\V{b}}$ denotes expectation under $\V{v}\sim\mathcal N(\V{b},\M{\Sigma})$, and tails with $\V{c}=\V{0}$ are omitted.
+Unless stated otherwise, the statistical and optimization results are pointwise in the realized pre-report state (conditional on $\Set{J}$).
+The joint conditioning in \Cref{ass:ref} rules out additional private information that predicts the reference error beyond the calibrated law; calibration conditional on the monitor's information alone would not in general suffice for this interpretation.
+Until \cref{prop:misspec}, we study the oracle benchmark $\widehat{\V{c}}_\pm=\V{c}_\pm$, in which the monitor has access to the true weights.
+
+Within a tail, let $\Set{D}=\{\V{\delta}:\V{0}\le\V{\delta}\le\bar{\V{\delta}}\}$ be the feasible deviations, $\Set{D}_0=\Set{D}\cap[0,\tau]^T$ the compliant ones, and $\Set{D}_1=\{\V{\delta}\in\Set{D}:\max_t\delta_t>\tau\}$ the violations.
+A test $\phi:\mathbb R^T\to[0,1]$ has level $\alpha$ if $\sup_{\V{\delta}\in \Set{D}_0}\E_{\V{\delta}}\phi(\V{v})\le\alpha$.
+We measure a test by the largest gain among feasible violations whose alarm probability does not exceed the tolerated detection probability $\bar q\in(\alpha,1)$.
+Formally, the \emph{blind set} and \emph{evasion value} of $\phi$ are
+\begin{equation}
+	\Set{B}_\phi(\bar q)=\{\V{\delta}\in \Set{D}_1:\E_{\V{\delta}}\phi(\V{v})\le\bar q\},\qquad \Ev(\phi;\bar q)=\sup_{\V{\delta}\in \Set{B}_\phi(\bar q)}\V{c}^\top\V{\delta}.
+	\label{eq:G}
+\end{equation}
+The supremum is over feasible deviations for the realized observation model and test, not over a strategy constrained by the operator's information.
+Consequently, an upper bound on this value protects against every feasible deviation satisfying the realized power constraint, even if the operator does not know the covariance or the test.
+Equality establishes the existence of a worst-case deviation, not that an imperfectly informed operator can select it or anticipate its alarm probability.
+An implementable monitor with private or uncertain gain weights must use predictable weights, as in \cref{prop:misspec}.
+Let $\Phi$ be the standard normal cdf, $z_p=\Phi^{-1}(p)$, $\nrm{\V{d}}=(\V{d}^\top\M{\Sigma}^{-1}\V{d})^{1/2}$, $\sigc=(\V{c}^\top\M{\Sigma}\V{c})^{1/2}$, and $\mu^\star=z_{1-\alpha}+z_{\bar q}$, which is positive because $\bar q>\alpha$.
+The largest compliant deviation, which we call \emph{legal gaming}, is $\V{\delta}^{\tau}=\tau\,\ind\{\V{c}>\V{0}\}$, that is, $\delta^\tau_t=\tau\,\ind\{c_t>0\}$.
+A natural screen aligns its statistic with the operator's gain:
+\begin{equation}
+	\phi_c(\V{v})=\ind\big\{(\V{c}^\top\V{v}-\tau\|\V{c}\|_1)/\sigc>z_{1-\alpha}\big\}.
+	\label{eq:phic}
+\end{equation}
+The monitor runs \cref{eq:phic} in both tails and raises an alarm if either test rejects.
+By Bonferroni's inequality, the false-alarm rate is at most $\bar\alpha$.
+This bound also holds for mixed-sign compliant profiles with $\V{u}\le\tau_+\V{1}$ and $\V{w}\le\tau_-\V{1}$, because then $\V{c}_{+}^\top(\V{u}-\V{w})\le\tau_+\|\V{c}_{+}\|_1$ and $\V{c}_{-}^\top(\V{w}-\V{u})\le\tau_-\|\V{c}_{-}\|_1$.
+Our first results require the following regularity condition, which ensures that the least-favorable violation is feasible.
+
+% Regularity
+\begin{assumption}
+	\label{ass:reg}
+	In each tail, $\M{\Sigma}\V{c}\ge\V{0}$.
+	For the given $\bar q$, $\V{\delta}^{1}:=\V{\delta}^{\tau}+(\mu^\star/\sigc)\M{\Sigma}\V{c}\in\Set{D}$.
+\end{assumption}
+
+\subsection{Interpretation of the information assumptions}\label{sec:information-interpretation}
+
+\paragraph{What an honest report represents.}
+In the physical benchmark, $\hat q_t$ denotes the actual deliverable availability at interval $t$, before curtailment, which the operator is assumed to know when it submits its claim.
+An audit is idealized as reconstructing this physical capability using trusted measurements or operational records, rather than equating it with realized, possibly curtailed output.
+If availability is instead uncertain at reporting time, an alternative reporting contract could define $\hat q_t$ as the operator's honest best forecast under a specified forecasting criterion and the information then available.
+An audit would in that case verify the contemporaneous forecast and its inputs or compliance with an agreed forecasting procedure; subsequent realized availability alone does not establish whether the forecast was honest.
+This alternative interpretation requires a corresponding payoff model and an auditable reporting standard; it is not the physical allocation benchmark used here.
+The economic interpretation of \cref{cor:tol} relies on an honest report having $\V{\delta}=\V{0}$ exactly, although the verification reference itself remains noisy.
+If honest reports contain non-strategic errors relative to the audited target, a tolerance also defines which innocent deviations are compliant, rather than merely legalizing gain.
+The algebraic equivalence between the two screening thresholds still holds, but the honest-point false-alarm rate and the welfare interpretation need not carry over to that broader model.
+
+\paragraph{Why the verification reference must be independent of the report.}
+The verification reference $q^{\mathrm{ref}}_t$ must use information beyond $\Set{G}$ and, more precisely, must retain randomness conditional on $\Set{J}$.
+If the reference were $\Set{G}$-measurable, both it and $\hat q_t$ would be known given $\Set{J}$, making the reference error $\Set{J}$-measurable and contradicting the positive-definite conditional covariance in \Cref{ass:ref}.
+A reference obtained after reporting may use new trusted measurements or independent verification evidence.
+It must be outside the operator's control in the sense that the report or strategic deviation cannot alter its conditional error law.
+An ordinary pre-report forecast based entirely on $\Set{G}$ is therefore not, on its own, the verification reference in this model.
+
+\begin{remark}
+	\emph{Privately known reference bias.}
+	Suppose, instead of \Cref{ass:ref}, the verification error obeys $\V{e}\mid\Set{J}\sim\mathcal N(\V{b},\M{\Sigma})$, with $\V{b}=\E[\V{e}\mid\Set{J}]$ known to the operator but unaccounted for by the monitor.
+	For overstatement, the aligned statistic has conditional mean $\V{c}^\top(\V{\delta}-\V{b})$ and variance $\sigc^2$.
+	The alarm probability is $\Phi((\V{c}^\top(\V{\delta}-\V{b})-\tau\|\V{c}\|_1)/\sigc-z_{1-\alpha})$; requiring it to be at most $\bar q$ yields
+	\begin{equation*}
+		\V{c}^\top(\V{\delta}-\V{b})\le\tau\|\V{c}\|_1+\sigc\mu^\star.
+	\end{equation*}
+	Intersecting this half-space with $\Set{D}_1$ gives the actual blind set of the nominal screen.
+	If both the original and shifted gain boundaries are attainable by feasible violating profiles, the evasion value changes by $\V{c}^\top\V{b}$, increasing when this quantity is positive.
+	Feasibility may truncate this shift, and the nominal test need not retain its level.
+	In the withholding tail the oriented error has the opposite sign, so the corresponding change is $-\V{c}^\top\V{b}$.
+	This is a sensitivity calculation for an uncorrected screen, not a new minimax guarantee.
+\end{remark}
+
+\begin{remark}
+	\emph{Misspecified covariance.}
+	Retain conditional centering and Gaussianity, and fix the correct gain weights, but suppose the monitor uses a positive scale $\widehat{\sigma}_c$ instead of the true $\sigc$ in \cref{eq:phic}.
+	At zero tolerance the actual honest-point alarm probability is
+	\begin{equation*}
+		\alpha_{\mathrm{act}}=1-\Phi\left(z_{1-\alpha}\frac{\widehat{\sigma}_c}{\sigc}\right).
+	\end{equation*}
+	The same expression is the actual level for positive tolerance if the gain-maximizing compliant boundary is feasible; otherwise it is an upper bound on the level.
+	For $\alpha<1/2$, underestimating the scale raises the actual false-alarm probability, whereas overestimating it reduces that probability.
+	Moreover, heteroscedasticity that depends on private $\hat q_t$ and is not determined by $\Set{G}$ violates the $\Set{G}$-measurability requirement on $\M{\Sigma}$ in \Cref{ass:ref}.
+	A single monitor-side covariance estimate then need not provide pointwise calibration over private operating states.
+\end{remark}
+
+\paragraph{Choice of the tolerated detection probability.}
+The tolerated detection probability $\bar q=0.8$ in the numerical benchmark is a choice for comparing screening rules, not a claim about the economically relevant detection probability.
+For example, the binding single-tail violation in the enforcement benchmark at $\alpha=0.05$ has alarm probability about $0.13$ (see \cref{sec:scalar,app:numerics}).
+The evasion frontier should therefore be interpreted as a function of $\bar q$, with feasibility checked at each tolerated detection probability, rather than as a single fixed number.
+
+\section{Blind-set geometry and the observability frontier}\label{sec:geometry}
+The tailwise problem is a Gaussian test in which the operator, rather than nature, selects the alternative.
+This section shows that its solution is governed by a single geometric object: the set of means that no level-$\alpha$ test can separate from a compliant mean with probability above $\bar q$.
+
+% Blind-set geometry
+\begin{lemma}
+	\label{lem:master}
+	Fix a tail and $\bar q\in(\alpha,1)$.
+	\begin{enumerate}[label=(\alph*)]
+		\item \emph{Common blind ellipsoid.} Let $\V{b}_0,\V{b}_1\in\mathbb R^T$, and let $\phi$ satisfy $\E_{\V{b}_0}\phi\le\alpha$.
+		      Then $\E_{\V{b}_1}\phi\le\Phi(\nrm{\V{b}_1-\V{b}_0}-z_{1-\alpha})$, which is at most $\bar q$ whenever $\nrm{\V{b}_1-\V{b}_0}\le\mu^\star$.
+		      In particular, every level-$\alpha$ test is blind on $\{\V{\delta}\in \Set{D}_1:\nrm{\V{\delta}-\V{\delta}_0}\le\mu^\star\}$ for each $\V{\delta}_0\in \Set{D}_0$.
+		\item \emph{Support function.} For $\varrho\ge0$, $\max\{\V{c}^\top\V{d}:\nrm{\V{d}}\le\varrho\}=\varrho\,\sigc$; for $\varrho>0$, the maximum is uniquely attained at $\V{d}=\varrho\M{\Sigma}\V{c}/\sigc$.
+	\end{enumerate}
+\end{lemma}
+\begin{proof}
+	The two ingredients are a power bound that holds for every test and a geometric support-function calculation. Whitening by $\M{\Sigma}^{-1/2}$ makes the covariance identity; the likelihood ratio depends only on the projection along the difference of the whitened means. Its standardized null and alternative laws have variance one and means separated by the Mahalanobis distance.
+	(a) The level-$\alpha$ Neyman--Pearson test of $\mathcal N(\V{b}_0,\M{\Sigma})$ against $\mathcal N(\V{b}_1,\M{\Sigma})$ has power $\Phi(\nrm{\V{b}_1-\V{b}_0}-z_{1-\alpha})$, and no test with $\E_{\V{b}_0}\phi\le\alpha$ has greater power \cite{lehmann2005testing}.
+	(b) By Cauchy--Schwarz, $\V{c}^\top\V{d}=(\M{\Sigma}^{1/2}\V{c})^\top(\M{\Sigma}^{-1/2}\V{d})\le\sigc\nrm{\V{d}}$, with equality if and only if $\V{d}$ is a nonnegative multiple of $\M{\Sigma}\V{c}$.
+\end{proof}
+
+Part (b) identifies $\sigc=\|\V{c}\|_{\M{\Sigma}}$, the dual norm of $\nrm{\cdot}$, as the gain extractable per unit of statistical distinguishability.
+Two equivalent readings make this precise.
+First, since $D_{\mathrm{KL}}(\mathcal N(\V{\delta}_0,\M{\Sigma})\,\|\,\mathcal N(\V{\delta},\M{\Sigma}))=\tfrac12\nrm{\V{\delta}-\V{\delta}_0}^2$, where $D_{\mathrm{KL}}$ is Kullback--Leibler divergence, the gain $\V{c}^\top(\V{\delta}-\V{\delta}_0)$ is at most $\sigc\sqrt{2D_{\mathrm{KL}}}$.
+Second, $\sigc$ is the standard deviation of $\V{c}^\top\V{v}$, the minimum-variance unbiased estimator of the gain.
+In words, \emph{the monitor can deter only as precisely as it can estimate the operator's gain.}
+
+The lemma does not rely on the monitor observing the residual directly.
+The next theorem states the frontier for a general linear-Gaussian observation map; we specialize it immediately to direct observation and use it again for co-located storage in \cref{sec:hybrid}.
+
+% Observability frontier
+\begin{theorem}
+	\label{thm:minimax}
+	Let $\V{y}\mid\V{\delta}\sim\mathcal N(\M{H}\V{\delta},\M{\Sigma}_y)$, where $\M{\Sigma}_y\succ0$, and let $\Set{D}_0,\Set{D}_1$ be the compliant and violating subsets of a feasible deviation set.
+	Let $\V{c}\ne\V{0}$, assume $\max_{\V{\delta}\in \Set{D}_0}\V{c}^\top\V{\delta}$ is attained at some $\V{\delta}_0$, and let $\M{F}=\M{H}^\top\M{\Sigma}_y^{-1}\M{H}$.
+	A test has level $\alpha$ if its alarm probability is at most $\alpha$ throughout $\Set{D}_0$, and its evasion value is $\mathcal E_{\M{H}}(\phi;\bar q)=\sup\{\V{c}^\top\V{\delta}:\V{\delta}\in \Set{D}_1,\ \E_{\V{\delta}}\phi(\V{y})\le\bar q\}$.
+	Fix $\bar q\in(\alpha,1)$ and let $\mu^\star=z_{1-\alpha}+z_{\bar q}$.
+	\begin{enumerate}[label=(\alph*)]
+		\item \emph{Unidentified gain.} If $\V{c}\notin\mathrm{range}(\M{H}^\top)$, let $\V{d}$ be the orthogonal projection of $\V{c}$ onto $\ker \M{H}$.
+		      Then $\V{c}^\top\V{d}=\|\V{d}\|_2^2>0$, and every level-$\alpha$ test is blind at $\V{\delta}_0+s\V{d}$ for every $s\ge0$ with $\V{\delta}_0+s\V{d}\in \Set{D}_1$.
+		      Along this ray the gain $\V{c}^\top\V{\delta}_0+s\|\V{d}\|_2^2$ grows linearly in $s$, so the evasion value is limited only by feasibility.
+		\item \emph{Identified gain.} If $\V{c}\in\mathrm{range}(\M{H}^\top)$, let $\sigma_c(\M{H})=(\V{c}^\top \M{F}^+\V{c})^{1/2}$ and $\V{\delta}_1=\V{\delta}_0+(\mu^\star/\sigma_c(\M{H}))\M{F}^+\V{c}$.
+		      If $\V{\delta}_1\in \Set{D}_1$, then the minimal evasion value over level-$\alpha$ tests is $\V{c}^\top\V{\delta}_0+\sigma_c(\M{H})\mu^\star$.
+		      It is attained by $\phi_{\M{H}}(\V{y})=\ind\{(\V{c}^\top \M{F}^+\M{H}^\top\M{\Sigma}_y^{-1}\V{y}-\V{c}^\top\V{\delta}_0)/\sigma_c(\M{H})>z_{1-\alpha}\}$.
+		\item \emph{Monotonicity in information.} Let $\V{y}'\mid\V{\delta}\sim\mathcal N(\M{H}'\V{\delta},\M{\Sigma}_{y'})$ be another observation model with $\M{\Sigma}_{y'}\succ0$ and Fisher information $\M{F}'=\M{H}'^\top\M{\Sigma}_{y'}^{-1}\M{H}'\succeq \M{F}$.
+		      If $\V{c}\in\mathrm{range}(\M{H}^\top)$, then $\V{c}\in\mathrm{range}(\M{H}'^\top)$ and $\sigma_c(\M{H}')=(\V{c}^\top(\M{F}')^+\V{c})^{1/2}\le\sigma_c(\M{H})$.
+	\end{enumerate}
+\end{theorem}
+\begin{proof}
+	Separate identification from precision. First exhibit identical observation laws with different gains. Then construct an unbiased gain estimate and a feasible least-favorable alternative whose gain matches the upper bound. Finally compare information matrices without assuming full column rank.
+	(a) Since $\M{\Sigma}_y\succ0$, $\mathrm{range}(\M{F})=\mathrm{range}(\M{H}^\top)=(\ker \M{H})^\perp$.
+	Because $\V{c}\notin(\ker \M{H})^\perp$, $\V{d}\ne\V{0}$, and $\V{c}^\top\V{d}=\|\V{d}\|_2^2>0$.
+	Because $\M{H}\V{d}=\V{0}$, $\V{y}$ has the same law under $\V{\delta}_0+s\V{d}$ as under $\V{\delta}_0\in \Set{D}_0$.
+	Every level-$\alpha$ test therefore rejects with probability at most $\alpha<\bar q$ at each feasible violating point on this ray.
+
+	(b) Let $\widehat G=\V{c}^\top \M{F}^+\M{H}^\top\M{\Sigma}_y^{-1}\V{y}$.
+	Since $\M{F}^+\M{F}$ is the orthogonal projector onto $\mathrm{range}(\M{F})$ and $\V{c}\in\mathrm{range}(\M{F})$, $\E_{\V{\delta}}\widehat G=\V{c}^\top \M{F}^+\M{F}\V{\delta}=\V{c}^\top\V{\delta}$ and $\mathrm{Var}(\widehat G)=\V{c}^\top \M{F}^+\M{F}\M{F}^+\V{c}=\sigma_c(\M{H})^2$.
+	Hence $\widehat G\mid\V{\delta}\sim\mathcal N(\V{c}^\top\V{\delta},\sigma_c(\M{H})^2)$.
+	Because $\V{c}^\top\V{\delta}\le\V{c}^\top\V{\delta}_0$ on $\Set{D}_0$, $\phi_{\M{H}}$ has level $\alpha$, and its blind set is $\{\V{\delta}\in \Set{D}_1:\V{c}^\top\V{\delta}\le\V{c}^\top\V{\delta}_0+\sigma_c(\M{H})\mu^\star\}$.
+	Conversely, $\|\M{H}(\V{\delta}_1-\V{\delta}_0)\|_{\M{\Sigma}_y^{-1}}^2=(\mu^\star)^2\V{c}^\top \M{F}^+\M{F}\M{F}^+\V{c}/\sigma_c(\M{H})^2=(\mu^\star)^2$.
+	The Neyman--Pearson bound of \cref{lem:master}(a), applied to the observed means $\M{H}\V{\delta}_0$ and $\M{H}\V{\delta}_1$, therefore implies that every level-$\alpha$ test is blind at $\V{\delta}_1$.
+	Since $\V{c}^\top\V{\delta}_1=\V{c}^\top\V{\delta}_0+\sigma_c(\M{H})\mu^\star$, the lower and upper bounds coincide.
+
+	(c) If $\M{F}'\succeq \M{F}\succeq0$, then $\ker \M{F}'\subseteq\ker \M{F}$, so $\mathrm{range}(\M{F})\subseteq\mathrm{range}(\M{F}')$ and $\V{c}$ lies in both ranges.
+	For a positive semidefinite matrix $\M{A}$ and $\V{c}\in\mathrm{range}(\M{A})$, $\V{c}^\top \M{A}^+\V{c}=\sup_{\V{a}}\{2\V{c}^\top\V{a}-\V{a}^\top \M{A}\V{a}\}$.
+	Replacing $\M{F}$ by $\M{F}'$ decreases the objective pointwise and hence weakly decreases the supremum.
+\end{proof}
+
+Specializing to direct observation of the oriented residual yields the frontier for each tail.
+
+% Fully observed tailwise frontier
+\begin{corollary}
+	\label{cor:tail-frontier}
+	Fix a tail, let \Crefrange{ass:lin}{ass:reg} hold, and let $\bar q\in(\alpha,1)$.
+	Every level-$\alpha$ test satisfies $\Ev(\phi;\bar q)\ge\tau\|\V{c}\|_1+\sigc\mu^\star$.
+	The test $\phi_c$ has level $\alpha$ and power $\beta_c(\V{\delta})=\Phi((\V{c}^\top\V{\delta}-\tau\|\V{c}\|_1)/\sigc-z_{1-\alpha})$.
+	Moreover, $\Ev(\phi_c;\bar q)=\tau\|\V{c}\|_1+\sigc\mu^\star$.
+\end{corollary}
+\begin{proof}
+	The compliant gain-maximizing corner is the hardest null for a monotone gain score. Tolerance shifts the threshold by that corner's gain; the least-favorable alternative adds exactly the Gaussian separation needed for the target power.
+	Apply \cref{thm:minimax}(b) with $\M{H}=\M{I}$, $\M{\Sigma}_y=\M{\Sigma}$, and $\V{\delta}_0=\V{\delta}^{\tau}$.
+	Then $\M{F}=\M{\Sigma}^{-1}$, $\M{F}^+=\M{\Sigma}$, $\sigma_c(\M{H})=\sigc$, $\V{\delta}_1=\V{\delta}^{1}$, and $\phi_{\M{H}}=\phi_c$ because $\V{c}^\top\V{\delta}^{\tau}=\tau\|\V{c}\|_1$.
+	It remains to verify the hypotheses.
+	Since $\M{\Sigma}\V{c}\ge\V{0}$, we have $\V{0}\le\V{\delta}^{\tau}\le\V{\delta}^{1}$, and $\V{\delta}^{1}\in\Set{D}$ by \Cref{ass:reg}; because $\Set{D}$ is a box containing $\V{0}$, $\V{\delta}^{\tau}\in\Set{D}$ and hence $\V{\delta}^{\tau}\in \Set{D}_0$.
+	Because $\V{c}\ge\V{0}$ and $\Set{D}_0\subseteq[0,\tau]^T$, $\V{\delta}^{\tau}$ maximizes $\V{c}^\top\V{\delta}$ over $\Set{D}_0$.
+	Finally, $\sum_tc_t(\M{\Sigma}\V{c})_t=\sigc^2>0$ with both factors nonnegative, so some $t$ has $c_t>0$ and $(\M{\Sigma}\V{c})_t>0$.
+	For that $t$, $\delta^1_t=\tau+(\mu^\star/\sigc)(\M{\Sigma}\V{c})_t>\tau$, so $\V{\delta}^{1}\in \Set{D}_1$.
+	The power formula follows from $\V{c}^\top\V{v}\sim\mathcal N(\V{c}^\top\V{\delta},\sigc^2)$.
+\end{proof}
+
+Geometrically, every level-$\alpha$ test is blind on the part of $\Set{D}_1$ inside the ellipsoid of Mahalanobis radius $\mu^\star$ around $\V{\delta}^{\tau}$.
+The blind set of $\phi_c$ is the part of $\Set{D}_1$ below the half-space tangent to this ellipsoid at its $\V{c}$-extreme point $\V{\delta}^{1}$.
+Consistently, the Neyman--Pearson statistic for $\V{\delta}^{\tau}$ against $\V{\delta}^{1}$ is $(\V{\delta}^{1}-\V{\delta}^{\tau})^\top\M{\Sigma}^{-1}\V{v}\propto\V{c}^\top\V{v}$.
+The pair $(\phi_c,\V{\delta}^{1})$ is therefore a saddle point in the following sense: $\V{\delta}^{1}$ lies in the blind set of every level-$\alpha$ test, so no test can hold the evasion value below $\V{c}^\top\V{\delta}^{1}$, while $\phi_c$ caps the evasion value at exactly $\V{c}^\top\V{\delta}^{1}$.
+The excess least-favorable deviation $\V{\delta}^{1}-\V{\delta}^{\tau}$ is proportional to $\M{\Sigma}\V{c}$, or to $\sigma_t^2c_t$ when $\M{\Sigma}=\mathrm{diag}(\sigma_t^2)$.
+Optimal evasion therefore concentrates where gains are high and the verification reference is noisy.
+With $\V{c}=\V{1}$ and $\tau=0$, $\phi_c$ reduces to the material-balance test of strategic data verification \cite{avenhausjaech1981,avenhausbattenberg1991}.
+
+\Cref{ass:reg} requires $\M{\Sigma}\V{c}\ge\V{0}$.
+When verification-reference errors are negatively correlated across intervals, this can fail, and the aligned alternative $\M{\Sigma}\V{c}$ leaves the feasible orthant.
+The next theorem shows that the frontier then shrinks to a cone-constrained version.
+
+% Cone-constrained frontier
+\begin{theorem}
+	\label{thm:cone}
+	Fix a tail, let \Crefrange{ass:lin}{ass:ref} hold, let $\tau=0$, and drop the condition $\M{\Sigma}\V{c}\ge\V{0}$.
+	Let $\tsigc=\max\{\V{c}^\top\V{d}:\V{d}\ge\V{0},\ \nrm{\V{d}}\le1\}$ with maximizer $\tilde{\V{d}}$, and assume $\mu^\star\tilde{\V{d}}\in\Set{D}$.
+	Then the minimal evasion value over level-$\alpha$ tests is $\mu^\star\tsigc$.
+	It is attained by $\tilde\phi(\V{v})=\ind\{\tilde{\V{d}}^\top\M{\Sigma}^{-1}\V{v}>z_{1-\alpha}\}$.
+	Moreover, $\tsigc\le\sigc$, with equality if and only if $\M{\Sigma}\V{c}\ge\V{0}$, in which case $\tilde\phi=\phi_c$.
+\end{theorem}
+\begin{proof}
+	The unrestricted ellipsoid support point may contain negative coordinates. Instead optimize over the nonnegative cone and construct a supporting test for the actual feasible directions.
+	Taking $\V{d}$ proportional to a standard basis vector $\V{\iota}_t$ with $c_t>0$ shows $\tsigc>0$.
+	Hence the norm constraint binds, $\nrm{\tilde{\V{d}}}=1$, and strict convexity of the norm makes $\tilde{\V{d}}$ unique.
+	For the lower bound, note that $\Set{D}_0=\{\V{0}\}$ when $\tau=0$, and apply \cref{lem:master}(a) with $\V{b}_0=\V{0}$ and $\V{b}_1=\mu^\star\tilde{\V{d}}$, which lies in $\Set{D}_1$ because it is feasible, nonnegative, and nonzero.
+	For the upper bound, $\tilde{\V{d}}^\top\M{\Sigma}^{-1}\V{v}\sim\mathcal N(\tilde{\V{d}}^\top\M{\Sigma}^{-1}\V{\delta},1)$.
+	Hence $\tilde\phi$ has level $\alpha$, and $\V{\delta}\in \Set{B}_{\tilde\phi}(\bar q)$ if and only if $\V{\delta}\in \Set{D}_1$ and $\tilde{\V{d}}^\top\M{\Sigma}^{-1}\V{\delta}\le\mu^\star$.
+	Slater's condition holds, so the KKT conditions give $\V{c}=\lambda_{\mathrm{KKT}}\M{\Sigma}^{-1}\tilde{\V{d}}-\V{\nu}$ with $\V{\nu}\ge\V{0}$ and $\V{\nu}^\top\tilde{\V{d}}=0$.
+	Taking the inner product with $\tilde{\V{d}}$ gives $\lambda_{\mathrm{KKT}}=\tsigc$.
+	Hence, for $\V{\delta}\ge\V{0}$ in $\Set{B}_{\tilde\phi}(\bar q)$, $\V{c}^\top\V{\delta}=\tsigc\tilde{\V{d}}^\top\M{\Sigma}^{-1}\V{\delta}-\V{\nu}^\top\V{\delta}\le\mu^\star\tsigc$.
+	Finally, $\tsigc\le\sigc$ because the cone constraint shrinks the feasible set.
+	If $\M{\Sigma}\V{c}\ge\V{0}$, the unconstrained maximizer $\M{\Sigma}\V{c}/\sigc$ is feasible, so equality holds; conversely, equality forces $\tilde{\V{d}}=\M{\Sigma}\V{c}/\sigc$ by the uniqueness in \cref{lem:master}(b), and then $\tilde{\V{d}}^\top\M{\Sigma}^{-1}\V{v}=\V{c}^\top\V{v}/\sigc$.
+\end{proof}
+
+Having characterized the optimal screen, we next ask what the tolerance $\tau$ buys.
+The answer is that it is observationally equivalent to lowering the test level, except that it also legalizes a gain.
+
+% Tolerance as a safe harbor
+\begin{corollary}
+	\label{cor:tol}
+	Let \Crefrange{ass:lin}{ass:reg} hold, and let $\alpha_h=1-\Phi(z_{1-\alpha}+\tau\|\V{c}\|_1/\sigc)\le\alpha$.
+	Test \cref{eq:phic} is the same function of $\V{v}$ as the zero-tolerance aligned test $\ind\{\V{c}^\top\V{v}/\sigc>z_{1-\alpha_h}\}$.
+	It raises an alarm for an honest operator ($\V{\delta}=\V{0}$) with probability $\alpha_h$, and its evasion value over the original violation set $\Set{D}_1$ is $\tau\|\V{c}\|_1+\sigc\mu^\star$.
+	Consider the zero-tolerance problem at level $\alpha_h$, with compliant set $\{\V{0}\}$ and violation set $\Set{D}\setminus\{\V{0}\}$.
+	If $(z_{1-\alpha_h}+z_{\bar q})\M{\Sigma}\V{c}/\sigc\in\Set{D}$, then $\tau\|\V{c}\|_1+\sigc\mu^\star$ is also the minimax evasion value of that problem.
+	Thus, in the benchmark with exact honest reports ($\V{\delta}=\V{0}$), the tolerance has the same honest-point false-alarm effect as lowering the test level, while additionally permitting a compliant gain of $\tau\|\V{c}\|_1$ per window.
+	The interpretation with non-strategic reporting errors is discussed in \cref{sec:information-interpretation}.
+\end{corollary}
+\begin{proof}
+	Tolerance changes the worst compliant mean but not the variance. Matching scalar thresholds yields an equivalent zero-tolerance test; the violation sets are different.
+	The identity $z_{1-\alpha_h}=z_{1-\alpha}+\tau\|\V{c}\|_1/\sigc$ shows that both tests reject if and only if $\V{c}^\top\V{v}>\sigc z_{1-\alpha_h}$.
+	Under $\V{\delta}=\V{0}$, $\V{c}^\top\V{v}/\sigc\sim\mathcal N(0,1)$, which gives the rate $\alpha_h$.
+	Because the tests coincide, their blind sets in $\Set{D}_1$ coincide, and \cref{cor:tail-frontier} gives the evasion value.
+	For the zero-tolerance problem, $\alpha_h\le\alpha<\bar q$, and the added condition is \Cref{ass:reg} at $\tau=0$ and level $\alpha_h$.
+	\Cref{cor:tail-frontier} then gives the minimax value $\sigc(z_{1-\alpha_h}+z_{\bar q})=\tau\|\V{c}\|_1+\sigc\mu^\star$.
+\end{proof}
+
+Finally, we quantify the cost of the most common alternative to the aligned screen, an omnibus $\chi^2$ test that ignores the gain weights.
+
+% Cost of the omnibus $\chi^2$ screen
+\begin{proposition}
+	\label{prop:chi2}
+	Fix a tail, let $\tau=0$, let \Crefrange{ass:lin}{ass:ref} hold with $\M{\Sigma}\V{c}\ge\V{0}$, and let $\phi_\chi(\V{v})=\ind\{\V{v}^\top\M{\Sigma}^{-1}\V{v}>\chi^2_{T,1-\alpha}\}$.
+	Let $\bar\lambda_T$ solve $\Pr[\chi^2_T(\bar\lambda_T)>\chi^2_{T,1-\alpha}]=\bar q$, and assume $\sqrt{\bar\lambda_T}\M{\Sigma}\V{c}/\sigc\in\Set{D}$.
+	Then $\sqrt{\bar\lambda_T}\ge\mu^\star$, and \Cref{ass:reg} holds.
+	Moreover, $\Set{B}_{\phi_\chi}(\bar q)=\{\V{\delta}\in \Set{D}_1:\nrm{\V{\delta}}\le\sqrt{\bar\lambda_T}\}$ and $\Ev(\phi_\chi;\bar q)=\sigc\sqrt{\bar\lambda_T}$.
+	Finally, as $T\to\infty$ with $\alpha$ and $\bar q$ fixed,
+	\begin{equation*}
+		\frac{\Ev(\phi_\chi;\bar q)}{\Ev(\phi_c;\bar q)}=\frac{\sqrt{\bar\lambda_T}}{\mu^\star}=\frac{(2T)^{1/4}}{\sqrt{\mu^\star}}(1+o(1)).
+	\end{equation*}
+\end{proposition}
+\begin{proof}
+	First use the noncentral chi-square law to identify the radial blind set. Next maximize linear gain over that set, compare its radius with the Neyman--Pearson radius, and determine its scaling.
+	Under $\V{\delta}$, $\V{v}^\top\M{\Sigma}^{-1}\V{v}\sim\chi^2_T(\nrm{\V{\delta}}^2)$, whose alarm probability is continuous and strictly increasing in the noncentrality.
+	Hence $\Set{B}_{\phi_\chi}(\bar q)$ is the stated ellipsoid, and \cref{lem:master}(b), together with the assumed feasibility of its maximizer, gives $\Ev(\phi_\chi;\bar q)$.
+	At any mean $\V{b}_1$ with $\nrm{\V{b}_1}=\sqrt{\bar\lambda_T}$, $\phi_\chi$ has power $\bar q$.
+	\Cref{lem:master}(a) with $\V{b}_0=\V{0}$ then gives $\bar q\le\Phi(\sqrt{\bar\lambda_T}-z_{1-\alpha})$, that is, $\sqrt{\bar\lambda_T}\ge\mu^\star$.
+	Because $\M{\Sigma}\V{c}\ge\V{0}$ and $\Set{D}$ is a box containing $\V{0}$, $\V{0}\le(\mu^\star/\sigc)\M{\Sigma}\V{c}\le\sqrt{\bar\lambda_T}\M{\Sigma}\V{c}/\sigc$ implies that $(\mu^\star/\sigc)\M{\Sigma}\V{c}\in\Set{D}$.
+	Hence \Cref{ass:reg} holds, and \cref{cor:tail-frontier} gives $\Ev(\phi_c;\bar q)=\sigc\mu^\star$.
+	\textbf{Asymptotic step.} By rotational invariance, $\chi^2_T(\lambda)\overset{d}{=}Q_T+2\sqrt\lambda Z_1+\lambda$, where $Q_T=\sum_{t\le T}Z_t^2$ and the $Z_t$ are i.i.d.\ $\mathcal N(0,1)$.
+Let $\lambda_T=\omega\sqrt{2T}$ with $\omega>0$.
+The middle term divided by $\sqrt{2T}$ is $O_p(T^{-1/4})$, so the CLT and Slutsky's theorem give $(\chi^2_T(\lambda_T)-T)/\sqrt{2T}\Rightarrow\mathcal N(\omega,1)$.
+The central chi-square quantile converges after centering and scaling:
+\begin{equation*}
+ \chi^2_{T,1-\alpha}=T+\sqrt{2T}\,\bigl(z_{1-\alpha}+o(1)\bigr).
+\end{equation*}
+The unnormalized remainder need only be $o(\sqrt T)$; an $O(1)$ correction is compatible with this expansion. The central limit theorem supplies the quantile limit because the limiting normal cdf is continuous and strictly increasing.
+By P\'olya's theorem, the power at $\lambda_T$ tends to $\Phi(\omega-z_{1-\alpha})$, which equals $\bar q$ exactly when $\omega=\mu^\star$.
+Taking $\omega=\mu^\star\pm\varepsilon$ and using monotonicity of power in the noncentrality yields $\bar\lambda_T/\sqrt{2T}\to\mu^\star$.
+Taking square roots and dividing by $\mu^\star$ yields
+\begin{equation*}
+ \frac{\sqrt{\bar\lambda_T}}{\mu^\star}\sim\frac{(2T)^{1/4}}{\sqrt{\mu^\star}}.
+\end{equation*}
+Noncentrality must grow on the $\sqrt T$ scale to maintain power, and the gain is proportional to its square root, producing the fourth-root penalty.
+\end{proof}
+The omnibus blind set is an ellipsoid that must protect all $T$ directions, so its radius grows like $T^{1/4}$, whereas the aligned screen protects only the payoff-relevant direction.
+The omnibus test nevertheless remains useful as a secondary check when predictable screening weights may be misspecified, for instance when the congestion regime is misclassified.
+
+% Exact-payoff bracket for overstatement
+\begin{corollary}
+	\label{cor:exact-bracket}
+	Consider the proportional allocation benchmark at zero tolerance, in the overstatement tail, under the hypotheses of \cref{prop:chi2}.
+	For brevity, suppress the fixed tolerated detection probability $\bar q$ and define the exact evasion value of a level-$\alpha$ test by
+	\begin{equation*}
+		\mathcal E_{\mathrm{exact}}(\phi)=\sup_{\V{u}\in\Set{B}_\phi(\bar q)}G_{\mathrm{exact}}^+(\V{u}).
+	\end{equation*}
+	Write $\V{u}_\chi=\sqrt{\bar\lambda_T}\M{\Sigma}\V{c}/\sigc$ for the omnibus gain-extreme point and $\V{\delta}^1=\mu^\star\M{\Sigma}\V{c}/\sigc$ for the aligned gain-extreme point, with $\V{c}=\V{c}_+$.
+	Then
+	\begin{equation*}
+		\begin{aligned}
+			G_{\mathrm{exact}}^+(\V{\delta}^1)&\le\inf_{\phi:\,\mathrm{level}\le\alpha}\mathcal E_{\mathrm{exact}}(\phi)\\
+			&\le\mathcal E_{\mathrm{exact}}(\phi_c)\le\Ev(\phi_c;\bar q),\\
+			G_{\mathrm{exact}}^+(\V{u}_\chi)&\le\mathcal E_{\mathrm{exact}}(\phi_\chi).
+		\end{aligned}
+	\end{equation*}
+\end{corollary}
+\begin{proof}
+	The statistical blind region does not depend on the payoff used to evaluate it. A feasible blind point gives a lower bound on nonlinear gain; the directional envelope gives an upper bound.
+	The feasible violating point $\V{\delta}^1$ is blind to every level-$\alpha$ test by \cref{lem:master}(a), giving the minimax lower bound.
+	The aligned test is one such test, and the pointwise upper bound in \cref{lem:surrogate-direction}(i) gives its linear-surrogate upper bound.
+	Finally, $\V{u}_\chi$ belongs to the omnibus blind set by \cref{prop:chi2}, which proves the last inequality.
+\end{proof}
+
+For the aligned screen, it is sufficient to restrict $\V{u}$ to $\{t:c_{+,t}>0\}$: other hours earn at most zero and consume no aligned-score budget, so deleting their deviations cannot reduce gain or violate the blind constraint.
+On this support all margins are positive, and the objective is concave by \cref{lem:surrogate-direction}; the report box and the blind half-space form a polytope.
+Thus the exact aligned evasion value is computable by convex optimization (including the zero profile in the closure does not change the supremum when positive gain is attainable).
+The omnibus blind constraint is instead the intersection of the report box and a Mahalanobis ellipsoid.
+With correlated errors, deleting deviations in nonprofitable hours need not preserve that ellipsoid constraint; in particular, negative-margin congested hours may contribute convex, nonpositive terms to the objective.
+Consequently, the unrestricted omnibus maximization need not be a convex optimization problem.
+Restricting to nonnegative-margin hours gives a convex-program lower bound, and dropping negative-margin contributions from the objective while retaining the full feasible box and ellipsoid gives a convex-program upper bound.
+An exact omnibus value requires a global solution or matching certified bounds.
+The numerical protocol below solves the aligned problem and computes both omnibus bounds; the remaining gap is less than $0.32\%$ of the upper bound in the canonical week.
+Withholding is not covered by this concave-maximization argument: on negative-margin hours the exact withholding gain is convex in the deviation.
+
+% Misspecified predictable weights
+\begin{proposition}
+	\label{prop:misspec}
+	Fix a tail with true weights $\V{c}\ge\V{0}$.
+	Let the monitor use nonzero, $\Set{G}$-measurable weights $\widehat{\V{c}}\ge\V{0}$, let $\sigma_{\widehat c}=(\widehat{\V{c}}^\top\M{\Sigma}\widehat{\V{c}})^{1/2}$, and let $\phi_{\widehat c}(\V{v})=\ind\{(\widehat{\V{c}}^\top\V{v}-\tau\|\widehat{\V{c}}\|_1)/\sigma_{\widehat c}>z_{1-\alpha}\}$.
+	Then $\phi_{\widehat c}$ has level $\alpha$.
+	Its evasion value measured in true gain, $\mathcal E_c(\phi_{\widehat c};\bar q)=\sup\{\V{c}^\top\V{\delta}:\V{\delta}\in \Set{B}_{\phi_{\widehat c}}(\bar q)\}$, has the following properties.
+	\begin{enumerate}[label=(\alph*)]
+		\item \emph{Conservative weights.} If $\widehat{\V{c}}\ge\V{c}$, then $\mathcal E_c(\phi_{\widehat c};\bar q)\le\tau\|\widehat{\V{c}}\|_1+\sigma_{\widehat c}\mu^\star$.
+		\item \emph{Graceful degradation.} If $(1+\varepsilon)^{-1}\V{c}\le\widehat{\V{c}}\le(1+\varepsilon)\V{c}$ for some $\varepsilon\ge0$ and $\M{\Sigma}$ is entrywise nonnegative, then $\mathcal E_c(\phi_{\widehat c};\bar q)\le(1+\varepsilon)^2(\tau\|\V{c}\|_1+\sigc\mu^\star)$.
+		      Under \Cref{ass:reg}, this is within a factor $(1+\varepsilon)^2$ of the frontier in \cref{cor:tail-frontier}.
+		      If additionally $\V{c}\le\widehat{\V{c}}$, the factor improves to $1+\varepsilon$.
+		\item \emph{Missed regimes are first order.} If $c_t>0=\widehat c_t$ and $\bar\delta_t>\tau$ for some $t$, then $\mathcal E_c(\phi_{\widehat c};\bar q)\ge c_t\bar\delta_t$.
+		      This lower bound does not shrink as $\M{\Sigma}$ tends to zero.
+	\end{enumerate}
+\end{proposition}
+\begin{proof}
+	Calibration follows because the estimated weights are fixed conditional on the pre-report information. Economic performance depends instead on how well those weights control true gain throughout the feasible box.
+	Conditional on $\Set{J}$, $\widehat{\V{c}}$ is fixed and $\widehat{\V{c}}^\top\V{v}\mid\V{\delta}\sim\mathcal N(\widehat{\V{c}}^\top\V{\delta},\sigma_{\widehat c}^2)$.
+	On $\Set{D}_0$, $\widehat{\V{c}}^\top\V{\delta}\le\tau\|\widehat{\V{c}}\|_1$, so $\phi_{\widehat c}$ has level $\alpha$.
+	Moreover, $\V{\delta}\in \Set{B}_{\phi_{\widehat c}}(\bar q)$ if and only if $\V{\delta}\in \Set{D}_1$ and $\widehat{\V{c}}^\top\V{\delta}\le\tau\|\widehat{\V{c}}\|_1+\sigma_{\widehat c}\mu^\star$.
+	(a) For every such $\V{\delta}\ge\V{0}$, $\V{c}^\top\V{\delta}\le\widehat{\V{c}}^\top\V{\delta}\le\tau\|\widehat{\V{c}}\|_1+\sigma_{\widehat c}\mu^\star$.
+	(b) The lower multiplicative bound gives $\V{c}^\top\V{\delta}\le(1+\varepsilon)\widehat{\V{c}}^\top\V{\delta}$.
+	The upper multiplicative bound gives $\|\widehat{\V{c}}\|_1\le(1+\varepsilon)\|\V{c}\|_1$.
+	Because $\M{\Sigma}$ is entrywise nonnegative, $\sigma_{\widehat c}^2\le(1+\varepsilon)^2\sigc^2$.
+	Combining these inequalities with the blind-set bound gives the claim.
+	If $\V{c}\le\widehat{\V{c}}$, the first factor is unnecessary: applying (a) and the two upper bounds yields the sharper factor $1+\varepsilon$.
+	(c) The point $\V{\delta}=\bar\delta_t\V{\iota}_t$ lies in $\Set{D}_1$ and satisfies $\widehat{\V{c}}^\top\V{\delta}=0$.
+	It is therefore blind, and its true gain is $c_t\bar\delta_t$.
+\end{proof}
+
+% Where predictable weights come from
+\begin{remark}
+	\label{rem:weights}
+	The true weights depend on private availability and on private forecasts of congestion and margins, so the monitor's predictable weights generally differ from them.
+	\Cref{prop:misspec} shows that this gap is asymmetric.
+	Overestimating relevant weights costs efficiency, and multiplicative errors produce a bounded loss.
+	Missing an interval in which gaming is profitable, for example by misclassifying congestion, opens a channel whose gain is limited only by the report cap in the linear surrogate, and by allocation saturation in the exact benchmark.
+	In the exact benchmark the missed-hour gain is instead capped by allocation saturation (\cref{lem:surrogate-direction}(iii)); \cref{sec:numerics-weights} quantifies when the missed-regime penalty dominates.
+	In practice, the monitor should use an upper envelope of the weights over plausible availability and congestion scenarios computed from pre-dispatch information.
+	The omnibus test of \cref{prop:chi2} can serve as a backstop against missed regimes.
+	If the operator is uncertain about future congestion when reporting, its relevant incentive is an expected marginal gain, which may be smoother than the realized piecewise formula in \cref{lem:gain}.
+	An empirical implementation should compare weights computed from pre-dispatch information with realized-directional weights and report congestion-regime misclassification, weight ratios, and the cost of the chosen upper envelope.
+\end{remark}
+
+\subsection{Worked example: the uncertainty of gain sets the frontier}
+First give the monitor the true weights as an oracle benchmark.
+Let $\sigma_c=\sqrt{\V{c}^\top\M{\Sigma}\V{c}}$ be the standard deviation of the gain estimate $\V{c}^\top\V{v}$, and let $z_p$ denote the standard normal $p$-quantile.
+At zero reporting tolerance, the sharp minimax evasion value is
+\begin{equation*}
+	\mathcal E^*=\sigma_c(z_{1-\alpha}+z_{\bar q})
+\end{equation*}
+provided the least-favorable deviation is feasible and $\M{\Sigma}\V{c}\ge\V{0}$ (\Cref{ass:reg,cor:tail-frontier}).
+The optimal screen compares the estimated gain, normalized by its uncertainty, with $z_{1-\alpha}$.
+Every level-constrained test is blind to a sufficiently close Gaussian alternative, and the gain-aligned screen excludes all larger gains.
+If the least-favorable deviation is infeasible, the expression is an upper bound, not automatically an equality.
+A cone-constrained refinement handles nonnegative deviations when correlation makes the unrestricted direction infeasible (\cref{thm:cone}).
+
+\textbf{Numerical benchmark.} We simulate a 168-hour operating week with the same line capacity, a 60 MW report cap, overstatement box $0\le u_t\le60-\hat q_t$ MW and oracle weights $c_t=g_t^+$, reference-error standard deviation 5 MW and adjacent-hour AR(1) correlation 0.7.
+We use a single-tail level $\alpha=0.05$, tolerated detection probability $\bar q=0.8$, and zero tolerance.
+The seed is 20261207.
+Positive overstatement and withholding weights occur in 33 and 49 hours, respectively.
+For the overstatement tail, $\sigma_c=629.33$ monetary units.
+\Cref{fig:report-monitor} compares screening rules; 20,000 Gaussian draws verify the analytical power curves (maximum discrepancy 0.0066).
+
+\begin{figure}[H]
+	\centering
+	\reportfigure{58-canonical-monitor-comparison}{2.05in}
+	\caption{Power, dimension penalty and reference precision for the aligned single-tail and omnibus screens (level $0.05$).
+	The middle panel spans $1\le T\le2048$; the Bonferroni curve uses one tail at level $0.025$, not the joint alarm.}
+	\label{fig:report-monitor}
+\end{figure}
+
+\begin{table}[H]
+	\centering
+	\small
+	\caption{Linear-surrogate evasion values and exact settlement gains at selected deviations, in monetary units.
+	The omitted-hour row is the lower bound of \Cref{prop:misspec}(c), not a frontier.}
+	\label{tab:report-gains}
+	\begin{tabular}{@{}lrrr@{}}
+		\toprule
+	Deviation & Normalized margin & Linear gain & Exact settlement gain\\
+	\midrule
+	Aligned gain-extreme & 2.486 & 1564.82 & 996.75\\
+	Omnibus gain-extreme & 7.141 & 4494.33 & 1573.85\\
+	Omitted hour 56 at report cap (lower bound) & -- & 771.26 & 31.26\\\bottomrule\end{tabular}
+\end{table}
+The aligned test rejects for $\V{c}^\top\V{v}/\sigc>z_{1-\alpha}$, the Bonferroni overstatement tail uses $z_{1-\alpha/2}$, and the omnibus test rejects for $\V{v}^\top\M{\Sigma}^{-1}\V{v}>\chi^2_{T,1-\alpha}$. The Bonferroni curve represents one directional tail rather than the union alarm. At level $0.05$ each, the omnibus screen allows 2.87 times the worst-case \emph{linear} gain of the aligned single-tail screen.
+At equal system-level false-alarm budgets (two aligned tails at $0.025$ each versus one omnibus test at $0.05$), the directional comparison is $7.141/2.802=2.55$.
+Because the union alarm has a smaller blind set than either tail alone, 2.55 is a lower bound on the omnibus-to-aligned ratio for single-direction deviations; because payoff-neutral overstatement can suppress the opposite tail, it is approached in the linear benchmark when the report cap permits a sufficiently large shift.
+Under the feasibility conditions of \cref{prop:chi2}, the ratio grows as $T^{1/4}$.
+The reason is that the omnibus detector spends sensitivity on all residual directions.
+The exact settlement gain column also exposes a limitation: proportional allocation saturates, and negative marginal gains are truncated in the surrogate.
+Solving the exact aligned optimization gives $\mathcal E_{\mathrm{exact}}(\phi_c)\simeq1407.48$ monetary units, about $10\%$ below the linear upper bound.
+Optimizing over the common blind ellipsoid and bounding the omnibus problem gives the stronger certified inequalities (rounded outwards):
+\begin{equation*}
+	\begin{aligned}
+		1164.62&\le\inf_{\phi:\,\mathrm{level}\le\alpha}\mathcal E_{\mathrm{exact}}(\phi)\\
+		&\le\mathcal E_{\mathrm{exact}}(\phi_c)\le1407.49,\\
+		1975.21&\le\mathcal E_{\mathrm{exact}}(\phi_\chi)\le1981.39.
+	\end{aligned}
+\end{equation*}
+Thus gain alignment reduces worst-case exact overstatement gain by at least $28.7\%$ relative to the omnibus screen at the same single-tail level (\cref{cor:exact-bracket,app:numerics}).
+This is a certified exact-settlement comparison, not a claim that the aligned test is minimax for the nonlinear payoff.
+Two further consequences follow.
+The aligned screen is within a factor of $1407.49/1164.62\simeq1.21$ of the exact-payoff minimax value.
+Since $1981.39$ bounds the exact overstatement gain over the entire report box, the omnibus screen permits at least $1975.21/1981.39$ (about $99.7\%$) of the maximum attainable gain, and even the minimax test permits at least $1164.62/1981.39$ (about $59\%$), at tolerated detection probability $\bar q=0.8$.
+Statistical screening alone therefore constrains gain only modestly at this $\bar q$; stronger deterrence requires enforcement (\cref{sec:report-enforcement}).
+
+
+\begin{figure}[H]
+	\centering
+	\reportfigure{56-canonical-directional-weights}{4.4in}
+	\caption{Operating conditions and directional marginal gain weights over the synthetic week (hours 1--168).}
+	\label{fig:report-weights}
+\end{figure}
+\begin{figure}[H]
+	\centering
+	\reportfigure{57-canonical-blind-geometry}{3.0in}
+	\caption{Ambient covariance-whitened blind region and supporting gain-aligned boundary, before intersecting with feasible report constraints.}
+	\label{fig:report-geometry}
+\end{figure}
+\subsection{Sensitivity to missing and misspecified gain weights}
+\textbf{Missing an incentive is worse than modest misspecification.} The monitor may not know whether an hour is congested.
+Suppose it replaces the true weights by predictable nonnegative weights $\widehat{\V{c}}$.
+When the covariance has nonnegative entries and the relative error is bounded by a factor $1+\varepsilon$, \cref{prop:misspec} bounds the true linear-gain evasion value by $(1+\varepsilon)^2$ times the calibrated frontier, under regularity.
+For a conservative envelope $\V{c}\le\widehat{\V{c}}\le(1+\varepsilon)\V{c}$, the sharper factor is $1+\varepsilon$.
+In our week, conservative multipliers of 1.15--1.60 increase the evasion value by a factor of only 1.214 at reference SD $10^{-3}$ MW.
+If the score ignores a profitable hour, the deviation there leaves the score's mean unchanged.
+The example omitting hour 56 in \cref{tab:report-gains} shows a nonvanishing gain even under perfect reference precision for this score.
+Under exact settlement, the missed-hour gain is capped by allocation saturation at $M_t^+\hat q_t(\hat q_t+S_t-K)^+/(\hat q_t+S_t)\simeq31.26$ monetary units for hour 56.
+Thus the missed-regime penalty dominates calibration error as reference precision improves, but need not do so at coarse precision.
+At $s_e=5$ MW, by contrast, the conservative envelope raises exact evasion by about $17$ monetary units, whereas omitting hour 56 lowers it slightly because the remaining score is renormalized (\cref{sec:numerics-weights}).
+A predictable envelope and complementary omnibus check are natural safeguards; neither is an empirically fitted forecasting method here.
+
+\begin{figure}[H]
+	\centering
+	\reportfigure{59-canonical-weight-misspecification}{3.0in}
+	\caption{Linear-gain evasion as reference precision improves under calibrated, conservative and screening weights that omit hour 56.}
+	\label{fig:report-weights-error}
+\end{figure}

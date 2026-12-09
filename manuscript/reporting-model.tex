@@ -1,0 +1,156 @@
+\section{Formal reporting model and gain weights}\label{app:model}
+\subsection{Reporting interface}
+We study one operator or jointly owned facility (index suppressed) facing a market monitor over evaluation windows of $T$ dispatch intervals.
+The generator in the running example is the operator in this general model; the term generator below refers to the physical generating component when distinguishing it from storage.
+At each interval, a clearing or reliability rule maps reported availability and a public operating state into schedules and settlements.
+The rule may implement proportional curtailment, merit-order or security-constrained dispatch, priority curtailment, or capacity and reserve procurement.
+The statistical results condition only on the local incentive the rule induces and therefore apply to any of these rules; the accuracy of the linear surrogate, saturation, and masking do depend on the rule.
+Boldface symbols collect intervalwise quantities, $\V{1}$ is the all-ones vector, and vector inequalities and indicators are componentwise.
+In the numerical benchmarks, gains, gain uncertainty and fines are expressed in monetary units, and prices, marginal costs and margins in monetary units per MWh; each dispatch interval lasts one hour unless stated otherwise.
+
+Let $s_t$ collect the public, pre-report market state and the fixed reports of the other operators.
+Let $A_t(\ell_t;s_t)$ be the operator's schedule and $\Pi_t(\ell_t;s_t)$ its payoff, with reports in $[0,\bar\ell]$.
+Write $\ell_t=\hat q_t+u_t-w_t$, where $\hat q_t$ is actual physical availability, assumed known to the operator before reporting, $u_t,w_t\ge0$ are overstatement and withholding, and $u_tw_t=0$.
+The reporting gain is $\widetilde\pi_t(\ell_t;s_t)=\Pi_t(\ell_t;s_t)-\Pi_t(\hat q_t;s_t)$.
+Let $\partial^+_{\ell_t}$ and $\partial^-_{\ell_t}$ denote right and left derivatives with respect to the report, and let $a^\pm_t=\partial^\pm_{\ell_t}\widetilde\pi_t(\hat q_t;s_t)$ denote the untruncated one-sided slopes.
+When the operating regime is locally fixed, the rule induces the gain weights $c_{+,t}=\max\{0,a^+_t\}$ and $c_{-,t}=\max\{0,-a^-_t\}$, which measure the marginal profit of overstating and of withholding.
+
+\subsection{Proportional allocation benchmark}
+To make these weights concrete, we compute them in closed form for equal-percentage curtailment of a shared export limit $K>0$.
+Feasibility requires $0\le k_{j,t}\le\ell_{j,t}$ for every operator $j$ and $\sum_jk_{j,t}\le K$, and when the limit binds the rule retains the same fraction of every reported claim.
+Let $S_t=\sum_{j\ne i}\ell_{j,t}$ be the others' reports, $P_t\ge0$ the export price, $C_t\ge0$ the marginal cost, and $M_t=P_t-C_t$ the margin.
+The schedule and realized export are
+\begin{equation}
+	\rho_t=\min\{1,K/(\ell_t+S_t)\},\qquad k_t=\rho_t\ell_t,\qquad x_t=\min\{\hat q_t,k_t\},
+	\label{eq:alloc}
+\end{equation}
+and the incremental operating payoff is $M_t[x_t(\ell_t)-x_t(\hat q_t)]$.
+
+% Directional gain under proportional allocation
+\begin{lemma}
+	\label{lem:gain}
+	Suppose $\hat q_t>0$, and let $M_t^\pm=\max\{\pm M_t,0\}$.
+	The local gains from overstatement and withholding are
+	\begin{equation*}
+		g_t^+=\begin{cases}M_t^+KS_t/(\hat q_t+S_t)^2,&\hat q_t+S_t>K,\\0,&\hat q_t+S_t\le K,\end{cases}\qquad g_t^-=\begin{cases}M_t^-KS_t/(\hat q_t+S_t)^2,&\hat q_t+S_t>K,\\M_t^-,&\hat q_t+S_t\le K.\end{cases}
+	\end{equation*}
+	Hence overstatement is locally profitable if and only if the limit is strictly congested, $M_t>0$, and $S_t>0$.
+	Withholding is locally profitable if and only if $M_t<0$ and, in the congested case, $S_t>0$.
+\end{lemma}
+\begin{proof}
+	The key is to differentiate actual export, not merely the accepted schedule. Once physical availability binds, additional awards do not increase operating revenue.
+	We have $x_t(\ell)=\min\{\hat q_t,\ell,K\ell/(\ell+S_t)\}$.
+\emph{Strictly congested case.} If $\hat q_t+S_t>K$, then $K\hat q_t/(\hat q_t+S_t)<\hat q_t$, so $x_t(\ell)=K\ell/(\ell+S_t)$ near $\hat q_t$, with two-sided derivative $KS_t/(\hat q_t+S_t)^2$.
+\emph{Boundary case.} If $\hat q_t+S_t=K$ and $\ell>\hat q_t$, then $k_t(\ell)-\hat q_t=S_t(\ell-\hat q_t)/(\ell+S_t)\ge0$, with equality when $S_t=0$.
+Hence $x_t(\ell)=\hat q_t$ to the right of $\hat q_t$, and the right derivative is zero.
+To the left of $\hat q_t$, the branch is uncongested, so $x_t(\ell)=\ell$ and the left derivative is one.
+\emph{Strictly uncongested case.} If $\hat q_t+S_t<K$, then $K-\hat q_t>S_t$.
+For every $\ell\ge\hat q_t$, either $k_t(\ell)=\ell\ge\hat q_t$ or $k_t(\ell)=K\ell/(\ell+S_t)\ge\hat q_t$, since $\ell(K-\hat q_t)\ge\hat q_t(K-\hat q_t)>\hat q_tS_t$.
+Hence the right derivative is zero, while the left derivative is one.
+Multiplying by $M_t$ and keeping the profitable sign gives $g_t^\pm$; the profitability statements follow because $K>0$ and $\hat q_t>0$.
+\end{proof}
+For this benchmark, $c_{+,t}=g_t^+$ and $c_{-,t}=g_t^-$.
+
+% Direction of the linear surrogate
+\begin{lemma}
+	\label{lem:surrogate-direction}
+	Under \cref{eq:alloc}, each $x_t$ is nondecreasing and concave on $[0,\bar\ell]$ (defining $\rho_t=1$ when $\ell_t+S_t=0$).
+	Let the directional weights be those in \cref{lem:gain}, and let $G_{\mathrm{exact}}^+(\V{u})$ and $G_{\mathrm{exact}}^-(\V{w})$ denote the exact settlement gains of overstatement and withholding, respectively.
+	\begin{enumerate}[label=(\roman*)]
+		\item For every $\V{0}\le\V{u}\le\bar{\V{\ell}}-\hat{\V{q}}$,
+		      \begin{equation*}
+			      G_{\mathrm{exact}}^+(\V{u})=\sum_t M_t[x_t(\hat q_t+u_t)-x_t(\hat q_t)]\le\V{c}_+^\top\V{u}.
+		      \end{equation*}
+		\item For every $\V{0}\le\V{w}\le\hat{\V{q}}$ supported on $\{t:M_t<0\}$,
+		      \begin{equation*}
+			      G_{\mathrm{exact}}^-(\V{w})=\sum_t M_t[x_t(\hat q_t-w_t)-x_t(\hat q_t)]\ge\V{c}_-^\top\V{w}.
+		      \end{equation*}
+		\item Overstatement in a single hour earns at most
+		      \begin{equation*}
+			      \frac{M_t^+\hat q_t(\hat q_t+S_t-K)^+}{\hat q_t+S_t},
+		      \end{equation*}
+		      regardless of the report cap, where $a^+=\max\{a,0\}$ for a scalar $a$.
+	\end{enumerate}
+\end{lemma}
+\begin{proof}
+	The tangent of a concave export curve bounds export from above. Subtracting export from its truthful value reverses the inequality, explaining the different directions of the overstatement and withholding envelopes.
+	The allocation $k_t(\ell)=\min\{\ell,K\ell/(\ell+S_t)\}$ is the pointwise minimum of two nondecreasing concave functions when $S_t>0$; when $S_t=0$, it is $\min\{\ell,K\}$.
+	The minimum with the constant $\hat q_t$ preserves both properties, so $x_t$ is nondecreasing and concave.
+	(i) For $M_t>0$, the right tangent inequality gives $M_t[x_t(\hat q_t+u_t)-x_t(\hat q_t)]\le M_tx'_{t,+}(\hat q_t)u_t=c_{+,t}u_t$.
+	For $M_t\le0$, monotonicity gives a nonpositive gain and $c_{+,t}=0$.
+	Summing proves (i).
+	(ii) For $M_t<0$, the left tangent inequality gives $x_t(\hat q_t)-x_t(\hat q_t-w_t)\ge x'_{t,-}(\hat q_t)w_t$.
+	Multiplying by $-M_t>0$ and summing over the stipulated support proves (ii).
+	(iii) Since $x_t(\ell)\le\hat q_t$, monotonicity implies that the gain is at most $M_t^+[\hat q_t-x_t(\hat q_t)]$.
+	Substituting $x_t(\hat q_t)=\min\{\hat q_t,K\hat q_t/(\hat q_t+S_t)\}$ yields the stated bound.
+\end{proof}
+
+The weights depend on the regime, on the private availability $\hat q_t$, and on the other reports $S_t$.
+We therefore distinguish the operator's true local gains from the monitor's predictable screening weights.
+
+% Predictable gain weights
+\begin{assumption}
+	\label{ass:lin}
+	Let $\Set{G}$ denote the monitor's pre-report information, such as pre-dispatch prices, constraint forecasts, and published or forecast rival claims; realized contemporaneous claims are available only in the fixed-rival benchmark.
+	The stipulated linear directional gain surrogates are $\pi^+(\V{u})=\V{c}_{+}^\top\V{u}$ and $\pi^-(\V{w})=\V{c}_{-}^\top\V{w}$ for some $\V{c}_{+},\V{c}_{-}\in\mathbb R^T_+$, which the operator knows but the monitor need not.
+	The monitor screens with $\Set{G}$-measurable weights $\widehat{\V{c}}_+,\widehat{\V{c}}_-\in\mathbb R^T_+$.
+\end{assumption}
+The truncated surrogates disregard negative marginal contributions and need not equal the actual settlement gain, even for a locally small profile using unprofitable coordinates.
+They are the payoffs of the reduced-form statistical and scalar enforcement benchmarks.
+For the physical example, \cref{lem:surrogate-direction} and \cref{cor:exact-bracket} provide bounds on exact settlement gain; the nonlinear minimax problem is not solved here.
+The monitor can compute screening weights from pre-dispatch information without observing the operator's true availability.
+For example, it may evaluate \cref{lem:gain} over plausible availability and congestion scenarios and use an upper envelope.
+The monitor need not announce its screening weights.
+The minimax analysis below allows the deviation to be selected with knowledge of the realized test and observation law; this is a conservative benchmark, not a restriction on the information available to the operator in practice.
+
+\section{General simultaneous reporting game}\label{sec:general-game}
+The fixed-rival reduction isolates economic and statistical mechanisms. We now state the zero-tolerance, signed-deviation game used in the fleet experiments. The directional statistical problem in the next section is a conditional benchmark within this larger game.
+
+\subsection{Players, information and outcomes}
+Let $N$ denote the number of owners, $H$ the number of surveillance windows, $k=1,\ldots,H$ the window index, and $T$ the number of one-hour dispatch intervals in a window. Suppress $k$ within a window. Owner $i$ observes physical availability $\hat{\V{q}}_i$ privately and submits $\V{\ell}_i=\hat{\V{q}}_i+\V{\xi}_i$, where the signed deviation $\V{\xi}_i\in\Set{D}_i(\hat{\V{q}}_i)$ is in a feasible set containing zero and respecting nonnegative reports. Capacity $K$ and margins $M_{i,t}$ are public. Let $S_{i,t}=\sum_{j\ne i}\ell_{j,t}$ be the aggregate rival claim; accepted schedules and exports follow \cref{eq:alloc}, with zero allocation for zero total claims. The exact unilateral gain from reporting rather than telling the truth, holding rivals fixed, is
+\begin{equation}
+ G_i=\sum_{t=1}^T M_{i,t}\left[x_{i,t}(\ell_{i,t};S_{i,t})-x_{i,t}(\hat q_{i,t};S_{i,t})\right].
+ \label{eq:fleet-gain}
+\end{equation}
+Put $G_i^+=\max\{G_i,0\}$. With audit indicator $a_{i,k}\in\{0,1\}$ and fixed fine $f_0>0$, the stage payoff is
+\begin{equation}
+ U_i=\sum_t M_{i,t}x_{i,t}-a_{i,k}\ind\{\V{\xi}_i\ne\V{0}\}(G_i^++f_0).
+ \label{eq:fleet-stage-payoff}
+\end{equation}
+An audit reveals the true capability and recovers positive incremental gain in addition to imposing the fine on a nonzero deviation. Owners maximize expected cumulative settlement net of sanctions. The monitor receives post-report references $\V{q}_i^{\mathrm{ref}}=\hat{\V{q}}_i+\V{e}_i$. Let $B_k$ denote its remaining budget, $b_{\max}$ the maximum audits in a window and $A_k=\sum_i a_{i,k}$ the audit count. Exposure, measured in USD, is unrecovered positive gain:
+\begin{equation}
+ L_k=\sum_i(1-a_{i,k})G_i^+,\qquad B_{k+1}=B_k-A_k,\qquad
+ A_k\le\min\{b_{\max},B_k\}.
+ \label{eq:fleet-exposure}
+\end{equation}
+Unused energy in a window is $\sum_{t=1}^T[\min\{K,\sum_i\hat q_{i,t}\}-\sum_i x_{i,t}]$ MWh. Episode totals sum these metrics over the $H$ windows. Exposure measures private counterfactual gain; neither it nor fee transfers are social welfare.
+
+The monitor commits to a policy; owners observe their private capabilities and report simultaneously; clearing reveals their own accepted schedules and settlements; the monitor obtains references, selects audits and sanctions; both sides update. Owners use private histories without current rival reports or reference errors. The monitor uses reports, references, past verified labels and its remaining budget. A full dynamic strategy may depend on these histories.
+
+\subsection{Stage equilibrium and audit commitment}
+Fix a public operating state, a common prior on private capabilities, and a feasible committed audit rule $\pi$. Let $\sigma_i(\cdot\mid\hat{\V{q}}_i)$ be a distribution over feasible deviations, $\sigma=(\sigma_i)_{i=1}^N$ a strategy profile, $\sigma_{-i}$ the rival strategies and $\tau_i$ an alternative strategy. A Bayesian Nash equilibrium (BNE) satisfies
+\begin{equation}
+ \sigma_i(\cdot\mid\hat{\V{q}}_i)\in\arg\max_{\tau_i}\E_{\tau_i,\sigma_{-i},\pi}[U_i\mid\hat{\V{q}}_i]
+ \label{eq:stage-bne}
+\end{equation}
+for each owner and each positive-probability capability type. In the finite-type, finite-action fleet benchmark, a mixed equilibrium exists by Nash's existence theorem applied to type-contingent pure plans: a profitable deviation at any positive-probability type would improve the owner's normal-form expected payoff, contradicting equilibrium.
+
+Let $\Lambda_i$ denote the conditional audit probability at the full type and report profile, averaging over reference errors and policy randomization.
+\begin{proposition}[Truthful stage equilibrium]\label{prop:truth-bne}
+In the finite-type stage game, against truthful rivals, truthful reporting is a BNE if and only if for every owner, positive-probability type and feasible nonzero pure deviation,
+\begin{equation}
+ \E[G_i-\Lambda_i(G_i^++f_0)\mid\hat{\V{q}}_i]\le0.
+ \label{eq:truth-bne}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Fix an owner's type and hold the rivals to truth. Its operating-payoff difference between reporting $\V{\ell}_i$ and $\hat{\V{q}}_i$ is precisely \cref{eq:fleet-gain}. Truth incurs no sanction, while a nonzero deviation incurs recovery and a fine with probability $\Lambda_i$. Subtracting truthful utility in \cref{eq:fleet-stage-payoff}, then taking the conditional expectation over rival types and the monitor's randomization, gives the left-hand side of \cref{eq:truth-bne}. The inequality is necessary for each pure deviation. It is sufficient because a randomized deviation is a probability-weighted average of the pure-deviation payoffs: a mixture of nonpositive differences cannot improve on truth.
+\end{proof}
+The condition is interim, averaging over the owner's uncertainty about rivals. A strict pointwise comparison against all rival reports is stronger and yields stage dominance (\cref{prop:fleet-floor}).
+
+The monitor acts as a Stackelberg leader in the stage commitment benchmark. For feasible policy set $\Pi_{B_k}$, stage equilibrium set $\operatorname{BNE}(\pi)$ and cost per audit $c_a\ge0$, a conservative commitment objective is
+\begin{equation}
+ \inf_{\pi\in\Pi_{B_k}}\ \sup_{\sigma\in\operatorname{BNE}(\pi)}\E_{\sigma,\pi}[L_k+c_a A_k].
+ \label{eq:stage-commitment-objective}
+\end{equation}
+The supremum protects against adverse equilibrium selection. Improving statistical detection changes the followers' best responses and the distribution of audited owners, so power alone does not solve this objective. Current reports also change future beliefs, monitoring weights and budgets. We derive stage guarantees and compare learning policies rather than claim a solution of dynamic Stackelberg equilibrium.

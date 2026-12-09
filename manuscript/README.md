@@ -1,8 +1,36 @@
-# Generator–monitor manuscript
+# Generator–monitor manuscripts
 
-The main text is the research progress report, using a running wind-generator example, a co-located battery extension, a fixed-rival five-farm case study and a controlled multi-generator learning extension. Appendices A–L retain the single-generator results and fixed-rival application; M–N develop the multi-generator theory and numerical study; O contains supplementary controlled figures. Pagination changes with the added material. The previous longer manuscript is retained in Git history (commit 955e863). The original formal model, theorem statements, proofs, numerical
-protocol, sequential audit game and notation are retained in appendix.tex.
-The original single-generator main text contains three figure environments, and the supplementary appendix contains four more that load your simulation-produced gnuplot PDFs when available; a source-only build shows a small pending-file notice instead. The manuscript is compiled locally by the author; GitHub Actions does not compile or publish main.pdf. LaTeX auxiliaries and intermediate simulation outputs are ignored. All figure PDFs belong in the repository's results/figures/; LaTeX resolves them via ../results/figures/. New generated PDFs can be tracked explicitly with git add -f.
+The full research manuscript and the separate course report use the same simulation repository. The research manuscript now has immediate proofs and a thematic reading order; the course report keeps its complete proof appendix.
+
+
+## Research manuscript reading order
+
+`main.tex` is the full research manuscript, separate from the eight-page
+course report (`final-report.tex`). It now develops the models and theory in
+the main text rather than deferring proofs to appendices:
+
+- `reporting-model.tex`: proportional allocation, directional gain lemma,
+  general simultaneous reporting game, Bayesian stage equilibrium and audit commitment.
+- `statistical-surveillance.tex`: conditional observation model, Gaussian blind
+  sets, gain identification and minimax frontier, cone/tolerance/omnibus
+  refinements, exact-payoff and weight-robustness bounds, with worked examples.
+- `enforcement.tex`: scalar sanctions, sequential audit benchmark, shared-budget
+  strict stagewise certificate and numerical sanction thresholds.
+- `mixed-sign.tex`, `storage.tex`: cancellation and component observability.
+- `controlled-numerics.tex`, `five-farm.tex`: fixed-rival protocols and historical-input case study.
+- `multi-generator.tex`: two-owner game theory, opponent learning, audit-label
+  learning and safe screens, followed by experiments 64--70.
+- `fleet.tex`: general-game operational specialization, experiments 71--80,
+  learner and audit-propensity formulas, disruption-specific gain bounds,
+  calibration diagnostics, optional-audit tradeoffs and exploratory storage.
+- `appendix.tex`: notation reference only; the research proofs now immediately
+  follow their statements.
+
+Use `make manuscript` from the repository root (or `latexmk -pdf main.tex`
+inside manuscript/). Existing figure PDFs under `results/figures/` are read
+directly. No course-report source, simulation code, or numerical data are
+changed by this reorganization. The research manuscript has no eight-page
+constraint.
 
 ## Build
 
@@ -106,7 +134,7 @@ Actual Slurm execution is not tested on GitHub runners.
 
 ## Historical-input five-farm application (experiment 63)
 
-The canonical 56–62 experiments and their figures remain unchanged; Appendix K describes only those controlled benchmarks. Appendix L contains the distinct historical-input application and its six-panel figure. The five-farm application rotates the focal owner through the five historical-input Anchor trajectories, with fixed rival requests, the manuscript's proportional reporting payoff, and assumed independent reference errors. It evaluates exact and linear overstatement evasion, lagged and omitted weights, strategic two-tail suppression, and linear-surrogate deterrence bounds over 20 complete days. See [the application protocol and results](../docs/five-farm-application.md).
+The canonical 56–62 experiments and their figures remain unchanged; the controlled numerical benchmark section describes only those controlled benchmarks. the five-farm case study section contains the distinct historical-input application and its six-panel figure. The five-farm application rotates the focal owner through the five historical-input Anchor trajectories, with fixed rival requests, the manuscript's proportional reporting payoff, and assumed independent reference errors. It evaluates exact and linear overstatement evasion, lagged and omitted weights, strategic two-tail suppression, and linear-surrogate deterrence bounds over 20 complete days. See [the application protocol and results](../docs/five-farm-application.md).
 
 The checked-in dataset is an independent numerical evaluation of the pinned upstream records; the Python runner reproduces the continuous programs using SciPy. To rerun it against prepared historical inputs:
 

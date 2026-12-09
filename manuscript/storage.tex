@@ -1,0 +1,74 @@
+\section{Co-located generation and storage: what the monitor observes}\label{sec:hybrid}
+Masking in \cref{sec:mixed} arose from offsetting deviations across intervals.
+Co-located facilities admit a second form of offsetting, across components within an interval, and here the observation map of \cref{thm:minimax} becomes decisive.
+Consider a jointly owned generator--storage facility, and measure energy in units of one interval.
+Let $\V{\delta}=(\V{\delta}^{\mathrm G},\V{\delta}^{\mathrm B})\in\mathbb R^{2T}$ stack deviations of claimed generator and battery availability from honest availability, and let $\V{c}=(\V{c}^{\mathrm G},\V{c}^{\mathrm B})$ be the corresponding precommitted gain weights.
+The linear payoff $\V{c}^\top\V{\delta}$ is a local approximation around a nominal trajectory with a fixed charge or discharge mode.
+
+All deviations in this section are deviations of claims rather than of physical dispatch.
+If the monitor checks claimed state of charge, the claim set must be consistent with the storage dynamics.
+Linearizing at the nominal trajectory, a claimed battery deviation $\V{\delta}^{\mathrm B}$ changes the claimed state of charge at time $t$ by $-\sum_{s<t}\gamma_s\delta^{\mathrm B}_s$, where $\gamma_s=1/\gamma^{\mathrm d}$ in a discharging interval and $\gamma_s=\gamma^{\mathrm c}$ in a charging interval.
+Let $\Set{D}$ now denote the resulting feasible claim-deviation set, and let $\Set{D}_0,\Set{D}_1\subseteq\Set{D}$ be its compliant and violating subsets.
+If state of charge is not checked, $\Set{D}$ omits this claimed-dynamics restriction, even though the physical device remains dynamically constrained.
+
+The monitor observes $\V{y}=\M{H}\V{\delta}+\V{e}_y$, where $\V{e}_y\sim\mathcal N(\V{0},\M{\Sigma}_y)$ and $\M{\Sigma}_y\succ0$, so \cref{thm:minimax} applies directly.
+The dynamic constraints enter through the feasible sets and through feasibility of the aligned alternative, while the observation map determines whether a profitable claim can be detected at all.
+
+% Aggregate versus component-resolved monitoring
+\begin{corollary}
+	\label{cor:agg}
+	Let $\M{H}_{\mathrm{agg}}=[\M{I}\ \M{I}]$, so the monitor observes only net claims, and let $\V{\delta}_0\in \Set{D}_0$.
+	For every $\V{h}\in\mathbb R^T$, the reallocation $(\V{h},-\V{h})$ lies in $\ker \M{H}_{\mathrm{agg}}$ and has gain $(\V{c}^{\mathrm G}-\V{c}^{\mathrm B})^\top\V{h}$.
+	For every $s\ge0$ with $\V{\delta}_0+s(\V{h},-\V{h})\in \Set{D}_1$, every level-$\alpha$ aggregate-only test is blind to that reallocation.
+	If claimed state of charge is checked, a reallocation preserves terminal state of charge if and only if $\sum_{t=1}^T\gamma_t h_t=0$.
+	When this is the only local feasibility restriction on reallocations, a profitable terminal-state-neutral reallocation direction exists if and only if $\V{c}^{\mathrm G}-\V{c}^{\mathrm B}\notin\mathrm{span}\{\V{\gamma}\}$.
+	If $\V{c}^{\mathrm G}=\V{c}^{\mathrm B}$, the payoff depends only on net output, $\V{c}\in\mathrm{range}(\M{H}_{\mathrm{agg}}^\top)$, and $\sigma_c(\M{H}_{\mathrm{agg}})=(\V{c}^{\mathrm G\top}\M{\Sigma}_y\V{c}^{\mathrm G})^{1/2}$.
+	Component-resolved telemetry with $\M{H}=\M{I}$ removes this aggregate null direction and restores a finite frontier whenever the aligned alternative is feasible.
+\end{corollary}
+\begin{proof}
+	An internal reallocation changes neither net claims nor the aggregate reference law. Terminal energy neutrality removes one linear direction, not necessarily all profitable directions.
+	The identities $\M{H}_{\mathrm{agg}}(\V{h},-\V{h})=\V{0}$ and $\V{c}^\top(\V{h},-\V{h})=(\V{c}^{\mathrm G}-\V{c}^{\mathrm B})^\top\V{h}$ give the first two claims.
+	The observation law at $\V{\delta}_0+s(\V{h},-\V{h})$ equals the law at $\V{\delta}_0$, so every level-$\alpha$ test rejects with probability at most $\alpha<\bar q$ whenever this point is violating.
+	The battery leg $-\V{h}$ changes terminal claimed state of charge by $\V{\gamma}^\top\V{h}$, so the terminal condition defines the subspace $\{\V{h}:\V{\gamma}^\top\V{h}=0\}$.
+	A vector is orthogonal to every element of this subspace if and only if it belongs to $\mathrm{span}\{\V{\gamma}\}$; otherwise some $\V{h}$ in the subspace, or its negative, has positive gain.
+	When $\V{c}^{\mathrm G}=\V{c}^{\mathrm B}$, write $\V{c}=\M{H}_{\mathrm{agg}}^\top\V{c}^{\mathrm G}$.
+	Using $\M{H}_{\mathrm{agg}}\M{H}_{\mathrm{agg}}^\top=2\M{I}$, one verifies that $\M{F}^+=\M{H}_{\mathrm{agg}}^\top\M{\Sigma}_y\M{H}_{\mathrm{agg}}/4$ for $\M{F}=\M{H}_{\mathrm{agg}}^\top\M{\Sigma}_y^{-1}\M{H}_{\mathrm{agg}}$.
+	The estimator of \cref{thm:minimax}(b) is then $\widehat G=\V{c}^{\mathrm G\top}\V{y}$, with variance $\V{c}^\top \M{F}^+\V{c}=\V{c}^{\mathrm G\top}\M{\Sigma}_y\V{c}^{\mathrm G}$.
+	With $\M{H}=\M{I}$, $\ker \M{H}=\{\V{0}\}$, so the unidentified-gain alternative of \cref{thm:minimax}(a) is absent.
+\end{proof}
+
+On a feasible linear subspace (or a locally symmetric set of reallocation directions), aggregate monitoring suffices to identify the gain precisely when every aggregate-null direction has zero marginal gain.
+On arbitrary feasible sets, the criterion is equality of gain on pairs with identical observed means; lack of a positive null direction from a compliant point alone need not imply global gain identification.
+When only terminal state of charge restricts internal reallocation, this condition is $\V{c}^{\mathrm G}-\V{c}^{\mathrm B}\in\mathrm{span}\{\V{\gamma}\}$; without that restriction, it reduces to $\V{c}^{\mathrm G}=\V{c}^{\mathrm B}$.
+A component-specific accreditation, qualification, or regulatory premium can therefore create a profitable masking channel even when net output is reported correctly.
+Metered state of charge closes part of this channel by adding a low-noise energy-balance observation that links claimed battery use to the change in metered stock.
+Two caveats apply.
+If the fixed-mode linearization is dropped, charge and discharge efficiencies can make $\Set{D}$ nonconvex, and the cone construction of \cref{thm:cone} then applies only within a fixed mode or another convex local approximation.
+Across windows, state of charge also becomes an additional game state, so the audit-budget recursion of \cref{app:sequential} must be augmented by it.
+
+\subsection{Worked example: component telemetry}
+To examine a distinct co-location mechanism, suppose the same generator owns a battery and the monitor observes only their combined claim.
+Increasing the generator claim by $\V{h}$ and decreasing the battery claim by $\V{h}$ leaves the aggregate unchanged.
+If the component gain weights are $\V{c}^{\mathrm G}$ and $\V{c}^{\mathrm B}$, the reallocation earns $(\V{c}^{\mathrm G}-\V{c}^{\mathrm B})^\top\V{h}$.
+With fixed battery modes, terminal energy neutrality imposes $\V{\gamma}^\top\V{h}=0$, where $\V{\gamma}$ encodes the charge/discharge efficiency.
+A profitable terminal-neutral direction exists when the gain-weight difference is not proportional to $\V{\gamma}$ and the required reallocation is locally feasible (\cref{cor:agg}).
+Even a perfect aggregate meter cannot detect such a direction.
+
+More generally, if the observations are $\V{y}=\M{H}\V{\delta}+\V{e}_y$ with observation map $\M{H}$ and error covariance $\M{\Sigma}_y$, gain is identifiable on the ambient linear model when $\V{c}$ lies in the row space of $\M{H}$ (or the corresponding projected row space on a feasible linear subspace).
+Its uncertainty is $\sigma_c(\M{H})=\sqrt{\V{c}^\top(\M{H}^\top\M{\Sigma}_y^{-1}\M{H})^+\V{c}}$, where $+$ denotes the pseudoinverse.
+Added information cannot increase this scale.
+On an arbitrary feasible set, identification must instead be checked on feasible differences.
+
+\begin{figure}[H]
+	\centering
+	\reportfigure{62-canonical-hybrid-observability}{2.05in}
+	\caption{Feasible component reallocations and state of charge (hours 1--24), with gain uncertainty and evasion value versus generator-meter precision.
+	In the right panel, \emph{Aligned upper bound} is $\mu^\star\sigma_c(\M{H})$ on the terminal-neutral subspace, \emph{Bounded LP} is the aligned screen's exact evasion value under the claim constraints, and \emph{Certified minimax} marks feasible least-favorable alternatives for which the upper bound is attained and minimax optimal.}
+	\label{fig:report-hybrid}
+\end{figure}
+\Cref{fig:report-hybrid} illustrates the mechanism in a controlled 24-hour fixed-mode example.
+A 35 MWh battery with 4 MW power limit and 12 MWh initial/terminal energy admits an aggregate-null reallocation earning 70.27 monetary units under stipulated linear component credits.
+Adding a generator meter with SD 0.75 MW yields a certified frontier of 45.40 monetary units; reducing SD to 0.30 MW lowers it to 27.49 (39\% reduction).
+Aggregate-meter SD is held at 0.5 MW.
+The result demonstrates gain identification, not that the alternative dispatch occurred or that its assumed credits represent an actual market settlement.
+

@@ -1,0 +1,297 @@
+\section{The scalar enforcement game}\label{sec:scalar}
+The results so far describe what a screen can detect.
+We now embed the aligned screen in an enforcement game to determine what sanctions are needed to deter.
+Fix a tail and suppress its label.
+The test $\phi_c$ depends on the data only through $y=(\V{c}^\top\V{v}-\tau\|\V{c}\|_1)/\sigc\sim\mathcal N(\mu,1)$.
+Here $\mu=(\V{c}^\top\V{\delta}-\tau\|\V{c}\|_1)/\sigc$ is the normalized excess gain, and $G=\sigc\mu$ is the excess gain over legal gaming.
+Every $\mu>0$ is a violation: since $\V{c},\V{\delta}\ge\V{0}$, $\V{c}^\top\V{\delta}>\tau\|\V{c}\|_1$ forces $\delta_t>\tau$ for some $t$ with $c_t>0$, so $\V{\delta}\in \Set{D}_1$.
+The alarm probability is $\beta(\mu)=\Phi(\mu-z_{1-\alpha})$, whatever the shape of the violation.
+This holds for the single-tail alarm.
+If both tails trigger audits, the alarm probability is that of the union of the two alarms, which for an overstatement profile $\V{u}$ generally also depends on $\V{c}_{-}^\top\V{u}$.
+In the proportional benchmark, $c_{-,t}=0$ whenever $c_{+,t}>0$.
+Thus, for overstatement profiles supported on $\{t:c_{+,t}>0\}$, the opposite score has a fixed mean, and at zero tolerance the scalar reduction persists.
+Let $\sigma_\pm=(\V{c}_\pm^\top\M{\Sigma}\V{c}_\pm)^{1/2}$, assume both scales are positive, and define the fixed score correlation $\rho_\pm=-\V{c}_+^\top\M{\Sigma}\V{c}_-/(\sigma_+\sigma_-)$.
+Writing $\Phi_2(\cdot,\cdot;\rho_\pm)$ for the centered standard bivariate normal cdf with correlation $\rho_\pm$, the union alarm probability on this restricted class is
+\begin{equation*}
+	\beta_{\mathrm{union}}(\mu)=1-\Phi_2(z_{1-\alpha_+}-\mu,z_{1-\alpha_-};\rho_\pm).
+\end{equation*}
+The audit probability is then $\Lambda(\mu)=p_N+(p_A-p_N)\beta_{\mathrm{union}}(\mu)$ rather than the single-tail expression.
+With $p_A=1$ and $p_N=0$, it equals the union alarm probability.
+
+The restriction is not without loss of generality.
+In strictly uncongested hours with $M_t<0$, $c_{+,t}=0$ and $x_t=\hat q_t$ for every $\ell_t\ge\hat q_t$ (\cref{lem:gain}), so overstatement there leaves both the overstatement score's mean and the exact settlement gain unchanged, while it lowers the unnormalized withholding score's mean by $\V{c}_-^\top\V{u}$.
+An operator can therefore add payoff-neutral overstatement in such hours to suppress the opposite tail, driving the union alarm probability toward the overstatement tail's alone.
+Against the full single-signed overstatement class, for $p_A=1$ and $p_N=0$ the deterrence thresholds under union-triggered audits thus approach the one-tail Bonferroni values ($\underline\theta\to1/\alpha_+-1$ and $\kappa$ tending to its single-tail value at $\alpha_+$), to the extent that the report cap allows a sufficiently large shift.
+
+The penalty calculations below use the single-tail alarm unless explicitly stated otherwise; for the same sanction and audit policy, its probability is a lower bound on the union probability, so its deterrence thresholds are sufficient for single-direction violations but need not be sharp for the union.
+The reduction does not extend to arbitrary mixed-sign profiles.
+The scalar reduction is a property of the calibrated screen for the realized observation model.
+For the strategic best-response and equilibrium interpretations below, we adopt a complete-information benchmark in which the operator also knows $\sigc$, the feasible gain range, and the enforcement policy.
+This is not required for the pointwise statistical frontier.
+In the scalar game, knowledge of $\sigc$ is sufficient; knowledge of every entry of $\M{\Sigma}$ is not necessary to evaluate the alarm probability for a given excess gain $G$.
+The sufficient deterrence inequalities are pointwise in feasible deviations and hence remain valid when the operator lacks this information.
+
+\subsection{Penalty design in a single window}
+After an alarm, the monitor audits with probability $p_A$; without an alarm, it audits with probability $p_N$, where $0\le p_N\le p_A\le1$ and $p_A>0$.
+A proven violation is sanctioned by disgorgement of $G$ plus a fine $f_0+\theta G$, with $f_0,\theta\ge0$.
+In this subsection, compliant audits are costless.
+The operator chooses $\mu\in(0,\mu_{\max}]$.
+Because $\Set{D}$ is bounded, $\mu_{\max}$ is finite in the model; we nonetheless allow $\mu_{\max}=\infty$ as an idealization that isolates the role of proportional fines.
+Relative to legal gaming, the operator earns
+\begin{equation}
+	U(\mu)=\sigc\mu-\Lambda(\mu)\big[(1+\theta)\sigc\mu+f_0\big],\qquad \Lambda(\mu)=p_N+(p_A-p_N)\beta(\mu).
+	\label{eq:U}
+\end{equation}
+The audit probability $\Lambda$ is continuous and nondecreasing, with $\Lambda_0:=\Lambda(0)=p_N+(p_A-p_N)\alpha\ge p_A\alpha>0$.
+Under union-triggered audits on the restricted class, $\alpha$ is replaced by $\beta_{\mathrm{union}}(0)$.
+The sanction \emph{deters} in the weak sense if $U\le0$ on $(0,\mu_{\max}]$: compliance is a best response.
+Strict negativity throughout the violation domain or a compliance tie-break is needed to exclude indifferent violations.
+
+% Penalty design
+\begin{proposition}
+	\label{prop:penalty}
+	\begin{enumerate}[label=(\roman*)]
+		\item If $\mu_{\max}=\infty$ and $(1+\theta)p_A<1$, no fixed fine deters.
+		\item With $f_0=0$, the sanction deters if and only if $\theta\ge\underline\theta:=1/\Lambda_0-1$.
+		\item If $(1+\theta)p_A\ge1$ or $\mu_{\max}<\infty$, deterrence is equivalent to $f_0\ge\sigc\kappa$.
+		      Here $\kappa=\sup_{0<\mu\le\mu_{\max}}\max\{0,\psi(\mu)\}<\infty$ and $\psi(\mu)=\mu(1/\Lambda(\mu)-1-\theta)$.
+		      The constant $\kappa$ depends only on $(\alpha,p_A,p_N,\theta,\mu_{\max})$; under union-triggered audits it also depends on $\alpha_-$ and $\rho_\pm$.
+		      We have $\kappa=0$ if and only if $\theta\ge\underline\theta$.
+	\end{enumerate}
+\end{proposition}
+\begin{proof}
+	Solve the nonpositive excess-payoff inequality for the fine at each violation, then maximize the requirement over the deviation domain. Fixed and proportional sanctions behave differently near zero and at large gain.
+	(i) Since $\Lambda\le p_A$ and $\Lambda\le1$, $U(\mu)\ge\sigc\mu[1-(1+\theta)p_A]-f_0\to\infty$.
+	(ii) With $f_0=0$, $U(\mu)=\sigc\mu[1-(1+\theta)\Lambda(\mu)]$.
+	If $(1+\theta)\Lambda_0\ge1$, monotonicity gives $U\le0$; otherwise, continuity gives $U(\mu)>0$ for small $\mu$.
+	(iii) Dividing by $\Lambda(\mu)>0$ shows that $U(\mu)\le0$ if and only if $f_0\ge\sigc \psi(\mu)$.
+	The function $\psi$ is continuous with $\psi(0^+)=0$.
+	If $\mu_{\max}<\infty$, $\psi$ is therefore bounded on $(0,\mu_{\max}]$.
+	If $\mu_{\max}=\infty$ and $(1+\theta)p_A>1$, then $\psi\to-\infty$.
+	If $\mu_{\max}=\infty$ and $(1+\theta)p_A=1$, then $\psi(\mu)=(p_A-p_N)\mu[1-\beta(\mu)]/(p_A\Lambda(\mu))\to0$ because $1-\beta$ has a Gaussian tail.
+	In each case $\kappa<\infty$.
+	Finally, $\psi\le0$ on $(0,\mu_{\max}]$ if and only if $(1+\theta)\Lambda_0\ge1$, by continuity and monotonicity of $\Lambda$.
+\end{proof}
+For perspective, the FERC MPH Rockaway settlement \cite{ferc2026rockaway} imposed total civil penalties of \$185,000, about $0.3$ times the \$626,642 in disgorgement (totals including amounts previously paid to NYISO) and far below the illustrative proportional-only threshold $\underline\theta=19$ at $\alpha=0.05$, $p_A=1$ and $p_N=0$; this single case motivates considering fixed fines and nonalarm audits ($p_N>0$), but does not calibrate the model's sanction or audit parameters.
+
+% Scaling and the binding violation
+\begin{remark}
+	\label{rem:scaling}
+	By homogeneity, the minimum deterrent fine is $f_0=\sigc\kappa$ with $\kappa$ dimensionless.
+	Holding $\mu_{\max}$ fixed in normalized units, halving the verification-error standard deviation (with the correlation structure and gain weights fixed) halves $\sigc$ and hence the deterrent fine.
+	If instead the physical excess-gain cap $\bar G$ is fixed, the minimum fine is
+	\begin{equation*}
+		f_{0,\min}(\sigc;\bar G)=\sup_{0<G\le\bar G}\max\left\{0,G\left[\frac{1}{\Lambda(G/\sigc)}-1-\theta\right]\right\}.
+	\end{equation*}
+	For fixed $G>0$ and fixed audit and sanction parameters, $\Lambda(G/\sigc)$ is nonincreasing in $\sigc$, so the expression inside the supremum is nondecreasing in $\sigc$.
+	Thus better telemetry weakly lowers the required fine for a fixed physical gain cap, but the reduction need not be proportional because $\mu_{\max}=\bar G/\sigc$ changes.
+	More generally, if the monitor observes $\V{y}$ through a map $\M{H}$ as in \cref{thm:minimax}(b), the same comparisons apply with $\sigc$ replaced by $\sigma_c(\M{H})$; \cref{thm:minimax}(c) implies that the deterrent fine weakly falls as information increases, holding the specified gain domain and enforcement policy fixed.
+	For the single-tail benchmark with $p_A=1$, $p_N=0$, and $\alpha=0.05$, we obtain $\underline\theta=19$.
+	With $\theta=0$ and $0<\mu\le6$, we obtain $\kappa\simeq3.472$, attained at $\mu\simeq0.537$, where $\beta(\mu)\simeq0.134$.
+	The binding threat is therefore a \emph{stealthy} violation.
+	In contrast to the baseline models in \cite{becker1968crime,polinsky2000economic}, and in line with inspection games \cite{avenhaus2002inspection}, the violator here chooses its detection probability through the size of its deviation.
+	Suppose next that compliant audits cost the operator $\kappa_{\mathrm{fa}}$ and that $\V{\delta}^{\tau}$ is the prescribed compliant action.
+	The deterrence condition becomes $f_0\ge\sup_{0<\mu\le\mu_{\max}}\{\sigc \psi(\mu)+\kappa_{\mathrm{fa}}\Lambda_0/\Lambda(\mu)\}$, which raises the required fine by at most $\kappa_{\mathrm{fa}}$.
+	If the operator may instead choose any $\V{\delta}\in \Set{D}_0$, it may prefer a compliant deviation smaller than $\V{\delta}^{\tau}$ that lowers its alarm rate, and this benchmark need not apply.
+\end{remark}
+
+\paragraph{Uncertainty about measurement quality.}
+The observation covariance may be private to the monitor even when the operator knows its own gain weights.
+Suppose the aligned screen is calibrated at the actual scale $\sigc$, but the operator believes the scale to be $\sigma_{\mathrm{bel}}>0$.
+If it targets the perceived excess-gain boundary $G=\mu^\star\sigma_{\mathrm{bel}}$ and that gain is feasible, its actual alarm probability is
+\begin{equation}
+ \beta_{\mathrm{act}}=\Phi\left(\mu^\star\frac{\sigma_{\mathrm{bel}}}{\sigc}-z_{1-\alpha}\right).
+ \label{eq:variance-miscalibration}
+\end{equation}
+Underestimating the scale leaves part of the true gain boundary unexploited, whereas overestimating it yields an alarm probability exceeding $\bar q$.
+This comparison concerns a specified gain-targeting policy, not an optimal response under a prior.
+The scale can only remain private to the extent that the disclosed screen and other information do not identify it: for example, if $\V{c}$, $\tau$, and $\alpha\ne1/2$ are known, disclosure of the raw cutoff $\tau\|\V{c}\|_1+z_{1-\alpha}\sigc$ reveals $\sigc$.
+
+For an interval-uncertainty benchmark, suppose the operator knows only that the positive scale belongs to $[\underline\sigma_c,\overline\sigma_c]$, that the monitor calibrates its aligned screen at the realized scale, and that the same excess-gain interval $[0,\bar G]$ is attainable in every state.
+A robust operator maximizes $G$ subject to alarm probability at most $\bar q$ for every admissible scale.
+Since $\Phi(G/\sigc-z_{1-\alpha})$ is nonincreasing in $\sigc$ for $G\ge0$, the robust boundary is
+\begin{equation}
+ G_{\mathrm{rob}}=\min\{\bar G,\mu^\star\underline\sigma_c\}.
+ \label{eq:robust-gain}
+\end{equation}
+Conversely, for fixed audit and sanction parameters and costless compliant audits, a common fixed fine that deters uniformly over these states must cover the least accurate observation model.
+Indeed, $\Lambda(G/\sigc)$ is nonincreasing in $\sigc$ for fixed $G>0$, so the smallest uniform fixed fine is
+\begin{equation}
+ f_{0,\mathrm{rob}}=\sup_{0<G\le\bar G}\max\left\{0,G\left[\frac{1}{\Lambda(G/\overline\sigma_c)}-1-\theta\right]\right\}.
+ \label{eq:robust-fine}
+\end{equation}
+Equivalently, this is $\overline\sigma_c\kappa$ evaluated with $\mu_{\max}=\bar G/\overline\sigma_c$.
+If instead the normalized feasible domain is held fixed across states, the uniform fine is $\overline\sigma_c\kappa$ with that common domain.
+The two calculations distinguish a fixed physical gain cap from a fixed normalized cap.
+These are robust, calibrated-screen comparisons: they do not solve a Bayesian game with private covariance, endogenous disclosure, or an operator learning the measurement law from past alarms and audits.
+
+\subsection{Stealth substitution under an audit budget}
+\Cref{prop:penalty} assumes that audits are unlimited.
+In practice, audits are scarce and must be rationed across windows, which links today's audit intensity to tomorrow's deterrence.
+We retain the complete-information scalar benchmark; private and time-varying measurement quality would require additional information states and beliefs in the recursion.
+Let $n$ be the number of remaining windows and $m$ the number of remaining audits.
+After an alarm, the monitor audits with probability $p\in[0,1]$, and $p_N=0$.
+The operator either plays $\V{\delta}^{\tau}$, whose alarm probability is $\alpha$, or commits a material violation $\mu\in[\underline\mu,\mu_{\max}]$ with $0<\underline\mu\le\mu_{\max}<\infty$.
+A compliant audit costs the operator $\kappa_{\mathrm{fa}}$ and uses one audit, while a proven violation is sanctioned and ends the game.
+Let $W_k=V(n-1,m)$ be the operator's continuation value when the audit is retained.
+The payoff from violation is then
+\begin{equation}
+	V^V(p,\mu)=\sigc\mu+W_k-p\beta(\mu)\big[(1+\theta)\sigc\mu+f_0+W_k\big].
+	\label{eq:stageV}
+\end{equation}
+
+% Stealth substitution
+\begin{proposition}
+	\label{prop:stealth}
+	Fix a stage with $m\ge1$ and $f_0+W_k\ge0$, and treat $W_k$ as a parameter.
+	Let the set of intensities chosen conditional on violating be
+	\begin{equation*}
+		\Set{M}=\arg\max_{\mu\in[\underline\mu,\mu_{\max}]}V^V(p,\mu).
+	\end{equation*}
+	Every selection from $\Set{M}$ is nonincreasing in $p$.
+	For $p>0$, every selection is also nonincreasing in $f_0$, $\theta$, and $W_k$.
+	Hence the selected alarm probability $\beta(\mu^*)$ is nonincreasing in audit intensity and, for $p>0$, in the sanction parameters.
+\end{proposition}
+\begin{proof}
+	Conditional on a violation, enforcement changes the slope of the violating payoff. Decreasing differences order maximizing intensities without assuming the optimizer is unique.
+	The set $\Set{M}$ is nonempty because $V^V$ is continuous on a compact interval.
+	Let $\varphi$ be the standard normal density, so $\beta'(\mu)=\varphi(\mu-z_{1-\alpha})>0$.
+	The cross-partial of $V^V$ in $(\mu,p)$ is $-\beta'(\mu)[(1+\theta)\sigc\mu+f_0+W_k]-\beta(\mu)(1+\theta)\sigc$, which is strictly negative because $\mu\ge\underline\mu>0$ and $f_0+W_k\ge0$.
+	For $p>0$, the cross-partials in $\mu$ and $f_0$, $W_k$, and $\theta$ are $-p\beta'(\mu)$, $-p\beta'(\mu)$, and $-p\sigc[\beta'(\mu)\mu+\beta(\mu)]$, all strictly negative.
+	Strictly decreasing differences imply that every selection is nonincreasing \cite{topkis1998supermodularity}.
+\end{proof}
+Stronger enforcement therefore does not merely reduce violations; it shifts the violations that remain toward stealthier, lower-alarm intensities.
+This is a stagewise selection effect, and the full recursion that determines $W_k$ and the equilibrium audit intensity is developed in \cref{app:sequential}.
+
+\section{Audit-budget benchmark}\label{app:sequential}
+This section develops the recursion behind \cref{prop:stealth} under the complete-information scalar benchmark of \cref{sec:scalar}.
+Let $c_a\ge0$ be the monitor's audit cost and $\eta\ge0$ its harm per unit of excess gain.
+An audit that proves a violation recovers all harm and gives the monitor continuation value zero.
+Let $W_k=V(n-1,m)$ and $W_u=V(n-1,m-1)$ be the operator's continuation values after retaining and using an audit, and let $\Psi_k=\Psi(n-1,m)$ and $\Psi_u=\Psi(n-1,m-1)$ be the corresponding values for the monitor.
+The stage payoffs are
+\begin{equation*}
+	\begin{aligned}
+		V^C&=W_k-\alpha p(\kappa_{\mathrm{fa}}+W_k-W_u), \\
+		\Psi^C&=\Psi_k-\alpha p(c_a+\Psi_k-\Psi_u), \\
+		\Psi^V&=-\eta\sigc\mu+\Psi_k+p\beta(\mu)(\eta\sigc\mu-\Psi_k-c_a),
+	\end{aligned}
+\end{equation*}
+together with $V^V$ from \cref{eq:stageV}.
+The boundary conditions are $V(0,m)=\Psi(0,m)=0$, $V(n,0)=n\sigc\mu_{\max}$, $\Psi(n,0)=-n\eta\sigc\mu_{\max}$, and $(V,\Psi)(n,m)=(V,\Psi)(n,n)$ for $m>n$.
+Stage equilibria exist because strategy sets are compact and payoffs continuous \cite{glicksberg1952further}, although continuation values may depend on equilibrium selection.
+If violation occurs with probability $\varpi$ at intensity $\mu$, the monitor's payoff has slope in $p$
+\begin{equation}
+	\Delta(\varpi,\mu)=\varpi\beta(\mu)(\eta\sigc\mu-\Psi_k-c_a)-(1-\varpi)\alpha(c_a+\Psi_k-\Psi_u).
+	\label{eq:slope}
+\end{equation}
+An interior single-intensity equilibrium with $c_a+\Psi_k-\Psi_u>0$ and $\eta\sigc\mu^*-\Psi_k-c_a>0$ satisfies
+\begin{equation}
+	\varpi^*=\frac{\alpha(c_a+\Psi_k-\Psi_u)}{\alpha(c_a+\Psi_k-\Psi_u)+\beta(\mu^*)(\eta\sigc\mu^*-\Psi_k-c_a)},\qquad V^C(p^*)=V^V(p^*,\mu^*)=\max_{\mu}V^V(p^*,\mu).
+	\label{eq:eq}
+\end{equation}
+The resulting values are $V(n,m)=V^C(p^*)$ and $\Psi(n,m)=\Psi_k-\varpi^*\eta\sigc\mu^*$.
+Holding continuation values fixed, $\varpi^*$ decreases in $\mu^*$, because $\beta(\mu)(\eta\sigc\mu-\Psi_k-c_a)$ is increasing wherever it is positive: the monitor tolerates less frequent but more intense violations.
+
+% Commitment benchmark
+\begin{proposition}
+	\label{prop:commit}
+	\begin{enumerate}[label=(\alph*)]
+		\item If $c_a+\Psi_k-\Psi_u>0$, every stage equilibrium has a material violation with positive probability.
+		\item Let the monitor commit to $p\in(0,1]$, with $m\ge n$ and $\kappa_{\mathrm{fa}}=0$, and let indifference favor $\V{\delta}^{\tau}$.
+		      Then the operator complies in every window if and only if $f_0\ge\sigc\sup_{\mu\in[\underline\mu,\mu_{\max}]}\max\{0,\psi(\mu)\}$, with $\psi$ from \cref{prop:penalty} and $(p_A,p_N)=(p,0)$.
+		      The expected audit cost is $n\alpha pc_a$ under safe-harbor compliance and $n\alpha_hpc_a$ under honest reporting.
+	\end{enumerate}
+\end{proposition}
+\begin{proof}
+	Distinguish ex post audit incentives from ex ante commitment. When all owners comply, costly auditing loses its immediate benefit; commitment prevents the monitor from simply stopping.
+	(a) If $\varpi=0$, then $\Delta<0$, so the monitor's best response is $p=0$.
+	But then $V^V(0,\mu_{\max})=\sigc\mu_{\max}+W_k>W_k=V^C(0)$, so the operator would violate, a contradiction.
+	(b) Since $m\ge n$, the budget never binds, so $W_k=W_u$.
+	Under future compliance with $\kappa_{\mathrm{fa}}=0$, $W_k=0$, so $V^V-V^C=U(\mu)$ from \cref{eq:U}.
+	In the last window, the operator complies if and only if the stated condition holds; backward induction then extends the conclusion to every window.
+	The audit-cost expressions follow because each window raises an alarm with probability $\alpha$ under $\V{\delta}^{\tau}$ and $\alpha_h$ under $\V{\delta}=\V{0}$.
+\end{proof}
+The commitment threshold in \cref{prop:commit}(b) uses the material-violation interval $[\underline\mu,\mu_{\max}]$, unlike the full positive-gain domain $(0,\mu_{\max}]$ in \cref{prop:penalty}.
+The constant $\kappa$ depends on the violation domain as well as the audit and sanction parameters; restricting the domain can weakly reduce the required fine, and the two thresholds coincide only if the restricted domain retains a maximizing violation (or both thresholds vanish).
+With $\kappa_{\mathrm{fa}}>0$ under committed compliance, $W_k=W_u=-(n-1)\alpha p\kappa_{\mathrm{fa}}$, and
+\begin{equation*}
+	V^V-V^C=\sigc\mu-p\beta(\mu)[(1+\theta)\sigc\mu+f_0+W_k]+\alpha p\kappa_{\mathrm{fa}}.
+\end{equation*}
+Friction thus erodes deterrence through two channels: it reduces the effective fine to $f_0+W_k$, and violation lets the operator avoid the compliant-audit burden $\alpha p\kappa_{\mathrm{fa}}$.
+
+\subsection{A certificate for shared audit budgets}\label{sec:fleet-certificate}
+Individual audit probabilities in a fleet depend on other owners' scores and the shared budget. We seek a simple sufficient condition for the signed-deviation stage game in \cref{sec:general-game}, without assuming any particular ranking or Gaussian calibration.
+
+\begin{proposition}[Strict stagewise deterrence under shared audits]\label{prop:fleet-floor}
+Suppose every positive unilateral gain of owner $i$ is bounded by $\bar G_i$ and every nonzero deviation has conditional audit probability at least $\underline\Lambda_i$. Under \cref{eq:fleet-stage-payoff}, truthful reporting is a strict stage best response against all feasible rival reports if
+\begin{equation}
+ \underline\Lambda_i>\frac{\bar G_i}{\bar G_i+f_0}.
+ \label{eq:fleet-floor}
+\end{equation}
+For a forced policy with mean audit quota $b_k$ and probability $\rho_k$ of choosing a uniform subset from all $N$ owners, one may take $\underline\Lambda_i=\rho_k b_k/N$ if the quota and mixture are fixed before reports and the uniform draw is independent of ranking. Eligibility restrictions apply only to the ranked branch. This audit floor is stated only for forced policies.
+\end{proposition}
+\begin{proof}
+Fix the private type, contemporaneous rival reports and a nonzero deviation. Its expected incremental utility is $G_i-\Lambda_i(G_i^++f_0)$. If $G_i\le0$, this is strictly negative because $f_0>0$ and the hypothesized floor is positive. If $G_i>0$, the expression becomes $(1-\Lambda_i)G_i-\Lambda_i f_0$. It is increasing in gain and decreasing in audit probability. Hence replacing the gain by its upper bound and the audit probability by its lower bound yields
+\begin{equation*}
+ G_i-\Lambda_i(G_i^++f_0)\le(1-\underline\Lambda_i)\bar G_i-\underline\Lambda_i f_0<0,
+\end{equation*}
+where the final inequality is exactly \cref{eq:fleet-floor}.
+
+For the coverage bound, condition first on the random integer quota $m_k$. A uniform subset of $m_k$ among all $N$ owners contains owner $i$ with probability $m_k/N$. Averaging over the quota gives $b_k/N$. The uniform branch therefore contributes $\rho_k b_k/N$ to inclusion; the ranked branch can only add nonnegative probability. The bound does not depend on the owner's score or its ranked-branch eligibility. We restrict this certificate to forced policies, for which the quota is spent; optional policies require their inclusion probabilities to be checked separately.
+\end{proof}
+If the condition holds for every owner, strict pointwise comparisons remain strict after averaging over rivals, so truth is strictly dominant and the truthful stage BNE is unique on positive-probability types. Equivalently, for $\rho_k b_k>0$, the sufficient fine is $f_0>\bar G_i(N/(\rho_k b_k)-1)$. More owners, higher gain bounds or fewer audits increase the required sanction. Failure of this sufficient test is not proof of a profitable deviation; passing it does not constrain exogenous exploration or certify dynamic incentives.
+
+\subsection{Worked example: sanction thresholds}\label{sec:report-enforcement}
+\textbf{More precise gain measurement reduces the sanction burden.} An alarm triggers an audit with probability $p_A$ and a nonalarm with probability $p_N$.
+A successful audit verifies physical availability and recovers the excess gain, together with a fixed fine $f_0$ and proportional fine $\theta G$.
+In the calibrated scalar benchmark, gain $G=\sigma_c\mu$ produces alarm probability $\beta(\mu)=\Phi(\mu-z_{1-\alpha})$, where $\Phi$ is the normal cdf.
+Deterrence requires nonpositive expected excess payoff.
+For a fixed normalized gain cap $\mu_{\max}$, the minimum fixed fine is $f_0=\sigma_c\kappa$, where $\kappa$ depends on the audit policy, sanctions and violation domain (\cref{prop:penalty}).
+Halving the verification-error SD halves this fine only with the normalized cap held fixed.
+With a fixed physical gain cap $\bar G$, better telemetry weakly lowers the fine, but not necessarily proportionally (\Cref{rem:scaling}).
+\Cref{tab:report-deterrence} compares the deterrence thresholds across alarm designs.
+
+\begin{table}[H]
+	\centering
+	\small
+	\caption{Deterrence thresholds for $p_A=1$, $p_N=0$, $0<\mu\le6$; the $\kappa$ column uses $\theta=0$.
+	Values rounded to three decimals.}
+	\label{tab:report-deterrence}
+	\setlength{\tabcolsep}{4pt}
+	\begin{tabular}{@{}p{0.40\linewidth}rrrr@{}}
+		\toprule
+		Alarm design & \shortstack{$\underline\theta$\\(proportional only)} & \shortstack{$\kappa$\\(fixed only)} & \shortstack{Binding\\$\mu$} & \shortstack{Alarm\\prob.}\\
+		\midrule
+		Single tail, $\alpha=0.05$ & 19.000 & 3.472 & 0.537 & 0.134\\
+		One Bonferroni tail, $0.025$ (also strategic union, to shown precision) & 39.000 & 6.433 & 0.485 & 0.070\\
+		Union of both tails, $0.025$ each (restricted to profitable-hour support) & 19.115 & 4.824 & 0.630 & 0.116\\
+		\bottomrule
+	\end{tabular}
+
+	\smallskip
+	\parbox{\linewidth}{\footnotesize The restricted-support union thresholds understate the sanction burden against a strategic operator.
+In the canonical week, payoff-neutral overstatement can shift the withholding score by $21.573$ standard deviations, making the opposite alarm probability less than $10^{-122}$.
+The strategic union therefore requires the Bonferroni-tail thresholds to the displayed precision (\cref{sec:numerics-enforcement}).
+Scoring or auditing zero-gain deviations can close this channel.}
+\end{table}
+The union calculation uses the restricted overstatement class in \cref{sec:scalar}.
+At $p_A=0.6$, $\theta=1$, increasing $p_N$ from zero to 0.1 reduces $\kappa$ from 5.610 to 2.413.
+By construction, the single-tail fixed-fine binding violation lies on the linear-surrogate evasion frontier at tolerated detection probability $\bar q=\beta(\mu)\simeq0.134$, with excess gain approximately $0.537\sigma_{c_+}\simeq338$ monetary units in the overstatement tail; $\bar q=0.8$ is therefore a comparison benchmark, not the economically binding level.
+
+Stronger enforcement can also shift \emph{remaining} violations toward lower alarm probabilities (\cref{prop:stealth}).
+This is conditional on violating and on a fixed continuation value, not a statement about total harm or equilibrium violation frequency.
+Nonpositive payoff makes compliance a best response; strict negativity or a compliance tie-break is needed to exclude indifferent violations.
+A reporting tolerance can legalize gain as well as reduce honest-point alarms (\cref{cor:tol}).
+
+\textbf{The generator may not know the monitor's accuracy.} The preceding strategic response calculations are complete-information benchmarks, requiring knowledge of $\sigma_c$ rather than the full covariance matrix.
+Statistical guarantees and pointwise deterrence conditions need no such knowledge.
+If the generator only knows that $\sigma_c$ lies in a positive interval, robust evasion is governed by its smallest possible value, whereas uniform deterrence must account for its largest (\cref{sec:scalar}).
+Disclosure or repeated feedback may reveal the scale; an incomplete-information equilibrium is not solved here.
+
+\begin{figure}[H]
+	\centering
+	\reportfigure{60-canonical-enforcement}{2.3in}
+	\caption{Single-tail ($\alpha=0.05$) normalized deterrent fines and conditional response for different values of $f_0/\sigma_c$, $\theta$ and $W_k/\sigma_c$.
+	The six policy bars are ordered $(p_A,p_N,\theta)=(1,0,0),(0.6,0,0),(0.6,0.1,0),(0.6,0,1),(0.6,0.1,1),(1,0,19)$.}
+	\label{fig:report-enforcement}
+\end{figure}

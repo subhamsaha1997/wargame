@@ -1,0 +1,155 @@
+\section{Controlled numerical benchmarks: protocol and verification}\label{app:numerics}
+This section isolates and verifies the theoretical mechanisms using controlled synthetic inputs.
+Experiments 56--62 use the synthetic week, scalar enforcement and fixed-mode hybrid benchmarks described below; the historical-input application is a distinct study in \cref{app:five-farm}.
+We do not reconstruct an observed market event.
+The primary evaluation window comprises $T=168$ hourly intervals, with shared export limit $K=40$ and report cap $\bar\ell=60$ (MW).
+Hour labels in the text and figures are 1-based: hour $h$ corresponds to $t=h-1$.
+For $t=0,\ldots,167$, define the synthetic availability forecast $18+8\sin(2\pi t/24)+3\cos(2\pi t/168)$, and generate physical availability $\hat q_t$ by adding an independent uniform innovation on $[-4,4]$.
+This availability forecast is used only to construct the synthetic operating trajectory; it is distinct from the post-report verification reference $q_t^{\mathrm{ref}}=\hat q_t+e_t$, whose error is specified separately below.
+The other reports and margin are $S_t=20+7\cos(2\pi(t+3)/24)$ and $M_t=30+55\sin(2\pi(t-4)/24)$, respectively.
+We fix the random seed at $20261207$ and condition on the resulting operating trajectory.
+The reference covariance is $\M{\Sigma}_{ij}=s_e^2(0.7)^{|i-j|}$, with $s_e=5$ unless varied, and is independent of the report.
+The covariance is fixed and known to the monitor in these experiments.
+The gain-frontier optimizations use the realized covariance and test as a worst-case benchmark; the scalar best-response calculations additionally assume that the operator knows the gain-weighted scale $\sigc$.
+They do not model learning the covariance or behavior under private measurement quality.
+Unless stated otherwise, we set $\tau=0$, the single-tail level $\alpha=0.05$, and $\bar q=0.8$.
+For the joint masking experiment, we instead allocate the system budget $\bar\alpha=0.05$ equally to the two tails, $\alpha_+=\alpha_-=0.025$.
+The comparison uses analytical Gaussian power; a common set of $20{,}000$ independent Gaussian draws checks the full-window power curves, while linear programs verify the relevant bounded gain frontiers.
+The executable protocol is provided in \texttt{benchmark.py}.
+
+\subsection{Directional incentives and the observability frontier}
+We compute the directional weights from \cref{lem:gain} over the common operating week.
+Overstatement is locally profitable in $33$ intervals, while withholding is profitable in $49$ intervals.
+The remaining intervals carry no incentive in the corresponding tail.
+The overstatement tail has $\sigma_{c_+}=629.33$, while the withholding tail has $\sigma_{c_-}=984.34$, in monetary units.
+We use these realized weights as the calibrated benchmark, not as a claim that private availability is known to the monitor.
+
+
+The common blind ellipsoid and its supporting half-space explain why the gain-aligned test is minimax: the feasible tangency point is blind to every level-$\alpha$ test, while the aligned test excludes every point of greater gain from its blind set.
+For the overstatement tail, the least-favorable point is nonnegative and satisfies the report bounds; the independently solved blind-set linear program returns $\Ev(\phi_{c_+};\bar q)=1564.82=\sigma_{c_+}\mu^\star$.
+For the withholding tail, $\V{\delta}^{1}=(\mu^\star/\sigma_{c_-})\M{\Sigma}\V{c}_-$ is also nonnegative and satisfies $\V{\delta}^{1}\le\hat{\V{q}}$, with minimum availability slack $\min_t(\hat q_t-\delta^1_t)=2.12$ MW.
+The corresponding linear program returns $\Ev(\phi_{c_-};\bar q)=2447.54=\sigma_{c_-}\mu^\star$, certifying the withholding-tail minimax frontier at the same single-tail level $\alpha=0.05$ and tolerated detection probability $\bar q=0.8$.
+
+
+We compare the aligned screen, a single Bonferroni tail at level $0.025$, and the omnibus $\chi^2$ screen at level $0.05$ along the gain-aligned alternative.
+Their normalized $80\%$ detection margins are $2.486$, $2.802$, and $7.141$, respectively.
+Splitting the level across the two tails increases the single-tail margin by $12.7\%$; this is not a claim about the power of their joint alarm.
+The omnibus margin is $2.87$ times the aligned single-tail margin at level $0.05$, and its gain-extreme alternative is feasible in the common report box.
+At equal system-level budgets, the ratio to the single Bonferroni-tail margin is $7.141/2.802\simeq2.55$.
+Because the union alarm contains the relevant directional alarm, its blind set is contained in that tail's blind set, so 2.55 is a lower bound on the omnibus-to-aligned ratio for single-direction deviations; because payoff-neutral overstatement can suppress the opposite tail, it is approached in the linear benchmark when the report cap permits a sufficiently large shift.
+The gain boundaries at the tolerated detection probability scale linearly with $s_e$ over the tested range $[0.1,5]$ MW, while the normalized omnibus penalty increases with dimension as predicted by \cref{prop:chi2}.
+Across the full-window power grid, the largest absolute Monte Carlo discrepancy is $0.0066$.
+
+
+\subsection{Predictable-weight robustness}\label{sec:numerics-weights}
+We next isolate the two cases in \cref{prop:misspec} using the same overstatement weights and report box.
+The conservative benchmark multiplies each true weight by an hour-specific factor $m_t\in[1.15,1.60]$, since a common positive factor would leave the normalized test unchanged.
+The factors are deterministic, not randomly drawn: the protocol sets $m_t=1.15+0.45(1+\sin(2\pi t/T))/2$ with $T=168$.
+The missed-regime benchmark instead sets the weight at hour 56 ($t=55$) to zero and leaves the others unchanged.
+These are controlled weight-error scenarios, not estimators of private availability; the screen weights are held fixed as reference noise varies.
+True-gain evasion values are obtained by maximizing over the corresponding blind half-space and the report box.
+At zero tolerance, write $\widehat c_t=m_tc_t$ and $\sigma_{\widehat c}=(\widehat{\V{c}}^\top\M{\Sigma}\widehat{\V{c}})^{1/2}$.
+When the report box does not bind the gain-maximizing profiles, the ratio of the misspecified and calibrated evasion values is
+\begin{equation*}
+	\frac{\mathcal E_c(\phi_{\widehat c};\bar q)}{\mathcal E(\phi_c;\bar q)}
+	=\frac{\sigma_{\widehat c}}{\sigma_c\min_{t:c_t>0}m_t}.
+\end{equation*}
+Indeed, the misspecified blind half-space has budget $\mu^\star\sigma_{\widehat c}$, and concentrating it in an hour with the smallest multiplier among positive-gain hours maximizes true gain; the calibrated budget is $\mu^\star\sigma_c$.
+At $s_e=10^{-3}$, the minimum active multiplier is $1.150157$ (hour 126), and the ratio from this expression and the bounded linear program is $1.213734$, below the sharper one-sided bound $1.60$ (the general two-sided bound is $2.56$).
+In contrast, omitting hour 56 leaves a gain floor of $771.26=c_{+,55}(\bar\ell-\hat q_{55})$ even as $s_e\to0$.
+The distinction is between calibration error, whose linear-gain cost shrinks with reference uncertainty, and a missing gain direction, which requires a complementary observation or screen.
+
+For an exact settlement gain diagnostic, evaluate the original allocation \cref{eq:alloc} at the same overstatement profiles.
+In particular, define $R_T=\sqrt{\bar\lambda_T}$ as in \cref{prop:chi2} and $\V{r}_c=\M{\Sigma}\V{c}/\sigc$.
+For $\V{\delta}=\mu^\star\V{r}_c$, $\V{\delta}=R_T\V{r}_c$, and $\V{\delta}=(\bar\ell-\hat q_{55})\V{\iota}_{55}$, respectively, compute $\sum_t M_t[x_t(\hat q_t+\delta_t)-x_t(\hat q_t)]$.
+This yields $996.75$, $1573.85$, and $31.26$, compared with linear surrogate gains $1564.82$, $4494.33$, and $771.26$.
+These are exact settlement gains evaluated at selected profiles, not optimized nonlinear evasion values.
+The omitted coordinate remains profitable despite saturation, and its score shift is zero.
+
+\paragraph{Optimized exact settlement gain.}
+For each active overstatement hour, put $d_t=\hat q_t+S_t$ and $Q_t=M_t^+KS_t$.
+Its exact gain as a function of $u_t$ is the minimum of $Q_tu_t/[d_t(d_t+u_t)]$ and the saturation gain in \cref{lem:surrogate-direction}(iii).
+The aligned problem is separable under the single score budget $\mu^\star\sigc$.
+Let $\bar u_t$ be the lesser of the report and saturation limits on overstatement, using the report limit alone when saturation cannot be reached.
+For positive score weights, the optimal deviation is the projection of $\sqrt{Q_t/(\nu_L c_t)}-d_t$ onto $[0,\bar u_t]$, with the positive multiplier $\nu_L$ chosen to exhaust the score budget when it binds.
+The calibrated solution gives $1407.481764$ monetary units, with the primal and dual values agreeing within $10^{-6}$.
+For each ellipsoid program, introduce auxiliary per-hour gains bounded above by the concave gain curve and its saturation value.
+Maximizing their sum subject to the report box and ellipsoid is a convex optimization problem when negative-gain hours are excluded or their losses are relaxed.
+For the lower-bound programs, we set $u_t=0$ only where $M_t<0$ and $\hat q_t+S_t>K$, leaving zero-payoff hours available to satisfy the correlated observation constraint.
+A feasible profile in the common blind ellipsoid of radius $\mu^\star=2.486475$ attains $1164.624093$, strengthening the universal exact minimax lower bound.
+In the omnibus ellipsoid of radius $\sqrt{\bar\lambda_T}=7.141412$, a feasible profile attains $1975.213576$ with alarm probability at most $\bar q=0.8$.
+The upper relaxation, retaining every hour but dropping negative-margin losses, attains the sum of individually attainable positive gains up to numerical precision.
+That sum, $1981.387514$, is a global upper bound on exact evasion, independent of solver optimality.
+Thus the omnibus evasion value lies in $[1975.21,1981.39]$ (rounded outwards), and the certified exact omnibus-to-aligned ratio lies between $1.40336$ and $1.40776$.
+The unrestricted omnibus maximum and exact minimax detector remain open.
+The executable exact-gain protocol, including feasible deviation vectors and primal/dual checks, is available through \texttt{benchmark.py} with the \texttt{--exact-only} option.
+For the exact aligned-screen comparison at $s_e=5$ MW, maximizing the concave objective on its positive-gain support under each score budget gives $1407.48$, $1424.64$, and $1390.33$ monetary units for the calibrated, conservative and omitted-weight screens, respectively.
+These values follow by solving the one-dimensional Lagrange-multiplier equation for the separable concave allocation problem, clipping each hour to its report and saturation limits.
+The conservative envelope therefore increases the exact evasion value by $17.15$ monetary units, whereas omitting hour 56 in this particular instance reduces the full-window value by $17.15$ monetary units because the score is also renormalized.
+Both differences are calculated from the unrounded benchmark values before rounding to two decimal places.
+At $s_e=10^{-3}$ MW the corresponding values are $0.313$, $0.380$, and $31.559$ monetary units, illustrating why the missed incentive is especially damaging at high reference precision.
+
+
+\subsection{Enforcement and mixed-sign masking}\label{sec:numerics-enforcement}
+We normalize monetary quantities by $\sigc$ and evaluate the scalar utility in \cref{eq:U} on $0<\mu\le6$, holding this normalized upper bound fixed.
+For $p_A=1$, $p_N=0$, and $\theta=0$, the single-tail level $\alpha=0.05$ gives $\kappa=3.472$, attained at $\mu\simeq0.537$; the proportional-only threshold is $\underline\theta=19$.
+Under a two-tail Bonferroni system at $0.025$ per tail, using the relevant tail alone gives $\underline\theta=39$ and $\kappa\simeq6.433$ at $\mu\simeq0.485$.
+These are conservative sufficient thresholds for single-direction violations under union-triggered audits.
+For comparison, on the restricted positive-gain support described in \cref{sec:scalar}, the canonical week has $\rho_\pm\simeq-0.12847$ and $\beta_{\mathrm{union}}(0)\simeq0.049715$.
+Evaluating the union probability and maximizing the same scalar fine expression on $0<\mu\le6$ gives $\underline\theta\simeq19.115$ and $\kappa\simeq4.824$ at $\mu\simeq0.630$, for $p_A=1$, $p_N=0$ and the fixed-fine case $\theta=0$.
+These values are computed by numerical evaluation of the bivariate Gaussian cdf.
+Over payoff-neutral overstatement supported on strictly uncongested negative-margin hours, the largest attainable standardized opposite-score shift within the report cap is $\max_{\V{u}}\V{c}_-^\top\V{u}/\sigma_-=\sum_{t:\,\hat q_t+S_t<K,\,M_t<0}c_{-,t}(\bar\ell-\hat q_t)/\sigma_-$.
+The canonical week contains $23$ eligible hours, with a maximum unnormalized shift of $21234.91$ and $\sigma_-=984.34$, giving a standardized shift of $21.572682$.
+Direct evaluation of the allocation confirms that these capped deviations leave both the exact settlement gain and the overstatement score unchanged.
+The profitable-hour support is disjoint from these hours and admits normalized linear gains throughout $(0,6]$.
+For a standardized shift $b=21.572682$, the union probability is
+\begin{equation*}
+	\beta_{\mathrm{union},b}(\mu)=1-\Phi_2(z_{1-\alpha_+}-\mu,z_{1-\alpha_-}+b;\rho_\pm).
+\end{equation*}
+The opposite-tail marginal alarm probability is $1-\Phi(z_{1-\alpha_-}+b)\simeq9.45\times10^{-123}$.
+Consequently, $\beta(\mu)\le\beta_{\mathrm{union},b}(\mu)\le\beta(\mu)+9.46\times10^{-123}$ for the single Bonferroni tail $\beta$ at $\alpha_+=0.025$.
+The resulting proportional-only threshold and fixed-only threshold differ from their single-tail values by at most $1.52\times10^{-119}$ and $9.09\times10^{-119}$, respectively, using $\beta(\mu)\ge0.025$ and $\mu\le6$ in the fine expression.
+Because the single-tail thresholds are sufficient for the full single-signed overstatement class and the payoff-neutral construction attains them to this precision, the strategic union thresholds in the linear-surrogate enforcement benchmark are $\underline\theta\simeq39.000$ and $\kappa\simeq6.433$ at binding $\mu\simeq0.485$ and alarm probability $0.070$.
+For the canonical overstatement scale, the fixed-only threshold is approximately $4048.25$ monetary units, compared with $3035.99$ under the profitable-support restriction.
+These are alternative sanction designs, not a requirement to impose both fines simultaneously.
+With $p_A=0.6$ and $\theta=1$, increasing $p_N$ from $0$ to $0.1$ lowers $\kappa$ from $5.610$ to $2.413$.
+For $p_A=0.6$ and $\theta=0$, the finite-domain fixed-fine threshold is not an unbounded-domain deterrence guarantee, since $(1+\theta)p_A<1$.
+The fixed fine scales linearly as $f_0=\sigc\kappa$ for the common normalized domain.
+We also evaluate \cref{eq:stageV} on the material-violation interval $[0.05,6]$ to compare conditional best responses as audit intensity and sanctions change, holding $W_k$ fixed within each comparison.
+The result illustrates stealth substitution, not a solved dynamic equilibrium or the unconditional decision to violate.
+
+
+The zero-cost masking construction in \Cref{rem:mask} is evaluated at the first two uncongested negative-margin intervals of the common week (hours 20 and 21, corresponding to $t=19$ and $t=20$).
+Their margins are $M_{19}\simeq-8.9$ and $M_{20}\simeq-17.6$, respectively.
+Withholding in the former and offsetting by payoff-neutral overstatement in the latter leaves both directional score means equal to zero.
+With $\bar\alpha=0.05$ and $\alpha_+=\alpha_-=0.025$, the exact settlement gain rises to $88.07$ monetary units over the feasible sweep, yet the joint alarm probability stays at its null value, about $0.0497$, computed using the joint Gaussian score law rather than independence of the tails.
+The full-dimensional omnibus screen responds to the deviation but reaches only about $0.279$ alarm probability at the largest feasible reallocation in this example.
+This demonstrates why a complementary omnibus screen can help without claiming that it eliminates mixed-sign evasion.
+
+
+\subsection{Co-located generation and storage}
+Finally, we isolate the gain-identification mechanism in \cref{cor:agg} using a fixed-mode, $24$-interval claim trajectory.
+Nominal generator output is $10$ MW; the battery charges at $2$ MW during the first $12$ intervals and discharges at $1.62$ MW during the remaining $12$ intervals, with charge and discharge efficiencies $0.9$, initial and terminal stock $12$ MWh, capacity $35$ MWh, and a $4$ MW power bound.
+Generator claims lie in $[0,20]$ MW and net claims in $[0,40]$ MW.
+For $t=0,\ldots,23$ (hours 1--24), the assumed component weights are $c_t^{\mathrm G}=8+2\sin(2\pi t/24)$ and $c_t^{\mathrm B}=5+2\cos(2\pi t/24)$.
+A linear program identifies a feasible aggregate-null, terminal-neutral reallocation $(\V{h},-\V{h})$ with gain $70.27$ monetary units, respecting the component power and stock constraints along the entire trajectory.
+Since this reallocation has positive gain and no aggregate mean shift, aggregate monitoring alone does not identify the gain even on the terminal-neutral subspace.
+
+Adding a generator-claim meter gives $\M{H}=[\M{I}\ \M{I};\ \M{I}\ \M{0}]$ (block notation), with independent aggregate and generator measurement errors of standard deviations $0.5$ and $s_G$ in MW.
+We take $\Set{D}_0=\{\V{0}\}$ and treat every nonzero feasible claim deviation as violating in this benchmark.
+To respect the exact terminal-stock constraint, let $\M{B}$ have orthonormal columns spanning $\{\V{\delta}:\V{\gamma}^\top\V{\delta}^{\mathrm B}=0\}$.
+Applying \cref{thm:minimax} in coordinates $\V{\delta}=\M{B}\V{d}$ gives the scale
+\begin{equation*}
+ \sigma_{\M{B}^\top\V{c}}(\M{H}\M{B})=\left((\M{B}^\top\V{c})^\top[(\M{H}\M{B})^\top\M{\Sigma}_y^{-1}(\M{H}\M{B})]^{-1}(\M{B}^\top\V{c})\right)^{1/2}.
+\end{equation*}
+For $s_G=0.75$ and $0.30$, the scales are $18.26$ and $11.05$, with corresponding minimax frontiers $45.40$ and $27.49$ monetary units; both aligned alternatives satisfy the physical claim bounds.
+At weaker meter precisions, a linear program also computes the exact bounded evasion value of the aligned screen.
+When the prescribed aligned alternative is infeasible, we do not identify this screen's value with the minimax frontier.
+The example demonstrates the improvement from identifying component-specific gain, not that a feasible alternative dispatch constitutes misconduct.
+
+
+Taken together, the experiments distinguish three effects: gain alignment removes the dimensionality cost of omnibus surveillance; calibration errors and missing gain directions have qualitatively different consequences; and component telemetry changes whether economic gain is identified at all.
+The resulting observability scale determines the enforcement burden under the stated scalar-game assumptions.
+Longer-horizon dispatch and learning are outside this controlled benchmark.
+The private-covariance comparisons in \crefrange{eq:variance-miscalibration}{eq:robust-fine} are analytical extensions; the numerical experiments above use the realized-law benchmark and do not estimate an incomplete-information equilibrium.
+
