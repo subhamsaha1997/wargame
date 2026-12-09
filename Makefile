@@ -122,12 +122,12 @@ $(FIGURE_DIR)/report/%.pdf: simulation/plots/report/%.gp FORCE
 
 .PHONY: final-report-proofs
 final-report-proofs:
-	cd manuscript && $(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error final-report-proofs.tex
+	cd manuscript && $(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error proofs.tex
 
-# Alternate submission build if the page limit includes appendices.
+# Compatibility target: the course report now always excludes proof appendices.
 .PHONY: final-report-main-only
 final-report-main-only: report-figures
-	cd manuscript && $(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error -jobname=final-report-main-only -usepretex='\def\CourseReportMainOnly{1}' final-report.tex
+	cd manuscript && $(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error -jobname=final-report-main-only final-report.tex
 
 .PHONY: storage
 storage:

@@ -4,7 +4,7 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage{microtype,graphicx,caption}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{4pt}
+\setlength{\parskip}{3pt}
 \linespread{1.0}
 \captionsetup{font=small,labelfont=bf,skip=3pt}
 \newcommand{\reportplot}[4]{%
@@ -16,21 +16,20 @@
 \newcommand{\E}{\mathbb E}
 \newcommand{\D}{\mathcal D}
 \input{course-theory}
-\input{course-proof-bodies}
 \title{Strategic Availability Misreporting and Statistical Surveillance}
 \author{Ziqi Wei \and Nicolas Acevedo V \and Subham Saha}
 \date{}
 \begin{document}
 \maketitle
-\section{(a) Setting and research questions}
+\section{Setting and research questions}
 Wind generators compete for a shared export connection. Owners may exaggerate availability at positive margins or withhold at negative margins. Capability is private and audits scarce. Adaptation to settlements and sanctions changes rivals' incentives and the monitor's training data: surveillance is an instrument for shaping strategic behavior.
 
 We ask: (i) what reporting incentives and information limits determine the reporting-game equilibrium? (ii) Does decentralized learning converge, cycle, coordinate or exploit monitoring gaps? (iii) How should the monitor commit scarce audit resources? (iv) How robust are the induced behaviors to operational and policy changes? (v) Can deterrence be guaranteed at acceptable operational cost? We combine theory, finite-game diagnostics and a ten-owner wargame. Experiment IDs refer to numbered repository scripts.
-\section{(b) Literature and current practice}
-ISO New England requires GADS (Generating Availability Data System) reporting for conventional resources of at least 5 MW and consistent availability declarations and offers \cite{isone_gads,isone_ops}; its monitor investigates violations and may mitigate \cite{isone_monitor}. A related NYISO GADS case (two colocated 60.5 MW Rockaway units) involved an unreported 2.7 MW derate, inaccurate data and oversold capacity and reserves: civil penalties of \$185,000 (\$149,649 prior NYISO tariff sanction credited; \$35,351 to Treasury) and disgorgement of \$626,642 \cite{ferc}. This is not evidence of wind curtailment gaming. Actual dispatch is least-cost security-constrained economic dispatch \cite{isone_dispatch}; our proportional sharing rule, private capabilities, Gaussian references, perfect audits, exogenous margins and fines are stylized assumptions.
+\section{Literature and current practice}
+ISO New England requires GADS (Generating Availability Data System) reporting for conventional resources of at least 5 MW and consistent availability declarations and offers \cite{isone_gads,isone_ops}; its monitor investigates violations and may mitigate \cite{isone_monitor}. A related NYISO GADS case (two colocated 60.5 MW Rockaway units) involved an unreported 2.7 MW derate, inaccurate data and oversold capacity and reserves: civil penalties of~\$185,000 (\$149,649 prior NYISO tariff sanction credited;~\$35,351 to Treasury) and disgorgement of \$626,642 \cite{ferc}. This is not evidence of wind curtailment gaming. Actual dispatch is least-cost security-constrained economic dispatch \cite{isone_dispatch}; our proportional sharing rule, private capabilities, Gaussian references, perfect audits, exogenous margins and fines are stylized assumptions.
 
 Data verification and inspection games study deterrence and inspection timing \cite{avenhaus,inspection,canty}; adversarial detection studies statistical evasion \cite{hu,tondi}. False attestation in electricity markets motivates strategic reporting \cite{shan}, and action-value learning motivates our decentralized learner \cite{watkins}. We connect statistical identification to equilibrium, learning and audit commitment.
-\section{(c) Game formulation}\label{sec:course-game}
+\section{Game formulation}\label{sec:course-game}
 There are $N$ owners indexed by $i\in\Set{N}:=\{1,\ldots,N\}$ and one monitor. The horizon comprises $H$ surveillance windows, $k=1,\ldots,H$, each with $T$ one-hour dispatch intervals, $t=1,\ldots,T$. Suppress $k$ within a window. Owner $i$ privately observes availability $\V{q}_i\in\mathbb R_+^T$ and submits report $\V{\ell}_i=\V{q}_i+\V{\delta}_i$, where $\V{\delta}_i$ is the deviation in the admissible set $\Set{D}_i(\V{q}_i)$, which permits truth and nonnegative reports. Export capacity $K>0$ and operating margins $M_t$ are public. For rival claims $S_{i,t}=\sum_{j\ne i}\ell_{j,t}$, the accepted schedule and export are
 \begin{equation*}
  k_{i,t}=\min\left\{\ell_{i,t},\frac{K\ell_{i,t}}{\ell_{i,t}+S_{i,t}}\right\},\qquad x_{i,t}=\min\{q_{i,t},k_{i,t}\}.
@@ -68,7 +67,7 @@ The monitor is a Stackelberg leader in this stage commitment benchmark. Let $\Pi
  \inf_{\pi\in\Pi_{B_k}}\ \sup_{\sigma\in\operatorname{BNE}(\pi)}\E_{\sigma,\pi}[L_k+c_a A_k].
 \end{equation*}
 The supremum protects against adverse equilibrium selection. Changing $\pi$ changes best responses; deviations affect future beliefs and budgets. We compare commitments rather than solve dynamic equilibrium.
-\section{(d) Solution approach and benchmarks}
+\section{Solution approach and benchmarks}
 \coursegain
 The oracle gain weights need not be known before simultaneous reporting. Without audits, monotonicity of export gives maximal overstatement at positive margins and maximal withholding at negative margins as weakly dominant in the product action grid: a pure stage Nash benchmark, not an equilibrium under enforcement.
 
@@ -82,8 +81,8 @@ Aligned rejects when $\V{c}^\top\V{y}/\sigma_c>z_{1-\alpha}$, emphasizing gain. 
 Along the least-favorable gain direction, alignment reaches target power at lower gain (Figure~\ref{fig:course-detection}, left); the omnibus penalty grows asymptotically as $T^{1/4}$ (center).
 For the synthetic week ($T=168$, $K=40$ MW), $\V{c}=(g_t^+)_{t=1}^{168}$ uses oracle directional gains and $0\le\delta_t\le60-q_t$ MW is the overstatement box. With first-order autoregressive (AR(1)) correlation $0.7$, standard deviation (SD) 5 MW and $\alpha=0.05$, aligned and omnibus evasion values are 1564.82 and 4494.33 USD, linear in reference SD (right).
 These oracle bounds do not determine equilibrium losses under scarce audits.
-\ifdefined\CourseReportMainOnly Proofs are available in the full report.\else Proofs are in Appendix~\ref{app:course-proofs} and subsequent appendices.\fi
-\section{(e) Learning and strategic behavior}
+Full proofs are in the repository (proofs.pdf).
+\section{Learning and strategic behavior}
 A positive curtailed schedule reveals $S_{i,t}=K\ell_{i,t}/k_{i,t}-\ell_{i,t}$; full acceptance reveals only $S_{i,t}\le K-\ell_{i,t}$. The belief learner maintains two 55-entry marginal distributions on $\{0,5,\ldots,270\}$ MW, adds 2\% uniform prior mass and conditions on exact or censored observations. It updates nine action-specific audit estimates at rate 0.2, substitutes the positive part of expected gain for expected recovery, and maximizes approximate myopic net gain with 0.08 exploration. The action-value learner thresholds capabilities at 20 MW, stores $4\times9$ values and visit counts, and updates from own net settlement with inverse-square-root step size and 0.12 exploration. Neither observes counterfactual payoffs or optimizes continuation values; local states are not sufficient statistics.
 \reportplot{report/02-strategic-learning}{1.75in}{Experiments 71--72: mean positive unilateral gain left unrecovered and cold-start violation rates at three horizons (one audit per window on average); 100 paired seeds.}{fig:course-learning}
 Figure~\ref{fig:course-learning}: fixed maximal overstatement redistributes awards with no unused energy; the no-audit Nash policy leaves 355 MWh unused. Action-value ties favor truth, so lower exposure need not imply better learning. Belief violations fall from 73.8\% to 26.1\% between 20 and 100 windows: adaptation, not convergence.
@@ -91,13 +90,13 @@ Figure~\ref{fig:course-learning}: fixed maximal overstatement redistributes awar
 \textbf{Joint owner-payoff loss and cycling.} In the two-owner benchmark (64), $K=30$ MW, $q=20$ MW, $M=50$ USD/MWh and reports $\{20,25,30,35,40\}$ MW with a 12 USD/MW overstatement fee make 30 MW strictly dominant. Nash joint owner payoff is 1260 USD versus truthful 1500 USD; dispatch is 15 MW each in both, so the 240 USD (16\%) loss is fee transfers: a prisoner's dilemma, not social inefficiency. The $7\times7$ congestion-charge game instead permits reports $\{10,15,\ldots,40\}$ MW, drops the overstatement fee and charges each owner $50\max(0,\ell_1+\ell_2-K)$ USD (half the 100 USD/MW excess-claim charge). It has three pure equilibria; simultaneous best responses cycle from 38/49 starts, sequential updates converge from all 49. Experiment 66 repeats the overstatement-fee game with memory-one Q-learning and discount 0.95.
 \reportplot{report/03-emergent-behavior}{1.65in}{Experiments 64 and 66: exhaustive best-response dynamics and frozen memory-one policies (200,000 rounds, 50 seeds). The deviation tests require both owners above Nash and normalized discounted deviation gain at most 1 USD on the recurrent path or over all states.}{fig:course-emergent}
 Figure~\ref{fig:course-emergent}(b): 49/50 policies earn above Nash for both owners, 21 pass the approximate on-path test and none the all-state test: not proof of collusion. In 65, 2\% exploration corrects all 100 wrong priors (none without exploration), reducing mean regret from 425 to 25.67 USD per round. In 67, all 100 policy pairs learn truth under full coverage but exploit the omitted hour when coverage is partial (292.50 USD expected unrecovered gain).
-\section{Resource-constrained attack and defense (d, f)}
+\section{Resource-constrained attack and defense}
 We test unrestricted, overstatement-only and withholding-only agents. The monitor rounds $b_k=\min(b_{\max},B_k/(H-k+1))$ randomly to a quota $m_k$ with mean $b_k$; with probability $\rho_k$ it draws uniformly from all $N$ owners, otherwise selecting the highest-risk eligible owners. Eligibility restrictions apply only to the ranked branch. Random ties and permutations give inclusion probabilities. Forced policies spend the quota; optional policies may decline ranked audits. The certificate is restricted to forced policies. Discounted inverse-inclusion weighting estimates two gain magnitudes per owner (one normalized weight), not unbiased closed-loop performance.
 \courseweights
 D0 prioritizes binary omnibus alarms; D1 ranks weighted severity with public absolute-margin weights; D2 learns weights from audits; D3 clips weights to $[0.36,0.64]$ and protects coverage. Suppressing owner indices, let $r_t=(\ell_t-q_t^{\mathrm{ref}})/5$ be the residual standardized by nominal SD and $w\in[0,1]$ the normalized first-interval weight. The weighted score is $\max_\pm|wr_1\pm(1-w)r_2|/\sqrt{w^2+(1-w)^2}$. Bonferroni allocates fleet level $\alpha_{\mathrm F}=0.05$ equally across owners and four one-sided events per owner; omnibus uses $\chi^2_2$ at owner level 0.005. These are proxy scores, not oracle tests; alarms and audits differ.
 \reportplot{report/04-resource-allocation}{2.10in}{Experiments 73 and 76: audit budget and ranking ablation, 100 paired seeds. Uniform and D3 coincide at 25 and 50 audits. W denotes weighted screening; omni-risk is continuous omnibus severity.}{fig:course-resources}
 Figure~\ref{fig:course-resources}: at 50 audits, D2 lowers exposure by 18.1\% versus D0 and 7727 USD versus uniform (paired 95\% Monte Carlo interval $[-8663,-6791]$ USD). At 100 audits, violations are near 7\%; continuous omnibus exposure is 1431 USD versus uniform 2164 USD (difference $-732$ USD, interval $[-905,-559]$ USD); fixed and learned weighted scores yield 1521 and 1517 USD. Continuous prioritization helps; weighting and learning do not outperform continuous omnibus ranking here.
-\section{(g) Resilient design}
+\section{Resilient design}
 D0 is the original design, D1 the fixed-weight comparator, D2 the revised adaptive design and D3 the revised certified design (when coverage permits certification).
 \coursedeterrence
 If the condition holds for every owner and every feasible deviation, truth is a strictly dominant reporting rule in the stage game; the truthful BNE is unique on positive-probability types. For $\rho_k b_k>0$, the sufficient fine is $f_0>\bar G_i(N/(\rho_k b_k)-1)$, increasing with fleet size at fixed gain bound and audit resources. This guarantees stage incentives, not dynamic incentive compatibility.
@@ -106,7 +105,7 @@ Enumerating capability $q\in\{10,15,20,25\}$, rival claim $S\in\{45,50,\ldots,27
 \reportplot{report/05-certified-adaptation}{2.25in}{Experiments 75 and 77: sufficient uniform-pacing frontier and simulated certification (left); mean violation frequency of matched belief learners (right), with defense switch after window 25.}{fig:course-certified}
 Figure~\ref{fig:course-certified}(a): D3 certifies at 100 audits and a 1200 USD fine but has higher exposure than D2: exploration violates stage best responses and uniform audits recover less than targeted audits. In (b), fixed overstatement gives identical raw gain (45893 USD) and nearly identical exposure (41303 USD rounded): actions and quota are fixed, recovery changes little. Switching D0 to D2 reduces belief exposure from 32082 to 29471 USD and action-value exposure from 13847 to 11973 USD. Belief violations fall from 49.0\% to 45.5\%; overstatement-only exposure falls from 16947 to 15613 USD, withholding-only from 446 to 435 USD. This is adaptation, not dynamic equilibrium.
 \par\noindent\begin{minipage}{\linewidth}\centering
-\captionof{table}{Experiment 74: nominal audits used and truthful false-alarm rate (FA); mean contested episode exposure (kUSD), 100 paired seeds, budget 50.}\label{tab:course-resilience}
+\captionof{table}{Experiment 74: nominal audits used and truthful false-alarm rate (FA); mean contested episode exposure (kUSD), 100 paired seeds, budget 50 (scenarios defined in Section~8).}\label{tab:course-resilience}
 \small\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lrrrrrrr}
 \toprule
@@ -119,8 +118,8 @@ D3 & 50 & 0.458 & 34.00 & 41.55 & 34.00 & 38.24 & 15.94 \\
 \bottomrule
 \end{tabular}
 \end{minipage}\par
-D2 has the lowest exposure in four of five contested cases (D1 is slightly better under shift); its exposure falls against the alternative learner, without establishing robustness to stronger agents.
-\section{(f) Contested conditions and resilience tradeoffs}\label{sec:course-resilience}
+D2 has the lowest or near-tied-lowest exposure in all five contested cases; D1 and D2 differ by at most 0.05 kUSD under shift and the alternative agent at the table's displayed precision. Its exposure falls against the alternative learner, without establishing robustness to stronger agents.
+\section{Contested conditions and resilience tradeoffs}\label{sec:course-resilience}
 Paired scenarios include nominal truth, stationary strategic behavior, a midpoint shift to $K=90$ MW, $\V{M}=(-15,55)$ USD/MWh, midpoint doubling of reference SD without recalibration, a rare window with $K=65$ MW, $\V{M}=(100,80)$ USD/MWh, and an alternative action-value learner (not a pretrained holdout).
 \reportplot{report/06-resilience-tradeoff}{2.3in}{Experiments 74 and 78: contested-condition losses (100 paired seeds, 50 audits) and nominal audits versus stationary contested losses (50 paired seeds; caps 25, 50, 100). Nominal truthful losses are zero.}{fig:course-resilience}
 Table~\ref{tab:course-resilience} and Figure~\ref{fig:course-resilience}(a) compare designs; D3 cannot certify at budget 50. Under noise error, D0's pooled truthful-owner alarm rate rises from 0.5\% to 19.0\% (post-shift theoretical rate 26.6\%; 71.3\% of truthful reports occur after midpoint).
@@ -130,7 +129,7 @@ Optional policies use a 10\% uniform mixture and severity cutoff 2. At cap 50, o
 Experiment 79 adds a lossless two-period battery with zero initial and terminal energy, shifting $u$ MWh to yield net capabilities $(q_1-u,q_2+u)$. We enumerate feasible 5 MW increments with known rivals and no audits. In experiment 80, opposite wind and battery claim deviations $(\V{h},-\V{h})$ with $\V{h}=(5,-5)$ MW preserve aggregate capability and terminal state of charge (SOC).
 \reportplot{report/07-storage-extension}{2.25in}{Experiments 79--80: (a) optimized reporting advantage (1,000 paired draws, margins $(-15,50)$ or $(50,-15)$ USD/MWh); (b) known-direction level-0.05 power (lines) and Monte Carlo estimates (open markers; 10,000 score draws). Aggregate-only and terminal-augmented tests coincide.}{fig:course-storage}
 Figure~\ref{fig:course-storage}(a): 5 MWh storage increases reporting advantage from 131 to 153 USD for negative-to-positive margins; the reverse regime is unchanged. In (b), independent Gaussian references (SD 5 in each channel's units) give power 0.05 under aggregate or terminal-augmented monitoring, 0.260 with the SOC trajectory and 0.639 with component references at 5 MW. This illustrates Theorem~\ref{thm:course-minimax}'s null-space condition, not positive gain from component ambiguity under aggregate settlement. Neither diagnostic extends fleet deterrence to storage.
-\section{(h) Prototype, verification and conclusions}
+\section{Prototype, verification and conclusions}
 The Python prototype, scripts, Slurm-TUI configuration, data and figures are at \url{https://github.com/subhamsaha1997/wargame}. The fleet runs use seed 20261210 (100 paired realizations per arm for 71--77, 50 for 78). Feasibility, budget and propensity invariants are checked; independent 50,000-draw checks of forced and optional inclusion probabilities give maximum discrepancy below 0.0035. Monte Carlo intervals quantify simulation error, not real-market uncertainty.
 
 \textbf{Answers to research questions.}
@@ -139,7 +138,7 @@ The Python prototype, scripts, Slurm-TUI configuration, data and figures are at 
 (iii) Continuous ranking improves on binary alarms; learned weights need not beat continuous omnibus ranking (Figure~\ref{fig:course-resources}).
 (iv) Operating shifts, noise error and agent changes affect exposure or calibration; D2 improves on D0 in tested cases (Figure~\ref{fig:course-resilience}).
 (v) Protected coverage certifies stage deterrence when feasible, at a targeting cost; optional audits trade nominal burden for contested exposure (Figures~\ref{fig:course-certified}, \ref{fig:course-resilience}).
-Optimal dynamic commitment remains open. The fleet omits endogenous prices, redispatch, storage, imperfect audits and continuation values; scaling with $N$ is untested. Historical inputs do not validate fleet behavior. Private gains and fines are not social harm measures.
+Optimal dynamic commitment remains open. The fleet omits endogenous prices, redispatch, storage, imperfect audits and continuation values; scaling with $N$ is untested. Private gains and fines are not social harm measures.
 \clearpage
 \begin{thebibliography}{99}
 \bibitem{isone_gads} ISO New England, ``Generator Event and Data Reporting,'' \url{https://www.iso-ne.com/system-planning/planning-models-and-data/generator-reporting}, accessed Dec. 8, 2026.
@@ -156,8 +155,4 @@ Optimal dynamic commitment remains open. The fleet omits endogenous prices, redi
 \bibitem{watkins} C. J. C. H. Watkins and P. Dayan, ``Q-learning,'' \emph{Machine Learning}, 8:279--292, 1992.
 \end{thebibliography}
 
-\ifdefined\CourseReportMainOnly\else
-\clearpage
-\input{course-proof-appendix}
-\fi
 \end{document}
