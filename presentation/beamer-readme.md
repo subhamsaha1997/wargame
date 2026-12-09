@@ -1,6 +1,6 @@
 # Course presentation (Beamer)
 
-The 18-slide main talk and five backup topics follow the supplied slide plan.
+The original 18-slide main talk and five backup topics follow the supplied slide plan. Three historical-input slides (experiments 81--84) follow the storage slide, giving 21 main frames plus eight backup frames.
 B1 is split across four frames to show the complete theorem and proposition
 statements legibly. The existing interactive HTML presentation is unchanged.
 
@@ -32,3 +32,7 @@ guarantees. No simulations or manuscript files are changed.
 
 Run the notes build to obtain side-by-side slide and speaker-note pages
 (wargame-notes.pdf). Use the regular deck (wargame.pdf) for projection.
+
+## Historical-input extension
+
+The three additional frames are in `historical-fleet-slides.tex` and included automatically by `wargame.tex`. Their figures are under `../results/figures/81-*.pdf` through `84-*.pdf`. Build only these three slides with `make -C presentation historical-preview`. See [the five-farm protocol](../docs/historical-fleet.md) for the data provenance, results and limitations. The extra slides can be skipped if time is tight; they do not modify either manuscript.

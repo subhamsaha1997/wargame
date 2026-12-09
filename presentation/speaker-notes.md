@@ -1,6 +1,6 @@
 # Wargame presentation — speaker notes
 
-18 main slides; 5 backup topics (B1 is split into four frames). The Beamer source contains the exact titles, slide content, original figure references and the same notes. The 12–15 minute talk should prioritize the main slides; backup frames are for questions.
+21 main slides (18 original plus three historical-input slides); 5 backup topics (B1 is split into four frames). The Beamer source contains the exact titles, slide content, original figure references and the same notes. The original 12–15 minute talk can be supplemented with the three historical-input slides; backup frames are for questions.
 
 ## 1. Strategic Availability Misreporting and Statistical Surveillance
 
@@ -92,19 +92,37 @@
 
 **Source:** Course report Fig. 7; Experiments 79–80.
 
-## 16. Prototype
+## 16. Historical operation creates both congestion and profitable withholding
+
+**Speaker notes.** This extension replaces synthetic availability and prices with the chronological historical-input trajectories from the upstream five-farm study. Unlike Experiment 63, all owners now report simultaneously and the model recomputes proportional clearing. The top traces show total availability and the price proxy. The heatmap shows the signed gain of a feasible five-megawatt deviation against truthful rivals, not observed violations. Congestion and negative prices make both reporting directions relevant. We use the full twenty-day sample; each replication changes only the simulated monitoring and learning randomness.
+
+**Source:** Experiment 81; pinned upstream compliant wind HSL and ERCOT price records.
+
+## 17. Continuous audit ranking still wins on historical inputs ★
+
+**Speaker notes.** Each arm replays the same operating hours with one hundred paired random tapes. The daily plot illustrates behavior, not asymptotic convergence. Without audits the belief learner violates frequently; D0 and D2 reduce this substantially. The no-audit Nash and fixed policies retain much greater exposure under auditing. At matched ten-percent coverage, D2 improves on D0, with a paired exposure difference of minus 1883 USD and a Monte Carlo interval from minus 2225 to minus 1541 USD. Continuous omnibus ranking remains competitive; the learned weights do not establish an advantage over it.
+
+**Source:** Experiments 82--83, 100 paired replications; fixed historical trajectory.
+
+## 18. Price variability makes a full deterrence certificate costly ★
+
+**Speaker notes.** This experiment uses the conservative Lipschitz gain bound, computed from the public two-hour price proxy before reports. The coverage requirement varies with prices, so a fixed fine and budget need not certify every window. At twenty-percent coverage and the original fine, D3 certifies about two thirds of windows, yet it leaves more positive gain unrecovered than D2. A higher fine improves the fraction without guaranteeing every window. The result concerns sufficient stagewise deterrence under the stylized allocation, not actual market fines or a solved dynamic equilibrium.
+
+**Source:** Experiment 84; Proposition 3.
+
+## 19. Prototype
 
 **Speaker notes.** The repository contains the Python clearing environment, fixed and learning agents, original and revised monitors, scenario definitions, and a paired-seed runner. The experiment IDs correspond to numbered scripts, and experiments.toml provides the Slurm-TUI configuration for cluster runs. Results are stored centrally as numerical DAT tables, JSON diagnostics and Gnuplot-generated figures. We check physical feasibility, audit budgets and conditional inclusion probabilities, including the independent Monte Carlo check shown here. The QR code opens the repository, where the course report and reproducible numerical protocol are available.
 
 **Source:** Course report §9; repository README and experiment configuration.
 
-## 17. Five surprises ★
+## 20. Five surprises ★
 
 **Speaker notes.** The first two surprises are statistical: a multidimensional anomaly test can be expensive in economic terms, and measuring an uninformative channel more accurately cannot resolve an unidentified direction. The third and fourth concern resource allocation. Continuous ranking is powerful, while uniform coverage is valuable for guarantees but may cost recovery. The fifth concerns learning: high payoffs and recurrent behavior are not sufficient evidence of equilibrium or collusion. Together they suggest designing the detector, audit allocation and strategic incentives as a coupled system rather than separate modules.
 
 **Source:** Course report Figs. 1–7 and conclusions.
 
-## 18. Answers and open problem
+## 21. Answers and open problem
 
 **Speaker notes.** The main lesson is that statistical power, audit recovery and equilibrium incentives are different objectives. The theory identifies when economic gain is observable and when a coverage floor is sufficient for strict stage deterrence. The experiments show adaptation, cycles and exploitable monitoring gaps, and they support continuous prioritization under scarce resources in the studied setting. We recommend calibration checks and protected coverage when formal guarantees are required. The remaining theoretical problem is optimal dynamic commitment with forward-looking owners who can manipulate both future beliefs and remaining audit resources.
 

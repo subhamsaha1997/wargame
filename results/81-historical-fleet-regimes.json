@@ -1,0 +1,16 @@
+{
+  "experiment": 81,
+  "runs": 100,
+  "seed": 20261210,
+  "source_commit": "2c542f3d733c2d76a79e57013b801dced9c2a47c",
+  "input_sha256": "32307a001b8fd502b1f23eaeb369143630e3f501fff5b4a6d822c4f59aae36bb",
+  "operating": {
+    "hours": 480,
+    "negative_hours": 42,
+    "congested_hours": 215,
+    "positive_over_owner_hours": 895,
+    "positive_under_owner_hours": 203,
+    "price_min": -15.25,
+    "price_max": 328.99
+  }
+}

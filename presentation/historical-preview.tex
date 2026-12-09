@@ -1,0 +1,18 @@
+\documentclass[aspectratio=169,11pt,notheorems,xcolor=table]{beamer}
+\usepackage{booktabs,amsmath,amssymb,graphicx}
+\usetheme{leanmit}
+\usefonttheme{serif}
+\AtBeginSection[]{}
+\AtBeginSubsection[]{}
+\setbeamersize{text margin left=0.6cm,text margin right=0.6cm}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamerfont{footline}{size=\tiny}
+\setbeamercolor{footline}{fg=slate,bg=white}
+\setbeamertemplate{footline}{\vbox{\hbox{\begin{beamercolorbox}[wd=.88\paperwidth,ht=2.5ex,dp=1.4ex,leftskip=.6cm]{footline}Strategic Availability Misreporting --- Wei, Acevedo V, Saha\end{beamercolorbox}\begin{beamercolorbox}[wd=.12\paperwidth,ht=2.5ex,dp=1.4ex,rightskip=.6cm plus 1fil]{footline}\hfill\insertframenumber\end{beamercolorbox}}\hbox{\color{coral}\rule{\paperwidth}{.6pt}}}}
+\newcommand{\hi}[1]{\textcolor{coral}{\textbf{#1}}}
+\newcommand{\surprise}{\hspace{.35em}\textcolor{coral}{\(\bigstar\)}}
+\newcommand{\reportfig}[5][]{\par\begingroup\centering\IfFileExists{../results/figures/#2.pdf}{\includegraphics[width=#5,height=#4,keepaspectratio,#1]{../results/figures/#2.pdf}}{\fbox{\parbox[c][#4][c]{.88\linewidth}{\centering #3}}}\par{\tiny\color{slate}#3}\par\endgroup\vspace{-1mm}}
+\setbeameroption{hide notes}
+\begin{document}
+\input{historical-fleet-slides}
+\end{document}

@@ -374,3 +374,21 @@ command = "python simulation/experiments/79-storage-incentives.py --runs 1000 --
 [experiments.storage-observability]
 description = "Terminal-neutral component-report ambiguity and observation channels."
 command = "python simulation/experiments/80-storage-observability.py --runs 10000 --seed 20261210 --output results/80-storage-observability-${SLURM_JOB_ID}.dat"
+
+# Historical-input simultaneous fleet; pinned compact input is tracked in results/.
+
+[experiments.historical-fleet-regimes]
+description = "Historical-input operating regimes and signed unilateral gain."
+command = "python simulation/experiments/81-historical-fleet-regimes.py --runs 100 --seed 20261210 --output results/81-historical-fleet-regimes-${SLURM_JOB_ID}.dat"
+
+[experiments.historical-fleet-learning]
+description = "Paired five-owner reporting strategies and learning over 20 chronological days."
+command = "python simulation/experiments/82-historical-fleet-learning.py --runs 100 --seed 20261210 --output results/82-historical-fleet-learning-${SLURM_JOB_ID}.dat"
+
+[experiments.historical-fleet-ranking]
+description = "Historical-input audit coverage and ranking ablation."
+command = "python simulation/experiments/83-historical-fleet-ranking.py --runs 100 --seed 20261210 --output results/83-historical-fleet-ranking-${SLURM_JOB_ID}.dat"
+
+[experiments.historical-fleet-certification]
+description = "Historical-input D2/D3 exposure and sufficient stagewise certification."
+command = "python simulation/experiments/84-historical-fleet-certification.py --runs 100 --seed 20261210 --output results/84-historical-fleet-certification-${SLURM_JOB_ID}.dat"

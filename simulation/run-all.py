@@ -22,6 +22,7 @@ def main():
     group.add_argument('--multi-only', action='store_true', help='run multi-generator experiments 64--70 only')
     group.add_argument('--fleet-only', action='store_true', help='run fleet experiments 71--78 only')
     group.add_argument('--storage-only', action='store_true', help='run exploratory storage experiments 79--80 only')
+    group.add_argument('--historical-fleet-only', action='store_true', help='run historical-input simultaneous fleet experiments 81--84 only')
     parser.add_argument('--paper-runs', type=int, default=20000, help='reference-noise draws for experiments 48–54 and 56–62 (>=100)')
     args = parser.parse_args()
     args.output_dir = args.output_dir.resolve()
@@ -30,7 +31,11 @@ def main():
     scripts = sorted((ROOT/'simulation'/'experiments').glob('[0-9][0-9]-*.py'))
     if not scripts:
         raise SystemExit('No experiment scripts found.')
-    if args.paper_only:
+    if not args.historical_fleet_only:
+        scripts = [s for s in scripts if int(s.name[:2]) <= 80]
+    if args.historical_fleet_only:
+        scripts = [s for s in scripts if 81 <= int(s.name[:2]) <= 84]
+    elif args.paper_only:
         scripts = [s for s in scripts if 56 <= int(s.name[:2]) <= 62]
     elif args.supplementary_only:
         scripts = [s for s in scripts if 48 <= int(s.name[:2]) <= 54]

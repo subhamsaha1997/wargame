@@ -128,3 +128,8 @@ final-report-main-only: report-figures
 .PHONY: storage
 storage:
 	$(MAKE) FIGURE_DIR="$(PAPER_FIGURE_DIR)" $(PAPER_FIGURE_DIR)/79-storage-incentives.pdf $(PAPER_FIGURE_DIR)/80-storage-observability.pdf
+
+# Historical-input fleet experiments (presentation-only extension).
+HISTORICAL_FLEET_PLOTS := $(filter 81-% 82-% 83-% 84-%,$(PLOTS))
+.PHONY: historical-fleet
+historical-fleet: $(addprefix $(FIGURE_DIR)/,$(addsuffix .pdf,$(HISTORICAL_FLEET_PLOTS)))
