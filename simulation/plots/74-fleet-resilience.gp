@@ -1,11 +1,11 @@
-set term lua tikz standalone color size 8in,3.5in clip
+set term lua tikz standalone color size 8in,4.5in clip
 datafile = system("printf '%s' \"${DATAFILE-}\"")
 if (strlen(datafile)==0) datafile = "results/74-fleet-resilience.dat"
 set datafile commentschars "#"
 set grid ytics
 set style fill solid .75 border -1
 set boxwidth .65
-set xtics ('nominal/D0' 0,'nominal/D1' 1,'nominal/D2' 2,'nominal/D3' 3,'stationary/D0' 4,'stationary/D1' 5,'stationary/D2' 6,'stationary/D3' 7,'shift/D0' 8,'shift/D1' 9,'shift/D2' 10,'shift/D3' 11,'noise/D0' 12,'noise/D1' 13,'noise/D2' 14,'noise/D3' 15,'rare/D0' 16,'rare/D1' 17,'rare/D2' 18,'rare/D3' 19,'holdout/D0' 20,'holdout/D1' 21,'holdout/D2' 22,'holdout/D3' 23) rotate by -60 font ',6'
+set xtics ('nominal/Binary omnibus' 0,'nominal/Fixed weighted' 1,'nominal/Adaptive weighted' 2,'nominal/Protected weighted' 3,'stationary/Binary omnibus' 4,'stationary/Fixed weighted' 5,'stationary/Adaptive weighted' 6,'stationary/Protected weighted' 7,'shift/Binary omnibus' 8,'shift/Fixed weighted' 9,'shift/Adaptive weighted' 10,'shift/Protected weighted' 11,'noise/Binary omnibus' 12,'noise/Fixed weighted' 13,'noise/Adaptive weighted' 14,'noise/Protected weighted' 15,'rare/Binary omnibus' 16,'rare/Fixed weighted' 17,'rare/Adaptive weighted' 18,'rare/Protected weighted' 19,'holdout/Binary omnibus' 20,'holdout/Fixed weighted' 21,'holdout/Adaptive weighted' 22,'holdout/Protected weighted' 23) rotate by -60 font ',6'
 set xrange [-.7:23.7]
 set multiplot layout 1,2
 set ylabel 'Unrecovered gain (USD/episode)'

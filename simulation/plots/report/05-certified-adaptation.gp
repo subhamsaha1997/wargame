@@ -32,7 +32,7 @@ set xtics (50,100,150)
 set yrange [0:2600]
 set key top right
 plot gmax*(500/x-1) with lines ls 5 title 'Uniform bound', a index 0 using (int($1)%2==1 && $12==1?$6:1/0):14 with points ls 3 ps 1.1 title 'Certified', '' index 0 using (int($1)%2==1 && $12==0?$6:1/0):14 with points ls 2 ps 1.1 title 'Not certified'
-set title '(b) Belief learner: defense switch'
+set title '(b) Response to monitor adaptation'
 set xlabel 'Decision window'
 set ylabel 'Violation fraction'
 set xrange [1:50]
@@ -40,6 +40,6 @@ set xtics 10
 set yrange [0:1.05]
 set arrow 1 from 25.5, graph 0 to 25.5, graph 1 nohead dt 2 lc rgb '#777777'
 set key top right
-plot b index 1 using ($1==2?$2:1/0):4 with lines ls 5 dt 2 title 'D0 throughout', '' index 1 using ($1==3?$2:1/0):4 with lines ls 1 title 'D0 to D2'
+plot b index 1 using ($1==2?$2:1/0):4 with lines ls 5 dt 2 title 'Binary omnibus throughout', '' index 1 using ($1==3?$2:1/0):4 with lines ls 1 title 'Switch to adaptive weighted'
 unset arrow 1
 unset multiplot

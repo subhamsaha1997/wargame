@@ -23,4 +23,4 @@ do for [j=0:5] {
   }
 }
 unset print
-plot for [j=0:5] $TRADE using (($1==j)?$2:1/0):3 with linespoints lw 1.5 title word("Omnibus Fixed-weight Learned Protected Optional-omnibus Optional-weighted",j+1)
+plot for [j=0:5] $TRADE using (($1==j)?$2:1/0):3 with linespoints lw 1.5 title (j==0?"Binary omnibus":j==1?"Fixed weighted":j==2?"Adaptive weighted":j==3?"Protected weighted":j==4?"Optional omnibus":"Optional weighted")

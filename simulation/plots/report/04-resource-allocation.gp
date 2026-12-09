@@ -27,19 +27,19 @@ set ytics 10
 set key top right font ',8' samplen 1.5 spacing 1
 # Select every fifth record, rather than returning undefined for intervening
 # records: undefined coordinates break a linespoints curve.
-# Draw D3 first and use a hollow uniform marker to expose coincident results.
-plot a index 0 every 5::4 using 6:($2/1000) with linespoints ls 5 dt 2 title 'D3', \
+# Draw Protected weighted first and use a hollow uniform marker to expose coincident results.
+plot a index 0 every 5::4 using 6:($2/1000) with linespoints ls 5 dt 2 title 'Protected weighted', \
      a index 0 every 5::0 using 6:($2/1000) with linespoints ls 1 pt 6 title 'Uniform', \
-     a index 0 every 5::1 using 6:($2/1000) with linespoints ls 2 title 'D0', \
-     a index 0 every 5::2 using 6:($2/1000) with linespoints ls 3 title 'D1', \
-     a index 0 every 5::3 using 6:($2/1000) with linespoints ls 4 title 'D2'
-set title '(b) Defense ablation, 100 audits'
+     a index 0 every 5::1 using 6:($2/1000) with linespoints ls 2 title 'Binary omnibus', \
+     a index 0 every 5::2 using 6:($2/1000) with linespoints ls 3 title 'Fixed weighted', \
+     a index 0 every 5::3 using 6:($2/1000) with linespoints ls 4 title 'Adaptive weighted'
+set title '(b) Ranking ablation, 100 audits'
 set xlabel 'Unrecovered gain (kUSD)'
 unset ylabel
 set xrange [0:2.5]
 set xtics 0,.5,2.5
 set yrange [6.6:-.6]
-set ytics ('Uniform' 0,'Alarm' 1,'Omni-risk' 2,'W-uniform' 3,'W-fixed' 4,'W-learned' 5,'Protected' 6) font ',8'
+set ytics ('Uniform' 0,'Alarm' 1,'Continuous omnibus' 2,'Weighted uniform' 3,'W-fixed' 4,'W-learned' 5,'Protected' 6) font ',8'
 set grid noytics xtics
 unset key
 # Horizontal bars: explicit x/y bounds avoid rotated LuaTikZ tick labels.

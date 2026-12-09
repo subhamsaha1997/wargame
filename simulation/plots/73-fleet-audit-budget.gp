@@ -1,11 +1,11 @@
-set term lua tikz standalone color size 8in,3.5in clip
+set term lua tikz standalone color size 8in,4.5in clip
 datafile = system("printf '%s' \"${DATAFILE-}\"")
 if (strlen(datafile)==0) datafile = "results/73-fleet-audit-budget.dat"
 set datafile commentschars "#"
 set grid ytics
 set style fill solid .75 border -1
 set boxwidth .65
-set xtics ('uniform/25' 0,'D0/25' 1,'D1/25' 2,'D2/25' 3,'D3/25' 4,'uniform/50' 5,'D0/50' 6,'D1/50' 7,'D2/50' 8,'D3/50' 9,'uniform/100' 10,'D0/100' 11,'D1/100' 12,'D2/100' 13,'D3/100' 14) rotate by -60 font ',6'
+set xtics ('uniform/25' 0,'Binary omnibus/25' 1,'Fixed weighted/25' 2,'Adaptive weighted/25' 3,'Protected weighted/25' 4,'uniform/50' 5,'Binary omnibus/50' 6,'Fixed weighted/50' 7,'Adaptive weighted/50' 8,'Protected weighted/50' 9,'uniform/100' 10,'Binary omnibus/100' 11,'Fixed weighted/100' 12,'Adaptive weighted/100' 13,'Protected weighted/100' 14) rotate by -60 font ',6'
 set xrange [-.7:14.7]
 set multiplot layout 1,2
 set ylabel 'Unrecovered gain (USD/episode)'

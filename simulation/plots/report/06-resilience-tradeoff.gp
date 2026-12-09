@@ -38,7 +38,7 @@ set ylabel 'Unrecovered gain (kUSD)'
 set yrange [0:48]
 set boxwidth .18
 set key top right
-plot for [j=0:3] a index 0 using ($1>=4 && int($1)%4==j?int($1/4)-1+(j-1.5)*.19:1/0):($2/1000) with boxes ls (j+1) title sprintf("D%d",j)
+plot for [j=0:3] a index 0 using ($1>=4 && int($1)%4==j?int($1/4)-1+(j-1.5)*.19:1/0):($2/1000) with boxes ls (j+1) title (j==0?"Binary omnibus":j==1?"Fixed weighted":j==2?"Adaptive weighted":"Protected weighted")
 set title '(b) Nominal cost vs. contested loss'
 set xlabel 'Mean nominal audits'
 set xrange [15:105]
@@ -46,5 +46,5 @@ set xtics (25,50,75,100) rotate by 0
 set ylabel 'Unrecovered gain (kUSD)'
 set yrange [0:70]
 set key top right
-plot $trade every ::0::2 using 2:3 with linespoints ls 5 title 'D0', $trade every ::6::8 using 2:3 with linespoints ls 1 title 'D2', $trade every ::12::14 using 2:3 with linespoints ls 2 title 'Opt. omni', $trade every ::15::17 using 2:3 with linespoints ls 3 title 'Opt. weighted'
+plot $trade every ::0::2 using 2:3 with linespoints ls 5 title 'Binary omnibus', $trade every ::6::8 using 2:3 with linespoints ls 1 title 'Adaptive weighted', $trade every ::12::14 using 2:3 with linespoints ls 2 title 'Optional omnibus', $trade every ::15::17 using 2:3 with linespoints ls 3 title 'Optional weighted'
 unset multiplot
