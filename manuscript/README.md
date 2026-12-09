@@ -247,3 +247,7 @@ If multiple runs are present, specify `DATA-79-storage-incentives` and
 `DATA-80-storage-observability` as needed, using the same selection convention
 as other report figures. The individual storage plots remain available via
 `make storage`. The storage benchmarks do not alter the fleet-learning model.
+
+## Controlled learning experiments (88–89)
+
+Run `python simulation/run-all.py --learning-ablation-only` or select the `fleet-learning-factorial` and `fleet-learning-switch` Slurm-TUI jobs. Generate standalone PDFs with `make learning-ablation` and the report with `make final-report` (the default fish backend is preserved; `PLOTTER=tools/gnuplot2luapdf.sh` remains optional). Figure 2 now uses 71 and 88, and the activation figure uses 89. When multiple Slurm output files exist, select one with `DATA-88-fleet-learning-factorial=...` and `DATA-89-fleet-learning-switch=...`. During the expanded draft the main-body page limit is not enforced by default; define `\\CourseReportEnforcePageLimit` before loading `final-report.tex` to restore the eight-page check. See `docs/fleet-learning-ablation.md` for the design and paired comparisons.

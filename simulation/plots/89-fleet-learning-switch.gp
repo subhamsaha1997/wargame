@@ -7,13 +7,13 @@ set yrange [0:100]
 set xlabel 'Surveillance window'
 set ylabel 'Violation rate (\%)'
 set key font ',8'
-set multiplot layout 1,2
 stats datafile index 0 using 2 nooutput
+set multiplot layout 1,2
 set arrow from STATS_max/2,0 to STATS_max/2,100 nohead dt 2 lc rgb '#777777'
 set title 'Rival learning only'
-plot datafile index 4 using 2:($3*100) with lines lw 1.5 lc rgb '#777777' title 'Frozen', \
-     datafile index 5 using 2:($3*100) with lines lw 1.5 lc rgb '#E69F00' title 'Switch'
+plot datafile index 4 using (floor(($2-1)/10)*10+5.5):($3*100) smooth unique with lines lw 1.5 lc rgb '#777777' title 'Frozen', \
+     datafile index 5 using (floor(($2-1)/10)*10+5.5):($3*100) smooth unique with lines lw 1.5 lc rgb '#E69F00' title 'Switch'
 set title 'Rival and audit learning'
-plot datafile index 6 using 2:($3*100) with lines lw 1.5 lc rgb '#777777' title 'Frozen', \
-     datafile index 7 using 2:($3*100) with lines lw 1.5 lc rgb '#E69F00' title 'Switch'
+plot datafile index 6 using (floor(($2-1)/10)*10+5.5):($3*100) smooth unique with lines lw 1.5 lc rgb '#777777' title 'Frozen', \
+     datafile index 7 using (floor(($2-1)/10)*10+5.5):($3*100) smooth unique with lines lw 1.5 lc rgb '#E69F00' title 'Switch'
 unset multiplot

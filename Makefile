@@ -89,7 +89,7 @@ final-report: report-figures
 REPORT_DATA_DIR ?= $(DATA_DIR)
 PYTHON ?= python3
 REPORT_INPUTS_01-detection-frontier := 58-canonical-monitor-comparison
-REPORT_INPUTS_02-strategic-learning := 71-fleet-strategies 72-fleet-learning
+REPORT_INPUTS_02-strategic-learning := 71-fleet-strategies 88-fleet-learning-factorial
 REPORT_INPUTS_03-emergent-behavior := 64-multi-stage-games 66-multi-repeated-learning
 REPORT_INPUTS_04-resource-allocation := 73-fleet-audit-budget 76-fleet-ablation
 REPORT_INPUTS_05-certified-adaptation := 75-fleet-feasibility 77-fleet-adaptation
@@ -98,7 +98,7 @@ REPORT_INPUTS_07-storage-extension := 79-storage-incentives 80-storage-observabi
 REPORT_STEMS := 02-strategic-learning 03-emergent-behavior 04-resource-allocation 05-certified-adaptation 06-resilience-tradeoff 07-storage-extension
 REPORT_PDFS := $(addprefix $(FIGURE_DIR)/report/,$(addsuffix .pdf,$(REPORT_STEMS)))
 .PHONY: report-figures
-report-figures: $(REPORT_PDFS)
+report-figures: $(REPORT_PDFS) $(FIGURE_DIR)/89-fleet-learning-switch.pdf
 
 $(FIGURE_DIR)/report/%.pdf: simulation/plots/report/%.gp FORCE
 	@set -eu; \
@@ -138,3 +138,8 @@ historical-fleet: $(addprefix $(FIGURE_DIR)/,$(addsuffix .pdf,$(HISTORICAL_FLEET
 HISTORICAL_WINDOW_PLOTS := $(filter 85-% 86-% 87-%,$(PLOTS))
 .PHONY: historical-window
 historical-window: $(addprefix $(FIGURE_DIR)/,$(addsuffix .pdf,$(HISTORICAL_WINDOW_PLOTS)))
+
+# Controlled learning ablation and midpoint activation.
+LEARNING_ABLATION_PLOTS := $(filter 88-% 89-%,$(PLOTS))
+.PHONY: learning-ablation
+learning-ablation: $(addprefix $(FIGURE_DIR)/,$(addsuffix .pdf,$(LEARNING_ABLATION_PLOTS)))

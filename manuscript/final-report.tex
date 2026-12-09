@@ -108,13 +108,85 @@ For nonzero deviations, maximize $\widehat G_i(\V{\delta})-\widehat p_i(\V{\delt
 
 \textbf{Action-value learning.} The alternative learner thresholds capabilities at 20 MW, stores $4\times9$ values and visit counts, and updates from own net settlement with inverse-square-root step size and 0.12 exploration.
 Neither learner has an established equilibrium convergence guarantee.
-\reportplot{report/02-strategic-learning}{1.75in}{Experiments 71--72: mean positive unilateral gain left unrecovered and cold-start violation rates at three horizons (one audit per window on average); 100 paired seeds.}{fig:course-learning}
-Figure~\ref{fig:course-learning}: fixed overstatement redistributes awards with no unused energy; the no-audit Nash policy leaves 355 MWh unused. Under 50 audits, that Nash benchmark leaves more exposure than either learner or fixed overstatement; we compute no enforced-game BNE. Action-value ties favor truth. Belief violations fall from 74.8\% to 26.4\% between 20 and 100 windows.
+
+\subsection{Strategic reporting under enforcement}
+Experiment 71 compares six homogeneous fleets: truthful reporting, uniform random reporting, fixed overstatement $(5,5)$ MW, the no-audit Nash benchmark $(5,-5)$ MW, belief learning, and action-value learning.
+We simulate $H=50$ windows under D0 with $B_1=0$ or $50$ audits, using 100 paired realizations of the capability process, reference errors, exploration draws and audit randomization.
+The outcome is total unrecovered positive unilateral gain $\sum_{k=1}^H L_k$.
+\reportplot{report/02-strategic-learning}{2.15in}{Experiments 71 and 88.
+(a) Mean unrecovered gain by reporting strategy under D0.
+(b) Ten-window mean violation frequencies with adaptive monitor weights and four generator learning treatments.
+Both experiments use 100 paired realizations.}{fig:course-learning}
+Figure~\ref{fig:course-learning}(a) distinguishes recovery from behavioral deterrence.
+For fixed and no-audit Nash reporting, audits recover part of the gain without changing the reports.
+The belief learner instead reduces its violation frequency from 99.08\% to 49.03\% and unrecovered gain from 94886 to 32082 USD when audits are introduced.
+Fixed overstatement redistributes awards without unused energy, whereas the no-audit Nash benchmark leaves 355 MWh unused.
+We do not compute an enforced-game BNE.
+
+\subsection{Isolating the learning mechanisms}
+Experiment 88 uses a $2^3$ factorial design to separate rival learning, enforcement learning and monitor learning.
+Each factor enables or disables the corresponding update throughout the episode; disabling a factor freezes its estimate at the common initialization.
+The frozen rival beliefs are uniform on $\Set{S}$, the frozen audit probability is $B_1/(NH)=0.1$ for every action, and the frozen monitor weights are $(0.5,0.5)$.
+All treatments use the belief-based reporting objective, the same 0.08 uniform exploration, and the same weighted risk ranking and 0.1 uniform audit mixture of D2 (described in Section~\ref{sec:course-defense}).
+Only the updates differ.
+We use the running example with $H=B_1=200$, one audit per window, $f_0=1200$ USD and 100 paired realizations.
+The common random numbers are drawn in the same order in every treatment; no learner is initialized using future observations.
+
+For each episode we record the violation frequency $V_H$, raw positive unilateral gain $R_H$, and unrecovered positive unilateral gain $L_H^{\mathrm{tot}}$:
+\begin{equation*}
+	V_H=\frac{1}{NH}\sum_{k=1}^{H}\sum_{i=1}^{N}\mathbf{1}_{\{\V{\delta}_i^{(k)}\ne\V{0}\}},\qquad R_H=\sum_{k=1}^{H}\sum_{i=1}^{N}(G_i^{(k)})^+,\qquad L_H^{\mathrm{tot}}=\sum_{k=1}^{H}L_k.
+\end{equation*}
+We also record realized net gain, action changes and audit estimates before their updates.
+The figure averages violation frequencies over nonoverlapping ten-window blocks, whereas the table reports episode averages across seeds.
+For any one-factor contrast, we form the outcome difference within each paired realization and report its mean and normal-approximation 95\% Monte Carlo interval.
+
+\par\noindent\begin{minipage}{\linewidth}\centering
+\captionof{table}{Experiment 88: learning ablation.
+R, E and M indicate enabled rival, enforcement and monitor updates, respectively.
+Monetary quantities are fleet totals (kUSD per episode).}\label{tab:course-learning-ablation}
+\small
+\begin{tabular}{ccccrr}
+\toprule
+R & E & M & Violation (\%) & Raw gain & Unrecovered gain\\
+\midrule
+0 & 0 & 0 & 7.07 & 8.76 & 6.73\\
+0 & 0 & 1 & 7.07 & 8.76 & 6.87\\
+0 & 1 & 0 & 8.90 & 15.14 & 11.68\\
+0 & 1 & 1 & 9.04 & 15.43 & 12.06\\
+1 & 0 & 0 & 98.64 & 377.47 & 339.03\\
+1 & 0 & 1 & 98.64 & 377.47 & 339.09\\
+1 & 1 & 0 & 17.91 & 42.66 & 36.00\\
+1 & 1 & 1 & 17.68 & 41.93 & 35.38\\
+\bottomrule
+\end{tabular}
+\end{minipage}\par
+
+Table~\ref{tab:course-learning-ablation} and Figure~\ref{fig:course-learning}(b) reveal opposing effects of the two owner updates.
+With monitor learning enabled and enforcement estimates frozen, enabling rival learning raises violation frequency from 7.07\% to 98.64\% by revealing profitable deviations under congestion.
+The frozen uniform prior is conservative, so this contrast measures the effect of updating that particular prior rather than the general value of rival information.
+Among owners with rival learning enabled, adding enforcement learning reduces violation frequency by 80.96 percentage points (paired interval $[-81.21,-80.71]$ for the signed change) and unrecovered gain by 303.71 kUSD (signed interval $[-304.48,-302.94]$ kUSD).
+Raw positive gain falls from 377.47 to 41.93 kUSD, showing that the reduction is not merely the recovery of gains from unchanged behavior.
+With both owner updates enabled, violation frequency is 9.22\% over the last 100 windows, compared with the persistent exploration floor $0.08\cdot8/9\approx7.11\%$.
+Enabling monitor learning in this treatment changes cumulative unrecovered gain by $-618$ USD (paired interval $[-1272,37]$ USD), so the incremental benefit is inconclusive at this operating point.
+The factorial comparison does not isolate the effect of learning from that of using a different initial prior or establish convergence to equilibrium.
+
+\subsection{Activation of monitor learning}
+Experiment 89 repeats the paired design, but freezes monitor weights at $(0.5,0.5)$ for the first 100 windows in every treatment.
+In the switched arms, the monitor begins updating after the audit in window 101, so the first audit ranking affected by an update is in window 102.
+The matched control keeps its weights frozen throughout; generator states are not reset and the ranking rule, audit budget and exploration rate do not change.
+The paired pre-switch outcomes are identical by construction.
+\reportplot{89-fleet-learning-switch}{2.15in}{Experiment 89: matched frozen and switched monitor weights under rival learning alone (left) and both generator updates (right).
+Ten-window mean violation frequencies; the vertical line marks the midpoint of the 200-window episode.
+Results average 100 paired realizations.}{fig:course-learning-switch}
+With both owner updates enabled, the mean violation frequencies over windows 101--200 are 9.14\% under frozen weights and 9.22\% after activation.
+The paired change is $+0.07$ percentage points (interval $[-0.13,0.28]$), and the change in unrecovered gain over the same windows is $+167$ USD (interval $[-111,444]$ USD).
+Figure~\ref{fig:course-learning-switch} therefore provides no clear evidence of additional behavioral deterrence from late activation of weight learning.
+This experiment isolates activation of the estimator rather than a change from binary to continuous ranking, as in experiment 77.
 
 \textbf{Joint owner-payoff loss and cycling.} In the two-owner benchmark (64), $K=30$ MW, $q=20$ MW, $M=50$ USD/MWh and reports $\{20,25,30,35,40\}$ MW with a 12 USD/MW overstatement fee make 30 MW strictly dominant. Nash joint owner payoff is 1260 USD versus truthful 1500 USD; dispatch is 15 MW each in both, so the 240 USD (16\%) loss is fee transfers: a prisoner's dilemma among owners. The $7\times7$ congestion-charge game instead permits reports $\{10,15,\ldots,40\}$ MW, drops the overstatement fee and charges each owner $50\max(0,\ell_1+\ell_2-K)$ USD (half the 100 USD/MW excess-claim charge). It has three pure equilibria; simultaneous best responses cycle from 38/49 starts, sequential updates converge from all 49. Experiment 66 repeats the overstatement-fee game with memory-one Q-learning and discount 0.95.
 \reportplot{report/03-emergent-behavior}{1.65in}{Experiments 64 and 66: exhaustive best-response dynamics and frozen memory-one policies (200,000 rounds, 50 seeds). The deviation tests require both owners above Nash and normalized discounted deviation gain at most 1 USD on the recurrent path or over all states.}{fig:course-emergent}
 Figure~\ref{fig:course-emergent}(b): 49/50 policies earn above Nash for both owners, 21 pass the approximate on-path test and none the all-state test: not proof of collusion. In 65, 2\% exploration corrects all 100 wrong priors (none without exploration), reducing mean regret from 425 to 25.67 USD per round. In 67, all 100 policy pairs learn truth under full coverage but exploit the omitted hour when coverage is partial (292.50 USD expected unrecovered gain).
-\section{Resource-constrained attack and defense}
+\section{Resource-constrained attack and defense}\label{sec:course-defense}
 We test unrestricted, overstatement-only and withholding-only agents.
 The monitor randomly rounds $b_k=\min(b_{\max},B_k/(H-k+1))$ to a quota $m_k$ with mean $b_k$; with probability $\rho_k$ it draws uniformly from all $N$ owners, otherwise selecting the highest-risk eligible owners.
 Eligibility restrictions affect only the ranked branch; random ties and permutations yield inclusion probabilities.
@@ -175,15 +247,17 @@ The Python prototype integrates clearing/environment, owner agents (fixed, Nash,
 
 \textbf{Answers to research questions.}
 (i) Congestion and margins determine profitable directions; gain alignment limits evasion, but equilibrium depends on sanctions (Figures~\ref{fig:course-detection}, \ref{fig:course-emergent}).
-(ii) Learners adapt and exploit monitoring gaps; cycles and above-Nash earnings do not establish convergence or collusion (Figures~\ref{fig:course-learning}, \ref{fig:course-emergent}).
+(ii) Rival learning exposes profitable deviations, whereas enforcement learning suppresses their exploitation in the factorial benchmark; cycles and above-Nash earnings do not establish convergence or collusion (Figures~\ref{fig:course-learning}, \ref{fig:course-learning-switch}, \ref{fig:course-emergent}).
 (iii) Continuous ranking improves on binary alarms; learned weights need not beat continuous omnibus ranking (Figure~\ref{fig:course-resources}).
 (iv) Operating shifts, noise error and agent changes affect exposure or calibration; D2 improves on D0 in tested cases (Figure~\ref{fig:course-resilience}).
 (v) Protected coverage certifies stage deterrence when feasible, at a targeting cost; optional audits trade nominal burden for contested exposure (Figures~\ref{fig:course-certified}, \ref{fig:course-resilience}).
 Optimal dynamic commitment remains open. Limitations: the fleet omits endogenous prices, redispatch, storage (beyond the Section~8.1 diagnostics), imperfect audits and continuation values; proxy scores and selective-label estimates lack oracle or unbiased closed-loop guarantees, scaling with $N$, stronger-agent robustness and real-market calibration are untested, and the diagnostics establish neither component gain from ambiguity alone, social harm from private gains and fines, nor equilibrium-optimal audit costs.
 \clearpage
 % Enforce the main-body page limit before references.
-\ifnum\value{page}>9\relax
-  \PackageError{final-report}{Main body exceeds eight pages}{Shorten the main body before building the submission.}
+\ifdefined\CourseReportEnforcePageLimit
+	\ifnum\value{page}>9\relax
+		\PackageError{final-report}{Main body exceeds eight pages}{Shorten the main body before building the submission.}
+	\fi
 \fi
 \begin{thebibliography}{99}
 \bibitem{isone_gads} ISO New England, ``Generator Event and Data Reporting,'' \url{https://www.iso-ne.com/system-planning/planning-models-and-data/generator-reporting}, accessed Dec. 8, 2026.

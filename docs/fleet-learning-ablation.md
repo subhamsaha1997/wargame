@@ -6,7 +6,7 @@ Arm IDs are binary R/E/M (rival, enforcement, monitor), with 1 denoting enabled.
 
 DAT columns: arm ID, window, mean violation fraction, raw positive gain, unrecovered positive gain, unilateral net gain, action-change fraction, mean pre-update chosen-action audit estimate, mean actual inclusion propensity, mean squared difference between chosen-action estimate and ranking-conditional inclusion propensity, audit count. Monetary paths are fleet USD/window. The JSON sidecar contains episode and half-episode means and normal-approximation paired 95% Monte Carlo intervals, all 12 one-factor comparisons and three averaged main effects. Action changes count realized actions, not policy convergence. The propensity comparison uses a richer information set than the agent has, and is not a direct calibration test. Do not infer equilibrium convergence from the plots.
 
-Build the standalone plots with `make results/figures/88-fleet-learning-factorial.pdf results/figures/89-fleet-learning-switch.pdf PLOTTER=tools/gnuplot2luapdf.sh` after generating data. The existing report is unchanged until the new evidence and pagination can be reviewed.
+Build the standalone plots with `make results/figures/88-fleet-learning-factorial.pdf results/figures/89-fleet-learning-switch.pdf PLOTTER=tools/gnuplot2luapdf.sh` after generating data. The report now uses the 88 data for Figure 2(b) and the standalone 89 plot for the monitor activation comparison. Generate both DAT inputs before building the report. The eight-page guard is opt-in during the expanded draft.
 
 ## Results (100 paired seeds, 20261210, 200 windows)
 
