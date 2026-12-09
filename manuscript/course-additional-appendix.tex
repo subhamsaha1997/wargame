@@ -18,7 +18,11 @@ Enumerating capability $q\in\{10,15,20,25\}$, rival claim $S\in\{45,50,\ldots,27
 This bound is specific to the nominal export capacity and operating margins.
 Under the operating shifts and rare-event conditions in Section~\ref{sec:course-resilience}, the bound must be recomputed before certification.
 Certification is therefore conditional on the operating state and remaining audit resources.
-Figure~\ref{fig:course-certified}(a): D3 certifies at 100 audits and a 1200 USD fine but has higher exposure than D2: exploration violates stage best responses and uniform audits recover less than targeted audits. In (b), fixed overstatement gives identical raw gain (45893 USD) and nearly identical exposure (41303 USD rounded): actions and quota are fixed, recovery changes little. Switching D0 to D2 reduces belief exposure from 32082 to 29471 USD and action-value exposure from 13847 to 11973 USD. Belief violations fall from 49.0\% to 45.5\%; overstatement-only exposure falls from 16947 to 15613 USD, withholding-only from 446 to 435 USD. Owners learn rival claims and enforcement risk, while the monitor learns gain weights rather than owner policies.
+Figure~\ref{fig:course-certified}(a): D3 certifies at 100 audits and a 1200 USD fine but has higher exposure than D2: exploration violates stage best responses and uniform audits recover less than targeted audits.
+In (b), fixed overstatement gives identical raw gain (45893 USD) and nearly identical exposure (41303 USD rounded): actions and quota are fixed, recovery changes little.
+Switching D0 to D2 reduces belief exposure from 32082 to 29471 USD and action-value exposure from 13847 to 11973 USD.
+Belief violations fall from 49.0\% to 45.5\%; overstatement-only exposure falls from 16947 to 15613 USD, withholding-only from 446 to 435 USD.
+Owners learn rival claims and enforcement risk, while the monitor learns gain weights rather than owner policies.
 This is adaptation, not dynamic equilibrium; stagewise deterrence requires no learning convergence.
 D2 seeks improved empirical audit allocation through learned economic weights, whereas D3 additionally protects stage incentives through a report-independent audit probability floor.
 The deterrence certificate does not guarantee lower exposure against exploratory or misspecified reporting agents.
@@ -35,10 +39,18 @@ Under noise error, D0's pooled truthful-owner alarm rate rises from 0.46\% to 19
 \textbf{Resource-performance tradeoffs.}
 Unlike forced policies, optional policies may leave audit resources unused when the risk scores of the remaining owners are sufficiently low.
 We evaluate the tradeoff between reduced nominal audit burden and increased contested exposure.
-Optional policies use a 10\% uniform mixture and audit-ranking score cutoff 2. At cap 50, optional weighted ranking saves about 30\% of nominal audits versus D2 but leaves 3320 USD more contested exposure. At cap 100 it saves 25.5 nominal audits versus optional omnibus but incurs 430 USD more exposure; empirical 95th-percentile losses are 3798 versus 3190 USD, rare-event means 3155 versus 2644 USD. Figure~\ref{fig:course-resilience}(b) compares nominal audit burden and contested exposure.
+Optional policies use a 10\% uniform mixture and audit-ranking score cutoff 2.
+At cap 50, optional weighted ranking saves about 30\% of nominal audits versus D2 but leaves 3320 USD more contested exposure.
+At cap 100 it saves 25.5 nominal audits versus optional omnibus but incurs 430 USD more exposure; empirical 95th-percentile losses are 3798 versus 3190 USD, rare-event means 3155 versus 2644 USD.
+Figure~\ref{fig:course-resilience}(b) compares nominal audit burden and contested exposure.
 
 \subsection{Prototype and verification}\label{app:course-verification}
-The Python prototype integrates clearing/environment, owner agents (fixed, Nash, belief, action-value, restricted attackers), D0--D3 and optional audit policies, a paired-seed scenario runner, metrics and Gnuplot output. Configure \texttt{experiments.toml} for Slurm-TUI or run numbered Python scripts (IDs are filename prefixes). Outputs are DAT tables, JSON summaries and figures in \texttt{results/}; see \url{https://github.com/subhamsaha1997/wargame}. Fleet seed: 20261210 (100 paired realizations per arm for 71--77, 50 for 78). Feasibility, budget and propensity checks include independent 50,000-draw checks of forced and optional inclusion probabilities (maximum discrepancy below 0.0035). Monte Carlo intervals quantify simulation error.
+The Python prototype integrates clearing/environment, owner agents (fixed, Nash, belief, action-value, restricted attackers), D0--D3 and optional audit policies, a paired-seed scenario runner, metrics and Gnuplot output.
+Configure \texttt{experiments.toml} for Slurm-TUI or run numbered Python scripts (IDs are filename prefixes).
+Outputs are DAT tables, JSON summaries and figures in \texttt{results/}; see \url{https://github.com/subhamsaha1997/wargame}.
+Fleet seed: 20261210 (100 paired realizations per arm for 71--77, 50 for 78).
+Feasibility, budget and propensity checks include independent 50,000-draw checks of forced and optional inclusion probabilities (maximum discrepancy below 0.0035).
+Monte Carlo intervals quantify simulation error.
 
 The fleet omits endogenous prices, redispatch, storage beyond the controlled diagnostics, imperfect audits and continuation values.
 Proxy scores and selective-label estimates lack oracle or unbiased closed-loop guarantees.

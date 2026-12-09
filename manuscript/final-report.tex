@@ -102,7 +102,7 @@ Without audits, maximal overstatement at positive margins and maximal withholdin
 For fixed rivals, approximate gain by $\V{c}^\top\V{\delta}$ and observe $\V{y}=\M{H}\V{\delta}+\V{e}$, with $\V{e}\sim\mathcal N(\V{0},\M{\Sigma}_y)$ and positive-definite covariance.
 If $\V{c}\notin\operatorname{range}(\M{H}^\top)$, a direction $\V{d}\in\ker\M{H}$ has $\V{c}^\top\V{d}>0$, so feasible violations along it retain gain without changing the observation law.
 Otherwise, define $\M{F}=\M{H}^\top\M{\Sigma}_y^{-1}\M{H}$ and $\sigma_c=(\V{c}^\top\M{F}^+\V{c})^{1/2}$, with $\M{F}^+$ the pseudoinverse.
-For maximum compliant linear gain $g_0$, level $\alpha$, target power $\bar q>\alpha$ and normal quantiles $z_p$, the minimax evasion value is
+For maximum compliant linear gain $g_0$, level $\alpha$, target power $\bar q>\alpha$ and normal quantiles $z_p$, the minimax evasion value (smallest worst-case gain at power at most $\bar q$ among level-$\alpha$ tests) is
 \begin{equation*}
 	\mathcal E^*=g_0+\sigma_c\mu^\star,\qquad \mu^\star=z_{1-\alpha}+z_{\bar q},
 \end{equation*}
@@ -171,9 +171,9 @@ The omnibus and weighted statistics are
 \begin{equation*}
 	Z_{\mathrm{o}}=r_1^2+r_2^2,\qquad Z_{\mathrm{w}}=\frac{\max_{\pm}|wr_1\pm(1-w)r_2|}{\sqrt{w^2+(1-w)^2}},
 \end{equation*}
-where $w$ is the normalized first-interval economic weight.
+where $w\in[0,1]$ is the normalized first-interval economic weight.
 The weighted test uses four signed projections for mixed-sign deviations, unlike the two-direction benchmark.
-Thresholds $h_{\mathrm{o}}=\chi^2_{2,1-\alpha_{\mathrm{F}}/N}$ and $h_{\mathrm{w}}=z_{1-\alpha_{\mathrm{F}}/(4N)}$ control fleet false alarms at $\alpha_{\mathrm{F}}=0.05$ by Bonferroni under nominal independent Gaussian noise and predictable weights.
+Thresholds $h_{\mathrm{o}}=\chi^2_{2,1-\alpha_{\mathrm{F}}/N}$ and $h_{\mathrm{w}}=z_{1-\alpha_{\mathrm{F}}/(4N)}$ bound the probability of any fleet false alarm by $\alpha_{\mathrm{F}}=0.05$ under nominal independent Gaussian noise and predictable weights.
 Audit-ranking scores are
 \begin{equation*}
 	R_{\mathrm{o}}=\mathbf{1}_{\{Z_{\mathrm{o}}>h_{\mathrm{o}}\}},\qquad R_{\mathrm{w}}=Z_{\mathrm{w}}\bigl(1+\mathbf{1}_{\{Z_{\mathrm{w}}>h_{\mathrm{w}}\}}\bigr).
@@ -251,7 +251,7 @@ Experiment 88 uses a $2^3$ factorial design over 200 windows with one audit per 
 With monitor learning enabled, rival learning alone raises violations from 7.07\% to 98.64\% by revealing gains obscured by the prior.
 Adding enforcement learning reduces violations to 17.68\% (paired 95\% Monte Carlo interval for change $[-81.21,-80.71]$ percentage points) and raw positive gain from 377.47 to 41.93 kUSD.
 Late violations approach the 7.11\% exploration floor (9.22\% in the last 100 windows; Figure~\ref{fig:course-learning}(b)).
-With both owner updates, adapting monitor weights changes exposure by $-618$ USD (interval $[-1272,37]$); midpoint activation (89) changes second-half exposure by $+167$ USD ($[-111,444]$).
+With both owner updates enabled, adapting monitor weights changes exposure by $-618$ USD (interval $[-1272,37]$); midpoint activation (89) changes second-half exposure by $+167$ USD ($[-111,444]$).
 Neither establishes additional benefit from weight learning.
 \ifdefined\CourseReportMainOnly\else See Appendices~\ref{app:course-strategy-comparison}--\ref{app:course-monitor-switch} for setups and ablations.\fi
 
@@ -262,6 +262,7 @@ At 50 audits, D2 lowers exposure by 18.1\% versus D0 and 7727 USD versus uniform
 At 100 audits, violations approach 7.1\% (the exploration floor); continuous omnibus exposure is 1431 USD versus uniform 2164 USD (paired difference $-732$ USD, interval $[-905,-559]$ USD).
 Fixed and learned weighted rankings yield 1521 and 1517 USD.
 Continuous ranking helps, but weighted rankings do not outperform continuous omnibus here and differ also in alarm enhancement.
+\ifdefined\CourseReportMainOnly\else See Appendix~\ref{app:course-additional} for supplementary comparisons.\fi
 
 \textbf{Collective behavior and information gaps.}
 Controlled games with modified payoff and information structures show a 16\% joint owner-payoff reduction despite unchanged dispatch (64, fee transfers), cycling under simultaneous exact best responses (64), and above-Nash earnings in 49 of 50 frozen memory-one Q-policy pairs but no all-state stable above-Nash pair at the 1 USD deviation tolerance (66).
