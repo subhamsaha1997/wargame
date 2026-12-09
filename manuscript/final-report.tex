@@ -131,7 +131,7 @@ Simultaneous best responses cycle from 38 of 49 initial profiles (e.g., $(20,20)
 \textbf{Repeated-game coordination.} In experiment 66, independent memory-one Q-learners in the overstatement-fee game observe previous joint reports and learn discounted payoffs ($\gamma=0.95$).
 After 200000 rounds, freeze the greedy policies and evaluate their recurrent orbit from mutual truthfulness.
 Let $V_i(s)$ be the learned-policy continuation value and $W_i(s)$ the optimal unilateral continuation value against the fixed rival.
-Of 50 pairs, 49 earn above the stage Nash payoff for both owners, 21 additionally satisfy $(1-\gamma)(W_i(s)-V_i(s))\le1$ USD for both owners on the recurrent orbit, and none additionally satisfy it at every state.
+Figure~\ref{fig:course-emergent}(b) shows that of 50 policy pairs, 49 earn above the stage Nash payoff for both owners, 21 additionally satisfy $(1-\gamma)(W_i(s)-V_i(s))\le1$ USD for both owners on the recurrent orbit, and none additionally satisfy it at every state.
 Coordination is thus potentially fragile, not evidence of collusion or convergence.
 \reportplot{report/03-emergent-behavior}{1.65in}{Controlled diagnostics: (a) best-response dynamics from 49 profiles (64); (b) above-Nash earnings and 1 USD deviation-tolerance tests for 50 frozen policy pairs (66).}{fig:course-emergent}
 
