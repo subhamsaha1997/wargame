@@ -23,9 +23,23 @@
 \begin{document}
 \maketitle
 \section{Setting and research questions}
-Wind generators sharing an export connection may exaggerate availability at positive margins or withhold at negative margins. Private capabilities and scarce audits complicate enforcement. Learning changes rivals' incentives and the monitor's training data, making surveillance an instrument for shaping behavior.
+We consider $N$ independently owned wind farms selling electricity in a wholesale electricity market and sharing a common point of interconnection with export capacity $K$ MW.
+During each dispatch interval, owners report their privately known generation capacities.
+When aggregate reported availability exceeds $K$, the export capacity is allocated proportionally to the reported capacities.
+Consequently, each owner's report affects the export allocation and earnings of other owners.
 
-We ask: (i) what reporting incentives and information limits determine the reporting-game equilibrium? (ii) Does decentralized learning converge, cycle, coordinate or exploit monitoring gaps? (iii) How should the monitor commit scarce audit resources? (iv) How robust are the induced behaviors to operational and policy changes? (v) Can deterrence be guaranteed at acceptable operational cost? We combine theory, finite-game diagnostics and a ten-owner wargame.
+This allocation mechanism creates incentives to overstate availability at positive operating margins or withhold availability at negative margins.
+A monitor seeks to detect and deter such strategic misreporting using noisy reference measurements and a limited audit budget.
+Owners learn rival reporting behavior and audit probabilities, while the monitor adapts its audit priorities using information obtained through audits.
+We first study the reporting game without storage and subsequently examine how colocated storage introduces additional opportunities for manipulation.
+
+We ask:
+(i) What reporting incentives and information limits determine the reporting-game equilibrium?
+(ii) Does decentralized learning converge, cycle, coordinate or exploit monitoring gaps?
+(iii) How should the monitor commit scarce audit resources?
+(iv) How robust are the induced behaviors to operational and policy changes?
+(v) Can deterrence be guaranteed at acceptable operational cost?
+We combine theoretical analysis, finite-game diagnostics and a multi-generator wargame to address these questions.
 \section{Literature and current practice}
 ISO New England requires GADS (Generating Availability Data System) reporting for conventional resources of at least 5 MW and consistent availability declarations and offers \cite{isone_gads,isone_ops}; its monitor investigates violations and may mitigate \cite{isone_monitor}. Wind plants must report GADS data at 75 MW nameplate or greater \cite{isone_pp14}; modeled owners with smaller nameplate capacities fall outside this mandatory channel. A related NYISO GADS case (two colocated 60.5 MW Rockaway units) involved an unreported 2.7 MW derate, inaccurate data and oversold capacity and reserves: civil penalties of~\$185{,}000 (\$149,649 prior NYISO tariff sanction credited;~\$35{,}351 to Treasury) and disgorgement of~\$626{,}642 \cite{ferc}. This is not evidence of wind curtailment gaming. Actual dispatch is least-cost security-constrained economic dispatch \cite{isone_dispatch}; our proportional sharing rule, private capabilities, Gaussian references, perfect audits, exogenous margins and fines are stylized assumptions.
 
