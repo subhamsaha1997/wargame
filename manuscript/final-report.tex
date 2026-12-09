@@ -98,218 +98,47 @@ For the synthetic week ($T=168$, $K=40$ MW), $\V{c}=(g_t^+)_{t=1}^{168}$ uses or
 These oracle bounds do not determine equilibrium losses under scarce audits.
 \ifdefined\CourseReportMainOnly Proofs are available in the full report.\else Full proofs are in Appendix~\ref{app:course-proofs} and subsequent appendices.\fi
 \section{Learning and strategic behavior}
-\textbf{Rival learning.} Each owner starts with uniform marginal beliefs $b_{i,t}(s)$ on $\Set{S}=\{0,5,\ldots,270\}$ MW.
-A positive curtailed schedule reveals $S_{i,t}=K\ell_{i,t}/k_{i,t}-\ell_{i,t}$; full acceptance gives $S_{i,t}\le K-\ell_{i,t}$.
-Exact observations set $b_{i,t}^{+}(s)=\mathbf{1}_{\{s=S_{i,t}\}}$; censored observations set $b_{i,t}^{+}(s)\propto(0.98b_{i,t}(s)+0.02/55)\mathbf{1}_{\{s\le K-\ell_{i,t}\}}$, normalized to unit mass.
-
-\textbf{Enforcement learning.} Each of nine actions starts with audit estimate $\widehat p_i(\V{\delta})=B_1/(NH)$.
-After audit feedback, update only the chosen action: $\widehat p_i^{+}(\V{\delta}_i)=0.8\widehat p_i(\V{\delta}_i)+0.2a_{i,k}$.
-For nonzero deviations, maximize $\widehat G_i(\V{\delta})-\widehat p_i(\V{\delta})([\widehat G_i(\V{\delta})]_++f_0)$, with expected gain $\widehat G_i$ under the marginal beliefs, zero score for truth and 0.08 uniform exploration.
-
-\textbf{Action-value learning.} The alternative learner thresholds capabilities at 20 MW, stores $4\times9$ values and visit counts, and updates from own net settlement with inverse-square-root step size and 0.12 exploration.
-Neither learner has an established equilibrium convergence guarantee.
-
-\subsection{Strategic reporting under enforcement}
-Experiment 71 compares six homogeneous fleets: truthful reporting, uniform random reporting, fixed overstatement $(5,5)$ MW, the no-audit Nash benchmark $(5,-5)$ MW, belief learning, and action-value learning.
-We simulate $H=50$ windows under D0 with $B_1=0$ or $50$ audits, using 100 paired realizations of the capability process, reference errors, exploration draws and audit randomization.
-The outcome is total unrecovered positive unilateral gain $\sum_{k=1}^H L_k$.
-\reportplot{report/02-strategic-learning}{2.15in}{Experiments 71 and 88.
-(a) Mean unrecovered gain by reporting strategy under D0.
-(b) Ten-window mean violation frequencies with adaptive monitor weights and four generator learning treatments.
-Both experiments use 100 paired realizations.}{fig:course-learning}
-Figure~\ref{fig:course-learning}(a) distinguishes recovery from behavioral deterrence.
-For fixed and no-audit Nash reporting, audits recover part of the gain without changing the reports.
-The belief learner instead reduces its violation frequency from 99.08\% to 49.03\% and unrecovered gain from 94886 to 32082 USD when audits are introduced.
-Fixed overstatement redistributes awards without unused energy, whereas the no-audit Nash benchmark leaves 355 MWh unused.
-We do not compute an enforced-game BNE.
-
-\subsection{Isolating the learning mechanisms}
-Experiment 88 uses a $2^3$ factorial design to separate rival learning, enforcement learning and monitor learning.
-Each factor enables or disables the corresponding update throughout the episode; disabling a factor freezes its estimate at the common initialization.
-The frozen rival beliefs are uniform on $\Set{S}$, the frozen audit probability is $B_1/(NH)=0.1$ for every action, and the frozen monitor weights are $(0.5,0.5)$.
-All treatments use the belief-based reporting objective, the same 0.08 uniform exploration, and the same weighted risk ranking and 0.1 uniform audit mixture of D2 (described in Section~\ref{sec:course-defense}).
-Only the updates differ.
-We use the running example with $H=B_1=200$, one audit per window, $f_0=1200$ USD and 100 paired realizations.
-The common random numbers are drawn in the same order in every treatment; no learner is initialized using future observations.
-
-For each episode we record the violation frequency $V_H$, raw positive unilateral gain $R_H$, and unrecovered positive unilateral gain $L_H^{\mathrm{tot}}$:
+\textbf{Learning from private feedback.} Owners must estimate both the gains from misreporting and the risk of enforcement.
+For rival claims, initialize marginal beliefs $b_{i,t}(s)$ uniformly on $\Set{S}=\{0,5,\ldots,270\}$ MW.
+A positive curtailed schedule reveals $S_{i,t}=K\ell_{i,t}/k_{i,t}-\ell_{i,t}$, while full acceptance gives $S_{i,t}\le K-\ell_{i,t}$.
+An exact observation sets $b_{i,t}^{+}(s)=\mathbf{1}_{\{s=S_{i,t}\}}$; a censored observation sets $b_{i,t}^{+}(s)\propto(0.98b_{i,t}(s)+0.02/55)\mathbf{1}_{\{s\le K-\ell_{i,t}\}}$, normalized to unit mass.
+For enforcement, initialize $\widehat p_i(\V{\delta})=B_1/(NH)$ for each of the nine actions and update only the chosen action using $\widehat p_i^{+}(\V{\delta}_i)=0.8\widehat p_i(\V{\delta}_i)+0.2a_{i,k}$.
+The belief learner scores nonzero deviations by
 \begin{equation*}
-	\begin{aligned}
-		V_H &= \frac{1}{NH}\sum_{k=1}^{H}\sum_{i=1}^{N}\mathbf{1}_{\{\V{\delta}_i^{(k)}\ne\V{0}\}}, \\
-		R_H &= \sum_{k=1}^{H}\sum_{i=1}^{N}(G_i^{(k)})^+, \qquad L_H^{\mathrm{tot}} = \sum_{k=1}^{H}L_k.
-	\end{aligned}
+	\widehat G_i(\V{\delta})-\widehat p_i(\V{\delta})([\widehat G_i(\V{\delta})]_++f_0),
 \end{equation*}
-We also record realized net gain, action changes and audit estimates before their updates.
-The figure averages violation frequencies over nonoverlapping ten-window blocks, whereas the table reports episode averages across seeds.
-For any one-factor contrast, we form the outcome difference within each paired realization and report its mean and normal-approximation 95\% Monte Carlo interval.
+where $\widehat G_i$ is expected gain under the marginal beliefs.
+Truth has score zero; the learner maximizes the score except during uniform exploration with probability 0.08.
+The alternative action-value learner uses four capability states (threshold 20 MW), nine actions, own net settlements, inverse-square-root visit-count step sizes and 0.12 exploration.
 
-\par\noindent\begin{minipage}{\linewidth}\centering
-\captionof{table}{Experiment 88: learning ablation.
-R, E and M indicate enabled rival, enforcement and monitor updates, respectively.
-Monetary quantities are fleet totals (kUSD per episode).}\label{tab:course-learning-ablation}
-\small
-\begin{tabular}{ccccrr}
-\toprule
-R & E & M & Violation (\%) & Raw gain & Unrecovered gain\\
-\midrule
-0 & 0 & 0 & 7.07 & 8.76 & 6.73\\
-0 & 0 & 1 & 7.07 & 8.76 & 6.87\\
-0 & 1 & 0 & 8.90 & 15.14 & 11.68\\
-0 & 1 & 1 & 9.04 & 15.43 & 12.06\\
-1 & 0 & 0 & 98.64 & 377.47 & 339.03\\
-1 & 0 & 1 & 98.64 & 377.47 & 339.09\\
-1 & 1 & 0 & 17.91 & 42.66 & 36.00\\
-1 & 1 & 1 & 17.68 & 41.93 & 35.38\\
-\bottomrule
-\end{tabular}
-\end{minipage}\par
+\textbf{Competing effects of learning.} Experiment 71 compares six reporting policies over 50 windows with zero or 50 audits under D0.
+Audits recover gains from fixed policies without changing their reports, but reduce the belief learner's violation frequency from 99.08\% to 49.03\% and unrecovered gain from 94.89 to 32.08 kUSD (Figure~\ref{fig:course-learning}(a)).
+Fixed overstatement leaves no unused energy, whereas the no-audit Nash benchmark leaves 355 MWh unused.
+\reportplot{report/02-strategic-learning}{1.75in}{Experiments 71 and 88 (100 paired realizations each): (a) episode exposure under D0; (b) ten-window mean violation frequencies under D2, with generator updates toggled.}{fig:course-learning}
+Experiment 88 isolates the three learning updates in a $2^3$ factorial design with 200 windows and one audit per window; disabled updates freeze the common initial estimates (uniform rival beliefs, audit probability 0.1, equal monitor weights).
+With monitor learning enabled, rival learning alone raises episode violation frequency from 7.07\% to 98.64\% relative to neither owner update: clearing feedback reveals profitable deviations that the conservative prior obscures.
+Adding enforcement learning reduces violations to 17.68\% (paired change $[-81.21,-80.71]$ percentage points, 95\% Monte Carlo interval) and raw positive gain from 377.47 to 41.93 kUSD, not merely increasing recovery.
+Late violations approach the 7.11\% exploration floor (9.22\% in the last 100 windows; Figure~\ref{fig:course-learning}(b)).
+With both owner updates enabled, adapting monitor weights changes exposure by $-618$ USD (interval $[-1272,37]$); midpoint activation in experiment 89 gives $+167$ USD ($[-111,444]$) over the second half.
+Neither comparison establishes additional benefit from weight learning at this operating point, and the effects of rival learning depend on initialization.
 
-Table~\ref{tab:course-learning-ablation} and Figure~\ref{fig:course-learning}(b) reveal opposing effects of the two owner updates.
-With monitor learning enabled and enforcement estimates frozen, enabling rival learning raises violation frequency from 7.07\% to 98.64\% by revealing profitable deviations under congestion.
-The frozen uniform prior is conservative, so this contrast measures the effect of updating that particular prior rather than the general value of rival information.
-Among owners with rival learning enabled, adding enforcement learning reduces violation frequency by 80.96 percentage points (paired interval $[-81.21,-80.71]$ for the signed change) and unrecovered gain by 303.71 kUSD (signed interval $[-304.48,-302.94]$ kUSD).
-Raw positive gain falls from 377.47 to 41.93 kUSD, showing that the reduction is not merely the recovery of gains from unchanged behavior.
-With both owner updates enabled, violation frequency is 9.22\% over the last 100 windows, compared with the persistent exploration floor $0.08\cdot8/9\approx7.11\%$.
-Enabling monitor learning in this treatment changes cumulative unrecovered gain by $-618$ USD (paired interval $[-1272,37]$ USD), so the incremental benefit is inconclusive at this operating point.
-The factorial contrasts identify the effects of enabling the updates conditional on the common initialization; their generalization to other initial beliefs and equilibrium convergence remain open.
+\textbf{Collective losses and cycling.} Separate controlled two-owner games (64) modify the sanctions and information structure rather than simulate the fleet.
+With $q=20$ MW each, $K=30$ MW, $M=50$ USD/MWh, reports in $\{20,25,30,35,40\}$ MW and a 12 USD/MW overstatement fee, 30 MW is strictly dominant.
+Joint owner payoff falls from 1500 USD under truth to 1260 USD at Nash, despite unchanged dispatch: a prisoner's dilemma with fee transfers, not a demonstrated social welfare loss.
+Replacing the fee with a shared congestion charge of 100 USD/MW above $K$ and permitting reports from 10 to 40 MW in 5 MW increments gives three pure equilibria.
+Simultaneous best responses cycle from 38 of 49 initial profiles (e.g., $(20,20)\leftrightarrow(10,10)$), whereas sequential updates reach equilibrium from all 49 (Figure~\ref{fig:course-emergent}(a)).
 
-\subsection{Activation of monitor learning}
-Experiment 89 repeats the paired design, but freezes monitor weights at $(0.5,0.5)$ for the first 100 windows in every treatment.
-In the switched arms, the monitor begins updating after the audit in window 101, so the first audit ranking affected by an update is in window 102.
-The matched control keeps its weights frozen throughout; generator states are not reset and the ranking rule, audit budget and exploration rate do not change.
-The paired pre-switch outcomes are identical by construction.
-\reportplot{89-fleet-learning-switch}{2.15in}{Experiment 89: matched frozen and switched monitor weights under rival learning alone (left) and both generator updates (right).
-Ten-window mean violation frequencies; the vertical line marks the midpoint of the 200-window episode.
-Results average 100 paired realizations.}{fig:course-learning-switch}
-With both owner updates enabled, the mean violation frequencies over windows 101--200 are 9.14\% under frozen weights and 9.22\% after activation.
-The paired change is $+0.07$ percentage points (interval $[-0.13,0.28]$), and the change in unrecovered gain over the same windows is $+167$ USD (interval $[-111,444]$ USD).
-Figure~\ref{fig:course-learning-switch} therefore provides no clear evidence of additional behavioral deterrence from late activation of weight learning.
-This experiment isolates activation of the estimator rather than a change from binary to continuous ranking, as in experiment 77.
+\textbf{Repeated-game coordination.} In experiment 66, independent memory-one Q-learners in the overstatement-fee game observe previous joint reports and learn discounted payoffs ($\gamma=0.95$).
+After 200000 rounds, freeze the greedy policies and evaluate their recurrent orbit from mutual truthfulness.
+Let $V_i(s)$ be the learned-policy continuation value and $W_i(s)$ the optimal unilateral continuation value against the fixed rival.
+Of 50 pairs, 49 earn above the stage Nash payoff for both owners, 21 additionally satisfy $(1-\gamma)(W_i(s)-V_i(s))\le1$ USD for both owners on the recurrent orbit, and none additionally satisfy it at every state.
+Coordination is thus potentially fragile, not evidence of collusion or convergence.
+\reportplot{report/03-emergent-behavior}{1.65in}{Controlled diagnostics: (a) best-response dynamics from 49 profiles (64); (b) above-Nash earnings and 1 USD deviation-tolerance tests for 50 frozen policy pairs (66).}{fig:course-emergent}
 
-\subsection{Joint owner-payoff loss and cycling}
-We now use controlled two-owner games to examine phenomena that cannot be inferred from aggregate violation frequencies alone: individually rational but collectively costly reporting, cycling under best responses, coordination through repeated interaction, and exploitation of information gaps.
-These diagnostics retain proportional clearing but introduce simplified payoff and information structures to isolate each mechanism.
-They are not simulations of the full resource-constrained fleet game.
-
-\subsubsection{Individual incentives and collective owner-payoff loss}
-In experiment 64, two owners each have known availability $q=20$ MW, share export capacity $K=30$ MW and face margin $M=50$ USD/MWh in a single one-hour interval.
-Each owner chooses a report from $\Set{A}=\{20,25,30,35,40\}$ MW and pays 12 USD per MW of overstatement, independently of the other owner's report.
-There is no stochastic audit mechanism in this benchmark.
-For $i\ne j$, the resulting payoff is
-\begin{equation*}
-	U_i(\ell_i,\ell_j)=50\min\left\{20,\ell_i,\frac{30\ell_i}{\ell_i+\ell_j}\right\}-12[\ell_i-20]_+.
-\end{equation*}
-Enumerating all 25 report profiles shows that reporting 30 MW is strictly dominant for each owner.
-To illustrate the incentive, the following table restricts attention to truthful reporting and the dominant action.
-
-\par\noindent\begin{minipage}{\linewidth}\centering
-\captionof{table}{Payoffs (USD) in the restricted two-owner overstatement-fee game of experiment 64.
-Each pair lists the payoff of owner 1 followed by that of owner 2.}\label{tab:course-owner-payoffs}
-\small
-\begin{tabular}{c|cc}
-\toprule
-Owner 1 / Owner 2 & 20 MW & 30 MW\\
-\midrule
-20 MW & $(750,750)$ & $(600,780)$\\
-30 MW & $(780,600)$ & $(630,630)$\\
-\bottomrule
-\end{tabular}
-\end{minipage}\par
-
-When both owners report truthfully, each exports 15 MW and earns 750 USD.
-Unilaterally increasing the report to 30 MW increases its owner's export to 18 MW and net payoff to 780 USD.
-When both owners increase their reports to 30 MW, each again exports 15 MW but pays a fee of 120 USD, yielding the unique stage Nash equilibrium $(30,30)$.
-The joint owner payoff therefore falls from 1500 to 1260 USD, a 16\% reduction, despite unchanged physical dispatch.
-The restricted game is a prisoner's dilemma: each owner has an individual incentive to deviate from mutual truthfulness, even though both prefer mutual truthfulness to the equilibrium.
-The loss is a fee transfer out of the owners' joint payoff, not a demonstrated loss of social welfare.
-
-\subsubsection{Cycling under simultaneous best responses}
-The second part of experiment 64 retains the same capabilities, capacity and margin but permits reports from $\Set{B}=\{10,15,20,25,30,35,40\}$ MW.
-It replaces the individual overstatement fee with a charge of 100 USD per MW of aggregate claims above $K$, divided equally between the two owners.
-Thus, each owner's payoff becomes
-\begin{equation*}
-	U_i(\ell_i,\ell_j)=50\min\left\{20,\ell_i,\frac{30\ell_i}{\ell_i+\ell_j}\right\}-50[\ell_i+\ell_j-30]_+.
-\end{equation*}
-The best-response function, obtained by enumeration of the seven actions, is
-\begin{equation*}
-	b(\ell)=\begin{cases}
-		20, & \ell=10,\\
-		15, & \ell=15,\\
-		10, & \ell\geq 20.
-	\end{cases}
-\end{equation*}
-The game has three pure Nash equilibria: $(10,20)$, $(15,15)$ and $(20,10)$.
-Starting from reports $(\ell_1,\ell_2)$, the simultaneous update is $(b(\ell_2),b(\ell_1))$, whereas the sequential update is $(b(\ell_2),b(b(\ell_2)))$, with owner 1 updating first.
-For example, from $(20,20)$ the simultaneous update alternates indefinitely between $(10,10)$ and $(20,20)$, while the sequential update reaches the equilibrium $(10,20)$ in one sweep.
-For each update rule we enumerate all $7^2=49$ initial profiles, follow the deterministic dynamics until a profile repeats, and classify a recurrent orbit of period one as a fixed point and a longer orbit as a cycle.
-Figure~\ref{fig:course-emergent}(a) shows that simultaneous updates reach fixed points from 11 profiles and period-two cycles from 38 profiles, whereas sequential updates reach fixed points from all 49 profiles.
-Thus, even exact best responses can cycle in this game; imperfect learning is not necessary for nonconvergence.
-The result concerns this particular congestion-charge benchmark and does not imply that sequential learning always converges in the fleet game.
-
-\subsubsection{Coordination and deviation tests for repeated learning}
-Experiment 66 returns to the overstatement-fee game and repeats it with independent memory-one Q-learning.
-Unlike the private-feedback fleet learners, both owners observe the previous joint report profile $s=(\ell_1,\ell_2)\in\Set{A}^2$; the 25 possible profiles constitute the state space.
-Each owner maintains 25-by-5 action values, initially zero, and receives its own realized net payoff.
-The new joint report determines the next state $s'$.
-Writing $Q_i(s,a)$ for the action value of owner $i$ at state $s$ and report $a\in\Set{A}$, the update of the chosen action is
-\begin{equation*}
-	Q_i^+(s,a)=Q_i(s,a)+\eta\left(\frac{U_i}{1000}+\gamma\max_{a'\in\Set{A}}Q_i(s',a')-Q_i(s,a)\right),
-\end{equation*}
-where $\eta=0.1$ and $\gamma=0.95$; the factor 1000 scales the rewards numerically during training.
-The configuration displayed in the figure trains for $J=200000$ rounds over 50 random seeds, beginning from mutual truthfulness.
-Each owner explores uniformly with probability $0.02+0.98\exp(-5j/J)$ at zero-based training round $j$ and otherwise chooses its greedy action.
-The previous joint report allows an owner to condition its future actions on the rival's past behavior, creating the possibility of coordination that is unavailable to a memoryless policy.
-
-After training, we freeze each owner's greedy policy $\pi_i$ and disable exploration.
-We start the deterministic joint dynamics again at $(20,20)$ and compute their recurrent orbit $\Set{C}$.
-For each owner, the mean stage payoff on this orbit is compared with the stage Nash payoff of 630 USD.
-Higher payoffs alone do not establish that the learned behavior is stable against unilateral deviations.
-
-We therefore compute two discounted continuation values for each owner, with the rival's frozen policy held fixed.
-Let $r_i(s,a_i)$ be the stage payoff in state $s$ when owner $i$ chooses report $a_i$ and its rival chooses $\pi_j(s)$, and let $F_i(s,a_i)$ be the resulting next joint report state.
-The value $V_i$ follows the owner's learned policy, whereas $W_i$ is the optimal value against the fixed rival:
-\begin{equation*}
-	\begin{aligned}
-		V_i(s)&=r_i(s,\pi_i(s))+\gamma V_i(F_i(s,\pi_i(s))),\\
-		W_i(s)&=\max_{a_i\in\Set{A}}\bigl[r_i(s,a_i)+\gamma W_i(F_i(s,a_i))\bigr].
-	\end{aligned}
-\end{equation*}
-These values are computed by value iteration in the original USD payoff units.
-The normalized deviation gain $(1-\gamma)(W_i(s)-V_i(s))$ measures the improvement available from an optimal unilateral continuation strategy, not merely from a one-round deviation.
-A learned policy pair passes the on-path test if both owners earn above Nash on $\Set{C}$ and the maximum normalized deviation gain over both owners and states in $\Set{C}$ is at most 1 USD.
-The all-state test imposes the same bound over all 25 states, including states outside the recurrent orbit.
-
-\reportplot{report/03-emergent-behavior}{2.05in}{Controlled game-theoretic diagnostics.
-(a) Classification of recurrent orbits under simultaneous and sequential best-response updates from all 49 initial profiles in experiment 64.
-(b) Fractions of 50 frozen memory-one policy pairs in experiment 66 for which both owners earn above the stage Nash payoff, and additionally satisfy the 1 USD normalized deviation-gain tolerance on the recurrent orbit or at every state.
-Each policy pair is trained for 200000 rounds.}{fig:course-emergent}
-Figure~\ref{fig:course-emergent}(b) shows that 49 of 50 learned policy pairs yield mean payoffs above Nash for both owners, but only 21 additionally pass the on-path test and none pass the all-state test.
-The results indicate that repeated interaction can support mutually beneficial reporting behavior, but that the learned coordination can be fragile when an owner deviates or the joint state changes.
-They do not establish collusion, convergence of the training dynamics or a subgame-perfect equilibrium.
-
-\subsubsection{Information gaps and exploration}
-Experiment 65 uses the congestion-charge payoff from experiment 64, but replaces the strategic rival by an independently drawn report of 10 or 20 MW in each round.
-The true model assigns probabilities $(0.9,0.1)$ to these reports, while an alternative model assigns $(0.1,0.9)$.
-The focal owner initially assigns probability 0.95 to the alternative model and updates that probability using Bayes' rule after observing its clearing outcome.
-When its own report plus the rival report exceeds $K$, the rival report is revealed exactly; otherwise the feedback is censored.
-The owner maximizes expected stage payoff under its current model mixture except when it explores uniformly over $\Set{B}$.
-Under the incorrect initial belief, the greedy report is 10 MW, for which neither rival report produces congestion, so the two models induce identical observations and the posterior cannot change.
-The optimal action under the true model is 20 MW, with expected payoff 925 USD rather than the 500 USD earned by reporting 10 MW.
-Over 2000 rounds and 100 realizations, none of the nonexploring learners reduce the probability of the incorrect model below 0.05 by the end of training; with 2\% uniform exploration, all 100 do so.
-The mean expected payoff regret relative to the true-model optimum falls from 425 to 25.67 USD per round.
-This diagnostic illustrates how strategically chosen actions can suppress informative observations and how exploration can restore identification in a correctly specified two-model problem.
-
-Experiment 67 uses a two-owner, two-interval extension with 20 MW availability per owner in each interval, 30 MW shared capacity, margin 50 USD/MWh and reports from $\{20,30\}^2$ MW.
-Each owner receives a sanction equal to its unilateral gain plus a 600 USD fine if a violation triggers an alarm.
-The reference errors are independent Gaussian variables with standard deviation 5 MW.
-We compare a screen that uses the standardized sum of both reporting residuals with a screen that uses only the first residual.
-Both use a one-sided nominal alarm probability of 0.025 per owner; alarms directly trigger the sanction for violations, rather than allocating a scarce audit budget.
-The expected-payoff matrices are enumerated under each screen, and independent action-value learners train for 30000 rounds with sampled sanction outcomes, decaying uniform exploration and visit-count step sizes proportional to the inverse count raised to 0.65.
-After training, each owner's greedy action is evaluated without exploration.
-Under the two-interval screen, truth is strictly dominant in the expected-payoff game and all 100 learned policy pairs report truthfully.
-When the second interval is omitted, both owners learn to overstate in that interval in all 100 realizations, where such a deviation changes economic gain but not the alarm probability.
-Each owner's unilateral gain is then 150 USD and the expected unrecovered joint gain is $2(1-0.025)\cdot150=292.50$ USD per two-interval window.
-The comparison isolates a coverage gap that adaptive owners can exploit; it is not a claim that every partially observed fleet game has the same equilibrium or exposure.
+\textbf{Information gaps.} In experiment 65, greedy reports censor rival feedback, leaving all 100 learners with incorrect beliefs; 2\% exploration identifies the true model in all runs and lowers mean regret from 425 to 25.67 USD per round.
+In the alarm-triggered sanction game (67), all 100 frozen policy pairs report truthfully under two-interval screening but overstate in the omitted interval under partial screening, leaving 292.50 USD expected unrecovered gain per window.
+These results motivate surveillance that accounts for adaptive responses and information gaps, without assuming equilibrium convergence.
+\ifdefined\CourseReportMainOnly\else Detailed experimental designs and diagnostics are in Appendix~\ref{app:course-learning-experiments}.\fi
 
 \section{Resource-constrained attack and defense}\label{sec:course-defense}
 We test unrestricted, overstatement-only and withholding-only agents.
@@ -372,7 +201,7 @@ The Python prototype integrates clearing/environment, owner agents (fixed, Nash,
 
 \textbf{Answers to research questions.}
 (i) Congestion and margins determine profitable directions; gain alignment limits evasion, but equilibrium depends on sanctions (Figures~\ref{fig:course-detection}, \ref{fig:course-emergent}).
-(ii) Rival learning exposes profitable deviations, whereas enforcement learning suppresses their exploitation in the factorial benchmark; cycles and above-Nash earnings do not establish convergence or collusion (Figures~\ref{fig:course-learning}, \ref{fig:course-learning-switch}, \ref{fig:course-emergent}).
+(ii) Rival learning exposes profitable deviations, whereas enforcement learning suppresses their exploitation in the factorial benchmark; cycles and above-Nash earnings do not establish convergence or collusion (Figures~\ref{fig:course-learning} and \ref{fig:course-emergent}).
 (iii) Continuous ranking improves on binary alarms; learned weights need not beat continuous omnibus ranking (Figure~\ref{fig:course-resources}).
 (iv) Operating shifts, noise error and agent changes affect exposure or calibration; D2 improves on D0 in tested cases (Figure~\ref{fig:course-resilience}).
 (v) Protected coverage certifies stage deterrence when feasible, at a targeting cost; optional audits trade nominal burden for contested exposure (Figures~\ref{fig:course-certified}, \ref{fig:course-resilience}).
@@ -403,5 +232,7 @@ Optimal dynamic commitment remains open. Limitations: the fleet omits endogenous
 \ifdefined\CourseReportMainOnly\else
 \clearpage
 \input{course-proof-appendix}
+\clearpage
+\input{course-learning-appendix}
 \fi
 \end{document}
