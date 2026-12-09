@@ -1,0 +1,4 @@
+__pycache__/
+seed_results.csv
+trajectories.csv
+summary.json
