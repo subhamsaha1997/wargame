@@ -48,6 +48,41 @@ def update_risk(method, p, count, hits, selected, audited, truth):
         p[:] = (10*truth+hits.sum(axis=-1,keepdims=True))/(10+count.sum(axis=-1,keepdims=True))
 
 
+def feedback_mask(report, schedule, K):
+    """Only public clearing feedback enters the forecasting update."""
+    exact = (schedule>0)&(schedule<report)
+    ratio = np.divide(K*report,schedule,out=np.zeros_like(schedule,dtype=float),where=schedule>0)
+    revealed = np.rint((ratio-report)/5)*5
+    mask = np.where(exact[...,None],GRID==revealed[...,None],GRID<=K-report[...,None])
+    return np.where((report==0)[...,None],True,mask), exact
+
+
+def expected_positive(table, q, belief, eg):
+    """Positive part of the sum, integrated under product predictive marginals."""
+    pos = np.zeros_like(eg)
+    for a in range(1,len(A)):
+        if A[a][0]*A[a][1]>0:
+            # Opposite signed gains under the nominal opposite-signed margins.
+            for x in (10,15,20,25):
+                for y in (10,15,20,25):
+                    mask = (q[:,:,0]==x)&(q[:,:,1]==y)
+                    mat = np.maximum(0,table[0,(x-10)//5,a,:,None]+table[1,(y-10)//5,a,None,:])
+                    pos[:,:,a][mask] = np.sum((belief[:,:,0][mask]@mat)*belief[:,:,1][mask],axis=-1)
+        else:
+            pos[:,:,a] = np.maximum(0,eg[:,:,a])
+    return pos
+
+
+def uniform_audit(rng, runs, p):
+    """Report-independent randomized quotas with exact conditional inclusion p."""
+    low = int(p*N+1e-9)
+    quota = low+(rng.random(runs)<p*N-low)
+    order = rng.random((runs,N)).argsort(axis=1).argsort(axis=1)
+    audited = order<quota[:,None]
+    assert np.all(audited.sum(axis=1)==quota) and np.all(quota<=3)
+    return audited
+
+
 def campaign_arm(runs, seed, H, K, method, risk, p, explore, corrected, fixed=False):
     """Vectorize independent episodes; reset independent streams for every arm."""
     rng = [np.random.default_rng(s) for s in np.random.SeedSequence(seed).spawn(4)]
@@ -70,20 +105,7 @@ def campaign_arm(runs, seed, H, K, method, risk, p, explore, corrected, fixed=Fa
             belief = np.einsum('ritp,ritps->rits',posterior,likelihood)
         gs = table[tt,(q-10)//5]
         eg = np.einsum('ritas,rits->ria',gs,belief)
-        if corrected:
-            pos = np.zeros_like(eg)
-            # Exact product-marginal integration: only actions with opposite signed interval gains need a joint calculation.
-            for a in range(1,len(A)):
-                if A[a][0]*A[a][1]>0:
-                    for x in (10,15,20,25):
-                        for y in (10,15,20,25):
-                            mask = (q[:,:,0]==x)&(q[:,:,1]==y)
-                            mat = np.maximum(0,table[0,(x-10)//5,a,:,None]+table[1,(y-10)//5,a,None,:])
-                            pos[:,:,a][mask] = np.sum((belief[:,:,0][mask]@mat)*belief[:,:,1][mask],axis=-1)
-                else:
-                    pos[:,:,a] = np.maximum(0,eg[:,:,a])
-        else:
-            pos = np.maximum(0,eg)
+        pos = expected_positive(table,q,belief,eg) if corrected else np.maximum(0,eg)
         score = eg-prob*(pos+F); score[:,:,0]=0
         greedy = (score >= score.max(axis=-1,keepdims=True)-1e-9).argmax(axis=-1)
         random_action = rng[1].integers(len(A),size=(runs,N)); exploratory = rng[1].random((runs,N))<explore
@@ -92,7 +114,9 @@ def campaign_arm(runs, seed, H, K, method, risk, p, explore, corrected, fixed=Fa
             chosen = random_action
         reports = q+ACTIONS[chosen]
         rival = reports.sum(axis=1,keepdims=True)-reports
-        exact = reports+rival>K
+        schedule = np.minimum(reports,K*reports/(reports+rival))
+        mask, exact = feedback_mask(reports,schedule,K)
+        assert np.array_equal(exact,reports+rival>K)
         idx = rival//5
         assert np.all((idx>=0)&(idx<len(GRID)))
         actual = gs[rr[:,:,None],ii[:,:,None],tt,chosen[:,:,None],idx].sum(axis=-1)
@@ -100,10 +124,7 @@ def campaign_arm(runs, seed, H, K, method, risk, p, explore, corrected, fixed=Fa
         oracle = all_gain-p*(np.maximum(0,all_gain)+F); oracle[:,:,0]=0
         regret = oracle.max(axis=-1)-oracle[rr,ii,chosen]
         greedy_regret = oracle.max(axis=-1)-oracle[rr,ii,greedy]
-        quota = int(p*N+1e-9)+(rng[2].random(runs)<p*N-int(p*N+1e-9))
-        order = rng[2].random((runs,N)).argsort(axis=1).argsort(axis=1)
-        audited = order<quota[:,None]
-        assert np.all(audited.sum(axis=1)==quota)
+        audited = uniform_audit(rng[2],runs,p)
         if previous is not None:
             eligible = (previous==previous_greedy)&(previous!=0)
             for j, group in enumerate((eligible&previous_audit,eligible&~previous_audit)):
@@ -111,7 +132,7 @@ def campaign_arm(runs, seed, H, K, method, risk, p, explore, corrected, fixed=Fa
                 after[:,2*j+1] += group.sum(axis=1)
         previous=chosen.copy(); previous_audit=audited.copy(); previous_greedy=greedy.copy()
         gross = np.maximum(0,actual); sanction = audited*(chosen!=0)*(gross+F)
-        export = np.minimum(q,np.minimum(reports,K*reports/(reports+rival)))
+        export = np.minimum(q,schedule)
         assert np.all(export.sum(axis=1)<=K+1e-8) and np.all(export<=q)
         settlement = (export*np.array(M)).sum(axis=-1)-sanction
         cdf = belief.cumsum(axis=-1)
@@ -123,8 +144,6 @@ def campaign_arm(runs, seed, H, K, method, risk, p, explore, corrected, fixed=Fa
         vals = [np.mean(chosen!=0,axis=1),np.mean(greedy!=0,axis=1),gross.sum(axis=1),(gross*~audited).sum(axis=1),settlement.sum(axis=1),regret.mean(axis=1),greedy_regret.mean(axis=1),crps.mean(axis=(1,2)),mae.mean(axis=(1,2)),((rival>=lo)&(rival<=hi)).mean(axis=(1,2)),exact.mean(axis=(1,2)),prob[chosen_idx].mean(axis=1),np.mean(np.where(avoided,prob,0),axis=(1,2))*len(A)/(len(A)-1),((prob-p)**2).mean(axis=(1,2)),audited.sum(axis=1),np.mean((k-last)[chosen_idx],axis=1),np.mean(score[chosen_idx]-oracle[chosen_idx],axis=1),np.mean(((p-prob)*(pos+F))[chosen_idx]*(chosen!=0),axis=1)]
         paths.append(np.stack(vals,axis=-1))
         update_risk(risk,prob,visits,hits,chosen_idx,audited,p); last[chosen_idx]=k+1
-        mask = np.where(exact[...,None],GRID==rival[...,None],GRID<=K-reports[...,None])
-        mask = np.where((reports==0)[...,None],True,mask)
         if method == 'track':
             b=(.98*belief+.02/len(GRID))*mask; belief=np.where((reports==0)[...,None],belief,b/b.sum(axis=-1,keepdims=True))
         elif method == 'empirical':
@@ -134,7 +153,11 @@ def campaign_arm(runs, seed, H, K, method, risk, p, explore, corrected, fixed=Fa
             posterior *= l; den=posterior.sum(axis=-1,keepdims=True)
             if np.any(den<=0): raise ValueError('observation outside Bayesian support')
             posterior /= den
-    return np.stack(paths,axis=1), dict(visits=visits.mean(axis=1).tolist(), risk=prob.mean(axis=1).tolist(), age=(H-last).mean(axis=1).tolist(), post_audit_switch_counts=after.tolist())
+    path = np.stack(paths,axis=1)
+    assert np.all(path[:,:,14].sum(axis=1)<=H*np.ceil(N*p))
+    if (N*p).is_integer():
+        assert np.all(path[:,:,14].sum(axis=1)==H*N*p)
+    return path, dict(visits=visits.mean(axis=1).tolist(), risk=prob.mean(axis=1).tolist(), age=(H-last).mean(axis=1).tolist(), post_audit_switch_counts=after.tolist())
 
 COLS = ('violation','greedy_violation','raw','unrecovered','settlement','regret','greedy_regret','crps','mae','coverage90','exact','selected_risk','avoided_risk','risk_sqerr','audits','selected_age','subjective_minus_oracle','risk_only_payoff_error')
 
