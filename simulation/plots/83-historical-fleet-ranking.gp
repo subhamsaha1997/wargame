@@ -2,15 +2,27 @@ set term lua tikz standalone color size 4.5in,3.1in clip
 datafile = system("printf '%s' \"${DATAFILE-}\"")
 if (strlen(datafile)==0) datafile = "results/83-historical-fleet-ranking.dat"
 set datafile commentschars "#"
-set grid ytics
+# Categorical colors match course-report Fig. 4(a) (Okabe--Ito).
+# Continuous omnibus adds ColorBrewer Dark2 purple.
+set style line 1 lc rgb '#0072B2' lw 1.7 pt 6
+set style line 2 lc rgb '#E69F00' lw 1.7 pt 5
+set style line 3 lc rgb '#7570B3' lw 1.7 pt 9 dt 2
+set style line 4 lc rgb '#009E73' lw 1.7 pt 11 dt 3
+set style line 5 lc rgb '#CC79A7' lw 1.9 pt 7
+set style line 6 lc rgb '#666666' lw 1.7 pt 5
+# ColorBrewer Blues for ordered fine levels.
+set style line 7 lc rgb '#6BAED6' lw 1.7 pt 4 dt 2
+set style line 8 lc rgb '#3182BD' lw 1.7 pt 9
+set style line 9 lc rgb '#08519C' lw 1.9 pt 7
+set grid ytics lc rgb '#dddddd'
 set xlabel 'Audit coverage (percent)'
 set ylabel 'Exposure (kUSD/episode)'
 set xtics (5,10,20)
 set xrange [3:22]
 set yrange [0:*]
 set key top right font ',7'
-plot datafile index 0 every 5::0 using ($9/12):($2/1000) w lp pt 4 dt 2 lc rgb '#9FA4AA' title 'Uniform', \
-     datafile index 0 every 5::1 using ($9/12):($2/1000) w lp pt 5 lc rgb '#6E7780' title 'D0', \
-     datafile index 0 every 5::2 using ($9/12):($2/1000) w lp pt 9 lc rgb '#1F3855' title 'Continuous omni', \
-     datafile index 0 every 5::3 using ($9/12):($2/1000) w lp pt 11 lc rgb '#7F8C9B' title 'D1', \
-     datafile index 0 every 5::4 using ($9/12):($2/1000) w lp pt 7 lw 2 lc rgb '#E05A47' title 'D2'
+plot datafile index 0 every 5::0 using ($9/12):($2/1000) w lp ls 1 dt 2 title 'Uniform', \
+     datafile index 0 every 5::1 using ($9/12):($2/1000) w lp ls 2 title 'D0', \
+     datafile index 0 every 5::2 using ($9/12):($2/1000) w lp ls 3 title 'Continuous omni', \
+     datafile index 0 every 5::3 using ($9/12):($2/1000) w lp ls 4 title 'D1', \
+     datafile index 0 every 5::4 using ($9/12):($2/1000) w lp ls 5 title 'D2'

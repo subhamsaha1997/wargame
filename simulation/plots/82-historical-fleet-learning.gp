@@ -2,14 +2,27 @@ set term lua tikz standalone color size 4.5in,3.1in clip
 datafile = system("printf '%s' \"${DATAFILE-}\"")
 if (strlen(datafile)==0) datafile = "results/82-historical-fleet-learning.dat"
 set datafile commentschars "#"
+# Categorical colors match course-report Fig. 4(a) (Okabe--Ito).
+# Continuous omnibus adds ColorBrewer Dark2 purple.
+set style line 1 lc rgb '#0072B2' lw 1.7 pt 6
+set style line 2 lc rgb '#E69F00' lw 1.7 pt 5
+set style line 3 lc rgb '#7570B3' lw 1.7 pt 9 dt 2
+set style line 4 lc rgb '#009E73' lw 1.7 pt 11 dt 3
+set style line 5 lc rgb '#CC79A7' lw 1.9 pt 7
+set style line 6 lc rgb '#666666' lw 1.7 pt 5
+# ColorBrewer Blues for ordered fine levels.
+set style line 7 lc rgb '#6BAED6' lw 1.7 pt 4 dt 2
+set style line 8 lc rgb '#3182BD' lw 1.7 pt 9
+set style line 9 lc rgb '#08519C' lw 1.9 pt 7
 set xlabel 'Operating day'
 set ylabel 'Violation rate (percent)'
 set xrange [1:20]
 set yrange [0:100]
 set xtics 5
-set grid ytics
+set grid ytics lc rgb '#dddddd'
 set key top right font ',7'
-plot datafile index 1 every ::200::219 using 2:($4*100) w lp pt 5 lc rgb '#6E7780' title 'Belief/D0', \
-     datafile index 1 every ::240::259 using 2:($4*100) w lp pt 7 lc rgb '#E05A47' title 'Belief/D2', \
-     datafile index 1 every ::220::239 using 2:($4*100) w l dt 2 lc rgb '#1F3855' title 'Action value/D0', \
-     datafile index 1 every ::260::279 using 2:($4*100) w l dt 2 lc rgb '#E05A47' title 'Action value/D2'
+# Defense = hue; learner = marker fill and line style.
+plot datafile index 1 every ::200::219 using 2:($4*100) w lp ls 2 title 'Belief/D0', \
+     datafile index 1 every ::240::259 using 2:($4*100) w lp ls 5 title 'Belief/D2', \
+     datafile index 1 every ::220::239 using 2:($4*100) w lp ls 2 dt 2 pt 4 title 'Action value/D0', \
+     datafile index 1 every ::260::279 using 2:($4*100) w lp ls 5 dt 2 pt 6 title 'Action value/D2'

@@ -2,15 +2,31 @@ set term lua tikz standalone color size 8in,3.4in clip
 file = system("printf '%s' \"${DATAFILE-}\"")
 if (strlen(file)==0) file = 'results/87-historical-window-certification.dat'
 set datafile commentschars '#'
+# Categorical colors match course-report Fig. 4(a) (Okabe--Ito).
+# Continuous omnibus adds ColorBrewer Dark2 purple.
+set style line 1 lc rgb '#0072B2' lw 1.7 pt 6
+set style line 2 lc rgb '#E69F00' lw 1.7 pt 5
+set style line 3 lc rgb '#7570B3' lw 1.7 pt 9 dt 2
+set style line 4 lc rgb '#009E73' lw 1.7 pt 11 dt 3
+set style line 5 lc rgb '#CC79A7' lw 1.9 pt 7
+set style line 6 lc rgb '#666666' lw 1.7 pt 5
+# ColorBrewer Blues for ordered fine levels.
+set style line 7 lc rgb '#6BAED6' lw 1.7 pt 4 dt 2
+set style line 8 lc rgb '#3182BD' lw 1.7 pt 9
+set style line 9 lc rgb '#08519C' lw 1.9 pt 7
 set multiplot layout 1,2
 set xlabel 'Window length (hours)'
 set xtics (2,4,6,8,12,24)
-set grid ytics
+set grid ytics lc rgb '#dddddd'
 set key top left font ',8'
 set ylabel 'D3 certified windows (percent)'
 set yrange [0:100]
-plot file index 0 using ($4==5 && $5==.2 && $7==0?$2:1/0):(100*$12) with linespoints title 'Fixed fine', file index 0 using ($4==5 && $5==.2 && ($7==1 || $2==2)?$2:1/0):(100*$12) with linespoints title 'Scaled fine'
+# smooth unique filters undefined rows and sorts each selected series by T.
+# Each selected series has one row per T, so no data are averaged.
+plot file index 0 using ($4==5 && $5==.2 && $7==0?$2:1/0):(100*$12) smooth unique with linespoints ls 8 dt 2 pt 5 title 'Fixed fine', \
+     file index 0 using ($4==5 && $5==.2 && ($7==1 || $2==2)?$2:1/0):(100*$12) smooth unique with linespoints ls 9 title 'Scaled fine'
 set ylabel 'Exposure (kUSD per episode)'
 set yrange [0:*]
-plot for [i=4:5] file index 0 using ($4==i && $5==.2 && $7==0?$2:1/0):($8/1000) with linespoints title sprintf('D%d fixed',i-2), for [i=4:5] file index 0 using ($4==i && $5==.2 && ($7==1 || $2==2)?$2:1/0):($8/1000) with linespoints title sprintf('D%d scaled',i-2)
+plot for [i=4:5] file index 0 using ($4==i && $5==.2 && $7==0?$2:1/0):($8/1000) smooth unique with linespoints ls (i+1) dt 2 title sprintf('D%d fixed',i-2), \
+     for [i=4:5] file index 0 using ($4==i && $5==.2 && ($7==1 || $2==2)?$2:1/0):($8/1000) smooth unique with linespoints ls (i+1) dt 1 title sprintf('D%d scaled',i-2)
 unset multiplot
