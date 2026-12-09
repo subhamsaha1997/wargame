@@ -84,13 +84,33 @@ For the synthetic week ($T=168$, $K=40$ MW), $\V{c}=(g_t^+)_{t=1}^{168}$ uses or
 These oracle bounds do not determine equilibrium losses under scarce audits.
 \ifdefined\CourseReportMainOnly Proofs are available in the full report.\else Full proofs are in Appendix~\ref{app:course-proofs} and subsequent appendices.\fi
 \section{Learning and strategic behavior}
-\textbf{Rival learning.} Each owner maintains initially uniform marginal beliefs $b_{i,t}(s)$ on $\Set{S}=\{0,5,\ldots,270\}$ MW.
+\textbf{Rival learning.}
+Each owner maintains initially uniform marginal beliefs $b_{i,t}(s)$ on $\Set{S}=\{0,5,\ldots,270\}$ MW.
 A positive curtailed schedule reveals $S_{i,t}=K\ell_{i,t}/k_{i,t}-\ell_{i,t}$; full acceptance reveals only $S_{i,t}\le K-\ell_{i,t}$.
-With $\tilde b_{i,t}(s)=0.98b_{i,t}(s)+0.02/55$, exact observations set $b_{i,t}^{+}(s)=\mathbf{1}_{\{s=S_{i,t}\}}$, whereas censored observations set $b_{i,t}^{+}(s)\propto\tilde b_{i,t}(s)\mathbf{1}_{\{s\le K-\ell_{i,t}\}}$ (normalized to unit mass).
-\textbf{Enforcement learning.} For each of nine actions, initialize the audit estimate $\widehat p_i(\V{\delta})=B_1/(NH)$.
-After reporting, update only the chosen action via $\widehat p_i^{+}(\V{\delta}_i)=0.8\widehat p_i(\V{\delta}_i)+0.2a_{i,k}$.
-With expected gain $\widehat G_i(\V{\delta})$ under the marginal beliefs, maximize $\widehat G_i(\V{\delta})-\widehat p_i(\V{\delta})([\widehat G_i(\V{\delta})]_++f_0)$ for nonzero deviations (zero for truth), with 0.08 uniform exploration.
-\textbf{Action-value learning.} The alternative learner thresholds capabilities at 20 MW, stores $4\times9$ values and visit counts, and updates from own net settlement with inverse-square-root step size and 0.12 exploration.
+With regularized prior $\tilde b_{i,t}(s)=0.98b_{i,t}(s)+0.02/55$, the posterior is
+\begin{equation*}
+	b_{i,t}^{+}(s)=\begin{cases}
+		\mathbf{1}_{\{s=S_{i,t}\}}, & \text{curtailment},\\[2pt]
+		\displaystyle\frac{\tilde b_{i,t}(s)\mathbf{1}_{\{s\le K-\ell_{i,t}\}}}{\sum_{u\in\Set{S}:\,u\le K-\ell_{i,t}}\tilde b_{i,t}(u)}, & \text{full acceptance}.
+	\end{cases}
+\end{equation*}
+
+\textbf{Enforcement learning.}
+For each of nine actions, initialize the audit estimate $\widehat p_i(\V{\delta})=B_1/(NH)$.
+After observing the audit outcome, update only the chosen action:
+\begin{equation*}
+	\widehat p_i^{+}(\V{\delta}_i)=0.8\widehat p_i(\V{\delta}_i)+0.2a_{i,k}.
+\end{equation*}
+Let $\widehat G_i(\V{\delta})$ denote the expected unilateral gain under the marginal beliefs.
+For nonzero deviations, the owner evaluates
+\begin{equation*}
+	\widehat U_i(\V{\delta})=\widehat G_i(\V{\delta})-\widehat p_i(\V{\delta})([\widehat G_i(\V{\delta})]_++f_0),
+\end{equation*}
+with $\widehat U_i(\V{0})=0$.
+The owner maximizes this approximate net gain with probability 0.92 and explores uniformly otherwise.
+
+\textbf{Action-value learning.}
+The alternative learner thresholds capabilities at 20 MW, stores $4\times9$ values and visit counts, and updates from own net settlement with inverse-square-root step size and 0.12 exploration.
 Neither learner has an established equilibrium convergence guarantee.
 \reportplot{report/02-strategic-learning}{1.75in}{Experiments 71--72: mean positive unilateral gain left unrecovered and cold-start violation rates at three horizons (one audit per window on average); 100 paired seeds.}{fig:course-learning}
 Figure~\ref{fig:course-learning}: fixed overstatement redistributes awards with no unused energy; the no-audit Nash policy leaves 355 MWh unused. Under 50 audits, that Nash benchmark leaves more exposure than either learner or fixed overstatement; we compute no enforced-game BNE. Action-value ties favor truth. Belief violations fall from 74.8\% to 26.4\% between 20 and 100 windows.
@@ -99,12 +119,37 @@ Figure~\ref{fig:course-learning}: fixed overstatement redistributes awards with 
 \reportplot{report/03-emergent-behavior}{1.65in}{Experiments 64 and 66: exhaustive best-response dynamics and frozen memory-one policies (200,000 rounds, 50 seeds). The deviation tests require both owners above Nash and normalized discounted deviation gain at most 1 USD on the recurrent path or over all states.}{fig:course-emergent}
 Figure~\ref{fig:course-emergent}(b): 49/50 policies earn above Nash for both owners, 21 pass the approximate on-path test and none the all-state test: not proof of collusion. In 65, 2\% exploration corrects all 100 wrong priors (none without exploration), reducing mean regret from 425 to 25.67 USD per round. In 67, all 100 policy pairs learn truth under full coverage but exploit the omitted hour when coverage is partial (292.50 USD expected unrecovered gain).
 \section{Resource-constrained attack and defense}
-We test unrestricted, overstatement-only and withholding-only agents. The monitor rounds $b_k=\min(b_{\max},B_k/(H-k+1))$ randomly to a quota $m_k$ with mean $b_k$; with probability $\rho_k$ it draws uniformly from all $N$ owners, otherwise selecting the highest-risk eligible owners. Eligibility restrictions apply only to the ranked branch. Random ties and permutations yield inclusion probabilities. Forced policies fill the quota; optional policies may skip ranked audits. The certificate (Proposition~\ref{prop:course-deterrence}) covers forced policies only. \textbf{Monitor learning.} Upon audit, set $c_{i,t}=|M_t|KS_{i,t}/(q_{i,t}+S_{i,t})^2$ if $q_{i,t}+S_{i,t}>K$, and $c_{i,t}=[-M_t]_+$ otherwise.
-From $u_{i,t}=v_{i,t}=1$, update $u_{i,t}^{+}=0.9u_{i,t}+0.1c_{i,t}/p_i$ and $v_{i,t}^{+}=0.9v_{i,t}+0.1/p_i$, where $p_i$ is the audit inclusion probability conditional on the risk ranking and history.
-Normalize the ratios $u_{i,t}/v_{i,t}$ across intervals; unaudited estimates are unchanged.
+We test unrestricted, overstatement-only and withholding-only agents.
+The monitor rounds $b_k=\min(b_{\max},B_k/(H-k+1))$ randomly to a quota $m_k$ with mean $b_k$; with probability $\rho_k$ it draws uniformly from all $N$ owners, otherwise selecting the highest-risk eligible owners.
+Eligibility restrictions apply only to the ranked branch.
+Random ties and permutations yield inclusion probabilities.
+Forced policies fill the quota; optional policies may skip ranked audits.
+The certificate (Proposition~\ref{prop:course-deterrence}) covers forced policies only.
+
+\textbf{Monitor learning.}
+Upon auditing owner $i$, the monitor evaluates the local gain magnitude
+\begin{equation*}
+	c_{i,t}=\begin{cases}
+		\displaystyle\frac{|M_t|KS_{i,t}}{(q_{i,t}+S_{i,t})^2}, & q_{i,t}+S_{i,t}>K,\\[2pt]
+		[-M_t]_+, & \text{otherwise}.
+	\end{cases}
+\end{equation*}
+Let $p_i$ denote the actual audit inclusion probability conditional on the risk ranking and history.
+Starting from $u_{i,t}=v_{i,t}=1$, the monitor updates
+\begin{equation*}
+	\begin{aligned}
+		u_{i,t}^{+}&=0.9u_{i,t}+0.1c_{i,t}/p_i, & v_{i,t}^{+}&=0.9v_{i,t}+0.1/p_i.
+	\end{aligned}
+\end{equation*}
+The ratios $\widehat c_{i,t}=u_{i,t}/v_{i,t}$ are normalized across intervals to obtain the screening weights; unaudited estimates are unchanged.
 Inverse-inclusion weighting addresses selective audits without ensuring unbiased closed-loop estimates.
+
 \courseweights
-D0 prioritizes binary omnibus alarms; D1 ranks weighted severity with public absolute-margin weights; D2 learns weights from audits; D3 clips weights to $[0.36,0.64]$ and protects coverage. Suppressing owner indices, let $r_t=(\ell_t-q_t^{\mathrm{ref}})/5$ be the residual standardized by nominal SD and $w\in[0,1]$ the normalized first-interval weight. The weighted score is $\max_\pm|wr_1\pm(1-w)r_2|/\sqrt{w^2+(1-w)^2}$. Bonferroni allocates fleet level $\alpha_{\mathrm F}=0.05$ equally across owners and four one-sided events per owner; omnibus uses $\chi^2_2$ at owner level 0.005. These proxy scores guide audit selection.
+D0 prioritizes binary omnibus alarms; D1 ranks weighted severity with public absolute-margin weights; D2 learns weights from audits; D3 clips weights to $[0.36,0.64]$ and protects coverage.
+Suppressing owner indices, let $r_t=(\ell_t-q_t^{\mathrm{ref}})/5$ be the residual standardized by nominal SD and $w\in[0,1]$ the normalized first-interval weight.
+The weighted score is $\max_\pm|wr_1\pm(1-w)r_2|/\sqrt{w^2+(1-w)^2}$.
+Bonferroni allocates fleet level $\alpha_{\mathrm F}=0.05$ equally across owners and four one-sided events per owner; omnibus uses $\chi^2_2$ at owner level 0.005.
+These proxy scores guide audit selection.
 \reportplot{report/04-resource-allocation}{2.10in}{Experiments 73 and 76: audit budget and ranking ablation, 100 paired seeds. Uniform and D3 coincide at 25 and 50 audits. W denotes weighted screening; omni-risk is continuous omnibus severity.}{fig:course-resources}
 Figure~\ref{fig:course-resources}: at 50 audits, D2 lowers exposure by 18.1\% versus D0 and 7727 USD versus uniform (paired 95\% Monte Carlo interval $[-8663,-6791]$ USD). At 100 audits, violations are near 7\% (the belief learner's exploration floor $0.08\cdot8/9\approx7.1\%$); continuous omnibus exposure is 1431 USD versus uniform 2164 USD (difference $-732$ USD, interval $[-905,-559]$ USD); fixed and learned weighted scores yield 1521 and 1517 USD. Continuous prioritization helps; weighting and learning do not outperform continuous omnibus ranking here.
 \section{Resilient design}
