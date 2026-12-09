@@ -70,7 +70,11 @@ The stage payoff is $U_i=\sum_t M_t x_{i,t}-a_{i,k}\mathbf{1}_{\{\V{\delta}_i\ne
 \end{equation*}
 Here $B_1$ is the initial budget. Unused energy (MWh) per window is $\sum_{t=1}^T[\min\{K,\sum_i q_{i,t}\}-\sum_i x_{i,t}]$ for one-hour intervals. Episode totals sum window metrics; we also record physical distortion. Owners use private histories without current rival reports or reference errors.
 
-{\small Monitor commits $\to$ capability draw $\to$ simultaneous reports $\to$ clear/settle $\to$ references $\to$ audit/sanction $\to$ updates.\par}
+\textbf{Sequence of events.}
+At the beginning of each surveillance window, the monitor commits to an audit policy before owners observe their private capabilities.
+Owners then submit simultaneous reports, followed by market clearing and operating settlement.
+The monitor obtains noisy reference measurements and conducts audits and imposes sanctions according to its committed policy.
+Both owners and the monitor update their estimates using the resulting feedback before the next window.
 
 \textbf{Running example (71--78).} Unless stated otherwise, $N=10$, $H=50$, $T=2$, $K=125$ MW, margin vector $\V{M}=(M_1,M_2)=(50,-15)$ USD/MWh, $\Set{D}_i=\{-5,0,5\}^2$, $B_1=50$, $b_{\max}=3$, $f_0=1200$ USD and independent errors with $\M{\Sigma}_i=25\M{I}_2$ ($\M{I}_2$: identity matrix). In interval $t$, capability is $10+5((i-1)\bmod 3)$ MW plus 5 MW with probability $0.25+0.5W_t$, where fresh common weather $W_t$ is uniform on $[0,1]$ and draws are independent conditional on $W_t$. The minimal dimension $T=2$ permits mixed-sign deviations and explicit enumeration.
 
