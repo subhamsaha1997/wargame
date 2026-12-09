@@ -108,8 +108,13 @@ For nonzero deviations, maximize $\widehat G_i(\V{\delta})-\widehat p_i(\V{\delt
 
 \textbf{Action-value learning.} The alternative learner thresholds capabilities at 20 MW, stores $4\times9$ values and visit counts, and updates from own net settlement with inverse-square-root step size and 0.12 exploration.
 Neither learner has an established equilibrium convergence guarantee.
-\reportplot{report/02-strategic-learning}{1.75in}{Experiments 71--72: mean positive unilateral gain left unrecovered and cold-start violation rates at three horizons (one audit per window on average); 100 paired seeds.}{fig:course-learning}
-Figure~\ref{fig:course-learning}: fixed overstatement redistributes awards with no unused energy; the no-audit Nash policy leaves 355 MWh unused. Under 50 audits, that Nash benchmark leaves more exposure than either learner or fixed overstatement; we compute no enforced-game BNE. Action-value ties favor truth. Belief violations fall from 74.8\% to 26.4\% between 20 and 100 windows.
+\reportplot{report/02-strategic-learning}{1.75in}{Experiments 71 and 88: unrecovered gain by strategy (left); ten-window mean violation rates under D2 with generator updates toggled (right; 200 windows, 200 audits); 100 paired seeds.}{fig:course-learning}
+Figure~\ref{fig:course-learning}(a): fixed overstatement redistributes awards with no unused energy; the no-audit Nash policy leaves 355 MWh unused.
+Under 50 audits, that benchmark leaves more exposure than either learner or fixed overstatement; we compute no enforced-game BNE.
+In (b), rival learning alone yields 98.64\% violations, whereas adding enforcement learning reduces them to 17.68\% (9.22\% over the last 100 windows).
+Frozen uniform rival beliefs are conservative.
+With both generator updates enabled, adaptive versus frozen monitor weights change exposure by $-618$ USD (paired 95\% interval $[-1272,37]$); midpoint activation (89) likewise has no clear benefit.
+These results establish adaptation, not convergence.
 
 \textbf{Joint owner-payoff loss and cycling.} In the two-owner benchmark (64), $K=30$ MW, $q=20$ MW, $M=50$ USD/MWh and reports $\{20,25,30,35,40\}$ MW with a 12 USD/MW overstatement fee make 30 MW strictly dominant. Nash joint owner payoff is 1260 USD versus truthful 1500 USD; dispatch is 15 MW each in both, so the 240 USD (16\%) loss is fee transfers: a prisoner's dilemma among owners. The $7\times7$ congestion-charge game instead permits reports $\{10,15,\ldots,40\}$ MW, drops the overstatement fee and charges each owner $50\max(0,\ell_1+\ell_2-K)$ USD (half the 100 USD/MW excess-claim charge). It has three pure equilibria; simultaneous best responses cycle from 38/49 starts, sequential updates converge from all 49. Experiment 66 repeats the overstatement-fee game with memory-one Q-learning and discount 0.95.
 \reportplot{report/03-emergent-behavior}{1.65in}{Experiments 64 and 66: exhaustive best-response dynamics and frozen memory-one policies (200,000 rounds, 50 seeds). The deviation tests require both owners above Nash and normalized discounted deviation gain at most 1 USD on the recurrent path or over all states.}{fig:course-emergent}

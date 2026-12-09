@@ -89,7 +89,7 @@ final-report: report-figures
 REPORT_DATA_DIR ?= $(DATA_DIR)
 PYTHON ?= python3
 REPORT_INPUTS_01-detection-frontier := 58-canonical-monitor-comparison
-REPORT_INPUTS_02-strategic-learning := 71-fleet-strategies 72-fleet-learning
+REPORT_INPUTS_02-strategic-learning := 71-fleet-strategies 88-fleet-learning-factorial
 REPORT_INPUTS_03-emergent-behavior := 64-multi-stage-games 66-multi-repeated-learning
 REPORT_INPUTS_04-resource-allocation := 73-fleet-audit-budget 76-fleet-ablation
 REPORT_INPUTS_05-certified-adaptation := 75-fleet-feasibility 77-fleet-adaptation

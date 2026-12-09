@@ -14,7 +14,7 @@ set style line 3 lc rgb '#009E73' lw 1.7 pt 9
 set style line 4 lc rgb '#CC79A7' lw 1.7 pt 11
 set style line 5 lc rgb '#666666' lw 1.7 pt 13
 a=root."/71-fleet-strategies.dat"
-b=root."/72-fleet-learning.dat"
+b=root."/88-fleet-learning-factorial.dat"
 # Both panels compare discrete experimental treatments.
 # Select the learning arms by record stride and use categorical horizon
 # positions, so every policy has a separate bar even at coincident values.
@@ -32,19 +32,17 @@ plot a index 0 using ($1<6?$1-.17:1/0):($2/1000) with boxes ls 1 title 'No audit
      a index 0 using ($1==0?-.17:1/0):($2/1000):(sprintf("%.0f",$2/1000)) with labels center offset char 0,0.5 font ',8' tc rgb '#333333' notitle, \
      a index 0 using ($1==6?.17:1/0):($2/1000):(sprintf("%.0f",$2/1000)) with labels center offset char 0,0.5 font ',8' tc rgb '#333333' notitle
 
-set title '(b) Finite-horizon learning'
-set xrange [-.6:2.6]
-set xtics ('20' 0,'50' 1,'100' 2) rotate by 0 font ',8'
-set xlabel 'Decision windows'
+set title '(b) Generator learning ablation'
+set xrange [0:200]
+set xtics 0,50,200 font ',8'
+set xlabel 'Surveillance window'
 set ylabel 'Violation rate (\%)'
-set yrange [0:132]
+set yrange [0:108]
 set ytics 0,20,100
-set boxwidth .24
-set key top center horizontal maxrows 1 font ',8' samplen 1 spacing 1
-plot b index 0 every 3::0 using (int($1/3)-.25):($5*100) with boxes ls 1 title 'Belief', \
-     b index 0 every 3::1 using (int($1/3)):($5*100) with boxes ls 2 title 'Action value', \
-     b index 0 every 3::2 using (int($1/3)+.25):($5*100) with boxes ls 5 title 'Fixed', \
-     b index 0 every 3::0 using (int($1/3)-.25):($5*100):(sprintf("%.1f",$5*100)) with labels center offset char 0,0.5 font ',8' tc rgb '#333333' notitle, \
-     b index 0 every 3::1 using (int($1/3)):($5*100):(sprintf("%.1f",$5*100)) with labels center offset char 0,0.5 font ',8' tc rgb '#333333' notitle, \
-     b index 0 every 3::2 using (int($1/3)+.25):($5*100):(sprintf("%.1f",$5*100)) with labels center offset char 0,0.5 font ',8' tc rgb '#333333' notitle
+set key center right vertical maxrows 4 font ',8' samplen 1 spacing .9
+# Bin the paired per-window means into ten-window averages.
+plot b index 1 using (floor(($2-1)/10)*10+5.5):($3*100) smooth unique with lines ls 5 title 'Neither', \
+     b index 3 using (floor(($2-1)/10)*10+5.5):($3*100) smooth unique with lines ls 1 title 'Audit only', \
+     b index 5 using (floor(($2-1)/10)*10+5.5):($3*100) smooth unique with lines ls 2 title 'Rival only', \
+     b index 7 using (floor(($2-1)/10)*10+5.5):($3*100) smooth unique with lines ls 3 title 'Both'
 unset multiplot
