@@ -2,7 +2,7 @@
 
 The normal repository workflow remains the numbered Gnuplot recipes.
 This renderer reads the same DAT files without modifying them or rerunning agents.
-Colors follow the report's categorical palette and ColorBrewer for signed/ordered data.
+Colors follow the report's Okabe--Ito palette throughout.
 """
 import argparse
 from pathlib import Path
@@ -15,19 +15,19 @@ ROOT = Path(__file__).resolve().parents[1]
 PRE = r'''\documentclass[border=3pt]{standalone}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
-% Report (Okabe--Ito) categorical colors; Dark2 purple for continuous omnibus.
+% Report (Okabe--Ito) categorical colors; sky blue for continuous omnibus.
 \definecolor{uniform}{HTML}{0072B2}
 \definecolor{binary}{HTML}{E69F00}
 \definecolor{weighted}{HTML}{009E73}
 \definecolor{adaptive}{HTML}{CC79A7}
 \definecolor{protected}{HTML}{666666}
-\definecolor{omnibus}{HTML}{7570B3}
-% ColorBrewer Blues: increasing fine magnitude.
-\definecolor{finelow}{HTML}{6BAED6}
-\definecolor{finemid}{HTML}{3182BD}
-\definecolor{finehigh}{HTML}{08519C}
-% ColorBrewer RdBu, reversed: negative blue, zero neutral, positive red.
-\pgfplotsset{colormap={signedgain}{rgb255(0cm)=(33,102,172); rgb255(1cm)=(103,169,207); rgb255(2cm)=(209,229,240); rgb255(3cm)=(247,247,247); rgb255(4cm)=(253,219,199); rgb255(5cm)=(239,138,98); rgb255(6cm)=(178,24,43)}}
+\definecolor{omnibus}{HTML}{56B4E9}
+% Okabe--Ito sky blue, blue, black: increasing fine magnitude.
+\definecolor{finelow}{HTML}{56B4E9}
+\definecolor{finemid}{HTML}{0072B2}
+\definecolor{finehigh}{HTML}{000000}
+% Diverging interpolation of Okabe--Ito blue and vermilion through white.
+\pgfplotsset{colormap={signedgain}{rgb255(0cm)=(0,114,178); rgb255(1cm)=(255,255,255); rgb255(2cm)=(213,94,0)}}
 \pgfplotsset{historical/.style={font=\small,tick label style={font=\scriptsize},label style={font=\small},legend style={font=\scriptsize,draw=none,fill=white,fill opacity=.95,text opacity=1},axis line style={black!75},tick style={black!75},grid=major,grid style={gray!20},enlarge x limits=false}}
 \begin{document}\begin{tikzpicture}
 '''

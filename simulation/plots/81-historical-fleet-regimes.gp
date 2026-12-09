@@ -22,7 +22,7 @@ set ylabel 'Wind owner'
 set xlabel 'Days since Apr. 11, 2025'
 set cbrange [-250:250]
 set cblabel 'Signed gain (USD)'
-# ColorBrewer RdBu (reversed), neutral at zero; negative blue, positive red.
-set palette defined (-250 '#2166AC', -166.6666667 '#67A9CF', -83.3333333 '#D1E5F0', 0 '#F7F7F7', 83.3333333 '#FDDBC7', 166.6666667 '#EF8A62', 250 '#B2182B')
+# Diverging interpolation of Okabe--Ito blue and vermilion through white.
+set palette defined (-250 '#0072B2', 0 '#FFFFFF', 250 '#D55E00')
 plot for [i=1:5] datafile using ($1/24):(i):(column(i+8)) with points pt 5 ps .32 lc palette notitle
 unset multiplot

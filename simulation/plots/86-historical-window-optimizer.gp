@@ -3,17 +3,17 @@ file = system("printf '%s' \"${DATAFILE-}\"")
 if (strlen(file)==0) file = 'results/86-historical-window-optimizer.dat'
 set datafile commentschars '#'
 # Categorical colors match course-report Fig. 4(a) (Okabe--Ito).
-# Continuous omnibus adds ColorBrewer Dark2 purple.
+# Continuous omnibus uses Okabe--Ito sky blue.
 set style line 1 lc rgb '#0072B2' lw 1.7 pt 6
 set style line 2 lc rgb '#E69F00' lw 1.7 pt 5
-set style line 3 lc rgb '#7570B3' lw 1.7 pt 9 dt 2
+set style line 3 lc rgb '#56B4E9' lw 1.7 pt 9 dt 2
 set style line 4 lc rgb '#009E73' lw 1.7 pt 11 dt 3
 set style line 5 lc rgb '#CC79A7' lw 1.9 pt 7
 set style line 6 lc rgb '#666666' lw 1.7 pt 5
-# ColorBrewer Blues for ordered fine levels.
-set style line 7 lc rgb '#6BAED6' lw 1.7 pt 4 dt 2
-set style line 8 lc rgb '#3182BD' lw 1.7 pt 9
-set style line 9 lc rgb '#08519C' lw 1.9 pt 7
+# Ordered fine levels use Okabe--Ito sky blue, blue and black.
+set style line 7 lc rgb '#56B4E9' lw 1.7 pt 4 dt 2
+set style line 8 lc rgb '#0072B2' lw 1.7 pt 9
+set style line 9 lc rgb '#000000' lw 1.9 pt 7
 set xlabel 'Window length (hours)'
 set ylabel 'Action profiles (log scale)'
 set logscale y
