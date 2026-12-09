@@ -236,7 +236,7 @@ The course report formulates the game for arbitrary $N$ owners, $H$ surveillance
 
 ## Exploratory storage figure
 
-Figure 7 combines experiments 79 and 80. It is built automatically by
+The storage-extension figure (Figure 6 in the main body) combines experiments 79 and 80. It is built automatically by
 `make report-figures` or `make final-report`. To regenerate only this figure:
 
 ```sh

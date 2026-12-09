@@ -183,23 +183,13 @@ Late violations approach the 7.11\% exploration floor (9.22\% in the last 100 wi
 With both owner updates enabled, adapting monitor weights changes exposure by $-618$ USD (interval $[-1272,37]$); midpoint activation in experiment 89 gives $+167$ USD ($[-111,444]$) over the second half.
 Neither comparison establishes additional benefit from weight learning at this operating point, and the effects of rival learning depend on initialization.
 
-\textbf{Collective losses and cycling.} Separate controlled two-owner games (64) modify the sanctions and information structure rather than simulate the fleet.
-With $q=20$ MW each, $K=30$ MW, $M=50$ USD/MWh, reports in $\{20,25,30,35,40\}$ MW and a 12 USD/MW overstatement fee, 30 MW is strictly dominant.
-Joint owner payoff falls from 1500 USD under truth to 1260 USD at Nash, despite unchanged dispatch: a prisoner's dilemma with fee transfers, not a demonstrated social welfare loss.
-Replacing the fee with a shared congestion charge of 100 USD/MW above $K$ and permitting reports from 10 to 40 MW in 5 MW increments gives three pure equilibria.
-Simultaneous best responses cycle from 38 of 49 initial profiles (e.g., $(20,20)\leftrightarrow(10,10)$), whereas sequential updates reach equilibrium from all 49 (Figure~\ref{fig:course-emergent}(a)).
-
-\textbf{Repeated-game coordination.} In experiment 66, independent memory-one Q-learners in the overstatement-fee game use the previous joint report $s=(\ell_1,\ell_2)$ as their state, allowing them to condition their actions on past rival behavior.
-For report $a$, realized payoff $U_i$ and next joint report $s'$, the selected action value is updated by
-\begin{equation*}
-	Q_i^{+}(s,a)=Q_i(s,a)+0.1\left(U_i/1000+0.95\max_{a'}Q_i(s',a')-Q_i(s,a)\right).
-\end{equation*}
-Unlike the fleet action-value learner, this update includes discounted future payoffs ($\gamma=0.95$), with rewards scaled by 1000 during training.
-After 200000 rounds with decaying exploration, freeze the greedy policies, disable exploration and evaluate their recurrent orbit from mutual truthfulness.
-Let $V_i(s)$ be the learned-policy continuation value and $W_i(s)$ the optimal unilateral continuation value against the fixed rival.
-Figure~\ref{fig:course-emergent}(b) shows that of 50 policy pairs, 49 earn above the stage Nash payoff for both owners, 21 additionally satisfy $(1-\gamma)(W_i(s)-V_i(s))\le1$ USD for both owners on the recurrent orbit, and none additionally satisfy it at every state.
-Coordination is thus potentially fragile, not evidence of collusion or convergence.
-\reportplot{report/03-emergent-behavior}{1.65in}{Controlled diagnostics: (a) best-response dynamics from 49 profiles (64); (b) above-Nash earnings and 1 USD deviation-tolerance tests for 50 frozen policy pairs (66).}{fig:course-emergent}
+\textbf{Collective strategic behavior.}
+Controlled two-owner games illustrate collective losses, cycling and fragile coordination under modified payoff and information structures.
+Under an overstatement fee (experiment 64), individually optimal reporting reduces joint owner payoff by 16\% relative to truth, despite unchanged dispatch; this is a fee transfer, not a demonstrated social welfare loss.
+Under a shared congestion charge, simultaneous exact best responses can cycle, even with perfect information.
+With memory-one Q-learning (experiment 66), both owners earn above the stage Nash payoff in 49 of 50 frozen policy pairs, but only 21 also pass the 1 USD normalized unilateral deviation test on the recurrent orbit and none pass it at every state.
+These diagnostics illustrate possible strategic behavior rather than establish cycling, collusion or convergence in the fleet game.
+\ifdefined\CourseReportMainOnly\else The game formulations, learning rule and deviation tests are detailed in Appendix~\ref{app:course-collective} and Figure~\ref{fig:course-emergent}.\fi
 
 \textbf{Information gaps.} In experiment 65, a focal owner updates a Bayesian belief over two possible rival-report distributions.
 The initially preferred report produces identical censored feedback under both models, leaving all 100 nonexploring learners unable to correct their initial beliefs.
@@ -208,7 +198,7 @@ In the alarm-triggered sanction game (67), all 100 frozen policy pairs report tr
 These results motivate surveillance that accounts for adaptive responses and information gaps, without assuming equilibrium convergence.
 \ifdefined\CourseReportMainOnly\else
 Appendices~\ref{app:course-strategy-comparison}--\ref{app:course-monitor-switch} detail the strategy comparison, factorial design and monitor activation experiment.
-Appendix~\ref{app:course-collective} gives the payoff games, repeated-learning diagnostics and information-gap experiments.
+Appendix~\ref{app:course-information-gaps} details the information-gap experiments.
 \fi
 
 \section{Resource-constrained attack and defense}\label{sec:course-defense}
@@ -287,8 +277,8 @@ Figure~\ref{fig:course-storage}(a): 5 MWh storage increases reporting advantage 
 The Python prototype integrates clearing/environment, owner agents (fixed, Nash, belief, action-value, restricted attackers), D0--D3 and optional audit policies, a paired-seed scenario runner, metrics and Gnuplot output. Configure \texttt{experiments.toml} for Slurm-TUI or run numbered Python scripts (IDs are filename prefixes). Outputs are DAT tables, JSON summaries and figures in \texttt{results/}; see \url{https://github.com/subhamsaha1997/wargame}. Fleet seed: 20261210 (100 paired realizations per arm for 71--77, 50 for 78). Feasibility, budget and propensity checks include independent 50,000-draw checks of forced and optional inclusion probabilities (maximum discrepancy below 0.0035). Monte Carlo intervals quantify simulation error.
 
 \textbf{Answers to research questions.}
-(i) Congestion and margins determine profitable directions; gain alignment limits evasion, but equilibrium depends on sanctions (Figures~\ref{fig:course-detection}, \ref{fig:course-emergent}).
-(ii) Rival learning exposes profitable deviations, whereas enforcement learning suppresses their exploitation in the factorial benchmark; cycles and above-Nash earnings do not establish convergence or collusion (Figures~\ref{fig:course-learning} and \ref{fig:course-emergent}).
+(i) Congestion and margins determine profitable directions; gain alignment limits evasion, but equilibrium depends on sanctions (Figure~\ref{fig:course-detection} and Section~\ref{sec:course-learning}).
+(ii) Rival learning exposes profitable deviations, whereas enforcement learning suppresses their exploitation in the factorial benchmark (Figure~\ref{fig:course-learning}); the controlled diagnostics in Section~\ref{sec:course-learning} establish neither fleet convergence nor collusion.
 (iii) Continuous ranking improves on binary alarms; learned weights need not beat continuous omnibus ranking (Figure~\ref{fig:course-resources}).
 (iv) Operating shifts, noise error and agent changes affect exposure or calibration; D2 improves on D0 in tested cases (Figure~\ref{fig:course-resilience}).
 (v) Protected coverage certifies stage deterrence when feasible, at a targeting cost; optional audits trade nominal burden for contested exposure (Figures~\ref{fig:course-certified}, \ref{fig:course-resilience}).
