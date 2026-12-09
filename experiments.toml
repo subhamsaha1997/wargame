@@ -414,3 +414,16 @@ command = "python simulation/experiments/88-fleet-learning-factorial.py --runs 1
 [experiments.fleet-learning-switch]
 description = "Paired midpoint monitor learning switch and frozen control."
 command = "python simulation/experiments/89-fleet-learning-switch.py --runs 100 --seed 20261210 --output results/89-fleet-learning-switch-${SLURM_JOB_ID}.dat"
+
+# Extended owner-learning controls (90--92).
+[experiments.fleet-enforcement-risk]
+description = "Known versus learned uniform enforcement risk."
+command = "python simulation/experiments/90-fleet-enforcement-risk.py --runs 100 --seed 20261211 --output results/90-fleet-enforcement-risk-${SLURM_JOB_ID}.dat"
+
+[experiments.fleet-rival-prediction]
+description = "Censored rival-report prediction and endogenous choices."
+command = "python simulation/experiments/91-fleet-rival-prediction.py --runs 100 --seed 20261211 --output results/91-fleet-rival-prediction-${SLURM_JOB_ID}.dat"
+
+[experiments.fleet-decision-quality]
+description = "Predictive and economic decision quality; positive-part payoff ablation."
+command = "python simulation/experiments/92-fleet-decision-quality.py --runs 100 --seed 20261211 --output results/92-fleet-decision-quality-${SLURM_JOB_ID}.dat"
