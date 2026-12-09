@@ -21,8 +21,12 @@ Where an individual panel is requested, the source clips the original PDF
 to that panel; it never regenerates the plot. Table 1 retains all reported
 entries, with D2 highlighted. Missing figure PDFs produce labeled placeholders.
 The backup theorem statements are loaded directly from ../manuscript/course-theory.tex.
-The slide numbers include the backup frames. The attached theme's Cormorant
-Garamond fallback works without installing extra fonts.
+Both Beamer entry points inherit the current LeanMIT theme's progress bar,
+frame numbering, title styling, margins and section/subsection hooks without
+local overrides. The slide numbers include the backup frames. The existing
+frame sequence is unchanged; no new section-divider frames are inserted.
+Serif mode activates the main font selected by the theme (Cormorant Garamond,
+with the Latin Modern fallback).
 
 Numerical values follow the supplied plan and latest report. In particular
 the belief-violation percentages match the committed Figure 2(b), rather

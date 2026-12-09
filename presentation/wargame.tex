@@ -4,21 +4,8 @@
 \pgfplotsset{compat=1.18}
 \input{figure-colors}
 \usetheme{leanmit}
+% Use the main serif font selected by leanmit.
 \usefonttheme{serif}
-\AtBeginSection[]{}
-\AtBeginSubsection[]{}
-\setbeamersize{text margin left=0.6cm,text margin right=0.6cm}
-\setbeamerfont{frametitle}{size=\large,series=\bfseries}
-\setbeamerfont{footline}{size=\tiny}
-\setbeamercolor{footline}{fg=slate,bg=white}
-\setbeamertemplate{footline}{%
-  \vbox{\hbox{\begin{beamercolorbox}[wd=.88\paperwidth,ht=2.5ex,dp=1.4ex,leftskip=.6cm]{footline}
-  Strategic Availability Misreporting --- Wei, Acevedo V, Saha
-  \end{beamercolorbox}\begin{beamercolorbox}[wd=.12\paperwidth,ht=2.5ex,dp=1.4ex,rightskip=.6cm plus 1fil]{footline}
-  \hfill\insertframenumber
-  \end{beamercolorbox}}%
-  \hbox{\color{coral}\rule{\paperwidth}{.6pt}}}%
-}
 \newcommand{\hi}[1]{\textcolor{coral}{\textbf{#1}}}
 \newcommand{\surprise}{\hspace{.35em}\textcolor{coral}{\(\bigstar\)}}
 \newcommand{\reportfig}[5][]{%
@@ -142,7 +129,7 @@ Monitor: minimize worst-case equilibrium exposure plus audit cost.
 % Slide 5
 \begin{frame}[t]{Timeline and information}
 \centering
-\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\scriptsize]
+\begin{tikzpicture}[x=.95cm,y=1cm,>=stealth,font=\scriptsize]
 \tikzset{timelinebox/.style={draw=inknavy!50,fill=inknavy!5!white,text=inknavy,align=center,text width=1.62cm,minimum height=.85cm}}
 \node[timelinebox] (s1) at (0,0) {Commit};
 \node[timelinebox] (s2) at (2.05,0) {Capabilities\\drawn};
@@ -244,7 +231,7 @@ Withhold availability to avoid costly production.
 {\small Unrestricted, overstatement-only, withholding-only and alternative learner.}
 \vspace{0.2cm}
 \renewcommand{\arraystretch}{1.30}
-\begin{tabular}{@{}p{1.2cm}p{4.2cm}p{7.9cm}@{}}
+\begin{tabular}{@{}p{1.2cm}p{4.2cm}p{7.6cm}@{}}
 \toprule
 Design & Score & Audit selection\\ \midrule
 D0 & Binary omnibus alarm & Original: alarms first, ties randomized\\
