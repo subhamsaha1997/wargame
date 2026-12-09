@@ -1,0 +1,19 @@
+set term lua tikz standalone color size 8in,3.2in clip
+datafile = system("printf '%s' \"${DATAFILE-}\"")
+if (strlen(datafile)==0) datafile = "results/89-fleet-learning-switch.dat"
+set datafile commentschars "#"
+set grid ytics
+set yrange [0:100]
+set xlabel 'Surveillance window'
+set ylabel 'Violation rate (\%)'
+set key font ',8'
+set multiplot layout 1,2
+stats datafile index 0 using 2 nooutput
+set arrow from STATS_max/2,0 to STATS_max/2,100 nohead dt 2 lc rgb '#777777'
+set title 'Rival learning only'
+plot datafile index 4 using 2:($3*100) with lines lw 1.5 lc rgb '#777777' title 'Frozen', \
+     datafile index 5 using 2:($3*100) with lines lw 1.5 lc rgb '#E69F00' title 'Switch'
+set title 'Rival and audit learning'
+plot datafile index 6 using 2:($3*100) with lines lw 1.5 lc rgb '#777777' title 'Frozen', \
+     datafile index 7 using 2:($3*100) with lines lw 1.5 lc rgb '#E69F00' title 'Switch'
+unset multiplot

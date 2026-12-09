@@ -405,3 +405,12 @@ command = "python simulation/experiments/86-historical-window-optimizer.py --run
 [experiments.historical-window-certification]
 description = "Compare D2/D3 under fixed and window-scaled fines."
 command = "python simulation/experiments/87-historical-window-certification.py --runs 100 --seed 20261210 --output results/87-historical-window-certification-${SLURM_JOB_ID}.dat"
+
+# Paired learning mechanisms (88--89).
+[experiments.fleet-learning-factorial]
+description = "Eight-arm factorial isolation of rival, audit and monitor learning."
+command = "python simulation/experiments/88-fleet-learning-factorial.py --runs 100 --seed 20261210 --output results/88-fleet-learning-factorial-${SLURM_JOB_ID}.dat"
+
+[experiments.fleet-learning-switch]
+description = "Paired midpoint monitor learning switch and frozen control."
+command = "python simulation/experiments/89-fleet-learning-switch.py --runs 100 --seed 20261210 --output results/89-fleet-learning-switch-${SLURM_JOB_ID}.dat"
