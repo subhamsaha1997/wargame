@@ -98,19 +98,55 @@ For the synthetic week ($T=168$, $K=40$ MW), $\V{c}=(g_t^+)_{t=1}^{168}$ uses or
 These oracle bounds do not determine equilibrium losses under scarce audits.
 \ifdefined\CourseReportMainOnly Proofs are available in the full report.\else Full proofs are in Appendix~\ref{app:course-proofs} and subsequent appendices.\fi
 \section{Learning and strategic behavior}
-\textbf{Learning from private feedback.} Owners must estimate both the gains from misreporting and the risk of enforcement.
-For rival claims, initialize marginal beliefs $b_{i,t}(s)$ uniformly on $\Set{S}=\{0,5,\ldots,270\}$ MW.
-A positive curtailed schedule reveals $S_{i,t}=K\ell_{i,t}/k_{i,t}-\ell_{i,t}$, while full acceptance gives $S_{i,t}\le K-\ell_{i,t}$.
-An exact observation sets $b_{i,t}^{+}(s)=\mathbf{1}_{\{s=S_{i,t}\}}$; a censored observation sets $b_{i,t}^{+}(s)\propto(0.98b_{i,t}(s)+0.02/55)\mathbf{1}_{\{s\le K-\ell_{i,t}\}}$, normalized to unit mass.
-For enforcement, initialize $\widehat p_i(\V{\delta})=B_1/(NH)$ for each of the nine actions and update only the chosen action using $\widehat p_i^{+}(\V{\delta}_i)=0.8\widehat p_i(\V{\delta}_i)+0.2a_{i,k}$.
-The belief learner scores nonzero deviations by
-\begin{equation*}
-	\widehat G_i(\V{\delta})-\widehat p_i(\V{\delta})([\widehat G_i(\V{\delta})]_++f_0),
-\end{equation*}
-where $\widehat G_i$ is expected gain under the marginal beliefs.
-Truth has score zero; the learner maximizes the score except during uniform exploration with probability 0.08.
-The alternative action-value learner uses four capability states (threshold 20 MW), nine actions, own net settlements, inverse-square-root visit-count step sizes and 0.12 exploration.
+\subsection{Learning mechanisms}
+Owners do not observe current rival reports before choosing their own reports, nor do they know the action-specific probability of being audited.
+We compare a belief-based learner that estimates these quantities explicitly with an action-value learner that learns directly from realized payoffs.
+All updates use feedback from completed surveillance windows.
 
+\textbf{Rival learning.} Each owner maintains a marginal belief $b_{i,t}(s)$ about the aggregate rival report $S_{i,t}$ in interval $t$, initialized uniformly on $\Set{S}=\{0,5,\ldots,270\}$ MW.
+From the proportional clearing rule, a positive curtailed schedule reveals $S_{i,t}=K\ell_{i,t}/k_{i,t}-\ell_{i,t}$, whereas full acceptance of a positive report implies only $S_{i,t}\le K-\ell_{i,t}$.
+The corresponding updates, using the observed value $S_{i,t}$ in the exact case, are
+\begin{equation*}
+	b_{i,t}^{+}(s)\propto\begin{cases}
+		\mathbf{1}_{\{s=S_{i,t}\}}, & 0<k_{i,t}<\ell_{i,t},\\
+		(0.98b_{i,t}(s)+0.02/55)\mathbf{1}_{\{s\le K-\ell_{i,t}\}}, & k_{i,t}=\ell_{i,t}>0.
+	\end{cases}
+\end{equation*}
+Normalize to unit mass.
+Exact feedback concentrates the belief on the latest observed rival aggregate; the uniform mixture in the censored case prevents earlier observations from permanently excluding feasible values.
+These are adaptive predictions for the next window, not a posterior over a fixed unknown rival strategy.
+They determine the estimated unilateral gain for a candidate deviation:
+\begin{equation*}
+	\widehat G_i(\V{\delta})=\sum_{t=1}^T\sum_{s\in\Set{S}}b_{i,t}(s)M_t[x_{i,t}(q_{i,t}+\delta_t,s)-x_{i,t}(q_{i,t},s)].
+\end{equation*}
+
+\textbf{Enforcement learning.} Each owner separately estimates the audit probability $\widehat p_i(\V{\delta})$ for each of the nine deviations, initialized at the average audit coverage $B_1/(NH)$.
+After choosing $\V{\delta}_i$ and observing whether an audit occurred, it updates only that action:
+\begin{equation*}
+	\widehat p_i^{+}(\V{\delta}_i)=0.8\widehat p_i(\V{\delta}_i)+0.2a_{i,k}.
+\end{equation*}
+An audit raises the estimated risk of the selected action, while no audit lowers it.
+The belief learner combines the two estimates in the approximate incremental payoff
+\begin{equation*}
+	J_i(\V{\delta})=\widehat G_i(\V{\delta})-\widehat p_i(\V{\delta})([\widehat G_i(\V{\delta})]_++f_0),\qquad \V{\delta}\ne\V{0}.
+\end{equation*}
+Set $J_i(\V{0})=0$ and maximize the score, except with probability 0.08 when the owner explores uniformly over the nine actions.
+The score is a plug-in approximation to the expected payoff difference, not an exact Bayesian best response, since the audit indicator and gain can be correlated.
+
+\textbf{Action-value learning.} Alternatively, the owner partitions its capability vector into four states $s_i=\mathbf{1}_{\{q_{i,1}\ge20\}}+2\mathbf{1}_{\{q_{i,2}\ge20\}}$ and stores a value $Q_i(s_i,\V{\delta})$ and visit count $n_i(s_i,\V{\delta})$ for each of the nine actions, initially zero.
+Upon observing its own net settlement $U_i$, increment the selected state-action count and update
+\begin{equation*}
+	Q_i^{+}(s_i,\V{\delta}_i)=Q_i(s_i,\V{\delta}_i)+\frac{U_i-Q_i(s_i,\V{\delta}_i)}{\sqrt{n_i(s_i,\V{\delta}_i)}}.
+\end{equation*}
+The owner maximizes its estimated immediate settlement except during uniform exploration with probability 0.12.
+Unlike the belief learner, it does not use explicit rival or audit estimates in its decision; it is a contextual, myopic value learner rather than discounted Q-learning.
+
+\textbf{Monitor learning.} The monitor learns interval-specific economic sensitivities from audited capabilities and rival reports, using the actual audit inclusion probabilities to adjust for selective observations.
+It normalizes the resulting sensitivity estimates to obtain weights for subsequent audit rankings (Section~\ref{sec:course-defense}).
+Thus, rival learning changes estimated gains, enforcement learning changes estimated sanction risk, and monitor learning changes the allocation of a fixed audit budget.
+None of these adaptive rules establishes equilibrium convergence.
+
+\subsection{Numerical findings}
 \textbf{Competing effects of learning.} Experiment 71 compares six reporting policies over 50 windows with zero or 50 audits under D0.
 Audits recover gains from fixed policies without changing their reports, but reduce the belief learner's violation frequency from 99.08\% to 49.03\% and unrecovered gain from 94.89 to 32.08 kUSD (Figure~\ref{fig:course-learning}(a)).
 Fixed overstatement leaves no unused energy, whereas the no-audit Nash benchmark leaves 355 MWh unused.
@@ -128,14 +164,21 @@ Joint owner payoff falls from 1500 USD under truth to 1260 USD at Nash, despite 
 Replacing the fee with a shared congestion charge of 100 USD/MW above $K$ and permitting reports from 10 to 40 MW in 5 MW increments gives three pure equilibria.
 Simultaneous best responses cycle from 38 of 49 initial profiles (e.g., $(20,20)\leftrightarrow(10,10)$), whereas sequential updates reach equilibrium from all 49 (Figure~\ref{fig:course-emergent}(a)).
 
-\textbf{Repeated-game coordination.} In experiment 66, independent memory-one Q-learners in the overstatement-fee game observe previous joint reports and learn discounted payoffs ($\gamma=0.95$).
-After 200000 rounds, freeze the greedy policies and evaluate their recurrent orbit from mutual truthfulness.
+\textbf{Repeated-game coordination.} In experiment 66, independent memory-one Q-learners in the overstatement-fee game use the previous joint report $s=(\ell_1,\ell_2)$ as their state, allowing them to condition their actions on past rival behavior.
+For report $a$, realized payoff $U_i$ and next joint report $s'$, the selected action value is updated by
+\begin{equation*}
+	Q_i^{+}(s,a)=Q_i(s,a)+0.1\left(U_i/1000+0.95\max_{a'}Q_i(s',a')-Q_i(s,a)\right).
+\end{equation*}
+Unlike the fleet action-value learner, this update includes discounted future payoffs ($\gamma=0.95$), with rewards scaled by 1000 during training.
+After 200000 rounds with decaying exploration, freeze the greedy policies, disable exploration and evaluate their recurrent orbit from mutual truthfulness.
 Let $V_i(s)$ be the learned-policy continuation value and $W_i(s)$ the optimal unilateral continuation value against the fixed rival.
 Figure~\ref{fig:course-emergent}(b) shows that of 50 policy pairs, 49 earn above the stage Nash payoff for both owners, 21 additionally satisfy $(1-\gamma)(W_i(s)-V_i(s))\le1$ USD for both owners on the recurrent orbit, and none additionally satisfy it at every state.
 Coordination is thus potentially fragile, not evidence of collusion or convergence.
 \reportplot{report/03-emergent-behavior}{1.65in}{Controlled diagnostics: (a) best-response dynamics from 49 profiles (64); (b) above-Nash earnings and 1 USD deviation-tolerance tests for 50 frozen policy pairs (66).}{fig:course-emergent}
 
-\textbf{Information gaps.} In experiment 65, greedy reports censor rival feedback, leaving all 100 learners with incorrect beliefs; 2\% exploration identifies the true model in all runs and lowers mean regret from 425 to 25.67 USD per round.
+\textbf{Information gaps.} In experiment 65, a focal owner updates a Bayesian belief over two possible rival-report distributions.
+The initially preferred report produces identical censored feedback under both models, leaving all 100 nonexploring learners unable to correct their initial beliefs.
+With 2\% uniform exploration, all 100 assign the incorrect model probability below 0.05 by the end, and mean expected regret falls from 425 to 25.67 USD per round.
 In the alarm-triggered sanction game (67), all 100 frozen policy pairs report truthfully under two-interval screening but overstate in the omitted interval under partial screening, leaving 292.50 USD expected unrecovered gain per window.
 These results motivate surveillance that accounts for adaptive responses and information gaps, without assuming equilibrium convergence.
 \ifdefined\CourseReportMainOnly\else Detailed experimental designs and diagnostics are in Appendix~\ref{app:course-learning-experiments}.\fi
