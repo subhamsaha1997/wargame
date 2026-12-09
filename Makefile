@@ -120,14 +120,10 @@ $(FIGURE_DIR)/report/%.pdf: simulation/plots/report/%.gp FORCE
 	mv "$$work/figure.pdf" "$$out"; \
 	printf 'Wrote %s\n' "$$out"
 
-.PHONY: final-report-proofs
-final-report-proofs:
-	cd manuscript && $(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error proofs.tex
-
-# Compatibility target: the course report now always excludes proof appendices.
+# Optional main-body-only build.
 .PHONY: final-report-main-only
 final-report-main-only: report-figures
-	cd manuscript && $(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error -jobname=final-report-main-only final-report.tex
+	cd manuscript && $(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error -jobname=final-report-main-only -usepretex='\def\CourseReportMainOnly{1}' final-report.tex
 
 .PHONY: storage
 storage:

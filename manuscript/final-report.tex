@@ -16,6 +16,7 @@
 \newcommand{\E}{\mathbb E}
 \newcommand{\D}{\mathcal D}
 \input{course-theory}
+\input{course-proof-bodies}
 \title{Strategic Availability Misreporting and Statistical Surveillance}
 \author{Ziqi Wei \and Nicolas Acevedo V \and Subham Saha}
 \date{}
@@ -81,7 +82,7 @@ Aligned rejects when $\V{c}^\top\V{y}/\sigma_c>z_{1-\alpha}$, emphasizing gain. 
 Along the least-favorable gain direction, alignment reaches target power at lower gain (Figure~\ref{fig:course-detection}, left); the omnibus penalty grows asymptotically as $T^{1/4}$ (center).
 For the synthetic week ($T=168$, $K=40$ MW), $\V{c}=(g_t^+)_{t=1}^{168}$ uses oracle directional gains and $0\le\delta_t\le60-q_t$ MW is the overstatement box. With first-order autoregressive (AR(1)) correlation $0.7$, standard deviation (SD) 5 MW and $\alpha=0.05$, aligned and omnibus evasion values are 1564.82 and 4494.33 USD, linear in reference SD (right).
 These oracle bounds do not determine equilibrium losses under scarce audits.
-Full proofs are in the repository (proofs.pdf).
+\ifdefined\CourseReportMainOnly Proofs are available in the full report.\else Full proofs are in Appendix~\ref{app:course-proofs} and subsequent appendices.\fi
 \section{Learning and strategic behavior}
 A positive curtailed schedule reveals $S_{i,t}=K\ell_{i,t}/k_{i,t}-\ell_{i,t}$; full acceptance reveals only $S_{i,t}\le K-\ell_{i,t}$. The belief learner maintains two 55-entry marginal distributions on $\{0,5,\ldots,270\}$ MW, adds 2\% uniform prior mass and conditions on exact or censored observations. It updates nine action-specific audit estimates at rate 0.2, substitutes the positive part of expected gain for expected recovery, and maximizes approximate myopic net gain with 0.08 exploration. The action-value learner thresholds capabilities at 20 MW, stores $4\times9$ values and visit counts, and updates from own net settlement with inverse-square-root step size and 0.12 exploration. Neither observes counterfactual payoffs or optimizes continuation values; local states are not sufficient statistics.
 \reportplot{report/02-strategic-learning}{1.75in}{Experiments 71--72: mean positive unilateral gain left unrecovered and cold-start violation rates at three horizons (one audit per window on average); 100 paired seeds.}{fig:course-learning}
@@ -155,4 +156,8 @@ Optimal dynamic commitment remains open. The fleet omits endogenous prices, redi
 \bibitem{watkins} C. J. C. H. Watkins and P. Dayan, ``Q-learning,'' \emph{Machine Learning}, 8:279--292, 1992.
 \end{thebibliography}
 
+\ifdefined\CourseReportMainOnly\else
+\clearpage
+\input{course-proof-appendix}
+\fi
 \end{document}
