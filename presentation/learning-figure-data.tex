@@ -1,0 +1,149 @@
+% Presentation-only vector charts. The LeanMIT theme is unchanged.
+% Coordinates extracted from committed DAT and summary JSON files.
+\pgfplotsset{deckaxis/.style={width=\linewidth,height=4.25cm,
+	grid=major,grid style={slate!18},axis line style={slate},
+	tick label style={font=\scriptsize},label style={font=\scriptsize},
+	legend style={font=\tiny,draw=none,fill=white,legend cell align=left},
+	title style={font=\small},line width=.85pt}}
+% 88 block 1, ten-window mean violation (%)
+\newcommand{\ablA}{\addplot[gray,thick] coordinates {(5.500000,6.490000) (15.500000,7.090000) (25.500000,6.810000) (35.500000,7.230000) (45.500000,6.910000) (55.500000,7.350000) (65.500000,7.340000) (75.500000,7.090000) (85.500000,7.050000) (95.500000,7.010000) (105.500000,7.180000) (115.500000,7.150000) (125.500000,7.380000) (135.500000,7.420000) (145.500000,7.230000) (155.500000,7.080000) (165.500000,6.950000) (175.500000,7.170000) (185.500000,7.000000) (195.500000,6.450000)};}
+% 88 block 3, ten-window mean violation (%)
+\newcommand{\ablB}{\addplot[figUniform,thick] coordinates {(5.500000,7.660000) (15.500000,9.430000) (25.500000,8.970000) (35.500000,9.090000) (45.500000,9.040000) (55.500000,9.200000) (65.500000,9.630000) (75.500000,9.070000) (85.500000,8.940000) (95.500000,9.300000) (105.500000,9.020000) (115.500000,9.150000) (125.500000,9.520000) (135.500000,9.220000) (145.500000,9.140000) (155.500000,9.010000) (165.500000,8.970000) (175.500000,8.980000) (185.500000,8.960000) (195.500000,8.440000)};}
+% 88 block 5, ten-window mean violation (%)
+\newcommand{\ablC}{\addplot[figDzero,thick] coordinates {(5.500000,89.860000) (15.500000,99.050000) (25.500000,99.110000) (35.500000,99.110000) (45.500000,99.020000) (55.500000,99.110000) (65.500000,98.940000) (75.500000,99.150000) (85.500000,98.970000) (95.500000,99.140000) (105.500000,99.110000) (115.500000,99.060000) (125.500000,99.090000) (135.500000,99.120000) (145.500000,98.940000) (155.500000,99.060000) (165.500000,99.090000) (175.500000,99.160000) (185.500000,99.290000) (195.500000,99.330000)};}
+% 88 block 7, ten-window mean violation (%)
+\newcommand{\ablD}{\addplot[figDone,thick] coordinates {(5.500000,81.950000) (15.500000,65.710000) (25.500000,31.710000) (35.500000,16.470000) (45.500000,12.760000) (55.500000,11.410000) (65.500000,11.050000) (75.500000,10.310000) (85.500000,10.240000) (95.500000,9.690000) (105.500000,9.410000) (115.500000,9.290000) (125.500000,9.620000) (135.500000,9.870000) (145.500000,9.470000) (155.500000,9.310000) (165.500000,9.120000) (175.500000,9.030000) (185.500000,8.820000) (195.500000,8.310000)};}
+% 90 block 0, violations (%)
+\newcommand{\riskA}{\addplot[gray,thick] coordinates {(5.500000,89.620000) (15.500000,99.110000) (25.500000,99.060000) (35.500000,99.220000) (45.500000,99.100000) (55.500000,99.000000) (65.500000,99.190000) (75.500000,98.980000) (85.500000,99.000000) (95.500000,99.150000) (105.500000,99.120000) (115.500000,99.080000) (125.500000,99.180000) (135.500000,99.080000) (145.500000,99.100000) (155.500000,99.180000) (165.500000,99.020000) (175.500000,99.110000) (185.500000,99.040000) (195.500000,99.110000)};}
+% 90 block 1, violations (%)
+\newcommand{\riskB}{\addplot[figUniform,thick] coordinates {(5.500000,82.850000) (15.500000,70.810000) (25.500000,47.280000) (35.500000,32.650000) (45.500000,23.120000) (55.500000,20.890000) (65.500000,17.730000) (75.500000,15.230000) (85.500000,14.110000) (95.500000,14.540000) (105.500000,13.550000) (115.500000,12.470000) (125.500000,12.430000) (135.500000,13.080000) (145.500000,12.320000) (155.500000,12.520000) (165.500000,12.710000) (175.500000,12.990000) (185.500000,13.160000) (195.500000,12.190000)};}
+% 90 block 2, violations (%)
+\newcommand{\riskC}{\addplot[figDzero,thick] coordinates {(5.500000,83.600000) (15.500000,81.400000) (25.500000,75.160000) (35.500000,70.380000) (45.500000,70.100000) (55.500000,69.240000) (65.500000,68.080000) (75.500000,67.680000) (85.500000,66.750000) (95.500000,66.080000) (105.500000,65.040000) (115.500000,64.300000) (125.500000,63.760000) (135.500000,63.700000) (145.500000,63.860000) (155.500000,63.250000) (165.500000,62.670000) (175.500000,62.370000) (185.500000,62.080000) (195.500000,62.330000)};}
+% 90 block 3, violations (%)
+\newcommand{\riskD}{\addplot[figDone,thick] coordinates {(5.500000,83.920000) (15.500000,84.290000) (25.500000,78.490000) (35.500000,75.880000) (45.500000,74.920000) (55.500000,74.630000) (65.500000,73.930000) (75.500000,73.510000) (85.500000,73.140000) (95.500000,73.200000) (105.500000,73.230000) (115.500000,72.480000) (125.500000,72.630000) (135.500000,72.930000) (145.500000,73.380000) (155.500000,73.290000) (165.500000,73.530000) (175.500000,73.900000) (185.500000,73.640000) (195.500000,73.270000)};}
+% 90 block 4, violations (%)
+\newcommand{\riskE}{\addplot[figDtwo,thick] coordinates {(5.500000,75.670000) (15.500000,82.690000) (25.500000,85.140000) (35.500000,86.450000) (45.500000,88.660000) (55.500000,89.170000) (65.500000,90.730000) (75.500000,91.520000) (85.500000,92.470000) (95.500000,93.260000) (105.500000,93.860000) (115.500000,94.200000) (125.500000,94.490000) (135.500000,94.780000) (145.500000,95.340000) (155.500000,95.930000) (165.500000,96.330000) (175.500000,96.540000) (185.500000,96.900000) (195.500000,97.420000)};}
+% 90 selected estimate (%)
+\newcommand{\riskSelected}{\addplot[figUniform,thick] coordinates {(5.500000,7.012000) (15.500000,5.510100) (25.500000,7.011700) (35.500000,8.133900) (45.500000,8.803500) (55.500000,9.330000) (65.500000,9.684000) (75.500000,9.573000) (85.500000,9.844700) (95.500000,9.819100) (105.500000,9.749400) (115.500000,9.917900) (125.500000,10.010100) (135.500000,9.890900) (145.500000,9.778900) (155.500000,9.804400) (165.500000,9.885600) (175.500000,9.915400) (185.500000,9.891000) (195.500000,9.971200)};}
+% 90 unselected estimate (%)
+\newcommand{\riskAvoided}{\addplot[figDzero,thick] coordinates {(5.500000,10.587900) (15.500000,11.842200) (25.500000,12.615000) (35.500000,13.079100) (45.500000,13.388600) (55.500000,13.551000) (65.500000,13.636800) (75.500000,13.733500) (85.500000,13.778000) (95.500000,13.812600) (105.500000,13.879900) (115.500000,13.901300) (125.500000,13.893700) (135.500000,13.917200) (145.500000,13.976700) (155.500000,14.026900) (165.500000,14.061300) (175.500000,14.081700) (185.500000,14.102000) (195.500000,14.124800)};}
+% 93 predictor 0 column 4
+\newcommand{\crpsA}{\addplot[gray,thick,mark=*,mark size=1.5pt] coordinates {(0.000000,17.619544) (0.440000,17.767345) (14.767500,22.784840) (67.145000,37.027144) (97.635000,38.986154)};}
+% 93 predictor 0 column 7
+\newcommand{\widthA}{\addplot[gray,thick,mark=*,mark size=1.5pt] coordinates {(0.000000,1.250000) (0.440000,1.693125) (14.767500,18.556113) (67.145000,87.162662) (97.635000,158.107200)};}
+% 93 predictor 0 column 6
+\newcommand{\coverageA}{\addplot[gray,thick,mark=*,mark size=1.5pt] coordinates {(0.000000,9.368750) (0.440000,9.366000) (14.767500,10.184250) (67.145000,33.286250) (97.635000,86.505500)};}
+% 93 predictor 1 column 4
+\newcommand{\crpsB}{\addplot[figUniform,thick,mark=square*,mark size=1.5pt] coordinates {(0.000000,9.117366) (0.440000,9.122787) (14.767500,9.725725) (67.145000,20.776898) (97.635000,35.660706)};}
+% 93 predictor 1 column 7
+\newcommand{\widthB}{\addplot[figUniform,thick,mark=square*,mark size=1.5pt] coordinates {(0.000000,56.422375) (0.440000,56.634512) (14.767500,112.335938) (67.145000,168.393763) (97.635000,174.408175)};}
+% 93 predictor 1 column 6
+\newcommand{\coverageB}{\addplot[figUniform,thick,mark=square*,mark size=1.5pt] coordinates {(0.000000,92.686000) (0.440000,92.686000) (14.767500,95.574500) (67.145000,96.234000) (97.635000,96.080250)};}
+% 93 predictor 2 column 4
+\newcommand{\crpsC}{\addplot[figDzero,thick,mark=triangle*,mark size=1.5pt] coordinates {(0.000000,9.799025) (0.440000,9.799025) (14.767500,9.799025) (67.145000,9.799025) (97.635000,9.799025)};}
+% 93 predictor 2 column 7
+\newcommand{\widthC}{\addplot[figDzero,thick,mark=triangle*,mark size=1.5pt] coordinates {(0.000000,90.000000) (0.440000,90.000000) (14.767500,90.000000) (67.145000,90.000000) (97.635000,90.000000)};}
+% 93 predictor 2 column 6
+\newcommand{\coverageC}{\addplot[figDzero,thick,mark=triangle*,mark size=1.5pt] coordinates {(0.000000,99.873000) (0.440000,99.873000) (14.767500,99.873000) (67.145000,99.873000) (97.635000,99.873000)};}
+% 93 predictor 3 column 4
+\newcommand{\crpsD}{\addplot[figOmnibus,thick,mark=diamond*,mark size=1.5pt] coordinates {(0.000000,8.864398) (0.440000,8.864772) (14.767500,8.872275) (67.145000,8.930977) (97.635000,9.859905)};}
+% 93 predictor 3 column 7
+\newcommand{\widthD}{\addplot[figOmnibus,thick,mark=diamond*,mark size=1.5pt] coordinates {(0.000000,51.900800) (0.440000,51.902900) (14.767500,51.836613) (67.145000,52.285650) (97.635000,56.343112)};}
+% 93 predictor 3 column 6
+\newcommand{\coverageD}{\addplot[figOmnibus,thick,mark=diamond*,mark size=1.5pt] coordinates {(0.000000,92.747750) (0.440000,92.750000) (14.767500,92.681250) (67.145000,92.775250) (97.635000,92.123500)};}
+% 93 predictor 4 column 4
+\newcommand{\crpsE}{\addplot[figDone,thick,mark=pentagon*,mark size=1.5pt] coordinates {(0.000000,8.798425) (0.440000,8.798815) (14.767500,8.806689) (67.145000,8.868673) (97.635000,9.800796)};}
+% 93 predictor 4 column 7
+\newcommand{\widthE}{\addplot[figDone,thick,mark=pentagon*,mark size=1.5pt] coordinates {(0.000000,51.386125) (0.440000,51.401612) (14.767500,51.483888) (67.145000,51.732112) (97.635000,55.999338)};}
+% 93 predictor 4 column 6
+\newcommand{\coverageE}{\addplot[figDone,thick,mark=pentagon*,mark size=1.5pt] coordinates {(0.000000,92.896250) (0.440000,92.895000) (14.767500,92.895000) (67.145000,92.811500) (97.635000,92.130500)};}
+% 93 predictor 5 column 4
+\newcommand{\crpsF}{\addplot[figDtwo,thick,mark=o,mark size=1.5pt] coordinates {(0.000000,6.960173) (0.440000,6.960612) (14.767500,6.970720) (67.145000,7.053760) (97.635000,8.217585)};}
+% 93 predictor 5 column 7
+\newcommand{\widthF}{\addplot[figDtwo,thick,mark=o,mark size=1.5pt] coordinates {(0.000000,40.285137) (0.440000,40.285013) (14.767500,40.328550) (67.145000,40.572675) (97.635000,44.493913)};}
+% 93 predictor 5 column 6
+\newcommand{\coverageF}{\addplot[figDtwo,thick,mark=o,mark size=1.5pt] coordinates {(0.000000,93.390250) (0.440000,93.386500) (14.767500,93.373000) (67.145000,93.202500) (97.635000,90.522750)};}
+% 93 predictor 0, 200 MW randomized PIT
+\newcommand{\pitA}{\addplot[gray,thick,mark=*,mark size=1pt] coordinates {(0.050000,5.105500) (0.150000,0.321000) (0.250000,0.053000) (0.350000,0.014000) (0.450000,0.090000) (0.550000,0.392500) (0.650000,3.311750) (0.750000,20.853500) (0.850000,40.176750) (0.950000,29.682000)};}
+% 93 predictor 1, 200 MW randomized PIT
+\newcommand{\pitB}{\addplot[figUniform,thick,mark=square*,mark size=1pt] coordinates {(0.050000,0.000000) (0.150000,0.000000) (0.250000,0.012000) (0.350000,0.027500) (0.450000,0.258750) (0.550000,1.529750) (0.650000,9.937500) (0.750000,34.223500) (0.850000,38.587000) (0.950000,15.424000)};}
+% 93 predictor 2, 200 MW randomized PIT
+\newcommand{\pitC}{\addplot[figDzero,thick,mark=triangle*,mark size=1pt] coordinates {(0.050000,0.804000) (0.150000,4.961250) (0.250000,11.259250) (0.350000,15.428750) (0.450000,17.470500) (0.550000,17.484750) (0.650000,15.426750) (0.750000,11.338250) (0.850000,5.027000) (0.950000,0.799500)};}
+% 93 predictor 3, 200 MW randomized PIT
+\newcommand{\pitD}{\addplot[figOmnibus,thick,mark=diamond*,mark size=1pt] coordinates {(0.050000,8.919500) (0.150000,9.350500) (0.250000,9.441250) (0.350000,9.456250) (0.450000,9.797500) (0.550000,9.987000) (0.650000,10.217750) (0.750000,10.305000) (0.850000,10.548750) (0.950000,11.976500)};}
+% 93 predictor 4, 200 MW randomized PIT
+\newcommand{\pitE}{\addplot[figDone,thick,mark=pentagon*,mark size=1pt] coordinates {(0.050000,8.304250) (0.150000,8.918000) (0.250000,9.248000) (0.350000,9.404750) (0.450000,9.727750) (0.550000,10.142500) (0.650000,10.328500) (0.750000,10.524500) (0.850000,10.856250) (0.950000,12.545500)};}
+% 93 predictor 5, 200 MW randomized PIT
+\newcommand{\pitF}{\addplot[figDtwo,thick,mark=o,mark size=1pt] coordinates {(0.050000,9.743000) (0.150000,8.862000) (0.250000,9.060750) (0.350000,8.825000) (0.450000,9.502750) (0.550000,9.622000) (0.650000,10.043000) (0.750000,10.060750) (0.850000,9.829250) (0.950000,14.451500)};}
+% 96 block 1 column 9
+\newcommand{\focalA}{\addplot[figUniform,thick,mark=*,mark size=1.7pt] coordinates {(1.000000,370.227841) (3.000000,346.321108) (5.000000,320.308922) (7.000000,292.583056) (10.000000,252.650019)};}
+% 96 block 1 column 10
+\newcommand{\fleetA}{\addplot[figUniform,thick,mark=*,mark size=1.7pt] coordinates {(1.000000,4222.091753) (3.000000,3942.540140) (5.000000,3679.917686) (7.000000,3426.546647) (10.000000,3089.790670)};}
+% 96 block 2 column 9
+\newcommand{\focalB}{\addplot[figDzero,thick,mark=square*,mark size=1.7pt] coordinates {(1.000000,367.136060) (3.000000,344.416195) (5.000000,319.250761) (7.000000,292.420531) (10.000000,252.650019)};}
+% 96 block 2 column 10
+\newcommand{\fleetB}{\addplot[figDzero,thick,mark=square*,mark size=1.7pt] coordinates {(1.000000,3184.813532) (3.000000,3166.500279) (5.000000,3147.080796) (7.000000,3124.441943) (10.000000,3089.790670)};}
+% 96 block 3 column 9
+\newcommand{\focalC}{\addplot[figDone,thick,mark=triangle*,mark size=1.7pt] coordinates {(1.000000,242.722988) (3.000000,244.839983) (5.000000,247.087858) (7.000000,249.356779) (10.000000,252.650019)};}
+% 96 block 3 column 10
+\newcommand{\fleetC}{\addplot[figDone,thick,mark=triangle*,mark size=1.7pt] coordinates {(1.000000,3081.882499) (3.000000,3083.431126) (5.000000,3085.427966) (7.000000,3087.252750) (10.000000,3089.790670)};}
+% 96 block 4 column 9
+\newcommand{\focalD}{\addplot[figUniform,thick,dashed,mark=o,mark size=1.7pt] coordinates {(1.000000,313.985408) (3.000000,282.942578) (5.000000,253.280599) (7.000000,224.650485) (10.000000,185.753733)};}
+% 96 block 4 column 10
+\newcommand{\fleetD}{\addplot[figUniform,thick,dashed,mark=o,mark size=1.7pt] coordinates {(1.000000,4366.965971) (3.000000,4070.470297) (5.000000,3799.724443) (7.000000,3538.932630) (10.000000,3177.049339)};}
+% 96 block 5 column 9
+\newcommand{\focalE}{\addplot[figDzero,thick,dashed,mark=o,mark size=1.7pt] coordinates {(1.000000,315.505805) (3.000000,283.695577) (5.000000,253.643238) (7.000000,224.993928) (10.000000,185.753733)};}
+% 96 block 5 column 10
+\newcommand{\fleetE}{\addplot[figDzero,thick,dashed,mark=o,mark size=1.7pt] coordinates {(1.000000,3313.887045) (3.000000,3281.725634) (5.000000,3254.676939) (7.000000,3226.600670) (10.000000,3177.049339)};}
+% 96 block 6 column 9
+\newcommand{\focalF}{\addplot[figDone,thick,dashed,mark=o,mark size=1.7pt] coordinates {(1.000000,176.233031) (3.000000,178.258064) (5.000000,180.407632) (7.000000,182.572489) (10.000000,185.753733)};}
+% 96 block 6 column 10
+\newcommand{\fleetF}{\addplot[figDone,thick,dashed,mark=o,mark size=1.7pt] coordinates {(1.000000,3163.367567) (3.000000,3166.303583) (5.000000,3169.626104) (7.000000,3172.681303) (10.000000,3177.049339)};}
+% 95 original arm 0
+\newcommand{\regAA}{\addplot[gray,only marks,mark=*,mark size=2.5pt] coordinates {(12.202892,17.155632)};}
+% 95 original arm 2
+\newcommand{\regAB}{\addplot[figUniform,only marks,mark=square*,mark size=2.5pt] coordinates {(7.761273,16.537543)};}
+% 95 original arm 4
+\newcommand{\regAC}{\addplot[figDone,only marks,mark=triangle*,mark size=2.5pt] coordinates {(7.905209,16.553474)};}
+% 95 original arm 6
+\newcommand{\regBA}{\addplot[gray,only marks,mark=*,mark size=2.5pt] coordinates {(12.173407,7.379941)};}
+% 95 original arm 8
+\newcommand{\regBB}{\addplot[figUniform,only marks,mark=square*,mark size=2.5pt] coordinates {(7.545076,6.623493)};}
+% 95 original arm 10
+\newcommand{\regBC}{\addplot[figDone,only marks,mark=triangle*,mark size=2.5pt] coordinates {(7.741039,6.567890)};}
+% 95 original arm 12
+\newcommand{\regCA}{\addplot[gray,only marks,mark=*,mark size=2.5pt] coordinates {(34.245371,7.985397)};}
+% 95 original arm 14
+\newcommand{\regCB}{\addplot[figUniform,only marks,mark=square*,mark size=2.5pt] coordinates {(23.280642,2.218404)};}
+% 95 original arm 16
+\newcommand{\regCC}{\addplot[figDone,only marks,mark=triangle*,mark size=2.5pt] coordinates {(6.366735,2.520953)};}
+% 95 original arm 18
+\newcommand{\regDA}{\addplot[gray,only marks,mark=*,mark size=2.5pt] coordinates {(34.944407,7.773243)};}
+% 95 original arm 20
+\newcommand{\regDB}{\addplot[figUniform,only marks,mark=square*,mark size=2.5pt] coordinates {(23.164330,2.132331)};}
+% 95 original arm 22
+\newcommand{\regDC}{\addplot[figDone,only marks,mark=triangle*,mark size=2.5pt] coordinates {(6.237604,2.402352)};}
+% 95 arm 20
+\newcommand{\DecisionCrpsEmp}{\addplot[ybar,bar width=19pt,fill=figUniform,draw=none] coordinates {(0.000000,23.164330)};}
+% 95 arm 22
+\newcommand{\DecisionCrpsBayes}{\addplot[ybar,bar width=19pt,fill=figDone,draw=none] coordinates {(1.000000,6.237604)};}
+% 95 arm 20
+\newcommand{\DecisionRegretEmp}{\addplot[ybar,bar width=19pt,fill=figUniform,draw=none] coordinates {(0.000000,2.132331)};}
+% 95 arm 22
+\newcommand{\DecisionRegretBayes}{\addplot[ybar,bar width=19pt,fill=figDone,draw=none] coordinates {(1.000000,2.402352)};}
+% 94 adaptive, K=175, exposure
+\newcommand{\targetA}{\addplot[ybar,bar width=16pt,fill=gray,draw=none] coordinates {(0.000000,92.501178)};}
+% 94 adaptive, K=175, exposure
+\newcommand{\targetB}{\addplot[ybar,bar width=16pt,fill=figUniform,draw=none] coordinates {(1.000000,22.558531)};}
+% 94 adaptive, K=175, exposure
+\newcommand{\targetC}{\addplot[ybar,bar width=16pt,fill=figDone,draw=none] coordinates {(2.000000,24.654040)};}
+% 94 adaptive, K=175, exposure
+\newcommand{\targetD}{\addplot[ybar,bar width=16pt,fill=figDtwo,draw=none] coordinates {(3.000000,67.002170)};}
+% 74 summary exposure by scenario, budget 50
+\newcommand{\robustA}{\addplot[figDzero,thick,mark=square*,mark size=2pt] coordinates {(0.000000,32.081777) (1.000000,39.909592) (2.000000,32.027698) (3.000000,36.115973) (4.000000,13.847152)};}
+% 74 summary exposure by scenario, budget 50
+\newcommand{\robustB}{\addplot[figDone,thick,mark=triangle*,mark size=2pt] coordinates {(0.000000,26.666668) (1.000000,36.511019) (2.000000,28.383969) (3.000000,31.075105) (4.000000,9.557648)};}
+% 74 summary exposure by scenario, budget 50
+\newcommand{\robustC}{\addplot[figDtwo,thick,mark=*,mark size=2pt] coordinates {(0.000000,26.277554) (1.000000,36.562524) (2.000000,27.757726) (3.000000,30.692201) (4.000000,9.548868)};}
+% 74 summary exposure by scenario, budget 50
+\newcommand{\robustD}{\addplot[figDthree,thick,mark=diamond*,mark size=2pt] coordinates {(0.000000,34.004403) (1.000000,41.546851) (2.000000,34.004403) (3.000000,38.237483) (4.000000,15.944845)};}
