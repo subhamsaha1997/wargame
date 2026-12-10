@@ -358,7 +358,8 @@ This public benchmark changes the information structure, not merely the estimato
 We match exogenous uniform random deviations and capabilities across predictors at $K\in\{100,125,150,175,200\}$ MW.
 The controlled comparison records CRPS, absolute mean prediction error, equal-tailed interval coverage and width, and randomized probability integral transform histograms.
 For a discrete forecast, the latter uses $F_b(S_i^-)+U b(S_i)$ with independent $U\sim\mathrm{Unif}[0,1]$.
-\reportplot{93-fleet-information}{2.45in}{Matched exogenous reporting: prediction error and equal-tailed 90\% interval width as censoring increases.}{fig:course-information-controls}
+\reportplot{93-fleet-information}{4.0in}{Matched exogenous reporting: prediction error, equal-tailed 90\% interval width and coverage versus censoring, and randomized predictive integral transform (PIT) frequencies at 200 MW.
+Dashed horizontal lines denote nominal coverage and uniform PIT frequencies.}{fig:course-information-controls}
 At $K=100$ MW, exact feedback is universal and empirical and private Bayesian CRPS are 9.12 and 8.80 MW.
 At $K=175$ MW, with 67.14\% censored feedback, empirical, frozen prior, unconditioned, private and public Bayesian CRPS are 20.78, 9.80, 8.93, 8.87 and 7.05 MW.
 The private Bayesian reduction relative to the frozen prior is 0.93 MW (paired interval $[-0.95,-0.91]$ for the signed change), compared with 0.06 MW relative to the unconditioned Bayesian predictor.
@@ -436,7 +437,7 @@ The nonadaptive owners report truthfully, report uniform random deviations or us
 Adaptive owners use private Bayesian prediction and known uniform risk 0.1.
 In the matched control, freeze only the focal owner's predictive distribution at the uniform grid prior, with all opponent algorithms and identities unchanged.
 Other adaptive owners can respond endogenously to changed clearing, so these contrasts hold opponent policies rather than realized opponent trajectories fixed.
-\reportplot{96-fleet-learning-population}{2.45in}{Focal and fleet settlements as the number of adaptive owners varies, by remaining opponents' reporting policy. Solid lines: all designated owners learn; dashed lines: only the focal owner's beliefs are frozen.}{fig:course-population-controls}
+\reportplot{96-fleet-learning-population}{2.45in}{Focal and fleet settlements as the number of designated learning owners varies, by remaining opponents' reporting policy. Solid lines: all designated owners learn; dashed lines: only the focal owner's beliefs are frozen.}{fig:course-population-controls}
 With truthful remaining opponents, focal settlement decreases from 370.23 to 252.65 USD per window as the number of adaptive owners rises from one to ten; fleet settlement decreases from 4222.09 to 3089.79 USD.
 With fixed strategic remaining opponents, the focal settlement instead rises from 242.72 to 252.65 USD.
 Relative to the matched frozen-focal control, learning increases focal settlement by 56.24 USD with nine truthful opponents and by 66.90 USD when all ten are designated learners.

@@ -4,7 +4,7 @@ if (strlen(datafile)==0) datafile = 'results/learning-followup/96-fleet-learning
 set datafile commentschars '#'
 set grid ytics lc rgb '#dddddd'
 set key font ',8' samplen 1
-set xlabel 'Number of adaptive owners'
+set xlabel 'Number of designated learning owners'
 set xtics (1,3,5,7,10)
 set style line 1 lc rgb '#0072B2' lw 1.5 pt 7
 set style line 2 lc rgb '#E69F00' lw 1.5 pt 5

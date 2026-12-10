@@ -268,13 +268,12 @@ Compliance depends on the risk estimator, not only the actual incentives.
 \ifdefined\CourseReportMainOnly\else See Appendix~\ref{app:course-enforcement-risk}.\fi
 
 \textbf{Prediction and decision quality.}
-Under exogenous reports at $K=200$ MW, with 97.64\% censored feedback, empirical, frozen structured prior and private Bayesian prediction attain CRPS 35.66, 9.80 and 9.80 MW, respectively.
+Under exogenous reports at $K=200$ MW, with 97.64\% censored feedback, empirical, frozen structured prior and private Bayesian prediction attain continuous ranked probability scores (CRPS) of 35.66, 9.80 and 9.80 MW.
 The structured prior explains much of the prediction advantage, although posterior learning improves interval sharpness.
-Under endogenous reports at $K=175$ MW and adaptive weighted monitoring, private Bayesian prediction improves CRPS from 23.16 to 6.24 MW relative to empirical learning, but raises greedy stage regret from 2.13 to 2.40 USD per owner and window.
+Under endogenous reports at $K=175$ MW and adaptive weighted monitoring, private Bayesian prediction improves CRPS from 23.16 to 6.24 MW relative to empirical learning, but raises greedy stage regret (the gap from the full-information stage best response before exploration) from 2.13 to 2.40 USD per owner and window.
 Public rival capability information further improves CRPS to 4.42 MW but raises exposure from 24.65 to 67.00 USD per fleet window.
 Correcting the positive-part approximation has little behavioral effect.
 Against matched exogenous rivals, better forecasts can benefit the focal owner even when fleet settlement falls.
-These comparisons distinguish prediction, economic decisions and strategic competition rather than establish Bayesian superiority.
 \ifdefined\CourseReportMainOnly\else See Appendices~\ref{app:course-rival-prediction}, \ref{app:course-information-controls}--\ref{app:course-population-controls}.\fi
 
 \textbf{Audit allocation and weighting.}

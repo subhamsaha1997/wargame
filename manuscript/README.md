@@ -250,7 +250,7 @@ as other report figures. The individual storage plots remain available via
 
 ## Controlled learning experiments (88–89)
 
-Run `python simulation/run-all.py --learning-ablation-only` or select the `fleet-learning-factorial` and `fleet-learning-switch` Slurm-TUI jobs. Generate standalone PDFs with `make learning-ablation` and the report with `make final-report` (the default fish backend is preserved; `PLOTTER=tools/gnuplot2luapdf.sh` remains optional). Figure 2 now uses 71 and 88, and the activation figure uses 89. When multiple Slurm output files exist, select one with `DATA-88-fleet-learning-factorial=...` and `DATA-89-fleet-learning-switch=...`. Use `make final-report-submission` to enforce the eight-page main-body limit; `make final-report` remains available for pagination inspection. See `docs/fleet-learning-ablation.md` for the design and paired comparisons.
+Run `python simulation/run-all.py --learning-ablation-only` or select the `fleet-learning-factorial` and `fleet-learning-switch` Slurm-TUI jobs. Generate standalone PDFs with `make learning-ablation` and the report with `make final-report` (the default fish backend is preserved; `PLOTTER=tools/gnuplot2luapdf.sh` remains optional). The main learning figure now uses 88 and 90, the strategy-comparison appendix figure uses 71 and 88, and the activation figure uses 89. When multiple Slurm output files exist, select one with `DATA-88-fleet-learning-factorial=...` and `DATA-89-fleet-learning-switch=...`. Use `make final-report-submission` to enforce the eight-page main-body limit; `make final-report` remains available for pagination inspection. See `docs/fleet-learning-ablation.md` for the design and paired comparisons.
 
 ### Extended owner-learning controls (90--92)
 
