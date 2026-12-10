@@ -77,6 +77,7 @@ jobs:
           slurm-tui project plan multi-stage-games multi-censored-learning multi-repeated-learning multi-monitor-coverage multi-audit-selection multi-coupled-learning multi-safe-screen
           slurm-tui project plan historical-cone-geometry
           slurm-tui project plan historical-window-scaling historical-window-optimizer historical-window-certification
+          slurm-tui project plan fleet-learning-factorial fleet-learning-switch fleet-enforcement-risk fleet-rival-prediction fleet-decision-quality fleet-information fleet-targeted-learning fleet-counterfactual-regret fleet-learning-population
   figures:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -98,14 +99,15 @@ jobs:
           lualatex --version
           # Try every plot even if an earlier one fails; preserve useful diagnostics.
           failed=0
+          mkdir -p "$RUNNER_TEMP/figures"
           for plot in simulation/plots/4[89]-*.gp simulation/plots/5[0-4]-*.gp simulation/plots/5[6-9]-*.gp simulation/plots/6[0-2]-*.gp simulation/plots/6[4-9]-*.gp simulation/plots/70-*.gp; do
             stem=$(basename "$plot" .gp)
-            make "results/figures/$stem.pdf" DATA_DIR="$RUNNER_TEMP/manuscript" PLOTTER=tools/gnuplot2luapdf.sh || failed=1
+            make "$RUNNER_TEMP/figures/$stem.pdf" FIGURE_DIR="$RUNNER_TEMP/figures" DATA_DIR="$RUNNER_TEMP/manuscript" PLOTTER=tools/gnuplot2luapdf.sh || failed=1
           done
           test "$failed" -eq 0
-          test "$(find results/figures -name '*.pdf' | wc -l)" -eq 21
+          test "$(find "$RUNNER_TEMP/figures" -name '*.pdf' | wc -l)" -eq 21
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: manuscript-figures
-          path: results/figures/*.pdf
+          path: ${{ runner.temp }}/figures/*.pdf
