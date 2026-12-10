@@ -272,3 +272,7 @@ The manuscript and plots use descriptive monitor policy names. Internal simulato
 | Optional weighted | `optional-economic` |
 
 Nominal learning and surveillance parameters are collected in Appendix E; the original experiment filenames and commands remain the reproducibility identifiers.
+
+### Confirmatory Bayesian learning controls (93--96)
+
+Run `OPENBLAS_NUM_THREADS=1 python simulation/run-all.py --learning-followup-only --checkpoint-dir results/followup-checkpoints`, then `python tools/summarize-learning-followup.py` and `make learning-followup`. Appendix E documents the four comparisons; the main learning figure prioritizes the factorial and uniform-risk controls. The compact plot and paired comparison datasets are under `results/learning-followup/`. See `docs/learning-followup.md` for details.

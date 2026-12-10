@@ -30,7 +30,8 @@ Table~\ref{tab:course-learning-parameters} specifies their nominal parameters; t
 The reporting strategy comparison considers six homogeneous fleets: truthful reporting, uniform random reporting, fixed overstatement $(5,5)$ MW, the no-audit Nash benchmark $(5,-5)$ MW, belief learning, and action-value learning.
 We simulate $H=50$ windows under the binary omnibus policy with $B_1=0$ or $50$ audits, using 100 paired realizations of the capability process, reference errors, exploration draws and audit randomization.
 The outcome is total unrecovered positive unilateral gain $\sum_{k=1}^H L_k$.
-Figure~\ref{fig:course-learning}(a) distinguishes recovery from behavioral deterrence.
+\reportplot{report/02-strategic-learning}{1.75in}{Reporting strategies and factorial learning (100 paired realizations each): (a) episode exposure under binary omnibus; (b) owner-learning ablation with adaptive monitor weights.}{fig:course-strategy-comparison}
+Figure~\ref{fig:course-strategy-comparison}(a) distinguishes recovery from behavioral deterrence.
 For fixed and no-audit Nash reporting, audits recover part of the gain without changing the reports.
 The belief learner instead reduces its violation frequency from 99.08\% to 49.03\% and unrecovered gain from 94886 to 32082 USD when audits are introduced.
 Fixed overstatement redistributes awards without unused energy, whereas the no-audit Nash benchmark leaves 355 MWh unused.
@@ -77,7 +78,7 @@ R & E & M & Violation (\%) & Raw gain & Unrecovered gain\\
 \end{tabular}
 \end{minipage}\par
 
-Table~\ref{tab:course-learning-ablation} and Figure~\ref{fig:course-learning}(b) reveal opposing effects of the two owner updates.
+Table~\ref{tab:course-learning-ablation} and Figure~\ref{fig:course-learning}(a) reveal opposing effects of the two owner updates.
 With monitor learning enabled and enforcement estimates frozen, enabling rival tracking raises violation frequency from 7.07\% to 98.64\% by revealing profitable deviations under congestion.
 The frozen uniform prior is conservative, so this contrast measures the effect of updating that particular prior rather than the general value of rival information.
 Among owners with rival tracking enabled, adding enforcement learning reduces violation frequency by 80.96 percentage points (paired interval $[-81.21,-80.71]$ for the signed change) and unrecovered gain by 303.71 kUSD (signed interval $[-304.48,-302.94]$ kUSD).
@@ -338,4 +339,107 @@ These are endogenous homogeneous-fleet comparisons, not individual values of inf
 Correcting the positive-part objective leaves all principal known-risk trajectories unchanged; with exponential risk the changes are negligible at the tested parameters.
 For Bayesian prediction at $K=125$ MW, exponential risk updating still lowers violations from 99.09\% to 22.85\%, confirming that the risk-estimator effect is not specific to rival tracking.
 The observed differences do not imply that more accurate information is intrinsically harmful, nor that Bayesian learning is universally superior.
-Targeted-audit counterfactual regret, public-weather comparisons, heterogeneous populations, strategic nonstationarity and availability-based monitoring remain extensions.
+The following controls extend the comparison to alternative information structures, targeted monitoring and heterogeneous populations.
+Strategic nonstationarity and availability-based monitoring remain extensions.
+
+
+\subsection{Separating structural knowledge, parameter learning and information}\label{app:course-information-controls}
+The follow-up comparisons use 100 paired realizations of 200 windows with a fresh seed, 20261212, and separate capability, exploration, reference-noise, audit, calibration and population streams.
+All parameters not explicitly varied follow the nominal fleet configuration.
+The forecasts are evaluated before the current clearing feedback.
+In addition to the tracking, empirical and private Bayesian predictors, we consider three controls with the same parameter grid and uniform parameter prior: a frozen structured prior conditioned on own capability, an unconditioned Bayesian predictor and a public-wind Bayesian predictor.
+The frozen prior disables posterior updates but retains capability conditioning.
+The unconditioned predictor integrates over the nominal common weather law without conditioning on own capability.
+In the idealized public-information treatment, rival capabilities are disclosed before reporting but rival deviations remain unknown.
+Conditional on their known aggregate capability, the predictive distribution is the convolution of the nine independent deviation laws for a given parameter.
+The exact and censored likelihoods are computed as in Appendix~\ref{app:course-rival-prediction}.
+This public benchmark changes the information structure, not merely the estimator.
+
+We match exogenous uniform random deviations and capabilities across predictors at $K\in\{100,125,150,175,200\}$ MW.
+The controlled comparison records CRPS, absolute mean prediction error, equal-tailed interval coverage and width, and randomized probability integral transform histograms.
+For a discrete forecast, the latter uses $F_b(S_i^-)+U b(S_i)$ with independent $U\sim\mathrm{Unif}[0,1]$.
+\reportplot{93-fleet-information}{2.45in}{Matched exogenous reporting: prediction error and equal-tailed 90\% interval width as censoring increases.}{fig:course-information-controls}
+At $K=100$ MW, exact feedback is universal and empirical and private Bayesian CRPS are 9.12 and 8.80 MW.
+At $K=175$ MW, with 67.14\% censored feedback, empirical, frozen prior, unconditioned, private and public Bayesian CRPS are 20.78, 9.80, 8.93, 8.87 and 7.05 MW.
+The private Bayesian reduction relative to the frozen prior is 0.93 MW (paired interval $[-0.95,-0.91]$ for the signed change), compared with 0.06 MW relative to the unconditioned Bayesian predictor.
+At $K=200$ MW, the corresponding empirical, frozen prior and private Bayesian scores are 35.66, 9.799 and 9.801 MW; the private-minus-frozen interval is $[-0.134,0.137]$ MW.
+The frozen prior has 99.87\% interval coverage and mean width 90 MW, whereas the private posterior has 92.13\% coverage and mean width 56 MW.
+Thus, even when learning does not improve CRPS, the posterior can produce sharper intervals.
+The substantial difference relative to empirical prediction under severe censoring is predominantly attributable to the structured model.
+Public information supplies an additional prediction advantage (Figure~\ref{fig:course-information-controls}).
+These results apply to the nominal capability law and do not establish robustness to model misspecification.
+
+\subsection{Rival prediction under targeted auditing}\label{app:course-targeted-learning}
+We compare tracking, empirical, private Bayesian and public-wind Bayesian predictors under uniform, binary omnibus and adaptive weighted auditing at $K=125,175$ MW.
+Each arm uses the original exponential enforcement estimator, original plug-in objective and uniform exploration probability 0.08.
+All policies conduct exactly one audit per window, with the same initial audit estimate 0.1; the targeted policies retain the nominal uniform mixture and adaptive weights are updated only after auditing using the actual conditional inclusion probability.
+The forecast is the only learning component changed within each policy and information class.
+\reportplot{94-fleet-targeted-learning}{4.0in}{Endogenous reporting under uniform, binary omnibus and adaptive weighted auditing at two capacities. Monetary outcomes are fleet-window totals.}{fig:course-targeted-learning}
+At $K=125$ MW, the private Bayesian predictor does not outperform the empirical predictor in CRPS under any of the three policies.
+Under adaptive weighted monitoring, their respective CRPS values are 7.74 and 7.55 MW.
+At $K=175$ MW, adaptive weighted monitoring gives empirical and private Bayesian CRPS 23.16 and 6.24 MW (paired change $-16.93$ MW, interval $[-17.39,-16.47]$).
+Their violations are 8.36\% and 8.57\%, and unrecovered gains are 22.56 and 24.65 USD per fleet window (paired increase 2.10 USD, interval $[0.86,3.33]$).
+Recovered fractions of gross positive gain are 21.62\% and 21.45\%.
+Providing public rival capabilities further reduces CRPS to 4.42 MW but raises violations to 12.44\% and exposure to 67.00 USD per fleet window.
+Under binary omnibus at the same capacity, private Bayesian CRPS is 6.37 MW versus empirical 23.28 MW, but exposure is 38.88 versus 35.25 USD per window.
+These comparisons hold the audit policy and risk estimator fixed but change all owners' forecasts simultaneously.
+The Bayesian model's stationary independent-deviation assumption can be misspecified under adaptive reporting.
+Changing capacity affects both incentives and the information generated by clearing.
+
+\subsection{Counterfactual decisions under targeted auditing}\label{app:course-targeted-regret}
+The uniform-risk regret evaluation of Appendix~\ref{app:course-decision-quality} is extended to targeted auditing.
+For each evaluated window, hold capabilities, rival reports and the monitor's pre-report weights fixed.
+Enumerate each feasible unilateral deviation and integrate its conditional audit probability over independent Gaussian reference errors, random ties and the uniform mixture.
+The resulting expected payoff is $G_i-\Lambda_i(G_i^++f_0)$ for nonzero deviations and zero for truth.
+For the binary omnibus policy, alarm probabilities are noncentral chi-square tail probabilities with two degrees of freedom and noncentrality $\|\V{\delta}_i\|_2^2/25$.
+The number of alarming rivals has a Poisson-binomial distribution.
+Conditionally on the focal alarm, its probability of first rank is the expected reciprocal of one plus the number of alarming rivals; if it does not alarm, it receives probability $1/N$ only when all rivals are nonalarming.
+For the adaptive weighted policy, alarm enhancement preserves the ordering of the weighted scores because the threshold is common.
+The unenhanced score has the distribution of a normalized weighted sum of two independent folded normals.
+Let $F_i$ denote its cumulative distribution for the focal candidate deviation and $F_j$ those for the realized rival deviations, suppressing the dependence on the predictable weights.
+The ranked branch selects owner $i$ with probability
+\begin{equation*}
+	\int\prod_{j\ne i}F_j(z)\,\mathrm{d}F_i(z).
+\end{equation*}
+We evaluate these distributions by Gauss--Legendre quadrature with 160 nodes, interpolate weights on a 0.01 grid over $[0.15,0.85]$, and integrate scores on a 0.02 grid over $[0,12]$.
+Grid refinement and independent 100,000-draw checks verify the inclusion probabilities; the largest absolute sum error over realized profiles in the full adaptive-policy campaign is below 0.0002.
+The oracle evaluates every tenth window (20 prespecified windows per episode) after simulation, without supplying realized rivals or counterfactual probabilities to owners or modifying monitor states.
+We report actual and greedy regret separately in USD per owner and evaluated window.
+
+We cross tracking, empirical and private Bayesian prediction with the two targeted policies and original versus corrected positive-part objectives at both capacities.
+The original-objective arms reproduce the corresponding targeted comparison trajectories exactly.
+The corrected objective uses product predictive marginals, retaining subjective enforcement estimates and not correcting their dependence on gain.
+\reportplot{95-fleet-counterfactual-regret}{3.75in}{Predictive accuracy and greedy counterfactual stage regret under targeted monitoring, with common axes and the original plug-in objective.}{fig:course-targeted-regret}
+At $K=125$ MW, the private Bayesian and empirical greedy regrets under adaptive weighted monitoring are 6.57 and 6.62 USD, with an inconclusive paired difference.
+At $K=175$ MW, the corresponding regrets are 2.40 and 2.13 USD (paired increase 0.27 USD, interval $[0.07,0.47]$).
+Under binary omnibus at 175 MW they are 2.52 and 2.22 USD (paired increase 0.30 USD, interval $[0.13,0.47]$).
+Correcting the positive-part calculation changes episode violation frequencies by at most 0.011 percentage points across these arms.
+The counterfactual regret is myopic and conditional on realized rivals, not a dynamic deviation or equilibrium test.
+
+To assess the covariance term separately from the stage oracle, fix owner 1's capability to $(15,15)$ MW, draw rival capabilities conditional on that observation, and assign independent uniform random rival deviations and equal monitor weights.
+For each of 100 independent replicates, use 200 such draws and enumerate all nonzero focal deviations with the true mean inclusion probability.
+The decomposition in Appendix~\ref{app:course-decision-quality} holds numerically.
+For the adaptive weighted ranking with frozen equal weights and deviation $(5,-5)$ MW, the covariance contribution is 0.016 USD at $K=125$ MW and $-0.017$ USD at $K=175$ MW, with paired-sample Monte Carlo intervals excluding zero in both cases.
+For deviation $(5,5)$ MW at 175 MW, the Jensen contribution is 0.547 USD and the covariance contribution is $-0.016$ USD.
+This controlled distribution illustrates the lack of a general sign for the covariance term, not its magnitude under all endogenous beliefs.
+
+\subsection{Individual learning and strategic competition}\label{app:course-population-controls}
+To separate the focal owner's decision quality from changing opponents, first fix the other nine owners to matched exogenous uniform random reporting trajectories at $K=125,175$ MW.
+The focal owner uses frozen uniform beliefs, tracking, empirical or private Bayesian prediction with known uniform audit risk 0.1.
+At $K=125$ MW, private Bayesian learning increases focal settlement by 51.63 USD per window relative to frozen beliefs (paired interval $[45.99,57.27]$), while decreasing total fleet settlement by 129.07 USD.
+Relative to empirical learning the focal improvement is 0.42 USD (interval $[0.07,0.77]$), and greedy regret decreases by 0.28 USD.
+The 175 MW Bayesian-minus-empirical focal settlement difference is inconclusive.
+Thus the large gain relative to frozen beliefs does not establish an equally large incremental value of Bayesian learning.
+
+Next, at 125 MW, vary the number of adaptive owners in $\{1,3,5,7,10\}$, always including owner 1 and selecting the remaining adaptive owners by a common random permutation of competitor identities.
+The nonadaptive owners report truthfully, report uniform random deviations or use fixed strategic deviation $(5,-5)$ MW.
+Adaptive owners use private Bayesian prediction and known uniform risk 0.1.
+In the matched control, freeze only the focal owner's predictive distribution at the uniform grid prior, with all opponent algorithms and identities unchanged.
+Other adaptive owners can respond endogenously to changed clearing, so these contrasts hold opponent policies rather than realized opponent trajectories fixed.
+\reportplot{96-fleet-learning-population}{2.45in}{Focal and fleet settlements as the number of adaptive owners varies, by remaining opponents' reporting policy. Solid lines: all designated owners learn; dashed lines: only the focal owner's beliefs are frozen.}{fig:course-population-controls}
+With truthful remaining opponents, focal settlement decreases from 370.23 to 252.65 USD per window as the number of adaptive owners rises from one to ten; fleet settlement decreases from 4222.09 to 3089.79 USD.
+With fixed strategic remaining opponents, the focal settlement instead rises from 242.72 to 252.65 USD.
+Relative to the matched frozen-focal control, learning increases focal settlement by 56.24 USD with nine truthful opponents and by 66.90 USD when all ten are designated learners.
+Thus, competition can reduce the level of focal earnings without eliminating the relative advantage of learning.
+The experiments do not establish a prisoner's dilemma, welfare loss or convergence.
+The operating settlement, recovered gains, fines and unused energy are stored separately.

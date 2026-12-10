@@ -33,3 +33,7 @@ results/8[89]-fleet-learning-*-[0-9]*.json
 
 # Per-job extended-learning diagnostics; pinned compact summaries are separate.
 results/9[0-2]-fleet-*-[0-9]*.json
+
+# Large follow-up campaign outputs and optional arm checkpoints.
+results/9[3-6]-fleet-*-[0-9]*.json
+results/followup-checkpoints/

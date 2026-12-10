@@ -95,7 +95,8 @@ REPORT_INPUTS_04-resource-allocation := 73-fleet-audit-budget 76-fleet-ablation
 REPORT_INPUTS_05-certified-adaptation := 75-fleet-feasibility 77-fleet-adaptation
 REPORT_INPUTS_06-resilience-tradeoff := 74-fleet-resilience 78-fleet-tradeoff
 REPORT_INPUTS_07-storage-extension := 79-storage-incentives 80-storage-observability
-REPORT_STEMS := 02-strategic-learning 03-emergent-behavior 04-resource-allocation 05-certified-adaptation 06-resilience-tradeoff 07-storage-extension
+REPORT_INPUTS_08-learning-controls := 88-fleet-learning-factorial 90-fleet-enforcement-risk
+REPORT_STEMS := 02-strategic-learning 03-emergent-behavior 04-resource-allocation 05-certified-adaptation 06-resilience-tradeoff 07-storage-extension 08-learning-controls
 REPORT_PDFS := $(addprefix $(FIGURE_DIR)/report/,$(addsuffix .pdf,$(REPORT_STEMS)))
 .PHONY: report-figures
 report-figures: $(REPORT_PDFS) $(FIGURE_DIR)/89-fleet-learning-switch.pdf
@@ -158,3 +159,14 @@ EXTENDED_LEARNING_PDFS := $(addprefix $(FIGURE_DIR)/,$(addsuffix .pdf,$(EXTENDED
 .PHONY: extended-learning
 extended-learning: $(EXTENDED_LEARNING_PDFS)
 report-figures: $(EXTENDED_LEARNING_PDFS)
+
+# Confirmatory Bayesian learning controls, with pinned compact data.
+DATA-93-fleet-information ?= results/learning-followup/93-fleet-information.dat
+DATA-94-fleet-targeted-learning ?= results/learning-followup/94-fleet-targeted-learning.dat
+DATA-95-fleet-counterfactual-regret ?= results/learning-followup/95-fleet-counterfactual-regret.dat
+DATA-96-fleet-learning-population ?= results/learning-followup/96-fleet-learning-population.dat
+LEARNING_FOLLOWUP_PLOTS := $(filter 93-% 94-% 95-% 96-%,$(PLOTS))
+LEARNING_FOLLOWUP_PDFS := $(addprefix $(FIGURE_DIR)/,$(addsuffix .pdf,$(LEARNING_FOLLOWUP_PLOTS)))
+.PHONY: learning-followup
+learning-followup: $(LEARNING_FOLLOWUP_PDFS)
+report-figures: $(LEARNING_FOLLOWUP_PDFS)

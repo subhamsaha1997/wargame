@@ -137,7 +137,10 @@ Update and normalize to unit mass:
 		\left((1-\eta_{\mathrm{r}})b_{i,t}(s)+\eta_{\mathrm{r}}/|\Set{S}|\right)\mathbf{1}_{\{s\le K-\ell_{i,t}\}}, & k_{i,t}=\ell_{i,t}>0.
 	\end{cases}
 \end{equation*}
-The mixture prevents permanent exclusion of feasible values; these are adaptive predictions, not a posterior over a fixed rival strategy.
+The mixture prevents permanent exclusion of feasible values; tracking is not a posterior over a fixed rival strategy.
+Alternatively, empirical learning accumulates exact or fractional censored counts, and Bayesian learning updates distribution parameters using exact probability masses or censored cumulative probabilities.
+All predictors supply the marginal belief $b_{i,t}$.
+\ifdefined\CourseReportMainOnly\else See Appendix~\ref{app:course-rival-prediction}.\fi
 Estimated unilateral gain is
 \begin{equation*}
 	\widehat G_i(\V{\delta})=\sum_{t=1}^T\sum_{s\in\Set{S}}b_{i,t}(s)M_t[x_{i,t}(q_{i,t}+\delta_t,s)-x_{i,t}(q_{i,t},s)].
@@ -155,7 +158,7 @@ The belief learner instead maximizes the plug-in score
 \end{equation*}
 Set $J_i(\V{0})=\widehat J_i(\V{0})=0$ and explore uniformly with the prescribed probability.
 Even with correct gain beliefs, the score replaces $\E[G_i^+]$ by $[\E[G_i]]_+$ and neglects dependence between gain and auditing.
-\ifdefined\CourseReportMainOnly\else Appendix~\ref{app:course-decision-quality} quantifies these approximations and Appendix~\ref{app:course-rival-prediction} specifies a likelihood-based alternative to tracking.\fi
+\ifdefined\CourseReportMainOnly\else Appendix~\ref{app:course-decision-quality} quantifies these approximations.\fi
 
 \textbf{Action-value learning.}
 Alternatively, partition capabilities into four states $s_i=\mathbf{1}_{\{q_{i,1}\ge20\}}+2\mathbf{1}_{\{q_{i,2}\ge20\}}$ and initialize action values $Q_i$ and visit counts $n_i$ to zero for each state and action.
@@ -247,24 +250,32 @@ None of the learning rules ensures equilibrium convergence.
 \subsection{Numerical findings}\label{sec:course-learning-findings}
 \textbf{Competing effects of learning.}
 The reporting strategy comparison evaluates six reporting policies over 50 windows with zero or 50 audits under the binary omnibus policy.
-Audits recover gains from fixed policies without changing reports, but reduce belief-learner violations from 99.08\% to 49.03\% and exposure from 94.89 to 32.08 kUSD (Figure~\ref{fig:course-learning}(a)).
+Audits recover gains from fixed policies without changing reports, but reduce belief-learner violations from 99.08\% to 49.03\% and exposure from 94.89 to 32.08 kUSD.
 Fixed overstatement leaves no unused energy; the no-audit Nash benchmark leaves 355 MWh.
-\reportplot{report/02-strategic-learning}{1.75in}{Reporting strategies and factorial learning (100 paired realizations each): (a) episode exposure under the binary omnibus policy; (b) ten-window mean violation frequencies under the adaptive weighted policy, with owner updates toggled.}{fig:course-learning}
+\reportplot{report/08-learning-controls}{1.75in}{Ten-window mean violation frequencies (100 paired realizations each): (a) factorial owner learning with adaptive monitor weights; (b) known and learned uniform audit risk 0.1.}{fig:course-learning}
 The learning ablation uses a $2^3$ factorial design over 200 windows with one audit per window, freezing disabled updates at uniform rival beliefs, audit probability 0.1 and equal weights.
 With monitor learning enabled, rival tracking alone raises violations from 7.07\% to 98.64\% by revealing gains obscured by the prior.
 Adding enforcement learning reduces violations to 17.68\% (paired 95\% Monte Carlo interval for change $[-81.21,-80.71]$ percentage points) and raw positive gain from 377.47 to 41.93 kUSD.
-Late violations approach the 7.11\% exploration floor (9.22\% in the last 100 windows; Figure~\ref{fig:course-learning}(b)).
+Late violations approach the 7.11\% exploration floor (9.22\% in the last 100 windows; Figure~\ref{fig:course-learning}(a)).
 With both owner updates enabled, adapting monitor weights changes exposure by $-618$ USD (interval $[-1272,37]$); midpoint activation of monitor learning changes second-half exposure by $+167$ USD ($[-111,444]$).
 Neither establishes additional benefit from weight learning.
 \ifdefined\CourseReportMainOnly\else See Appendices~\ref{app:course-strategy-comparison}--\ref{app:course-monitor-switch} for setups and ablations.\fi
 
-\textbf{Enforcement beliefs and decision quality.}
-With uniform audit probability 0.1 over 200 windows, known risk yields 98.62\% violations versus 23.33\% under exponential risk learning (paired change $[-75.79,-74.80]$ percentage points); pooled estimation yields 91.58\%.
-Mean exponential estimates are 0.092 for selected and 0.135 for unselected actions, indicating selection-dependent miscalibration.
-At $K=175$ MW, Bayesian prediction reduces CRPS from 20.63 to 8.85 MW relative to empirical learning under exogenous reports.
-With endogenous reports, Bayesian CRPS improves from 22.62 to 6.18 MW but greedy stage regret rises from 1.17 to 1.73 USD per owner.
-Correcting the positive-part approximation changes little here.
-\ifdefined\CourseReportMainOnly\else See Appendices~\ref{app:course-enforcement-risk}--\ref{app:course-decision-quality} for methods, results and qualifications.\fi
+\textbf{Objective and subjective enforcement risk.}
+With uniform audit probability 0.1 over 200 windows, known risk yields 98.62\% violations versus 23.33\% under exponential learning (paired change $[-75.79,-74.80]$ percentage points), 74.91\% under Beta--Bernoulli learning and 91.58\% under pooled estimation (Figure~\ref{fig:course-learning}(b)).
+Mean exponential estimates are 0.092 for selected and 0.135 for unselected actions.
+Compliance depends on the risk estimator, not only the actual incentives.
+\ifdefined\CourseReportMainOnly\else See Appendix~\ref{app:course-enforcement-risk}.\fi
+
+\textbf{Prediction and decision quality.}
+Under exogenous reports at $K=200$ MW, with 97.64\% censored feedback, empirical, frozen structured prior and private Bayesian prediction attain CRPS 35.66, 9.80 and 9.80 MW, respectively.
+The structured prior explains much of the prediction advantage, although posterior learning improves interval sharpness.
+Under endogenous reports at $K=175$ MW and adaptive weighted monitoring, private Bayesian prediction improves CRPS from 23.16 to 6.24 MW relative to empirical learning, but raises greedy stage regret from 2.13 to 2.40 USD per owner and window.
+Public rival capability information further improves CRPS to 4.42 MW but raises exposure from 24.65 to 67.00 USD per fleet window.
+Correcting the positive-part approximation has little behavioral effect.
+Against matched exogenous rivals, better forecasts can benefit the focal owner even when fleet settlement falls.
+These comparisons distinguish prediction, economic decisions and strategic competition rather than establish Bayesian superiority.
+\ifdefined\CourseReportMainOnly\else See Appendices~\ref{app:course-rival-prediction}, \ref{app:course-information-controls}--\ref{app:course-population-controls}.\fi
 
 \textbf{Audit allocation and weighting.}
 We compare audit policies against belief learners across budgets of 25, 50 and 100, and alternative rankings at budget 100.
@@ -350,7 +361,7 @@ Feasibility, budget and propensity checks include 50000-draw inclusion-probabili
 \textbf{Answers to research questions.}
 Congestion and margins determine profitable directions, while gain identification limits evasion.
 Rival tracking reveals profitable deviations; enforcement learning may suppress them through miscalibrated risk rather than objective deterrence.
-Predictive accuracy need not improve decisions; continuous ranking helps, but learned weights need not outperform continuous omnibus.
+Structural knowledge can improve prediction without guaranteeing better decisions; continuous ranking helps, but learned weights need not outperform continuous omnibus.
 Operating shifts and noise errors affect exposure and calibration; protected coverage certifies stage deterrence when feasible at a targeting cost.
 Optional auditing trades nominal audit burden for contested exposure.
 Limitations include exogenous prices, no redispatch or imperfect audits, myopic fleet learners, unverified estimator accuracy and scaling, and lack of real-market calibration.
