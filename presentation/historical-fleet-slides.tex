@@ -1,12 +1,15 @@
 % Four presentation-only historical frames, based on experiments 81--85 and 87.
 % Source: historical availability and price replay; strategic decisions are simulated.
-\begin{frame}[t]{Historical operation creates both congestion and profitable withholding}
-\reportfig{81-historical-fleet-regimes}{Experiment 81: historical inputs and signed unilateral gains}{4.1cm}{.98\linewidth}
+\begin{frame}[t]{Historical extension: real inputs, simulated decisions}
+\reportfig{81-historical-fleet-regimes}{Experiment 81: historical inputs and signed unilateral gains}{3.5cm}{.98\linewidth}
 \begin{itemize}\setlength{\itemsep}{3pt}
-\item Five Anchor wind farms; April 11--30, 2025; 240 two-hour windows; shared cap 156.95 MW.
+\item Five wind farms; April 11--30, 2025; 240 two-hour windows; cap 156.95 MW.
 \item \hi{215/480} hours congested under truthful reports; 42 hours have negative prices.
 \item Against truthful rivals: 895 profitable overstatement and 203 profitable withholding owner-hours.
 \end{itemize}
+\begin{alertbox}[top=3pt,bottom=3pt]
+\small Historical capability and price proxies; reports, reference errors and audits are simulated.
+\end{alertbox}
 \note{This extension replaces synthetic availability and prices with the chronological historical-input trajectories from the upstream five-farm study. Unlike Experiment 63, all owners now report simultaneously and the model recomputes proportional clearing. The top traces show total availability and the price proxy. The heatmap shows the signed gain of a feasible five-megawatt deviation against truthful rivals, not observed violations. Congestion and negative prices make both reporting directions relevant. We use the full twenty-day sample; each replication changes only the simulated monitoring and learning randomness.\par\medskip\scriptsize Sources: Experiment 81; pinned upstream compliant wind HSL and ERCOT price records.}
 \end{frame}
 
@@ -18,8 +21,8 @@
 \reportfig{83-historical-fleet-ranking}{Experiment 83: exposure by audit coverage}{3.95cm}{\linewidth}
 \end{columns}
 \begin{itemize}\setlength{\itemsep}{3pt}
-\item Belief violations: 77.6\% without audits, 16.0\% with D0, \hi{14.0\%} with D2 (120 audits).
-\item D0 exposure 9072 USD, D2 7189 USD (\hi{20.8\%} less); continuous omnibus 7071 USD.
+\item Violations: 77.6\% no audits, 16.0\% binary omnibus, \hi{14.0\%} adaptive weighted (120 audits).
+\item Exposure: binary 9072 USD, adaptive 7189 USD (\hi{20.8\%} less); continuous omnibus 7071 USD.
 \end{itemize}
 \note{Each arm replays the same operating hours with one hundred paired random tapes. The daily plot illustrates behavior, not asymptotic convergence. Without audits the belief learner violates frequently; D0 and D2 reduce this substantially. The no-audit Nash and fixed policies retain much greater exposure under auditing. At matched ten-percent coverage, D2 improves on D0, with a paired exposure difference of minus 1883 USD and a Monte Carlo interval from minus 2225 to minus 1541 USD. Continuous omnibus ranking remains competitive; the learned weights do not establish an advantage over it.\par\medskip\scriptsize Sources: Experiments 82--83, 100 paired replications; fixed historical trajectory.}
 \end{frame}

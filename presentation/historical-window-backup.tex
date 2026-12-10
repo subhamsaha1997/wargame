@@ -7,7 +7,7 @@
 \end{highlightbox}
 {\small For each nonzero count $m$, sort the best nonzero hourly gains, take the top $m$, and maximize
 \[
- g_m-p_m\bigl(\max\{g_m,0\}+F\bigr)
+ g_m-p_m\bigl(\max\{g_m,0\}+f_0\bigr)
 \]
 against truth. Sorting and prefix sums: $O(T\log T)$.}
 \begin{itemize}\setlength{\itemsep}{2pt}\small
@@ -17,7 +17,7 @@ against truth. Sorting and prefix sums: $O(T\log T)$.}
 \column{.50\textwidth}
 \centering
 \begin{tikzpicture}
-\begin{axis}[width=\linewidth,height=4.8cm,xlabel={Window length $T$ (hours)},ylabel={D2 exposure (kUSD)},xmin=1,xmax=25,ymin=0,ymax=50,xtick={2,4,6,8,12,24},ytick={0,10,20,30,40,50},grid=major,grid style={slate!20},tick label style={font=\scriptsize},label style={font=\scriptsize},legend style={font=\tiny,at={(.97,.45)},anchor=east,draw=none,fill=white},line width=.9pt]
+\begin{axis}[width=\linewidth,height=4.8cm,xlabel={Window length $T$ (hours)},ylabel={Adaptive exposure (kUSD)},xmin=1,xmax=25,ymin=0,ymax=50,xtick={2,4,6,8,12,24},ytick={0,10,20,30,40,50},grid=major,grid style={slate!20},tick label style={font=\scriptsize},label style={font=\scriptsize},legend style={font=\tiny,at={(.97,.45)},anchor=east,draw=none,fill=white},line width=.9pt]
 \addplot[figBelief,mark=square*] coordinates {(2,7.985343) (4,21.845650) (6,28.058668) (8,33.000132) (12,37.945027) (24,43.652261)}; \addlegendentry{Belief learner}
 \addplot[figActionValue,dashed,mark=*] coordinates {(2,5.646457) (4,5.114943) (6,4.662687) (8,4.175159) (12,3.879661) (24,3.018875)}; \addlegendentry{Factored action-value}
 \end{axis}

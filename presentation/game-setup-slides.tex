@@ -38,6 +38,30 @@
 	\note{A surveillance window groups operating intervals assessed jointly. Capabilities may depend across owners and time. The interval-integrated margin has units USD/MW. Owners submit their complete reports before receiving current feedback. S denotes the aggregate rival report. The physical capability caps delivery. Source: course report Section 3.}
 \end{frame}
 
+\begin{frame}[t]{Owners seek settlement; the monitor limits exposure}
+	\small
+	\begin{highlightbox}[top=3pt,bottom=3pt]
+		\textbf{Owner: maximize expected cumulative net settlement.}
+		\[
+			U_i=\underbrace{\sum_t M_t x_{i,t}}_{\text{operating settlement}}
+			-\underbrace{a_{i,k}\mathbf{1}_{\{\V{\delta}_i\ne\V{0}\}}(G_i^++f_0)}_{\text{gain recovery and fine}}.
+		\]
+		$G_i^+=[G_i]_+$ is positive unilateral gain relative to truth with rivals fixed.
+	\end{highlightbox}
+	\begin{highlightbox}[top=3pt,bottom=3pt]
+		\textbf{Monitor: minimize expected cumulative exposure.}
+		\[
+			L_k=\sum_i(1-a_{i,k})G_i^+,\qquad
+			\min_{\pi}\E_{\pi}\!\left[\sum_{k=1}^{H}L_k\right].
+		\]
+		Budget: $A_k=\sum_i a_{i,k}\le\min\{b_{\max},B_k\}$, $B_{k+1}=B_k-A_k$.
+	\end{highlightbox}
+	\begin{alertbox}[top=3pt,bottom=3pt]
+		Exposure is unrecovered gain, not social welfare. We compare feasible policies rather than solve dynamic commitment.
+	\end{alertbox}
+	\note{Section 3 defines G_i as the change in operating settlement when i alone changes its report, holding rival reports fixed. Audits verify the full trajectory. The indicator excludes sanctions for truthful reports. The monitor objective depends on the owners' response to the committed policy pi; the heuristic comparison does not solve that optimization. Appendix A.1 gives a separate stage commitment benchmark.}
+\end{frame}
+
 \begin{frame}[t]{Observation, surveillance and enforcement are different problems}
 	\centering
 	\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=stealth]

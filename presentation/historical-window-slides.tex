@@ -6,9 +6,9 @@
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=\linewidth,height=5.0cm,xlabel={Window length $T$ (hours)},ylabel={Exposure (kUSD)},xmin=1,xmax=25,ymin=0,ymax=50,xtick={2,4,6,8,12,24},ytick={0,10,20,30,40,50},grid=major,grid style={slate!20},tick label style={font=\scriptsize},label style={font=\scriptsize},legend style={font=\tiny,at={(.97,.06)},anchor=south east,draw=none,fill=white},line width=.9pt]
-\addplot[figDzero,mark=square*] coordinates {(2,11.432658) (4,25.112755) (6,30.387903) (8,34.832345) (12,39.089716) (24,44.228037)}; \addlegendentry{D0 (binary)}
+\addplot[figDzero,mark=square*] coordinates {(2,11.432658) (4,25.112755) (6,30.387903) (8,34.832345) (12,39.089716) (24,44.228037)}; \addlegendentry{Binary omnibus}
 \addplot[figOmnibus,dashed,mark=triangle*] coordinates {(2,7.880005) (4,22.050744) (6,28.246770) (8,33.682654) (12,38.625232) (24,43.839241)}; \addlegendentry{Continuous omnibus}
-\addplot[figDtwo,mark=*] coordinates {(2,7.985343) (4,21.845650) (6,28.058668) (8,33.000132) (12,37.945027) (24,43.652261)}; \addlegendentry{D2 (adaptive)}
+\addplot[figDtwo,mark=*] coordinates {(2,7.985343) (4,21.845650) (6,28.058668) (8,33.000132) (12,37.945027) (24,43.652261)}; \addlegendentry{Adaptive weighted}
 \end{axis}
 \end{tikzpicture}
 \par{\tiny\color{slate}Experiment 85: mean unrecovered gain per 20-day episode.}
@@ -16,21 +16,21 @@
 \begin{itemize}\setlength{\itemsep}{5pt}
 \item Same 480 hours; $T=2,4,6,8,12,24$; 10\% verified-hour coverage.
 \item Fixed fine: 1200 USD per violation window.
-\item D2 reduces exposure vs. D0 by \hi{30.2\%} at $T=2$, but only \hi{1.3\%} at $T=24$.
+\item Adaptive reduces exposure vs. binary by \hi{30.2\%} at $T=2$, but only \hi{1.3\%} at $T=24$.
 \item Continuous omnibus remains competitive.
 \end{itemize}
 \end{columns}
 \vspace{1mm}
-{\scriptsize Longer windows change feedback frequency, gain-to-fine ratios and score dimension together.}
+{\scriptsize Same scalable algorithms at every length (including $T=2$); feedback, gain-to-fine ratio and dimension vary together.}
 \note{Experiment 85 reuses all five farms and the same historical chronology. Each owner reports the entire window before receiving feedback. The 100 paired hourly tapes vary simulation randomness, not the historical sample. Each audit verifies all T hours, so the ten-percent comparison holds verified owner-hours fixed, not the number of audit events or fixed event costs. All six dimensions use the new count-conditioned belief learner and predictable contrast family, including T=2; its absolute results should not be joined to Experiments 81--84. The reduction in mean exposure relative to D0 is 30.2 percent at two hours and 1.3 percent at 24 hours, with paired Monte Carlo intervals excluding zero for all six dimensions. Continuous omnibus remains competitive. The exposure curve is not a measurement of the theoretical fourth-root evasion frontier; horizon, feedback frequency and payoff scale change together. At T=24 there are only twenty decision windows.\par\medskip\scriptsize Sources: Experiment 85; docs/historical-window-scaling.md.}
 \end{frame}
 
-\begin{frame}[t]{Enforcement must scale with the reporting opportunity\surprise}
+\begin{frame}[t]{Scaling fines can restore stagewise certification\surprise}
 \begin{columns}[T,onlytextwidth]
 \column{.55\textwidth}
 \centering
 \begin{tikzpicture}
-\begin{axis}[width=\linewidth,height=4.9cm,xlabel={Window length $T$ (hours)},ylabel={D3 certified windows (\%)},xmin=1,xmax=25,ymin=0,ymax=100,xtick={2,4,6,8,12,24},ytick={0,25,50,75,100},grid=major,grid style={slate!20},tick label style={font=\scriptsize},label style={font=\scriptsize},legend style={font=\tiny,at={(.97,.97)},anchor=north east,draw=none,fill=white},line width=.9pt]
+\begin{axis}[width=\linewidth,height=4.9cm,xlabel={Window length $T$ (hours)},ylabel={Protected: certified windows (\%)},xmin=1,xmax=25,ymin=0,ymax=100,xtick={2,4,6,8,12,24},ytick={0,25,50,75,100},grid=major,grid style={slate!20},tick label style={font=\scriptsize},label style={font=\scriptsize},legend style={font=\tiny,at={(.97,.97)},anchor=north east,draw=none,fill=white},line width=.9pt]
 \addplot[figFineMid,dashed,mark=square*] coordinates {(2,64.583333) (4,30.833333) (6,15.000000) (8,11.666667) (12,0.000000) (24,0.000000)}; \addlegendentry{Fixed: 1200 USD}
 \addplot[figFineHigh,mark=*] coordinates {(2,64.583333) (4,61.666667) (6,63.750000) (8,58.333333) (12,65.000000) (24,65.000000)}; \addlegendentry{Scaled: $600T$ USD}
 \end{axis}
@@ -42,14 +42,14 @@
 \setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
 \[
  \begin{aligned}
- p_{\min}&>\frac{\bar G_k}{\bar G_k+F},\\
+ p_{\min}&>\frac{\bar G_k}{\bar G_k+f_0},\\
  \bar G_k&=5\sum_{t=1}^{T}|M_{k,t}|.
  \end{aligned}
 \]
 \end{highlightbox}
 \begin{itemize}\small\setlength{\itemsep}{4pt}
 \item Fixed fine: no certified windows for $T\geq12$.
-\item $T=24$, scaled fine: \hi{65\%} certified; D3 exposure 36,937 $\to$ 109 USD.
+\item $T=24$, scaled fine: \hi{65\%} certified; Protected exposure 36,937 $\to$ 109 USD.
 \end{itemize}
 \end{columns}
 \vspace{2mm}

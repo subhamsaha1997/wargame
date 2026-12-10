@@ -63,7 +63,7 @@
 	\note{For example, at K=125 MW, a report of 20 MW with an award of 15 MW reveals S=146.67 MW in a continuous illustration. A full award instead gives S at most 105 MW. In the discrete benchmark exact and censored observations supply masses and cumulative likelihoods. The belief learner uses a plug-in net gain; the alternative learner uses contextual action values. Neither solves a dynamic equilibrium. Source: report Section 5.1.}
 \end{frame}
 
-\begin{frame}[t]{Rival learning reveals gain; enforcement learning suppresses violations}
+\begin{frame}[t]{Learning can both encourage and suppress misreporting}
 	\begin{columns}[T,onlytextwidth]
 		\column{.68\textwidth}
 		\begin{tikzpicture}
@@ -82,7 +82,9 @@
 			Rival only: \hi{98.64\%}\\
 			Joint: \hi{17.68\%}
 		\end{highlightbox}
-		\small Rival tracking reveals gains obscured by the prior; enforcement estimates alter action selection.
+		\begin{alertbox}[top=3pt,bottom=3pt]
+			\small Rival learning reveals opportunities; enforcement learning changes perceived risk.
+		\end{alertbox}
 	\end{columns}
 	\note{All four arms keep adaptive monitor weights enabled; the full factorial crosses frozen monitor weights too. There are 100 paired 200-window episodes with one audit per window. Adding enforcement learning to rival tracking reduces violations by 80.96 percentage points (paired 95 percent Monte Carlo interval [-81.21,-80.71]). This is not convergence. Source: Experiment 88, report Section 5.3.}
 \end{frame}
@@ -109,7 +111,7 @@
 		\end{tikzpicture}
 	\end{columns}
 	\begin{alertbox}[top=3pt,bottom=3pt]
-		Actual risk remains 10\%: known risk \hi{98.62\%} violations vs.\ exponential learning \hi{23.33\%}.
+		\textbf{Same actual risk (10\%), different behavior:} known risk \hi{98.62\%} violations vs.\ exponential learning \hi{23.33\%}.
 	\end{alertbox}
 	\note{Experiment 90 uses uniform auditing and 100 paired 200-window episodes. The action-specific estimate jumps after an audit; avoiding that action leaves its estimate stale. Other estimators exhibit substantially different behavior. Mean selected and unselected estimates are 9.2 and 13.5 percent. This is subjective compliance, not a deterrence certificate or a proof of equilibrium. Source: Experiment 90.}
 \end{frame}
@@ -131,7 +133,7 @@
 	\end{columns}
 	{\scriptsize\textcolor{gray}{Tracking} \quad \textcolor{figUniform}{Empirical} \quad \textcolor{figDzero}{Frozen prior} \quad \textcolor{figDone}{Private Bayes} \quad \textcolor{figDtwo}{Public-wind Bayes}\par}
 	\begin{alertbox}[top=3pt,bottom=3pt]
-		At 97.64\% censoring: frozen prior and private Bayesian CRPS both 9.80 MW; posterior intervals are sharper (90 vs.\ 56 MW).
+		\small At 97.64\% censoring, the prior alone matches private Bayes in CRPS (9.80 MW, lower is better); learning sharpens intervals (90 vs.\ 56 MW).
 	\end{alertbox}
 	\note{Experiment 93 holds exogenous random reporting fixed. CRPS is a proper scoring rule for probabilistic forecasts; lower is better. Varying K changes the frequency of censored feedback. Private Bayesian uses the focal capability; public-wind additionally uses realized aggregate rival capabilities, not deviations. At highest censoring the prior already predicts well; posterior intervals have coverage 92.13 percent rather than 99.87 percent. Full calibration appears in backup. Source: Experiment 93.}
 \end{frame}
@@ -153,9 +155,9 @@
 		\end{tikzpicture}
 		\centering{\small $\Delta=+0.27$ USD $[0.07,0.47]$}
 	\end{columns}
-	\begin{highlightbox}[top=3pt,bottom=3pt]
+	\begin{alertbox}[top=3pt,bottom=3pt]
 		\small $K=175$ MW, adaptive weighted. Exposure: 22.56 $\to$ 24.65 USD/fleet/window. Settlement: 5622.70 $\to$ 5617.60 USD/fleet/window.
-	\end{highlightbox}
+	\end{alertbox}
 	\note{Greedy stage regret compares the pre-exploration action with a full-information stage best response, holding realized rivals and pre-report monitor state fixed and integrating noise and audit randomization. It is not dynamic regret. Differences are Bayesian minus empirical; 100 paired episodes, 95 percent Monte Carlo intervals. Exposure difference +2.10 [0.86,3.33] USD and settlement difference -5.10 [-7.23,-2.97] USD per fleet-window. Sources: Experiments 94--95, report Section 5.3.}
 \end{frame}
 
@@ -177,7 +179,7 @@
 	\end{columns}
 	{\scriptsize\textcolor{figUniform}{Truthful rivals} \quad \textcolor{figDzero}{Random rivals} \quad \textcolor{figDone}{Fixed strategic rivals}\par Solid: Bayesian focal learner; dashed: frozen focal control.}
 	\begin{alertbox}[top=3pt,bottom=3pt]
-		Random-reporting rivals: focal earnings fall from \hi{367.14} to \hi{252.65} USD/window as learning spreads.
+		Random-reporting remaining rivals: focal earnings fall from \hi{367.14} to \hi{252.65} USD/window as learning spreads.
 	\end{alertbox}
 	\note{Experiment 96 uses known uniform audit risk 0.1 and K=125 MW. Learner counts include the focal owner; frozen-focal controls hold other assigned algorithms, not realized reports, fixed. In the matched single-focal comparison, learning raises focal settlement by 51.63 USD/window and lowers fleet settlement by 129.07 USD/window. This is an owner-settlement effect, not a welfare claim. Source: Experiment 96.}
 \end{frame}

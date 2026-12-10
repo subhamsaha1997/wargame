@@ -32,59 +32,109 @@
 % Slide 3.
 \begin{frame}[t]{Why strategic availability reporting matters}
 \begin{itemize}\setlength{\itemsep}{3pt}
-\item Overstatement wins a larger congested-line share at positive margins.
+\item Overstatement can win a larger congested-line share at positive margins.
 \item Withholding avoids loss-making production at negative margins.
 \item Private capability, noisy references and limited audits.
 \item Rockaway/NYISO: 2.7 MW unreported derate; 185 kUSD penalties; 626 kUSD disgorgement.
 \end{itemize}
 \begin{highlightbox}
-Availability misreporting is an enforcement concern in practice.
+Documented conventional-generator case, not evidence of wind curtailment gaming.
 \end{highlightbox}
 \begin{alertbox}
-A better detector does not automatically mean better deterrence.
+Our model uses proportional sharing, not actual security-constrained dispatch.
 \end{alertbox}
 \note{The central distinction is that better statistical detection need not induce better strategic behavior. The two directions of misreporting have distinct motives. When generation is profitable and the line is congested, a higher claim can increase an owner's share. When production is loss-making, withholding can improve the settlement. The Rockaway case involved conventional units, not wind, and is not evidence of wind curtailment gaming. The penalties and disgorgement are rounded here as in the plan. ISO New England's wind GADS threshold concerns nameplate capacity; our modeled capabilities do not establish the actual nameplate rating.
 
 \medskip\scriptsize Sources: Course report Section 2; FERC Docket IN25-10-000, Apr. 8, 2026; ISO-NE Planning Procedure 14, effective Mar. 1, 2025.}
 \end{frame}
 
-% Slides 4--6.
+% Slide 4: research questions.
+
+\begin{frame}[t]{Three questions about strategic reporting}
+	\begin{highlightbox}[top=5pt,bottom=5pt]
+		\textbf{\textcolor{coral}{RQ1 --- Decisions}}\\
+		How do strategic reporting decisions affect individual payoffs and collective system outcomes?
+	\end{highlightbox}
+	\begin{highlightbox}[top=5pt,bottom=5pt]
+		\textbf{\textcolor{coral}{RQ2 --- Learning}}\\
+		What can generators and the monitor learn from limited information, and how does learning affect their strategies?
+	\end{highlightbox}
+	\begin{highlightbox}[top=5pt,bottom=5pt]
+		\textbf{\textcolor{coral}{RQ3 --- System design}}\\
+		How can statistical surveillance, inspections and penalties encourage truthful reporting under limited resources, and what tradeoffs arise?
+	\end{highlightbox}
+	\note{These are the three questions from Section 1 of the revised report. Decisions, learning and system design organize the talk; some findings answer more than one question.}
+\end{frame}
+
+% Slides 5--8.
 \input{game-setup-slides}
 
-% Slides 7--9.
+% Slides 9--12.
 \input{surveillance-slides}
 
-% Slides 10--16.
+% Slides 13--19.
 \input{strategic-learning-slides}
 
-% Slides 17--20.
+% Slides 20--23.
 \input{enforcement-slides}
 
-% Slides 21--24.
+% Slides 24--27: historical extension.
 \input{historical-fleet-slides}
 
-% Slide 25.
+% Slide 28: prototype.
 
-\begin{frame}[t]{What have we learned?}
+\begin{frame}[t]{The prototype plays the game one window at a time}
+	\centering
+	\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\small]
+		\tikzset{step/.style={draw=inknavy!50,fill=inknavy!5,rounded corners=2pt,align=center,text width=3.3cm,minimum height=.85cm}}
+		\node[step] (a) at (2.2,1.65) {Draw private\\capabilities};
+		\node[step] (b) at (6.7,1.65) {Simultaneous reports\\and clearing};
+		\node[step] (c) at (11.2,1.65) {Generate reference\\residuals};
+		\node[step,fill=blush,draw=coral] (d) at (11.2,.1) {Audit and sanction};
+		\node[step] (e) at (6.7,.1) {Update owner and\\monitor states};
+		\node[step] (f) at (2.2,.1) {Record window\\and episode metrics};
+		\draw[->,coral] (a)--(b);
+		\draw[->,coral] (b)--(c);
+		\draw[->,coral] (c)--(d);
+		\draw[->,coral] (d)--(e);
+		\draw[->,coral] (e)--(f);
+		\draw[->,coral] (f)--(a);
+	\end{tikzpicture}
 	\begin{columns}[T,onlytextwidth]
-		\column{.78\textwidth}
-		\begin{enumerate}\setlength{\itemsep}{4pt}
-			\item Observe economically relevant directions and align surveillance with gain.
-			\item Prediction accuracy need not improve strategic decision quality.
-			\item Learned compliance is not certified deterrence.
-			\item Prioritize scarce audits; protect coverage when a guarantee matters.
-			\item Longer windows change feedback, statistical dimension and the gain-to-fine ratio.
-		\end{enumerate}
-		\column{.19\textwidth}
+		\column{.76\textwidth}
+		\begin{highlightbox}[top=3pt,bottom=3pt]
+			\small Python agents and monitor policies; paired runs; DAT/JSON outputs and Gnuplot figures.
+			Feasibility and budget checks; 50,000-draw propensity checks within 0.0035.
+		\end{highlightbox}
+		\column{.20\textwidth}
 		\centering
-		\qrcode[height=1.85cm]{https://github.com/subhamsaha1997/wargame}\\
-		{\scriptsize Reproducible prototype}
+		\qrcode[height=1.6cm]{https://github.com/subhamsaha1997/wargame}\\
+		{\scriptsize Code and results}
 	\end{columns}
-	\begin{alertbox}
+	\note{The simulation commits a policy before the private capability draw, processes all owners' reports and clearing, uses noisy references to select audits, applies sanctions and updates both sides. Baseline fleet comparisons use 100 paired realizations per arm (50 for optional auditing), seed 20261210. Run numbered Python scripts or configure experiments.toml for Slurm-TUI. Source: Section 8 and Appendix G.2.}
+\end{frame}
+
+% Slide 29: conclusions.
+
+\begin{frame}[t]{What do the three questions teach us?}
+	\begin{highlightbox}[top=3pt,bottom=3pt]
+		\textbf{RQ1 --- Decisions.}
+		Congestion and margins create profitable deviations; strategic reports can reduce joint owner payoffs or leave capacity unused.
+	\end{highlightbox}
+	\begin{highlightbox}[top=3pt,bottom=3pt]
+		\textbf{RQ2 --- Learning.}
+		Learning reveals gains and changes perceived risk; better predictions need not improve decisions, and convergence is not guaranteed.
+	\end{highlightbox}
+	\begin{highlightbox}[top=3pt,bottom=3pt]
+		\textbf{RQ3 --- System design.}
+		Observe gain directions, prioritize scarce audits and protect coverage for certification.
+		Targeting, calibration and audit burden involve tradeoffs.
+	\end{highlightbox}
+	\begin{alertbox}[top=3pt,bottom=3pt]
 		\textbf{Open problem:} optimal dynamic audit commitment against forward-looking learners.
 	\end{alertbox}
-	{\scriptsize Limitations: stylized clearing, perfect audits, myopic learners and one 20-day historical-input trajectory.}
-	\note{The statistical theorem concerns linear economic gain under its observation and feasibility assumptions. The learning experiments distinguish predictive and decision quality, subjective risk and objective deterrence. Continuous ranking is a strong comparator. Historical inputs are real, strategic reports and audits simulated. Window scaling changes the feedback frequency, gain opportunities and statistical dimension together. It does not establish an optimal window or real-market fine. Sources: report conclusions, Experiments 81--87 and 88--96.}
+	{\scriptsize Limitations: stylized clearing, exogenous prices, perfect audits, myopic fleet learners; historical extension uses one 20-day replay.}
+	\note{Answer the three questions in report Section 8. Economic alignment has an oracle minimax guarantee only under its stated assumptions. Continuous omnibus is a strong comparator; learned weights need not improve it. Protected coverage certifies stagewise incentives, not dynamic equilibrium. Noise misspecification motivates recalibration; optional audits trade nominal burden for contested exposure. The historical extension changes feedback frequency, dimension and gain-to-fine ratios together.}
 \end{frame}
 
 \appendix

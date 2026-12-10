@@ -103,7 +103,7 @@ After SD doubles, $Q\sim4\chi^2_2$:
 \textbf{Belief learner}
 \begin{itemize}\setlength{\itemsep}{3pt}
 \item Two 55-entry marginals: 0, 5, ..., 270 MW.
-\item 2\% uniform prior mass; exact/censored likelihood.
+\item Tracking: 2\% uniform mixing before censored conditioning.
 \item Audit estimates: rate 0.2.
 \item Myopic net-gain score; exploration 0.08.
 \end{itemize}
@@ -253,11 +253,11 @@ After SD doubles, $Q\sim4\chi^2_2$:
 \end{frame}
 
 
-\begin{frame}[t]{Backup --- Learners adapt and exploit gaps rather than converge\surprise}
+\begin{frame}[t]{Backup --- Learning can exploit information gaps\surprise}
 \reportfig{report/02-strategic-learning}{Strategy comparison}{3.35cm}{\linewidth}\begin{itemize}\setlength{\itemsep}{3pt}
 \item Belief learning from censored rival feedback; contextual action-value learning.
-\item The horizon comparison uses separate cold starts; adaptation does not establish convergence.
-\item Partial coverage: all 100 learner pairs exploit the omitted hour (292.50 USD expected gain).
+\item Audits reduce belief-learner violations from 99.08\% to 49.03\% in the nominal 50-window comparison.
+\item Partial screening: all 100 policy pairs exploit the omitted hour (292.50 USD expected unrecovered joint gain).
 \item 2\% exploration corrects all 100 wrong priors; regret falls from 425 to 25.67 USD/round.
 \end{itemize}
 \note{Belief learners infer rival claims from exact or censored schedules and estimate audit probabilities. Action-value learners update from their own net settlements. We compare both against truth, random reports, fixed overstatement and the unmonitored Nash policy. The horizon comparison uses cold starts, so falling violations indicate adaptation, not proof of convergence. The omitted-hour experiment shows exploitation of a deliberately blind score. The stationary-prior experiment explains why costly exploration helps: without it, the chosen action provides no information and none of the incorrect priors recover.
@@ -265,24 +265,14 @@ After SD doubles, $Q\sim4\chi^2_2$:
 \medskip\scriptsize Sources: Course report Strategy comparison, Experiments 65, 67, 71--72. The older composite plot is supplemental.}
 \end{frame}
 
-\begin{frame}[t]{Backup --- Above-Nash payoffs don't mean collusion, and update timing decides convergence\surprise}
-\reportfig{report/03-emergent-behavior}{Emergent behavior}{3.25cm}{\linewidth}\begin{itemize}\setlength{\itemsep}{3pt}
-\item Fee game: 30 MW strictly dominant; joint payoff 1260 vs. 1500 USD under truth.
-\item Identical dispatch: owner-payoff loss is fee transfers, not wasted energy.
-\item Congestion charge: 38 of 49 starts cycle simultaneously; all 49 converge sequentially.
-\item Memory-one Q: \hi{49/50} above Nash; 21/50 on-path and 0/50 all-state tests.
-\end{itemize}
-\note{The fee game is a prisoner's dilemma among owners, with the same delivered energy at truth and at the Nash profile. The charge is a transfer, not a loss of production. A distinct congestion-charge game produces simultaneous best-response cycles; changing the update order is enough to remove those cycles in this benchmark. In the repeated fee game, high realized payoffs alone are insufficient evidence of collusion or equilibrium. The frozen-policy deviation diagnostics test whether unilateral deviations are profitable, on the realized path and across all states.
 
-\medskip\scriptsize Sources: Course report Emergent behavior; Experiments 64 and 66.}
-\end{frame}
 
 \begin{frame}[t]{Backup --- When the defense changes, learners adapt}
 \begin{columns}[T,onlytextwidth]
 \column{.49\textwidth}
 \reportfig[trim=252bp 0 0 0,clip]{report/05-certified-adaptation}{Policy switch}{4.65cm}{\linewidth}
 \column{.47\textwidth}
-{\small D0 $\to$ D2 after window 25}
+{\small Binary omnibus $\to$ adaptive weighted after window 25}
 \vspace{0.15cm}
 \begin{highlightbox}
 Belief learner\\[2pt]
@@ -301,39 +291,17 @@ Different enforcement after a common prefix changes learning paths; adaptation, 
 \medskip\scriptsize Sources: Course report Policy switch; Experiment 77.}
 \end{frame}
 
-\begin{frame}[t]{Backup --- Storage turns a detectable deviation into an invisible one\surprise}
+\begin{frame}[t]{Backup --- Storage can create blind directions in aggregate measurements\surprise}
 \reportfig{report/07-storage-extension}{Storage comparison}{3.65cm}{\linewidth}\begin{itemize}\setlength{\itemsep}{3pt}
 \item 5 MWh storage: reporting advantage \hi{131 $\to$ 153 USD} for negative-to-positive margins.
 \item Power: aggregate/terminal 0.05; SOC trajectory 0.26; component references 0.64.
-\item What you measure matters more than measuring precisely.
+\item Missing gain directions cannot be recovered by improving precision alone.
 \end{itemize}
 \note{The storage extension isolates two mechanisms, rather than solving a full fleet game with batteries. A forward energy transfer changes the feasible operating schedule and can increase reporting advantage. Separately, opposite wind and battery deviations preserve aggregate net claims and terminal energy, leaving a blind observation direction. The aggregate-only test therefore has no power above its nominal level. Measuring the state-of-charge trajectory or individual components restores some information. These known-direction diagnostics illustrate the null-space theorem; they do not assign a monetary gain to component ambiguity under aggregate settlement.
 
 \medskip\scriptsize Sources: Course report Storage comparison; Experiments 79--80.}
 \end{frame}
 
-\begin{frame}[t]{Backup --- Prototype}
-\begin{columns}[T,onlytextwidth]
-\column{.67\textwidth}
-\begin{highlightbox}
-\textbf{Python simulation modules}\\
-Clearing/environment $\to$ owner agents $\to$ monitor\\
-Paired-seed scenario runner $\to$ metrics $\to$ Gnuplot
-\end{highlightbox}
-\begin{itemize}\setlength{\itemsep}{3pt}
-\item Configure \texttt{experiments.toml} with Slurm-TUI, or run numbered scripts.
-\item DAT tables, JSON summaries and figure PDFs in \texttt{results/}.
-\item Inclusion probabilities checked within \hi{0.0035} over 50,000 draws.
-\end{itemize}
-\column{.29\textwidth}
-\centering
-\qrcode[height=2.65cm]{https://github.com/subhamsaha1997/wargame}
-\par\smallskip
-{\scriptsize\href{https://github.com/subhamsaha1997/wargame}{github.com/\\subhamsaha1997/wargame}\par}
-\end{columns}
-\note{The repository contains the Python clearing environment, fixed and learning agents, original and revised monitors, scenario definitions, and a paired-seed runner. The experiment IDs correspond to numbered scripts, and experiments.toml provides the Slurm-TUI configuration for cluster runs. Results are stored centrally as numerical DAT tables, JSON diagnostics and Gnuplot-generated figures. We check physical feasibility, audit budgets and conditional inclusion probabilities, including the independent Monte Carlo check shown here. The QR code opens the repository, where the course report and reproducible numerical protocol are available.
 
-\medskip\scriptsize Sources: Course report Section 8; repository README and experiment configuration.}
-\end{frame}
 
 \input{historical-window-backup}

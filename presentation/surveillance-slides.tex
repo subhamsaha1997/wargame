@@ -21,6 +21,31 @@
 	\note{Hold rivals fixed to isolate one strategic owner; this does not mean a physical fleet of size one. Positive margins under congestion and positive rival reports create profitable marginal overstatement. Withholding has its own directional sensitivity. The figure is a controlled weekly example, not the repeated fleet benchmark. Without audits, maximal favorable deviations on a product grid form the stage Nash benchmark. Source: course report Sections 3--4, Lemma 1, Experiment 56.}
 \end{frame}
 
+\begin{frame}[t]{Individual incentives can undermine collective outcomes}
+	\begin{columns}[T,onlytextwidth]
+		\column{.59\textwidth}
+		\reportfig{report/03-emergent-behavior}{Controlled two-owner games: update dynamics and repeated learning}{3.45cm}{\linewidth}
+		\begin{alertbox}[top=3pt,bottom=3pt]
+			\small Above-Nash earnings do not establish collusion or equilibrium.
+		\end{alertbox}
+		\column{.38\textwidth}
+		\begin{highlightbox}[top=3pt,bottom=3pt]
+			\small \textbf{Joint owner payoff}\\
+			\hi{1500 $\to$ 1260 USD}\\
+			Truth vs.\ Nash; same dispatch.
+		\end{highlightbox}
+		\begin{highlightbox}[top=3pt,bottom=3pt]
+			\small \textbf{Best-response cycling}\\
+			\hi{38/49} simultaneous starts cycle; sequential updates reach equilibria from all 49.
+		\end{highlightbox}
+		\begin{highlightbox}[top=3pt,bottom=3pt]
+			\small \textbf{Repeated-game learning}\\
+			\hi{49/50} above Nash; 21 pass on-path and 0 all-state deviation tests.
+		\end{highlightbox}
+	\end{columns}
+	\note{Controlled diagnostics, not the ten-owner fleet. In the fee game both owners have 20 MW, K=30 MW, margin 50 USD/MWh and a 12 USD/MW overstatement fee. Reporting 30 MW is strictly dominant; joint payoff falls by 16 percent, although physical dispatch remains 15 MW per owner. The loss is a fee transfer, not demonstrated social welfare loss. The separate congestion-charge game enumerates 49 initial profiles. Memory-one Q-learning is evaluated after freezing greedy policies, with 1 USD normalized discounted deviation tolerance. Source: report Section 5.3, Appendix E.4, experiments 64 and 66.}
+\end{frame}
+
 \begin{frame}[t]{Align the statistical test with economic gain}
 	\begin{columns}[T,onlytextwidth]
 		\column{.54\textwidth}
@@ -61,14 +86,14 @@
 	\note{The illustrative nonnegative vectors both have squared Euclidean norm 50 MW squared. Gains are 10 and 70 USD. Under independent equal-variance Gaussian noise the omnibus statistic has identical laws; the aligned statistic has mean proportional to gain. Known weights are an oracle assumption. The practical fleet score is not claimed to be minimax optimal. Source: report Section 4.}
 \end{frame}
 
-\begin{frame}[t]{Gain alignment and the limits of observation}
+\begin{frame}[t]{Where is the profitable deviation visible?}
 	\reportfig[trim=0 0 196.8bp 0,clip]{58-canonical-monitor-comparison}{Experiment 58: rejection power and dimension penalty}{3.30cm}{.96\linewidth}
 	\begin{itemize}\setlength{\itemsep}{2pt}
 		\item Gain is identifiable when $\V{c}\in\operatorname{range}(\M{H}^{\top})$; profitable feasible null-space directions remain hidden.
-		\item Under the stated assumptions, alignment is minimax; the omnibus-to-aligned evasion ratio grows as $T^{1/4}$ in the box benchmark.
+		\item With a feasible least-favorable deviation, alignment is minimax; under the stated full-observation box assumptions the omnibus penalty grows as $T^{1/4}$.
 	\end{itemize}
 	\begin{alertbox}[top=3pt,bottom=3pt]
-		Weekly oracle benchmark ($T=168$): \hi{1565 USD} aligned vs.\ 4494 USD omnibus at the same tolerated detection power.
+		\textbf{Same tolerated detection power, different gain:} weekly oracle ($T=168$), \hi{1565 USD} aligned vs.\ 4494 USD omnibus.
 	\end{alertbox}
 	\note{The scalar gain test is optimal when gain is identifiable and a least-favorable deviation is feasible. The fourth-root ratio requires full observation, zero tolerance, a nonnegative box and the stated covariance and feasibility assumptions. These are evasion values, not realized equilibrium earnings. The weekly example uses K=40 MW, SD 5 MW, correlated noise. Source: report Section 4, Theorem 1 and Proposition 1; Experiment 58.}
 \end{frame}

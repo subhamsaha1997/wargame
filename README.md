@@ -14,7 +14,7 @@ The repository contains the analytical model, a reproducible Python testbed, 95 
 | Research manuscript | [main.pdf](manuscript/main.pdf) | [LaTeX](manuscript/main.tex), [build guide](manuscript/README.md) |
 | Course presentation | [wargame.pdf](presentation/wargame.pdf) | [Beamer](presentation/wargame.tex), [build guide](presentation/beamer-readme.md), [speaker guide](presentation/speaker-notes.md) |
 
-The course report focuses on the game, statistical surveillance, strategic learning and resource-constrained enforcement. The longer research manuscript develops the underlying models and proofs in greater detail. The presentation has 25 main frames and 21 backup frames, including historical-input and surveillance-window extensions. Checked-in PDFs are snapshots; rebuild from source after editing.
+The course report focuses on the game, statistical surveillance, strategic learning and resource-constrained enforcement. The longer research manuscript develops the underlying models and proofs in greater detail. The presentation has 29 main frames and 19 backup frames, including historical-input and surveillance-window extensions. Checked-in PDFs are snapshots; rebuild from source after editing.
 
 ## Model and main findings
 

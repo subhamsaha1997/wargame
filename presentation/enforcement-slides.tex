@@ -1,5 +1,5 @@
 
-\begin{frame}[t]{The monitor learns economic sensitivities from scarce verification}
+\begin{frame}[t]{From oracle tests to practical audit ranking}
 	\centering
 	\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\small]
 		\tikzset{mstep/.style={draw=inknavy!60,fill=inknavy!5,rounded corners=2pt,align=center,text width=2.65cm,minimum height=1cm}}
@@ -12,9 +12,13 @@
 		\draw[->,coral] (a)--(g);
 		\draw[->,coral] (g.south)--++(0,-.45)-| node[pos=.5,below,text=slate,font=\scriptsize]{Update weights for next window; inverse-inclusion weighting} (s.south);
 	\end{tikzpicture}
-	\vspace{.5cm}
+	\vspace{.1cm}
+	\begin{highlightbox}[top=3pt,bottom=3pt]
+		\small \textbf{Oracle:} known gain direction, one-sided test.
+		\textbf{Fleet:} proxy weights, four signed projections, Bonferroni tail level $\alpha_{\mathrm F}/(4N)$, then rank owners for audits.
+	\end{highlightbox}
 	{\small
-	\renewcommand{\arraystretch}{1.13}
+	\renewcommand{\arraystretch}{1.02}
 	\begin{tabular}{@{}lll@{}}
 		\toprule
 		Policy & Ranking & Weight/coverage\\\midrule
@@ -26,17 +30,19 @@
 	\end{tabular}
 	}
 	\begin{alertbox}[top=3pt,bottom=3pt]
-		Verification is selective; learned weights are proxies, not oracle sensitivities.
+		Selective verification: proxy weights do not inherit the oracle minimax guarantee.
 	\end{alertbox}
 	\note{Noisy references are available for all owners, but only audited owners supply verified capabilities. Sensitivities are calculated from verified capability and rival reports and update the next window's normalized weights. Inverse inclusion weighting does not guarantee unbiased estimates. The four signed projections are motivated by the oracle benchmark, not shown to inherit its minimax optimality. Uniform coverage is a separate enforcement mechanism. Source: report Section 5.2.}
 \end{frame}
 
 \begin{frame}[t]{Continuous prioritization captures much of the monitoring benefit}
-	\reportfig{report/04-resource-allocation}{Audit budget and ranking ablation, 100 paired episodes}{4.2cm}{\linewidth}
-	\begin{itemize}\setlength{\itemsep}{2pt}
-		\item At 50 audits: adaptive weighted reduces exposure by 18.1\% vs.\ binary omnibus.
-		\item At 100 audits: \hi{continuous omnibus 1431 USD}, adaptive weighted 1517 USD, fixed weighted 1521 USD, uniform 2164 USD.
-	\end{itemize}
+	\reportfig{report/04-resource-allocation}{Audit budget and ranking ablation, 100 paired episodes}{3.8cm}{\linewidth}
+	\begin{highlightbox}[top=3pt,bottom=3pt]
+		\small At 50 audits, adaptive weighted reduces exposure by 18.1\% vs.\ binary omnibus.
+	\end{highlightbox}
+	\begin{alertbox}[top=3pt,bottom=3pt]
+		\small At 100 audits, \hi{continuous omnibus 1431 USD} beats adaptive 1517 and fixed 1521 USD (uniform 2164 USD).
+	\end{alertbox}
 	\note{At budget 50 adaptive weighted reduces exposure by 7727 USD versus uniform, paired interval [-8663,-6791]. At 100 audits continuous omnibus performs better than weighted policies in this benchmark. Adding monitor learning to joint owner learning changes exposure by -618 USD, interval [-1272,37]; midpoint activation is also inconclusive. Distinguish continuous ranking from parameter learning. Sources: report Section 5.3, Experiments 73, 76, 88--89.}
 \end{frame}
 
@@ -79,7 +85,11 @@
 			Truthful alarm rate (binary omnibus)\\[3pt]
 			\hi{0.46\% $\to$ 19\%}.
 		\end{alertbox}
-		\small Learned and fixed weights are close in several tested scenarios.
+		\begin{highlightbox}[top=3pt,bottom=3pt]
+			\small \textbf{Optional audits, cap 50}\\
+			\hi{30\%} fewer nominal audits,\\
+			3320 USD more contested exposure vs.\ adaptive weighted.
+		\end{highlightbox}
 	\end{columns}
-	\note{Experiment 74 uses 100 paired episodes and 50 audits. The shift changes capacity and margins; noise stress doubles the SD without recalibration; rare events and the alternative learner change conditions. The pooled false-alarm rate is 19 percent; the post-midpoint theoretical rate is 26.6 percent, with unequal numbers of truthful reports. These are scenario-specific findings, not a universal robustness guarantee. Source: report Section 7, Experiment 74.}
+	\note{Experiment 74 uses 100 paired episodes and 50 audits. The shift changes capacity and margins; noise stress doubles the SD without recalibration; rare events and the alternative learner change conditions. The pooled false-alarm rate is 19 percent; the post-midpoint theoretical rate is 26.6 percent, with unequal numbers of truthful reports. These are scenario-specific findings, not a universal robustness guarantee. Optional weighted ranking saves roughly 30 percent of nominal audits relative to forced adaptive weighted at cap 50, at 3320 USD additional contested exposure (report Section 7, Figure 5(b)). Recalibration is motivated, not tested. Source: report Section 7, Experiment 74.}
 \end{frame}
