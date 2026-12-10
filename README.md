@@ -1,251 +1,242 @@
-# Wargame: generator–monitor experiments
+# Generator–monitor wargame
 
-A reproducible set of synthetic and historical-input experiments for the wind–storage reporting and surveillance game. Each numbered script addresses a specific model claim, writes an annotated whitespace-delimited `.dat` file, and can run independently. Start with [the claim map](docs/claims.md), which also identifies questions this repository does not yet answer.
+A game-theoretic and numerical study of strategic availability reporting by wind-generation owners sharing a capacity-constrained grid connection.
 
-## Layout
+Owners can influence their export allocations by misreporting private generation capabilities. A monitor uses noisy reference observations and scarce audits to detect profitable deviations, recover gains and deter violations. Both sides may adapt their strategies using feedback from completed surveillance windows.
 
-```text
-simulation/
-  core/                 Shared physical, economic and statistical models
-  historical/           Historical-input preparation and adapters
-  multi-generator/      Learning and fleet kernels; archived reference code
-  experiments/          86 independent numbered Python entry points
-  plots/                Numbered Gnuplot scripts and report composites
-  legacy-manuscript/    Older numerical compatibility entry points
-  run-all.py            Batch runner
-manuscript/             Research manuscript, course report and proof sources/PDFs
-results/
-  figures/              All generated plots, including report/
-  multi-generator/      Archived learning data and fleet summaries
-  historical/           Prepared upstream inputs; tracked compact five-farm snapshot
-  canonical-legacy/     Compatibility-run outputs (local, ignored)
-  *.dat, *.json          Numbered experiment outputs and job sidecars
-docs/                   Research notes, claims and protocols
-tests/                  Regression and model tests
-tools/                  Repository checks and plotting helpers
-presentation/           Companion presentation
-experiments.toml        Slurm-TUI configuration (project root)
-Makefile                Plotting and manuscript builds (project root)
-```
+The repository contains the analytical model, a reproducible Python testbed, 95 numbered experiments (01–96, excluding reserved experiment 55), Gnuplot figure recipes, and a companion Beamer presentation.
 
-Use hyphens in script, document and result filenames. Importable Python modules
-and unittest-discovered test modules retain underscores where Python requires
-valid identifiers. Internal column names, JSON fields, and upstream input
-paths are unchanged to preserve compatibility.
+## Start here
 
-All commands below run from the repository root unless stated otherwise.
-Existing root `results/` files and Slurm job-ID suffixes remain valid.
-The reorganization moves tracked files with Git; ignored or untracked files
-from older checkouts may remain in `manuscript/results/`,
-`manuscript/figures/` or `multi_generator/results/`. Review and migrate these
-local files without overwriting existing results; see
-[the migration guide](docs/repository-layout.md).
+| Document | PDF | Source and instructions |
+| --- | --- | --- |
+| Course report | [final-report.pdf](manuscript/final-report.pdf) | [LaTeX](manuscript/final-report.tex), [build guide](manuscript/README.md) |
+| Research manuscript | [main.pdf](manuscript/main.pdf) | [LaTeX](manuscript/main.tex), [build guide](manuscript/README.md) |
+| Course presentation | [wargame.pdf](presentation/wargame.pdf) | [Beamer](presentation/wargame.tex), [build guide](presentation/beamer-readme.md), [speaker guide](presentation/speaker-notes.md) |
 
-## Install
+The course report focuses on the game, statistical surveillance, strategic learning and resource-constrained enforcement. The longer research manuscript develops the underlying models and proofs in greater detail. The presentation has 25 main frames and 21 backup frames, including historical-input and surveillance-window extensions. Checked-in PDFs are snapshots; rebuild from source after editing.
 
-Use Python 3.9 or later, NumPy and SciPy. All simulation experiments run in Python; experiments 64–78 require only the standard library. On a cluster where Miniforge is a module, run:
+## Model and main findings
 
-```sh
-module load miniforge
-python -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-```
+The general game allows arbitrary numbers of owners, surveillance windows and operating intervals. Owners report their entire capability trajectories simultaneously in each window. The monitor faces three distinct problems:
 
-On a machine without environment modules, omit the `module load` line. Install requirements on a node with package access before submitting jobs.
+- **Observation:** determine what evidence is available under a given observation structure.
+- **Statistical surveillance:** aggregate that evidence into an economically meaningful score.
+- **Enforcement:** select owners for costly verification subject to an audit budget.
 
-## Run
+An audit verifies a complete owner trajectory, rather than individual time slots. Optimizing the observation structure itself is outside the present scope.
 
-From the repository root, run the 59 standalone synthetic experiments (01–28, 48–54, 56–62 and 64–80):
+The single-owner oracle benchmark fixes rival reports and assumes a known economic gain direction. Under the stated Gaussian, identification and feasibility assumptions, gain-aligned surveillance minimizes the maximum undetected linearized gain; an omnibus test incurs a fourth-root dimension penalty in the specified box benchmark.
+
+The repeated fleet experiments specialize the game to a nominal ten-owner fleet, two one-hour intervals per window and nine report actions per owner. The learning controls extend the horizon to 200 windows, vary congestion and information, and distinguish three mechanisms: learning rival claims, learning enforcement risk and learning monitor weights.
+
+Selected findings:
+
+| Question | Evidence |
+| --- | --- |
+| What does owner learning change? | Rival tracking reveals profitable deviations; action-specific enforcement estimates can suppress their use. |
+| Is learned compliance deterrence? | At known uniform audit risk 0.1, violations average 98.62%; exponential risk learning reduces them to 23.33% despite unchanged objective audit risk (90). |
+| Does better prediction improve decisions? | At 175 MW with adaptive weighted auditing, Bayesian CRPS falls from 23.16 to 6.24 MW relative to empirical prediction, but greedy stage regret rises from 2.13 to 2.40 USD per owner-window (94–95). |
+| Do learned weights always improve enforcement? | Continuous omnibus ranking is competitive with weighted ranking; controlled monitor-learning comparisons do not establish a consistent additional benefit (76, 88–89). |
+| When is truth guaranteed? | A sufficient conditional audit-probability floor yields strict stagewise deterrence; it does not establish dynamic incentive compatibility. |
+| What changes with longer windows? | Historical-input comparisons at 2–24 hours show changing feedback frequency, statistical dimension and gain-to-fine ratios. Scaling the fine can restore stagewise certification in some windows (85–87). |
+
+These findings are conditional on their experimental protocols. See the report and the numerical guides below for assumptions, paired uncertainty intervals and counterfactual controls.
+
+## Quick start
+
+Run commands from the repository root.
 
 ```sh
-.venv/bin/python simulation/run-all.py
+git clone https://github.com/subhamsaha1997/wargame.git
+cd wargame
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
 ```
 
-Or run one experiment, with an explicit output path to preserve previous runs:
+Use Python 3.11 or later as a convenient common environment (including TOML-based repository checks). The simulation requirements are NumPy and SciPy; experiments 64–78 also support standard-library-only execution. No Node.js runtime is required. On a cluster using environment modules, load Miniforge before creating or activating the environment.
+
+### Run one experiment
 
 ```sh
-.venv/bin/python simulation/experiments/15-cone-comparison.py --days 30 --runs 100 \
-  --seed 42 --output results/cone-seed42.dat
+python simulation/experiments/15-cone-comparison.py \
+  --days 30 --runs 100 --seed 42 \
+  --output results/quick/15-cone-comparison.dat
 ```
 
-A quick execution check uses fewer samples:
+### Run a focused experiment suite
 
 ```sh
-.venv/bin/python simulation/run-all.py --days 1 --runs 2 --paper-runs 100 --output-dir results/quick
-.venv/bin/python -m unittest discover -s tests -v
+python simulation/run-all.py --learning-ablation-only \
+  --runs 2 --seed 42 --output-dir results/quick-ablation
 ```
 
-Arguments shared across the original synthetic scripts: `--days`, `--hours-per-day`, `--window-hours`, `--runs`, `--seed`, `--output`. The window size must divide the number of hours in a day. Some deterministic experiments accept these options for consistency but do not use random samples or window counts. Defaults are 30 days, 24 hours per day, four-hour windows, 100 replications, and seed 20261207. Output filenames default to `results/<experiment>.dat`, so running the default command **overwrites** those files. Use a different output path or directory to retain runs.
+The numbered scripts accept model-specific options; use `--help` on a script before changing its configuration. The batch runner preserves suite-specific default seeds and replication counts. For experiments 48–54 and 56–62, --paper-runs specifies Gaussian noise draws rather than episode replications (minimum 100).
 
-Each data file includes the script name, library versions, run settings, model-specific assumptions, and numbered column names. Included synthetic examples use the default settings except experiment 01, which uses one replication to keep its hourly trajectory compact. Experiments 01–28, 48–54, 56–62 and 64–70 are synthetic. Experiments 29–47 use modeled historical-input trajectories or scenario inputs, with synthetic reporting and reference noise where stated. Values have the units in the column name or are normalized synthetic units. In sampled results, a standard error of `nan` indicates a single replication.
+By default, the runner writes to `results/` and can overwrite existing baseline outputs. Use a separate `--output-dir` for exploratory runs.
+
+## Experiment suites
+
+| Experiments | Topic | Runner option | Protocol |
+| --- | --- | --- | --- |
+| 01–28 | Physical constraints, reporting, screening, sanctions | Default runner | [Claim map](docs/claims.md) |
+| 29–47 | Historical dispatch and generator–monitor diagnostics | --historical-input | [Historical preparation](docs/historical.md), [monitoring games](docs/generator-monitor.md) |
+| 48–54 | Supplementary statistical examples | --supplementary-only | [Numerical guide](docs/manuscript-numerical.md) |
+| 56–62 | Canonical single-owner surveillance | --paper-only | [Manuscript guide](manuscript/README.md) |
+| 63 | Five-farm application | --historical-input | [Application protocol](docs/five-farm-application.md) |
+| 64–70 | Stage games, censored feedback and coupled learning | --multi-only | [Initial learning benchmark](simulation/multi-generator/README.md) |
+| 71–78 | Finite-horizon fleet and audit policies | --fleet-only | [Fleet protocol](docs/fleet.md) |
+| 79–80 | Storage incentives and component observability | --storage-only | [Manuscript guide](manuscript/README.md) |
+| 81–84 | Historical-input simultaneous fleet | --historical-fleet-only | [Historical fleet](docs/historical-fleet.md) |
+| 85–87 | Surveillance-window scaling and certification | --historical-window-only | [Window scaling](docs/historical-window-scaling.md) |
+| 88–89 | Factorial learning and midpoint activation | --learning-ablation-only | [Learning ablation](docs/fleet-learning-ablation.md) |
+| 90–92 | Enforcement risk, prediction and decision quality | --extended-learning-only | [Extended learning](docs/extended-learning.md) |
+| 93–96 | Information controls, targeted regret and population effects | --learning-followup-only | [Learning follow-up](docs/learning-followup.md) |
+
+The default command runs the 59 synthetic scripts through experiment 80. Passing a prepared `--historical-input` directory additionally enables 29–47 and 63. Experiments 81–96 require their respective suite options, even when historical inputs are available. Runner suite options are mutually exclusive. Experiment 55 remains reserved for a separate operational extension.
+
+For historical experiments 29–47 and 63, prepare the pinned upstream data as described in the historical guide. Experiments 81–87 instead use the checked-in five-farm snapshot at [results/historical/five-farm-input.csv](results/historical/five-farm-input.csv), with no upstream preparation job.
+
+### Reproduce the recent learning campaigns
+
+The 88–89 baseline uses 100 paired episodes of 200 windows, seed 20261210. Experiments 90–92 contain 85 treatments (seed 20261211); experiments 93–96 contain 116 treatments (seed 20261212). Each treatment uses 100 paired episode realizations, with horizon and policy details in the protocol files.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python simulation/run-all.py --learning-ablation-only \
+  --output-dir results/reproduction/ablation
+
+OPENBLAS_NUM_THREADS=1 python simulation/run-all.py --extended-learning-only \
+  --output-dir results/reproduction/extended
+python tools/summarize-extended-learning.py \
+  --input-dir results/reproduction/extended \
+  --output-dir results/reproduction/compact-extended
+
+OPENBLAS_NUM_THREADS=1 python simulation/run-all.py --learning-followup-only \
+  --output-dir results/reproduction/followup \
+  --checkpoint-dir results/reproduction/checkpoints
+python tools/summarize-learning-followup.py \
+  --input-dir results/reproduction/followup \
+  --output-dir results/reproduction/compact-followup
+```
+
+Checkpointing applies to independent follow-up arms (93–96). The summarizers require the complete registered treatment sets, not partial smoke-test runs. The compact committed inputs in results/learning-extension/ and results/learning-followup/ suffice for their corresponding baseline plots without rerunning these campaigns. Full per-episode data can be regenerated using the commands above.
+
+## Plot and build
+
+### Presentation
+
+The current Beamer presentation embeds existing vector PDFs and uses native PGFPlots for the newer learning, resilience and window-scaling plots. It uses the LeanMIT theme, with Cormorant Garamond when installed and Latin Modern as fallback. No simulation rerun or Gnuplot installation is required for the presentation when the tracked figure PDFs are present.
+
+```sh
+make -C presentation                  # presentation/wargame.pdf
+make -C presentation notes            # presentation/wargame-notes.pdf
+make -C presentation learning-preview # seven learning frames
+make -C presentation historical-preview
+```
+
+Install latexmk and a LuaLaTeX distribution containing Beamer, PGFPlots, fontspec, tcolorbox and the other standard packages used in the deck. See the [presentation guide](presentation/beamer-readme.md) for the figure mapping and optional Flaticon assets.
+
+### Research figures
+
+Install Gnuplot with its Lua–TikZ terminal and LaTeX support files, LuaLaTeX, and GNU Make. The repository includes a portable plotting wrapper; the original Fish function workflow is also supported (see [PLOTTING.md](PLOTTING.md)).
+
+```sh
+make list
+make extended-learning PLOTTER=tools/gnuplot2luapdf.sh
+make learning-followup PLOTTER=tools/gnuplot2luapdf.sh
+make historical-window PLOTTER=tools/gnuplot2luapdf.sh
+```
+
+Select individual plot targets to avoid requiring every experiment's data. When ordinary and Slurm-suffixed datasets coexist, use an explicit override, for example:
+
+```sh
+make results/figures/88-fleet-learning-factorial.pdf \
+  DATA-88-fleet-learning-factorial=results/reproduction/ablation/88-fleet-learning-factorial.dat \
+  PLOTTER=tools/gnuplot2luapdf.sh
+```
+
+For experiments 90–96 the overrides must point to compact summarized plot data, not raw simulation paths. The Makefile does not execute simulations.
+
+### Manuscripts
+
+```sh
+make manuscript
+```
+
+The research manuscript uses existing figure PDFs. The course-report Makefile additionally regenerates its required composite figures and learning diagnostics. A fresh checkout has the compact new learning inputs and existing figure PDFs, but does not contain the fleet DAT files (71–78). Generate those first if rebuilding the course-report figures:
+
+```sh
+python simulation/run-all.py --fleet-only
+make final-report-submission \
+  PLOTTER=tools/gnuplot2luapdf.sh \
+  DATA-90-fleet-enforcement-risk=results/learning-extension/90-fleet-enforcement-risk.dat
+```
+
+The explicit experiment 90 override also supplies the nested compact file to the report-composite data staging step. If multiple candidate DAT files exist for another experiment, select the desired run with its DATA-<stem> override.
+
+Use `make final-report` for normal pagination inspection, `make final-report-submission` to enforce the eight-page main-body limit, and `make final-report-main-only` to omit appendices. The same plotting options and data overrides apply to all three targets. Bibliography and proofs are excluded from the submission target's main-body limit; verify the resulting PDF before submission. See the [manuscript guide](manuscript/README.md) for detailed build options.
 
 ## Cluster execution
 
-The `experiments.toml` file follows the [slurm-tui](https://github.com/subhamsaha1997/slurm-tui) project format and defines one job for each experiment. Edit its partition, account, QoS, memory and time for your site. It loads `miniforge` on the compute node and runs `python`; jobs do not activate the `.venv` created above or install dependencies.
-
-Before submission, check that the Python supplied by the module can import the required packages. On a suitable node:
+[Slurm-TUI](https://github.com/subhamsaha1997/slurm-tui) jobs are registered in [experiments.toml](experiments.toml). Adjust the partition, account, QoS, CPUs, memory, time and environment for your cluster. The defaults load Miniforge and use module-provided Python; jobs do not automatically use the local .venv or install packages.
 
 ```sh
 module load miniforge
 python -c 'import sys, numpy, scipy; print(sys.executable, numpy.__version__, scipy.__version__)'
-```
 
-If imports fail, arrange NumPy and SciPy in that module-provided Python using your site's supported installation method, or configure a separate environment in `experiments.toml`. For the project `.venv` described above, set `env_type = "venv"`, add `env_target = "./.venv"`, and retain `env_module = "miniforge"`; the commands can still use `python` because slurm-tui activates the environment. Verify the environment is available on compute nodes.
-
-From the project root, with slurm-tui installed:
-
-```sh
 slurm-tui project register .
 slurm-tui project plan evasion-frontier
 slurm-tui project run evasion-frontier --yes
 slurm-tui project status --refresh
 ```
 
-The plan command previews without submitting; the run command submits. The standalone experiments are independent; historical experiments depend on a cached-data preparation job. Jobs can be previewed together with `slurm-tui project plan`. The names follow the descriptive script names without their numeric prefixes; for example, `03-evasion-frontier.py` is registered as `evasion-frontier`. This replaces the older numbered experiment names. The job-ID suffix in each output name avoids overwriting results from a different Slurm job.
+Job names are descriptive script stems without numeric prefixes. The plan command previews execution; run submits jobs. Historical preparation is a dependency for the older upstream-data jobs. Configure WARGAME_UPSTREAM as described in [docs/historical.md](docs/historical.md) before submitting them.
 
-For historical-input experiments 29–35, see [historical integration](docs/historical.md). Experiments 36–47 implement the reporting and monitoring games described in [generator–monitor experiments](docs/generator-monitor.md). Their Slurm jobs require `WARGAME_UPSTREAM`; planning or running all jobs includes the historical preparation step. To run the original 79 locally, prepare the input and pass `--historical-input results/historical/baseline` to `simulation/run-all.py`.
+To use the project virtual environment instead, configure env_type = "venv", env_target = "./.venv", and retain env_module = "miniforge" if required by your site. Ensure dependencies and the project path are accessible from compute nodes. Slurm job-ID suffixes prevent different jobs from overwriting one another's outputs.
 
-## Supplementary numerical experiments (48–54)
+## Repository layout
 
-These seven earlier, independent demonstrations follow the existing naming, Slurm, .dat
-and Lua–TikZ workflows. See [the manuscript experiment guide](docs/manuscript-numerical.md)
-for their assumptions and data blocks. They are supplementary, not the current manuscript figures.
-
-```sh
-python simulation/run-all.py --supplementary-only --paper-runs 20000 --output-dir results
-slurm-tui project plan predictable-weight-comparison
-slurm-tui project run predictable-weight-comparison --yes
+```text
+simulation/
+  core/                 Physical, economic and statistical models
+  historical/           Historical input preparation and adapters
+  multi-generator/      Fleet kernels, owner/monitor learning
+  experiments/          95 numbered Python entry points
+  plots/                Gnuplot scripts and report composites
+  legacy-manuscript/    Compatibility entry points
+  run-all.py            Suite runner
+manuscript/             Research manuscript, course report, shared theory
+presentation/           Beamer deck, figures, speaker notes and theme
+results/
+  figures/              Vector PDFs and report composites
+  historical/           Pinned five-farm inputs and prepared historical data
+  multi-generator/      Baseline learning summaries and archived data
+  learning-extension/   Compact inputs and contrasts for 90–92
+  learning-followup/    Compact inputs and contrasts for 93–96
+  *.dat, *.json         Experiment results and job sidecars
+docs/                   Claims, assumptions and experimental protocols
+tests/                  Regression and model tests
+tools/                  Plotting, validation and summarization helpers
+experiments.toml        Slurm-TUI configuration
+Makefile                Research-figure and manuscript builds
 ```
 
-The first command runs all seven locally; the last two show how to preview
-and submit just experiment 50 on Slurm. Use either workflow as appropriate.
-Each new script accepts `--runs`, `--seed` and `--output`. Here `--runs`
-means raw Gaussian reference-noise draws where applicable (default 20,000;
-minimum 100), not independent operating weeks or monthly replications.
-The scenario dimensions are fixed. No historical input or Matplotlib is
-required. Multi-panel datasets have two blank lines separating numeric
-blocks and numbered column comments for each block; gnuplot selects them
-with `index`. All seven are included in the default local runner.
+The older JavaScript kernels are archived numerical references. Supported simulation entry points use Python. Use hyphens in script, document and result filenames; importable Python and unittest modules retain underscores. See the [migration guide](docs/repository-layout.md) for older local result directories.
 
-## Canonical manuscript experiments (56–62)
-
-The current manuscript is in [manuscript/](manuscript/README.md). Its
-seven figures use the canonical 168-hour window, AR(1) covariance
-(SD 5 MW, correlation 0.7), and a separate 24-hour hybrid case. The
-jobs are independent, use a common seed, and do not need upstream data.
-Experiment 55 is reserved for the separate long-horizon operational extension
-on PR #2; it is not part of this checkout.
+## Reproducibility checks
 
 ```sh
-python simulation/run-all.py --paper-only --paper-runs 20000
-slurm-tui project plan canonical-directional-weights canonical-blind-geometry canonical-monitor-comparison canonical-weight-misspecification canonical-enforcement canonical-mixed-masking canonical-hybrid-observability
-slurm-tui project run canonical-directional-weights canonical-blind-geometry canonical-monitor-comparison canonical-weight-misspecification canonical-enforcement canonical-mixed-masking canonical-hybrid-observability --yes
-make paper
-make manuscript
+python -m unittest discover -s tests -v
+python tools/check-repository.py
+python simulation/multi-generator/python_checks.py
 ```
 
-Use either the local or Slurm workflow; do not run both unless you want
-separate data files. See [manuscript/README.md](manuscript/README.md) for
-figure mapping, selecting job-ID outputs, and PDF publication.
+The tests cover model and numerical invariants; the archived-kernel checks compare original learning fingerprints and conditional audit propensities. Paired comparisons in the newer campaigns use episode-level differences rather than treating correlated owner-window observations as independent. Review each DAT header and protocol before comparing results across experiments: monetary quantities may be episode totals, fleet-window means or per-owner quantities.
 
-`python tools/check-repository.py` checks the job/script/plot/output mapping
-(Python 3.11+ for TOML parsing).
+## Scope and limitations
 
+The theoretical results rely on explicitly stated observation, payoff and feasibility assumptions. The learning algorithms are myopic or contextual; empirical adaptation, cycling and above-Nash payoffs do not establish dynamic equilibrium or collusion. The historical-input studies replay a fixed 20-day trajectory of five wind farms; reports, strategic actions, reference noise and audits are simulated. They do not establish observed misconduct, empirical detection rates, optimal fines or social-welfare effects.
 
-## Multi-generator learning extension (experiments 64–70)
-
-The seven jobs are independent of each other and of historical preparation. They now use native Python kernels (standard library only), as do experiments 71–78. No Node.js runtime is required. The archived `.cjs` files are retained solely as historical numerical references; the numbered Python entry points are the supported workflow.
-
-```sh
-slurm-tui project plan multi-stage-games multi-censored-learning multi-repeated-learning multi-monitor-coverage multi-audit-selection multi-coupled-learning multi-safe-screen
-slurm-tui project run multi-stage-games multi-censored-learning multi-repeated-learning multi-monitor-coverage multi-audit-selection multi-coupled-learning multi-safe-screen --yes
-# Local alternative, reproducing the manuscript's per-experiment seeds and run counts:
-python simulation/run-all.py --multi-only
-# Quick smoke check:
-python simulation/run-all.py --multi-only --runs 1 --seed 42 --output-dir results/quick-multi
-```
-
-Each job writes a job-ID-suffixed .dat and a matching .json sidecar containing the seed-level records, parameters and summary. Experiments 64–67 use seed 20261208 and 100 runs where applicable (66 uses 50 for its longer budget); experiments 68–70 use seed 20261209 and 60 runs per treatment. The 69/70 arms share the same random-number convention but are disjoint. The checked-in baseline data are formatted from the existing recorded runs; the new split scripts execute only the matching protocols.
-
-| Job | Figure label | Data blocks |
-| --- | --- | --- |
-| 64-multi-stage-games | fig:multi-stage | 0: update counts; 1: best response |
-| 65-multi-censored-learning | fig:multi-censored | 0: regret and posterior success |
-| 66-multi-repeated-learning | fig:multi-repeated | 0: frozen-policy outcomes and gaps |
-| 67-multi-monitor-coverage | fig:multi-coverage | 0: coverage and gain |
-| 68-multi-audit-selection | fig:multi-audit | 0: audit estimator comparison |
-| 69-multi-coupled-learning | fig:multi-coupled | 0: moderate-fine adaptive learning |
-| 70-multi-safe-screen | fig:multi-safe | 0: high-fine policies; 1: fine certificates |
-
-```sh
-# Uses the committed data unless you have other matching job files:
-make multi-generator
-# Choose a particular output when both baseline and job-ID files exist:
-make results/figures/70-multi-safe-screen.pdf FIGURE_DIR=results/figures DATA-70-multi-safe-screen=results/70-multi-safe-screen-12345.dat
-```
-
-The new PDFs are expected in results/figures/. The original make paper and make five-farm targets remain separate. The manuscript uses pending-file notices until you generate the new PDFs; compile main.tex locally as before. See [initial benchmark](simulation/multi-generator/README.md) and [coupled experiments](simulation/multi-generator/coupled.md) for the full protocols.
-
-## Interpretation
-
-The existing analytical-power experiments sometimes sample binomial counts from theoretical rejection probabilities. They illustrate sampling variation rather than independently validate the formulas. Experiments 09, 15, and 27 draw Gaussian residuals directly. The one-period plant model is a deliberately small numerical example, not a daily storage optimizer. The sequential example computes an operator response to a fixed policy, not a full equilibrium. No example establishes historical misconduct, legal liability, empirically optimal sanctions, or full model validation. See [scope and decisions](docs/decisions.md).
-
-## Finite-horizon fleet testbed (71–78)
-
-See [fleet design and limits](docs/fleet.md). Run `python simulation/run-all.py --fleet-only` (add `--runs 1000` for extended Monte Carlo) or any individual Python entry point with `--runs 100 --seed 20261210`. The simulation kernel is native Python and requires no additional packages. Use `make fleet PLOTTER=tools/gnuplot2luapdf.sh` for the manuscript figures. The eight jobs are independent and use Slurm job-ID suffixes. `make final-report` compiles the separate course report source.
-
-### Figure-driven course report
-
-Run `make final-report PLOTTER=tools/gnuplot2luapdf.sh` to generate the six composite LuaTikZ plots and compile the course report with the tracked detection figure. `make report-figures` regenerates just the report plots. See [manuscript instructions](manuscript/README.md).
-
-### Python-only learning validation
-
-Run `python simulation/multi-generator/python_checks.py` to check the archived-kernel numerical fingerprints of all 15 numbered learning experiments (one run, seed 42), and audit-propensity Monte Carlo invariants. The port preserves the xorshift32 stream, decision and observation models, hyperparameters, DAT column order, JSON fields and Slurm job settings. For extended runs, write to a separate output directory to avoid overwriting the checked-in baselines. No Node.js executable is needed.
-
-
-To reproduce and compare every numeric row of the original default-run
-datasets (including the fleet's per-window paths), keep the original seed and
-run counts:
-
-```sh
-python simulation/run-all.py --multi-only --output-dir results/python-baseline
-python simulation/run-all.py --fleet-only --output-dir results/python-baseline
-python simulation/multi-generator/check-baselines.py results/python-baseline
-```
-
-The comparison fingerprints numeric rows after rounding to 1e-5; it ignores
-comments and text formatting. A comparison failure should be investigated
-before replacing baseline figures. The long learning jobs retain their original
-round counts; native Python execution may take longer than the archived kernels.
-
-Report figure builds accept Slurm-suffixed data files automatically when exactly one matching DAT exists per experiment. For ambiguous runs, use `DATA-<experiment-stem>=path/to/file.dat` (see manuscript README).
-
-### Exploratory storage benchmarks (79--80)
-
-These are independent synthetic diagnostics, not part of the fleet-learning game. Experiment 79 enumerates one owner's lossless two-hour storage dispatch and report actions with known fixed rival claims, no audits, and zero initial/terminal SOC. Wind is independently sampled from {10,15,20,25} MW and rival claims from {85,90,...,150} MW in both hours. It compares optimal strategic settlement with optimal truthful settlement at the same storage capacity, using paired draws. Experiment 80 compares the Gaussian power of oracle known-direction tests for feasible component claims with identical net capability and terminal SOC. A component discrepancy is not assigned a monetary gain. The score draws are paired across observation models; this is not a learned or unknown-direction detector.
-
-```sh
-python simulation/run-all.py --storage-only
-make storage
-```
-
-Both jobs appear in Slurm-TUI, use native Python, and write job-ID-suffixed DAT and JSON files. The baseline report paragraph uses the committed 1,000 and 10,000 draws with seed 20261210, respectively. The main report includes one compact two-panel storage figure, generated by the usual report build. The individual plots remain optional diagnostics.
-
-### Historical-input simultaneous fleet (81--84)
-
-The [five-farm replay](docs/historical-fleet.md) uses 20 chronological days of pinned historical HSL and price inputs, 240 two-hour windows, five strategic owners, and 100 paired replications. Run `python simulation/run-all.py --historical-fleet-only` to reproduce the four independent jobs, and `make historical-fleet` to regenerate the plots with Gnuplot. The original batch commands retain their scope. The compact source snapshot, full DAT/JSON results and four figures are under `results/`. This is a presentation-only extension; the course report and research manuscript are unchanged.
-
-## Historical simultaneous-report window scaling (85--87)
-
-See [the window-scaling protocol](docs/historical-window-scaling.md). The same pinned five-farm inputs as 81--84 are regrouped into windows of 2, 4, 6, 8, 12 and 24 hours. A count-conditioned reporting optimizer and factored action-value learner avoid explicit enumeration of the full $3^T$ action space. The T=2 control uses the new algorithms; it is not identical to 81--84. The replay compares verified-hour coverage, fixed and scaled fines, and stagewise audit-floor certificates. These are historical-input simulations, not empirical detection or dynamic-equilibrium results. The manuscripts are unchanged.
-
-```sh
-python simulation/run-all.py --historical-window-only
-# Preserve canonical baseline results in a smoke test:
-python simulation/run-all.py --historical-window-only --runs 1 --seed 42 --output-dir results/quick-window
-slurm-tui project plan historical-window-scaling historical-window-optimizer historical-window-certification
-slurm-tui project run historical-window-scaling historical-window-optimizer historical-window-certification --yes
-make historical-window PLOTTER=tools/gnuplot2luapdf.sh
-```
-
-The baseline DAT/JSON files contain the supplied 100-replication campaigns and 400 exhaustive optimizer checks. The three jobs are independent and require only NumPy, SciPy and the tracked snapshot, with no historical preparation job. The original runner modes retain their scope. Select explicit output paths for reruns.
+The main unresolved problem is optimal dynamic audit commitment against forward-looking owners. See [scope and decisions](docs/decisions.md) and the [claim map](docs/claims.md) for further qualifications.
