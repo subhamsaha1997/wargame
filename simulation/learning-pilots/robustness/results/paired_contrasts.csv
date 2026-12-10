@@ -1,0 +1,11 @@
+contrast,metric,mean,lower95,upper95
+Known vs learned uniform risk,violations,0.485833333,0.445585299,0.526081368
+"Frozen vs learned forecast, uniform",owner0,1889.09289,1179.1484,2599.03739
+Censored: private Bayesian vs tracking,crps,-22.1582074,-24.2217845,-20.0946304
+Corrected: private Bayesian vs empirical,crps,-0.375581763,-0.837807206,0.0866436787
+Corrected: Bayesian vs fixed availability,exposure,-119.187086,-500.260794,261.886621
+Frozen random reporting: Bayesian vs fixed availability,exposure,32.6056841,-41.4290826,106.640451
+Broad support: Bayesian vs fixed availability,exposure,423.747261,-372.972645,1220.46717
+After policy switch: discounted vs static bayes-private,post_crps,-8.96585147,-9.4017305,-8.52997245
+After policy switch: discounted vs static bayes-public,post_crps,-10.2834122,-10.5597054,-10.0071189
+After policy switch: discounted vs static empirical,post_crps,-8.08097854,-8.90471617,-7.25724091

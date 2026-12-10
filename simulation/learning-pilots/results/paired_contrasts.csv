@@ -1,0 +1,17 @@
+pilot,mode,policy,comparison,metric,mean,lower95,upper95
+generator,homogeneous,,bayes-private minus belief,crps,-3.5422975972277717,-3.9199187047461828,-3.1646764897093607
+generator,homogeneous,,bayes-public minus bayes-private,crps,-1.3689121461562201,-1.5166500509275203,-1.22117424138492
+generator,homogeneous,,bayes-private minus belief,settlement,658.3898535845176,310.37542264433256,1006.4042845247027
+generator,homogeneous,,bayes-public minus bayes-private,settlement,-1398.0882642287172,-1936.3133984018696,-859.8631300555649
+generator,homogeneous,,bayes-private minus empirical,crps,-0.447886056195841,-0.6155347477578876,-0.2802373646337944
+generator,fixed-rivals,,bayes-private minus belief,crps,-8.70186646099234,-9.077202272314043,-8.326530649670637
+generator,fixed-rivals,,bayes-public minus bayes-private,crps,-2.003122394993466,-2.180095246985338,-1.8261495430015935
+generator,fixed-rivals,,bayes-public minus bayes-private,settlement,112.87669552584752,-77.24304157079688,302.9964326224919
+joint,homogeneous,belief,q-bayes-q-fixed,exposure,-301.43804106921687,-634.5565717448048,31.68048960637111
+joint,homogeneous,empirical,q-bayes-q-fixed,exposure,-244.60840184819153,-397.6661612832628,-91.55064241312024
+joint,homogeneous,bayes-private,q-bayes-q-fixed,exposure,-291.5544948699493,-574.389234683127,-8.719755056771533
+joint,homogeneous,bayes-public,q-bayes-q-fixed,exposure,-104.7984422321293,-346.9371798339263,137.34029536966767
+joint,homogeneous,q,q-bayes-q-fixed,exposure,-838.2016786045779,-1232.1407742527488,-444.26258295640696
+joint,homogeneous,bayes-private,q-mle-q-fixed,exposure,317.6264898432957,-225.17578745145073,860.4287671380421
+joint,fixed-rivals,bayes-private,q-bayes-q-fixed,exposure,137.00328442351574,18.901788862620705,255.10477998441075
+joint,fixed-rivals,bayes-private,q-mle-q-fixed,exposure,233.66077900331373,8.435113089139293,458.8864449174882

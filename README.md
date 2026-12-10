@@ -123,6 +123,19 @@ python tools/summarize-learning-followup.py \
 
 Checkpointing applies to independent follow-up arms (93–96). The summarizers require the complete registered treatment sets, not partial smoke-test runs. The compact committed inputs in results/learning-extension/ and results/learning-followup/ suffice for their corresponding baseline plots without rerunning these campaigns. Full per-episode data can be regenerated using the commands above.
 
+## Exploratory research: learning pilots (PR #3)
+
+The separately maintained [learning pilots](simulation/learning-pilots/README.md) preserve the collaborator's original generator-only, joint-monitor and robustness campaigns. These are exploratory extensions, not replacements for numbered experiments 01–96.
+
+- [Revised findings and figures](simulation/learning-pilots/robustness/ANALYSIS.md)
+- [Robustness reproduction instructions](simulation/learning-pilots/robustness/ROBUSTNESS_README.md)
+
+The additional availability-based monitors estimate conditional capability distributions from reports, references and audited labels, then rank owners by expected recoverable gain. Fixed-model and frozen-report controls distinguish structural knowledge and targeting from parameter learning. The pilots also investigate discounted updating after rival policy changes, persistent weather and misspecified capability support.
+
+The original pilots use 40 or 20 seeds per configuration (some controls overlap); the supplemental campaign uses 12 fresh paired seeds per arm. Their results remain separate from the main report and presentation. The standalone kernels, dependency files and archived outputs are preserved for reproducibility; they are not registered in the numbered batch runner or Slurm configuration.
+
+Future common-protocol comparisons should isolate likelihood-family effects, availability-based versus continuous omnibus targeting, and discounted versus stationary learning under matched information, audit budgets and paired seeds. The proposed experiments 97–99 have not yet been implemented.
+
 ## Plot and build
 
 ### Presentation
