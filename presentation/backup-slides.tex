@@ -1,0 +1,334 @@
+\begin{frame}[t]{B1 --- Theorem 1: Minimax gain surveillance}
+{\scriptsize\courseminimax}
+\note{The key distinction is identification versus precision. If the gain vector has a component in the kernel of the observation map, the corresponding feasible deviations have identical reference distributions. Otherwise the generalized least-squares gain estimate has variance given by the pseudoinverse information matrix. A level-constrained scalar threshold controls the compliant set, and a feasible least-favorable point supplies a matching lower bound for every test. The statement also explains why additional information improves precision only in identifiable directions.
+
+\medskip\scriptsize Sources: Course report Theorem 1 (verbatim shared statement).}
+\end{frame}
+
+\begin{frame}[t]{B1 --- Proposition 1: Omnibus dimension penalty}
+{\scriptsize\courseomnibus}
+\note{The omnibus test thresholds the squared whitened residual norm. Under a deviation this has a noncentral chi-square law, so its blind region is a radial ellipsoid. The economically most valuable feasible point is aligned with the covariance-weighted gain direction. In high dimension the null threshold fluctuates on the square-root-of-dimension scale, requiring noncentrality on that same scale for fixed power. Taking the square root gives the fourth-root penalty in gain. This asymptotic comparison requires feasible gain-extreme deviations.
+
+\medskip\scriptsize Sources: Course report Proposition 1 (verbatim shared statement).}
+\end{frame}
+
+\begin{frame}[t]{B1 --- Proposition 2: Misspecified gain weights}
+{\small\courseweights}
+\note{Predictable estimated weights can retain conditional Gaussian calibration even when they are economically inaccurate. The multiplicative comparison bounds true evasion when every estimated weight remains close to the corresponding true gain weight, subject to the covariance and box assumptions. A missing coordinate is qualitatively different: if the estimated weight is zero on a feasible profitable hour, the score is insensitive to that deviation. Reducing measurement noise cannot repair a score that deliberately excludes the relevant economic direction.
+
+\medskip\scriptsize Sources: Course report Proposition 2 (verbatim shared statement).}
+\end{frame}
+
+\begin{frame}[t]{B1 --- Proposition 3: Strict stagewise deterrence}
+{\small\coursedeterrence}
+\note{A deviation produces positive gain at most the stated bound. Conditional on the full report profile, an audit recovers that gain and adds the fine. A lower bound on inclusion therefore bounds every deviation's expected incremental payoff. Uniform selection from all owners gives a report-independent audit floor when the forced quota is filled. Strict inequality makes truth strictly preferable in the stage game. The claim does not control continuation payoffs, optional quota spending, or externally imposed exploration.
+
+\medskip\scriptsize Sources: Course report Proposition 3 (verbatim shared statement).}
+\end{frame}
+
+\begin{frame}[t]{B2 --- Running-example parameters}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Parameter & Value\\\midrule
+Owners, windows, intervals & $N=10,\ H=50,\ T=2$\\
+Export capacity & $K=125$ MW\\
+Margins & $(50,-15)$ USD/MWh\\
+Deviation grid & $\{-5,0,5\}^2$ MW\\
+Initial audit budget; window cap & $B_1=50;\ b_{\max}=3$\\
+Fine; reference SD & $f_0=1200$ USD; 5 MW\\
+Capability grid & $\{10,15,20,25\}$ MW\\
+\bottomrule
+\end{tabular}
+\par\smallskip
+{\small Fresh common weather; private capability draws are independent conditional on weather.}
+\note{The default fleet configuration deliberately uses two intervals so both signs of the economic margin can appear in the same reporting window. Every owner has nine signed reporting actions. Availability is a private binary draw around an owner-specific base, driven by common weather. The reference errors are independent at the nominal standard deviation. The capacity, fine and budget are illustrative model parameters, not calibrated market estimates. Separate campaigns vary horizons, audit budgets, fines, operational parameters, noise and the learner type.
+
+\medskip\scriptsize Sources: Course report Section 5 running fleet example; Experiment 71--78.}
+\end{frame}
+
+\begin{frame}[t]{B3 --- Certification frontier calculation}
+\begin{highlightbox}
+\[
+\bar G=247.41\ \mathrm{USD},\qquad
+ f_0>\bar G\left(\frac{N}{\rho b}-1\right).
+\]
+\end{highlightbox}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lll}
+\toprule
+Total audits & Mean quota & Nominal certificate\\\midrule
+50 & $b=1$ & Even $\rho=1$: fine above about 2227 USD\\
+100 & $b=2$ & At 1200 USD: $\rho\ge0.855$\\
+\bottomrule
+\end{tabular}
+\begin{alertbox}
+Strict stagewise guarantee; recompute $\bar G$ when $K$ or margins change.
+\end{alertbox}
+\note{The gain bound is obtained by enumerating feasible capability, rival aggregate and deviation values independently per interval, then summing the maxima. A uniform branch samples from all ten owners, so the mean inclusion floor is the mixture probability times the quota divided by fleet size. Rearranging the strict deterrence inequality gives the fine threshold. These examples use mean pacing over the default horizon; D3 checks the actual remaining budget at every window. Recompute the gain bound after operational changes, and do not interpret an infeasible sufficient condition as an impossibility theorem.
+
+\medskip\scriptsize Sources: Course report Proposition 3, Fig. 5(a), Experiment 75.}
+\end{frame}
+
+\begin{frame}[t]{B4 --- The 19\% noise false-alarm calculation}
+For nominal SD 5 MW, use owner-level $\alpha=0.005$.
+\[
+  Q\sim\chi^2_2,\qquad c=\chi^2_{2,0.995}.
+\]
+After SD doubles, $Q\sim4\chi^2_2$:
+\[
+ \Pr(Q>c)=\exp(-c/8)\approx26.6\%.
+\]
+\begin{alertbox}
+\[
+ 0.713\times26.6\%+0.287\times0.46\%
+ \approx 19\%.
+\]
+\end{alertbox}
+{\small Pooled truthful-owner reports weight the two regimes unequally.}
+\note{The D0 threshold is calibrated using the nominal reference variance. Doubling the actual standard deviation multiplies the nominal standardized squared norm by four, raising the post-midpoint conditional false-alarm probability to 26.6 percent. The reported 19 percent pools truthful reports across the whole episode. Because the strategic learner changes its reporting behavior, the fraction of truthful reports after the midpoint is not one half. The weighted calculation uses the report's 71.3 percent post-midpoint share and the empirical nominal rate as an approximation.
+
+\medskip\scriptsize Sources: Course report Section 7; Experiment 74 and report-number diagnostic.}
+\end{frame}
+
+\begin{frame}[t]{B5 --- Learner details}
+\begin{columns}[T,onlytextwidth]
+\column{.49\textwidth}
+\begin{highlightbox}
+\textbf{Belief learner}
+\begin{itemize}\setlength{\itemsep}{3pt}
+\item Two 55-entry marginals: 0, 5, ..., 270 MW.
+\item 2\% uniform prior mass; exact/censored likelihood.
+\item Audit estimates: rate 0.2.
+\item Myopic net-gain score; exploration 0.08.
+\end{itemize}
+\end{highlightbox}
+\column{.48\textwidth}
+\begin{highlightbox}
+\textbf{Action-value learner}
+\begin{itemize}\setlength{\itemsep}{3pt}
+\item 4 contexts (20 MW threshold), $4\times9$ values.
+\item Observed net settlement $U$.
+\item $Q\leftarrow Q+v^{-1/2}(U-Q)$, visit count $v$.
+\item Exploration 0.12; initial ties favor truth.
+\end{itemize}
+\end{highlightbox}
+\end{columns}
+\note{The belief agent maintains marginal distributions for the rival aggregate rather than estimating every competitor's policy. An exact curtailed award gives a point observation, whereas full acceptance restricts the support. Its audit estimate is action-specific and its payoff score is approximate. The action-value agent compresses the private capability profile to a four-context state and updates the chosen action from observed net settlement. The two agents use different exploration rates, feedback representations and initialization. Neither computes counterfactual payoffs or forward-looking equilibrium continuation values.
+
+\medskip\scriptsize Sources: Course report Section 5; simulation/multi-generator/fleet.py.}
+\end{frame}
+
+
+\begin{frame}[t]{Backup --- Gain observability and weight misspecification}
+	\begin{columns}[T,onlytextwidth]
+		\column{.49\textwidth}
+		\reportfig{57-canonical-blind-geometry}{Experiment 57: whitened common blind region}{4.6cm}{\linewidth}
+		\column{.49\textwidth}
+		\reportfig{59-canonical-weight-misspecification}{Experiment 59: misspecified weights}{4.6cm}{\linewidth}
+	\end{columns}
+	\small A feasible profitable direction omitted from evidence or scoring can remain hidden even as noise vanishes.
+	\note{The geometry illustrates the oracle benchmark. A zero estimated weight on a profitable coordinate differs qualitatively from a small multiplicative error. Sources: Experiments 57 and 59; Proposition 2.}
+\end{frame}
+
+\begin{frame}[t]{Backup --- Predictive calibration under censoring}
+	\begin{columns}[T,onlytextwidth]
+		\column{.49\textwidth}
+		\begin{tikzpicture}
+			\begin{axis}[deckaxis,title={90\% interval coverage},xlabel={Censoring (\%)},ylabel={Coverage (\%)},xmin=0,xmax=100,ymin=0,ymax=105,legend pos=south west]
+				\coverageA \addlegendentry{Tracking}
+				\coverageB \addlegendentry{Empirical}
+				\coverageC \addlegendentry{Frozen prior}
+				\coverageD \addlegendentry{Unconditioned Bayes}
+				\coverageE \addlegendentry{Private Bayes}
+				\coverageF \addlegendentry{Public-wind Bayes}
+				\addplot[gray,dashed] coordinates {(0,90)(100,90)};
+			\end{axis}
+		\end{tikzpicture}
+		\column{.49\textwidth}
+		\begin{tikzpicture}
+			\begin{axis}[deckaxis,title={Randomized PIT},xlabel={PIT at 200 MW},ylabel={Bin frequency (\%)},xmin=0,xmax=1,ymin=0,ymax=50]
+				\pitA \pitB \pitC \pitD \pitE \pitF
+				\addplot[gray,dashed] coordinates {(0,10)(1,10)};
+			\end{axis}
+		\end{tikzpicture}
+	\end{columns}
+	\small Nominal 90\% coverage and uniform randomized probability integral transform are calibration references.
+	\note{Experiment 93 compares six predictors and five capacities. At 200 MW private posterior coverage is 92.13 percent rather than 99.87 percent for the frozen prior. The randomized PIT complements the interval diagnostics.}
+\end{frame}
+
+\begin{frame}[t]{Backup --- Censored Bayesian learning and counterfactual regret}
+	\begin{columns}[T,onlytextwidth]
+		\column{.49\textwidth}
+		\begin{highlightbox}
+			\textbf{Likelihood}\\
+			Exact aggregate: probability mass.\\
+			Censored aggregate: cumulative probability.\\
+			Posterior over structured reporting parameters.
+		\end{highlightbox}
+		\begin{highlightbox}
+			\textbf{Stage oracle}\\
+			Enumerate feasible actions with realized rivals fixed; integrate audit noise and randomization.
+		\end{highlightbox}
+		\column{.49\textwidth}
+		\begin{highlightbox}
+			\textbf{Expected incremental payoff}\\
+			$J=\E[G-\Lambda(G^++f_0)]$.\\[2pt]
+			For $p=\E[\Lambda]=\widehat p$,
+			\[
+				\begin{aligned}
+					\widehat J-J={}&p(\E[G^+]-[\E G]_+)\\
+					&+\operatorname{Cov}(\Lambda,G^+).
+				\end{aligned}
+			\]
+		\end{highlightbox}
+		\small Correcting the positive-part approximation alone has little behavioral effect in Experiment 95.
+	\end{columns}
+	\note{The Bayesian model uses nominal common weather and discrete capabilities. The displayed identity assumes the audit estimate equals the true marginal; otherwise there is an additional risk-estimation term. The oracle computes conditional audit inclusion and compares immediate stage decisions, not dynamic best responses. Sources: Experiments 91--95, report Appendix E.}
+\end{frame}
+
+\begin{frame}[t]{Backup --- Prediction and regret across monitor policies}
+	\centering
+	\begin{tikzpicture}
+		\begin{axis}[deckaxis,width=.44\linewidth,height=2.55cm,at={(0,0)},anchor=south west,title={125 MW: binary},ylabel={Regret},xmin=0,xmax=40,ymin=0,ymax=20,xticklabels=\empty]
+			\regAA \regAB \regAC
+		\end{axis}
+		\begin{axis}[deckaxis,width=.44\linewidth,height=2.55cm,at={(6.5cm,0)},anchor=south west,title={125 MW: adaptive},xmin=0,xmax=40,ymin=0,ymax=20,xticklabels=\empty]
+			\regBA \regBB \regBC
+		\end{axis}
+		\begin{axis}[deckaxis,width=.44\linewidth,height=2.55cm,at={(0,-2.8cm)},anchor=south west,title={175 MW: binary},xlabel={CRPS (MW)},ylabel={Regret},xmin=0,xmax=40,ymin=0,ymax=20]
+			\regCA \regCB \regCC
+		\end{axis}
+		\begin{axis}[deckaxis,width=.44\linewidth,height=2.55cm,at={(6.5cm,-2.8cm)},anchor=south west,title={175 MW: adaptive},xlabel={CRPS (MW)},xmin=0,xmax=40,ymin=0,ymax=20]
+			\regDA \regDB \regDC
+		\end{axis}
+	\end{tikzpicture}
+	{\scriptsize \textcolor{gray}{Tracking (circle)} \quad \textcolor{figUniform}{Empirical (square)} \quad \textcolor{figDone}{Private Bayesian (triangle)}. Regret in USD/owner/window.}
+	\note{All points use original plug-in objectives with matched axes. At 175 MW Bayesian prediction improves CRPS but increases regret relative to empirical prediction under both binary and adaptive ranking. The 125 MW results differ. Source: Experiment 95.}
+\end{frame}
+
+\begin{frame}[t]{Backup --- Public information can increase unrecovered gain}
+	\begin{columns}[T,onlytextwidth]
+		\column{.63\textwidth}
+		\begin{tikzpicture}
+			\begin{axis}[deckaxis,height=4.5cm,ylabel={Exposure (USD/fleet/window)},xmin=-.6,xmax=3.6,ymin=0,xtick={0,1,2,3},xticklabels={Tracking,Empirical,Private Bayes,Public Bayes},xticklabel style={font=\scriptsize,rotate=20,anchor=east}]
+				\targetA \targetB \targetC \targetD
+			\end{axis}
+		\end{tikzpicture}
+		\column{.34\textwidth}
+		\small Adaptive weighted, 175 MW.\\[5pt]
+		Private Bayesian CRPS: 6.24 MW.\\
+		Public-wind Bayesian: 4.42 MW.\\[5pt]
+		Exposure: \hi{24.65 $\to$ 67.00} USD/window.
+	\end{columns}
+	\note{Public-wind prediction conditions on realized aggregate rival capability, not deviations. Improved prediction accompanies increased unrecovered gain in this arm. Source: Experiment 94.}
+\end{frame}
+
+\begin{frame}[t]{Backup --- Monitor weight-learning controls}
+	\begin{highlightbox}
+		100 paired 200-window episodes, one audit per window, both owner learning mechanisms enabled.
+	\end{highlightbox}
+	\begin{itemize}
+		\item Adaptive vs.\ frozen monitor: exposure difference $-618$ USD, interval $[-1272,37]$.
+		\item Midpoint activation: second-half exposure difference $+167$ USD, interval $[-111,444]$.
+		\item Neither comparison establishes additional benefit from adapting weights.
+	\end{itemize}
+	\note{Experiment 88 crosses rival tracking, enforcement learning and monitor weight learning. Experiment 89 activates monitor learning after a shared 100-window prefix. The paired intervals include zero. Sources: report Section 5.3, Experiments 88--89.}
+\end{frame}
+
+\begin{frame}[t]{Backup --- Reference noise and optional auditing}
+	\begin{columns}[T,onlytextwidth]
+		\column{.49\textwidth}
+		\reportfig[trim=393.6bp 0 0 0,clip]{58-canonical-monitor-comparison}{Evasion versus reference noise}{4.1cm}{\linewidth}
+		\column{.49\textwidth}
+		\reportfig[trim=252bp 0 0 0,clip]{report/06-resilience-tradeoff}{Nominal audit count versus contested loss}{4.1cm}{\linewidth}
+	\end{columns}
+	\small Measurement precision and optional audit burden are different operational tradeoffs.
+	\note{The Gaussian oracle evasion value scales with noise SD under the stated assumptions. Optional fleet policies save nominal audits at an exposure cost and do not automatically inherit the forced-policy certificate. Sources: Experiments 58 and 78; report Sections 4 and 7.}
+\end{frame}
+
+
+\begin{frame}[t]{Backup --- Learners adapt and exploit gaps rather than converge\surprise}
+\reportfig{report/02-strategic-learning}{Strategy comparison}{3.35cm}{\linewidth}\begin{itemize}\setlength{\itemsep}{3pt}
+\item Belief learning from censored rival feedback; contextual action-value learning.
+\item The horizon comparison uses separate cold starts; adaptation does not establish convergence.
+\item Partial coverage: all 100 learner pairs exploit the omitted hour (292.50 USD expected gain).
+\item 2\% exploration corrects all 100 wrong priors; regret falls from 425 to 25.67 USD/round.
+\end{itemize}
+\note{Belief learners infer rival claims from exact or censored schedules and estimate audit probabilities. Action-value learners update from their own net settlements. We compare both against truth, random reports, fixed overstatement and the unmonitored Nash policy. The horizon comparison uses cold starts, so falling violations indicate adaptation, not proof of convergence. The omitted-hour experiment shows exploitation of a deliberately blind score. The stationary-prior experiment explains why costly exploration helps: without it, the chosen action provides no information and none of the incorrect priors recover.
+
+\medskip\scriptsize Sources: Course report Strategy comparison, Experiments 65, 67, 71--72. The older composite plot is supplemental.}
+\end{frame}
+
+\begin{frame}[t]{Backup --- Above-Nash payoffs don't mean collusion, and update timing decides convergence\surprise}
+\reportfig{report/03-emergent-behavior}{Emergent behavior}{3.25cm}{\linewidth}\begin{itemize}\setlength{\itemsep}{3pt}
+\item Fee game: 30 MW strictly dominant; joint payoff 1260 vs. 1500 USD under truth.
+\item Identical dispatch: owner-payoff loss is fee transfers, not wasted energy.
+\item Congestion charge: 38 of 49 starts cycle simultaneously; all 49 converge sequentially.
+\item Memory-one Q: \hi{49/50} above Nash; 21/50 on-path and 0/50 all-state tests.
+\end{itemize}
+\note{The fee game is a prisoner's dilemma among owners, with the same delivered energy at truth and at the Nash profile. The charge is a transfer, not a loss of production. A distinct congestion-charge game produces simultaneous best-response cycles; changing the update order is enough to remove those cycles in this benchmark. In the repeated fee game, high realized payoffs alone are insufficient evidence of collusion or equilibrium. The frozen-policy deviation diagnostics test whether unilateral deviations are profitable, on the realized path and across all states.
+
+\medskip\scriptsize Sources: Course report Emergent behavior; Experiments 64 and 66.}
+\end{frame}
+
+\begin{frame}[t]{Backup --- When the defense changes, learners adapt}
+\begin{columns}[T,onlytextwidth]
+\column{.49\textwidth}
+\reportfig[trim=252bp 0 0 0,clip]{report/05-certified-adaptation}{Policy switch}{4.65cm}{\linewidth}
+\column{.47\textwidth}
+{\small D0 $\to$ D2 after window 25}
+\vspace{0.15cm}
+\begin{highlightbox}
+Belief learner\\[2pt]
+\hi{32,082 $\to$ 29,471 USD}
+\end{highlightbox}
+\begin{highlightbox}
+Action-value learner\\[2pt]
+\hi{13,847 $\to$ 11,973 USD}
+\end{highlightbox}
+Fixed overstatement essentially unchanged.
+\end{columns}
+\vfill
+Different enforcement after a common prefix changes learning paths; adaptation, not equilibrium.
+\note{The switch experiment uses the same paired histories through the midpoint and changes only the defense afterward. The belief learner and action-value learner experience different audit outcomes and revise their behavior; their episode exposure falls under the switch. Fixed overstatement does not adapt. Its raw positive gain is unchanged, and recovery changes very little, so its exposure is essentially unchanged. This is stronger evidence of behavioral response to enforcement than a comparison of unrelated runs, but it does not establish convergence or a dynamic equilibrium.
+
+\medskip\scriptsize Sources: Course report Policy switch; Experiment 77.}
+\end{frame}
+
+\begin{frame}[t]{Backup --- Storage turns a detectable deviation into an invisible one\surprise}
+\reportfig{report/07-storage-extension}{Storage comparison}{3.65cm}{\linewidth}\begin{itemize}\setlength{\itemsep}{3pt}
+\item 5 MWh storage: reporting advantage \hi{131 $\to$ 153 USD} for negative-to-positive margins.
+\item Power: aggregate/terminal 0.05; SOC trajectory 0.26; component references 0.64.
+\item What you measure matters more than measuring precisely.
+\end{itemize}
+\note{The storage extension isolates two mechanisms, rather than solving a full fleet game with batteries. A forward energy transfer changes the feasible operating schedule and can increase reporting advantage. Separately, opposite wind and battery deviations preserve aggregate net claims and terminal energy, leaving a blind observation direction. The aggregate-only test therefore has no power above its nominal level. Measuring the state-of-charge trajectory or individual components restores some information. These known-direction diagnostics illustrate the null-space theorem; they do not assign a monetary gain to component ambiguity under aggregate settlement.
+
+\medskip\scriptsize Sources: Course report Storage comparison; Experiments 79--80.}
+\end{frame}
+
+\begin{frame}[t]{Backup --- Prototype}
+\begin{columns}[T,onlytextwidth]
+\column{.67\textwidth}
+\begin{highlightbox}
+\textbf{Python simulation modules}\\
+Clearing/environment $\to$ owner agents $\to$ monitor\\
+Paired-seed scenario runner $\to$ metrics $\to$ Gnuplot
+\end{highlightbox}
+\begin{itemize}\setlength{\itemsep}{3pt}
+\item Configure \texttt{experiments.toml} with Slurm-TUI, or run numbered scripts.
+\item DAT tables, JSON summaries and figure PDFs in \texttt{results/}.
+\item Inclusion probabilities checked within \hi{0.0035} over 50,000 draws.
+\end{itemize}
+\column{.29\textwidth}
+\centering
+\qrcode[height=2.65cm]{https://github.com/subhamsaha1997/wargame}
+\par\smallskip
+{\scriptsize\href{https://github.com/subhamsaha1997/wargame}{github.com/\\subhamsaha1997/wargame}\par}
+\end{columns}
+\note{The repository contains the Python clearing environment, fixed and learning agents, original and revised monitors, scenario definitions, and a paired-seed runner. The experiment IDs correspond to numbered scripts, and experiments.toml provides the Slurm-TUI configuration for cluster runs. Results are stored centrally as numerical DAT tables, JSON diagnostics and Gnuplot-generated figures. We check physical feasibility, audit budgets and conditional inclusion probabilities, including the independent Monte Carlo check shown here. The QR code opens the repository, where the course report and reproducible numerical protocol are available.
+
+\medskip\scriptsize Sources: Course report Section 8; repository README and experiment configuration.}
+\end{frame}
+
+\input{historical-window-backup}

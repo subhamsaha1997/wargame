@@ -1,0 +1,74 @@
+
+\begin{frame}[t]{Economic incentives vary across intervals}
+	\begin{columns}[T,onlytextwidth]
+		\column{.53\textwidth}
+		\reportfig{56-canonical-directional-weights}{Experiment 56: synthetic weekly operating conditions}{5.1cm}{\linewidth}
+		\column{.44\textwidth}
+		\begin{highlightbox}
+			\textbf{Positive margin + congestion}\\
+			Overstatement can win a larger export share.
+		\end{highlightbox}
+		\begin{highlightbox}
+			\textbf{Negative margin}\\
+			Withholding avoids loss-making production.
+		\end{highlightbox}
+		\small Congested overstatement:
+		\[
+			g_t^+=M_t^+\frac{KS_t}{(q_t+S_t)^2}.
+		\]
+		Local gain weights depend on margins, congestion and rival claims.
+	\end{columns}
+	\note{Hold rivals fixed to isolate one strategic owner; this does not mean a physical fleet of size one. Positive margins under congestion and positive rival reports create profitable marginal overstatement. Withholding has its own directional sensitivity. The figure is a controlled weekly example, not the repeated fleet benchmark. Without audits, maximal favorable deviations on a product grid form the stage Nash benchmark. Source: course report Sections 3--4, Lemma 1, Experiment 56.}
+\end{frame}
+
+\begin{frame}[t]{Align the statistical test with economic gain}
+	\begin{columns}[T,onlytextwidth]
+		\column{.54\textwidth}
+		\centering
+		\begin{tikzpicture}[x=.84cm,y=.52cm,font=\scriptsize]
+			\node[anchor=west,text=inknavy] at (0,6.45) {Economic weights $c_t$};
+			\foreach \t/\c in {1/1,2/5,3/2,4/8,5/6,6/1}{
+				\draw[fill=inknavy!75,draw=none] (\t-.72,4.25) rectangle ++(.62,.23*\c);
+				\node[above] at (\t-.41,4.25+.23*\c) {\c};
+				\node at (\t-.41,3.97) {\t};
+			}
+			\draw[slate] (0,4.25)--(6.08,4.25);
+			\node[anchor=west] at (0,3.45) {Deviation A: 5 MW at intervals 1 and 6};
+			\node[anchor=west] at (0,1.70) {Deviation B: 5 MW at intervals 4 and 5};
+			\foreach \t in {1,6}{\draw[fill=figDzero,draw=none] (\t-.72,2.08) rectangle ++(.62,.95);}
+			\foreach \t in {4,5}{\draw[fill=figDzero,draw=none] (\t-.72,.32) rectangle ++(.62,.95);}
+			\draw[slate] (0,2.08)--(6.08,2.08) (0,.32)--(6.08,.32);
+			\node[anchor=east,text=coral] at (6.10,2.95) {\$10};
+			\node[anchor=east,text=coral] at (6.10,1.18) {\$70};
+		\end{tikzpicture}
+		{\scriptsize Illustrative weights (USD/MW), equal deviation norms.}
+		\column{.43\textwidth}
+		\begin{highlightbox}
+			One strategic owner, fixed rivals, known gain direction (oracle).
+			\[
+				G\approx\V{c}^{\top}\V{\delta}.
+			\]
+		\end{highlightbox}
+		Under full observation and zero tolerance,
+		\[
+			Z_c=\frac{\V{c}^{\top}\V{y}}{\sqrt{\V{c}^{\top}\M{\Sigma}\V{c}}}.
+		\]
+		\small $Z_c$ measures evidence of profitable deviation, not merely its magnitude.
+	\end{columns}
+	\begin{alertbox}[top=3pt,bottom=3pt]
+		Identical deviation norms can carry very different economic gains.
+	\end{alertbox}
+	\note{The illustrative nonnegative vectors both have squared Euclidean norm 50 MW squared. Gains are 10 and 70 USD. Under independent equal-variance Gaussian noise the omnibus statistic has identical laws; the aligned statistic has mean proportional to gain. Known weights are an oracle assumption. The practical fleet score is not claimed to be minimax optimal. Source: report Section 4.}
+\end{frame}
+
+\begin{frame}[t]{Gain alignment limits evasion; missing evidence cannot be recovered}
+	\reportfig[trim=0 0 196.8bp 0,clip]{58-canonical-monitor-comparison}{Experiment 58: rejection power and dimension penalty}{3.55cm}{.96\linewidth}
+	\begin{itemize}\setlength{\itemsep}{2pt}
+		\item Gain is identifiable when $\V{c}\in\operatorname{range}(\M{H}^{\top})$; feasible profitable null-space deviations remain hidden.
+		\item Under the stated feasibility assumptions, alignment is minimax; the omnibus-to-aligned evasion ratio grows as $T^{1/4}$ in the box benchmark.
+	\end{itemize}
+	\begin{alertbox}[top=3pt,bottom=3pt]
+		Weekly oracle benchmark ($T=168$): \hi{1565 USD} aligned vs.\ 4494 USD omnibus at the same tolerated detection power.
+	\end{alertbox}
+	\note{The scalar gain test is optimal when gain is identifiable and a least-favorable deviation is feasible. The fourth-root ratio requires full observation, zero tolerance, a nonnegative box and the stated covariance and feasibility assumptions. These are evasion values, not realized equilibrium earnings. The weekly example uses K=40 MW, SD 5 MW, correlated noise. Source: report Section 4, Theorem 1 and Proposition 1; Experiment 58.}
+\end{frame}

@@ -1,0 +1,102 @@
+
+\begin{frame}[t]{The general reporting game}
+	\centering
+	\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+		\foreach \x/\lab in {0/1,4.55/2,9.1/H}{
+			\draw[rounded corners=2pt,draw=inknavy!60,fill=inknavy!4] (\x,0) rectangle ++(4.25,1.15);
+			\node[text=inknavy] at (\x+2.125,.93) {Window $\lab$};
+			\foreach \u/\t in {.15/1,1.15/2,2.15/\cdots,3.15/T}{
+				\draw[draw=inknavy!40,fill=white] (\x+\u,.13) rectangle ++(.9,.52);
+				\node at (\x+\u+.45,.39) {$\t$};
+			}
+			\draw[->,coral] (\x+4.14,0)--++(0,-.35);
+			\node[anchor=east,text=coral] at (\x+4.25,-.52) {Update};
+		}
+		\node[fill=white,text=slate] at (8.96,.58) {$\cdots$};
+	\end{tikzpicture}
+	\begin{columns}[T,onlytextwidth]
+		\column{.48\textwidth}
+		\begin{highlightbox}
+			\textbf{Private capability and report}
+			\[
+				\V{\ell}_i=\V{q}_i+\V{\delta}_i,\quad \V{\delta}_i\in\Set{D}_i(\V{q}_i).
+			\]
+			All owners report their entire vectors simultaneously.
+		\end{highlightbox}
+		\column{.49\textwidth}
+		\begin{highlightbox}
+			\textbf{Proportional allocation}
+			\[
+				k=\min\left\{\ell,\frac{K\ell}{\ell+S}\right\},\quad x=\min\{q,k\}.
+			\]
+			Owners receive settlement; verified violations incur sanctions.
+		\end{highlightbox}
+	\end{columns}
+	\begin{alertbox}[top=3pt,bottom=3pt]
+		$N$ owners, $H$ windows, $T$ intervals per window; no prescribed interval duration or capability law.
+	\end{alertbox}
+	\note{A surveillance window groups operating intervals assessed jointly. Capabilities may depend across owners and time. The interval-integrated margin has units USD/MW. Owners submit their complete reports before receiving current feedback. S denotes the aggregate rival report. The physical capability caps delivery. Source: course report Section 3.}
+\end{frame}
+
+\begin{frame}[t]{Observation, surveillance and enforcement are different problems}
+	\centering
+	\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=stealth]
+		\tikzset{stage/.style={draw=inknavy!60,fill=inknavy!5,rounded corners=2pt,align=center,text width=3.4cm,minimum height=1.4cm}}
+		\node[stage] (obs) at (2.25,2.7) {\textbf{Observation}\\[2pt] $\V{y}_i=\M{H}_i\V{\delta}_i+\V{e}_i$\\{\scriptsize Available evidence}};
+		\node[stage] (scr) at (6.75,2.7) {\textbf{Surveillance}\\[2pt] Score or alarm\\{\scriptsize Aggregate evidence}};
+		\node[stage,draw=coral,fill=blush] (aud) at (11.25,2.7) {\textbf{Enforcement}\\[2pt] $a_{i,k}\in\{0,1\}$\\{\scriptsize Select owners}};
+		\draw[->,coral,thick] (obs)--(scr);
+		\draw[->,coral,thick] (scr)--(aud);
+		\foreach \j in {0,1,2}{
+			\foreach \t in {0,1,2,3,4}{
+				\ifnum\j=1
+					\draw[fill=coral!23,draw=coral] (8.3+.79*\t,.22+.42*\j) rectangle ++(.70,.34);
+				\else
+					\draw[fill=inknavy!7,draw=inknavy!30] (8.3+.79*\t,.22+.42*\j) rectangle ++(.70,.34);
+				\fi
+			}
+		}
+		\node[anchor=east,text=slate,font=\scriptsize] at (8.1,.82) {Owner $i$};
+		\node[text=coral,font=\scriptsize] at (10.23,-.05) {Entire trajectory verified};
+		\node[align=left,text width=6.3cm,anchor=west,font=\small] at (.4,.85) {Observation structure is given.\\Weights do not select time slots.\\Audit budget restricts verification.};
+	\end{tikzpicture}
+	\begin{alertbox}
+		A statistical alarm is neither necessary nor sufficient for an audit under scarce resources.
+	\end{alertbox}
+	\note{The observation matrix specifies observable intervals or linear combinations. The statistical test interprets available evidence. Owner-level audits verify all T coordinates, recover positive unilateral gain and impose a fine on a violation. We do not optimize individual observation time slots. Partial observation is a theoretical benchmark; the fleet has full noisy temporal reference coverage. Source: report Section 3.}
+\end{frame}
+
+\begin{frame}[t]{Information and timing: learn between windows}
+\centering
+\begin{tikzpicture}[x=.95cm,y=1cm,>=stealth,font=\scriptsize]
+\tikzset{timelinebox/.style={draw=inknavy!50,fill=inknavy!5!white,text=inknavy,align=center,text width=1.62cm,minimum height=.85cm}}
+\node[timelinebox] (s1) at (0,0) {Commit};
+\node[timelinebox] (s2) at (2.05,0) {Private\\capabilities};
+\node[timelinebox] (s3) at (4.10,0) {Simultaneous\\reports};
+\node[timelinebox] (s4) at (6.15,0) {Clear/settle};
+\node[timelinebox] (s5) at (8.20,0) {Reference\\evidence};
+\node[timelinebox] (s6) at (10.25,0) {Audit/\\sanction};
+\node[timelinebox] (s7) at (12.30,0) {Update};
+\foreach \a/\b in {1/2,2/3,3/4,4/5,5/6,6/7}
+  \draw[->,coral] (s\a.east)--(s\b.west);
+  \draw[->,coral] (s7.south)--++(0,-.55)-| node[pos=.5,below,text=slate]{Next surveillance window} (s1.south);
+\end{tikzpicture}
+\vspace{0.3cm}
+\begin{columns}[T,onlytextwidth]
+\column{.49\textwidth}
+\begin{highlightbox}
+\textbf{Owner information}\\
+Own capability, accepted schedule, audit indicator and net settlement.
+\end{highlightbox}
+\column{.48\textwidth}
+\begin{highlightbox}
+\textbf{Monitor information}\\
+Reports, reference evidence, verified capabilities and remaining budget.
+\end{highlightbox}
+\end{columns}
+\vfill
+\begin{alertbox}[top=3pt,bottom=3pt]
+Neither side uses future feedback; the current report cannot be changed within the window.
+\end{alertbox}
+\note{The monitor commits to the audit policy, not the realized subset, before capabilities and reports. It selects the subset using evidence afterward. Owners report the complete vector without current rival reports or reference errors. Both sides retain feedback across windows. Source: course report Section 3.}
+\end{frame}
