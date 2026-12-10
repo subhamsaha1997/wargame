@@ -54,3 +54,7 @@ See results/generator_means.csv (12 rows), results/joint_means.csv (84 rows) and
 - In fixed-rivals runs, q-fixed is competitive and learning can worsen prediction/exposure.
 
 These are exploratory nominal-condition results, not a proof of convergence or empirical market calibration. Confidence intervals are paired seed-level t intervals, without multiplicity adjustment. Most allocations are congested and identify the aggregate exactly; lower-congestion and stress tests are not covered by these pilots. Do not interpret aggregate forecast gains as guaranteed strategic or economic gains.
+
+## Supplemental robustness experiments
+
+See [revised findings, theory, tables and five figures](robustness/ANALYSIS.md) and [reproduction instructions](robustness/ROBUSTNESS_README.md). The supplemental campaign adds 2,604 episode executions (217 arms, 12 paired seeds; some controls overlap). The new results qualify the earlier convergence and monitor-learning claims, introduce random-risk and frozen-report controls, and test censoring, adaptation, capability support, noise, and mixed populations. Compressed seed-level results and plotting scripts are included. No main-branch or manuscript changes are intended.
