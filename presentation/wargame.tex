@@ -86,13 +86,13 @@ Our model uses proportional sharing, not actual security-constrained dispatch.
 \begin{frame}[t]{The prototype plays the game one window at a time}
 	\centering
 	\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\small]
-		\tikzset{step/.style={draw=inknavy!50,fill=inknavy!5,rounded corners=2pt,align=center,text width=3.3cm,minimum height=.85cm}}
-		\node[step] (a) at (2.2,1.65) {Draw private\\capabilities};
-		\node[step] (b) at (6.7,1.65) {Simultaneous reports\\and clearing};
-		\node[step] (c) at (11.2,1.65) {Generate reference\\residuals};
-		\node[step,fill=blush,draw=coral] (d) at (11.2,.1) {Audit and sanction};
-		\node[step] (e) at (6.7,.1) {Update owner and\\monitor states};
-		\node[step] (f) at (2.2,.1) {Record window\\and episode metrics};
+		\tikzset{prototypeblock/.style={draw=inknavy!50,fill=inknavy!5,rounded corners=2pt,align=center,text width=3.3cm,minimum height=.85cm}}
+		\node[prototypeblock] (a) at (2.2,1.65) {Draw private\\capabilities};
+		\node[prototypeblock] (b) at (6.7,1.65) {Simultaneous reports\\and clearing};
+		\node[prototypeblock] (c) at (11.2,1.65) {Generate reference\\residuals};
+		\node[prototypeblock,fill=blush,draw=coral] (d) at (11.2,.1) {Audit and sanction};
+		\node[prototypeblock] (e) at (6.7,.1) {Update owner and\\monitor states};
+		\node[prototypeblock] (f) at (2.2,.1) {Record window\\and episode metrics};
 		\draw[->,coral] (a)--(b);
 		\draw[->,coral] (b)--(c);
 		\draw[->,coral] (c)--(d);
