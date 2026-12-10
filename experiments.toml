@@ -427,3 +427,20 @@ command = "python simulation/experiments/91-fleet-rival-prediction.py --runs 100
 [experiments.fleet-decision-quality]
 description = "Predictive and economic decision quality; positive-part payoff ablation."
 command = "python simulation/experiments/92-fleet-decision-quality.py --runs 100 --seed 20261211 --output results/92-fleet-decision-quality-${SLURM_JOB_ID}.dat"
+
+# Confirmatory information and strategic learning controls (93--96).
+[experiments.fleet-information]
+description = "Controlled prediction with matched information structures."
+command = "OPENBLAS_NUM_THREADS=1 python simulation/experiments/93-fleet-information.py --runs 100 --seed 20261212 --output results/93-fleet-information-${SLURM_JOB_ID}.dat"
+
+[experiments.fleet-targeted-learning]
+description = "Predictors under uniform, binary and adaptive auditing."
+command = "OPENBLAS_NUM_THREADS=1 python simulation/experiments/94-fleet-targeted-learning.py --runs 100 --seed 20261212 --output results/94-fleet-targeted-learning-${SLURM_JOB_ID}.dat"
+
+[experiments.fleet-counterfactual-regret]
+description = "Counterfactual regret and payoff approximation."
+command = "OPENBLAS_NUM_THREADS=1 python simulation/experiments/95-fleet-counterfactual-regret.py --runs 100 --seed 20261212 --output results/95-fleet-counterfactual-regret-${SLURM_JOB_ID}.dat"
+
+[experiments.fleet-learning-population]
+description = "Matched opponents and heterogeneous learning populations."
+command = "OPENBLAS_NUM_THREADS=1 python simulation/experiments/96-fleet-learning-population.py --runs 100 --seed 20261212 --output results/96-fleet-learning-population-${SLURM_JOB_ID}.dat"
