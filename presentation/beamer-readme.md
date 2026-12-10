@@ -22,3 +22,5 @@ Detailed speaker notes are embedded in the frames. The supplementary material pr
 The independent interactive HTML presentation is unchanged.
 
 The seven learning frames were checked in a local XeLaTeX preview with the Latin Modern fallback font loaded by file path (the repository theme is unchanged). The full 46-frame deck and presenter-notes build require a complete checkout and a working font database.
+
+Long-deck fix: the theme computes the bounded frame fraction before multiplying by paper width, avoiding TeX's dimension overflow at frame 36 in 16:9 format. This changes no theme styling. Local frame content has also been tightened in response to the LuaLaTeX overfull-box warnings.

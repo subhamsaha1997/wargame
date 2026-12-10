@@ -1,5 +1,10 @@
 \begin{frame}[t]{B1 --- Theorem 1: Minimax gain surveillance}
-{\scriptsize\courseminimax}
+{\scriptsize
+\setlength{\abovedisplayskip}{3pt}
+\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{2pt}
+\courseminimax}
 \note{The key distinction is identification versus precision. If the gain vector has a component in the kernel of the observation map, the corresponding feasible deviations have identical reference distributions. Otherwise the generalized least-squares gain estimate has variance given by the pseudoinverse information matrix. A level-constrained scalar threshold controls the compliant set, and a feasible least-favorable point supplies a matching lower bound for every test. The statement also explains why additional information improves precision only in identifiable directions.
 
 \medskip\scriptsize Sources: Course report Theorem 1 (verbatim shared statement).}
@@ -153,7 +158,7 @@ After SD doubles, $Q\sim4\chi^2_2$:
 			\end{axis}
 		\end{tikzpicture}
 	\end{columns}
-	\small Nominal 90\% coverage and uniform randomized probability integral transform are calibration references.
+	\small Calibration references: 90\% coverage and uniform randomized PIT.
 	\note{Experiment 93 compares six predictors and five capacities. At 200 MW private posterior coverage is 92.13 percent rather than 99.87 percent for the frozen prior. The randomized PIT complements the interval diagnostics.}
 \end{frame}
 

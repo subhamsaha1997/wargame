@@ -1,7 +1,7 @@
 
 \begin{frame}[t]{The general reporting game}
 	\centering
-	\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+	\begin{tikzpicture}[x=1cm,y=.80cm,font=\scriptsize]
 		\foreach \x/\lab in {0/1,4.55/2,9.1/H}{
 			\draw[rounded corners=2pt,draw=inknavy!60,fill=inknavy!4] (\x,0) rectangle ++(4.25,1.15);
 			\node[text=inknavy] at (\x+2.125,.93) {Window $\lab$};
@@ -16,24 +16,24 @@
 	\end{tikzpicture}
 	\begin{columns}[T,onlytextwidth]
 		\column{.48\textwidth}
-		\begin{highlightbox}
-			\textbf{Private capability and report}
+		\begin{highlightbox}[top=3pt,bottom=3pt]
+			\small\textbf{Private capability and report}
 			\[
 				\V{\ell}_i=\V{q}_i+\V{\delta}_i,\quad \V{\delta}_i\in\Set{D}_i(\V{q}_i).
 			\]
-			All owners report their entire vectors simultaneously.
+			Simultaneous full-window reports.
 		\end{highlightbox}
 		\column{.49\textwidth}
-		\begin{highlightbox}
-			\textbf{Proportional allocation}
+		\begin{highlightbox}[top=3pt,bottom=3pt]
+			\small\textbf{Proportional allocation}
 			\[
 				k=\min\left\{\ell,\frac{K\ell}{\ell+S}\right\},\quad x=\min\{q,k\}.
 			\]
-			Owners receive settlement; verified violations incur sanctions.
+			Settlement minus verified sanctions.
 		\end{highlightbox}
 	\end{columns}
 	\begin{alertbox}[top=3pt,bottom=3pt]
-		$N$ owners, $H$ windows, $T$ intervals per window; no prescribed interval duration or capability law.
+		$N$ owners, $H$ windows, $T$ intervals per window; arbitrary interval duration and capability process.
 	\end{alertbox}
 	\note{A surveillance window groups operating intervals assessed jointly. Capabilities may depend across owners and time. The interval-integrated margin has units USD/MW. Owners submit their complete reports before receiving current feedback. S denotes the aggregate rival report. The physical capability caps delivery. Source: course report Section 3.}
 \end{frame}
@@ -68,8 +68,8 @@
 
 \begin{frame}[t]{Information and timing: learn between windows}
 \centering
-\begin{tikzpicture}[x=.95cm,y=1cm,>=stealth,font=\scriptsize]
-\tikzset{timelinebox/.style={draw=inknavy!50,fill=inknavy!5!white,text=inknavy,align=center,text width=1.62cm,minimum height=.85cm}}
+\begin{tikzpicture}[x=.92cm,y=1cm,>=stealth,font=\scriptsize]
+\tikzset{timelinebox/.style={draw=inknavy!50,fill=inknavy!5!white,text=inknavy,align=center,text width=1.52cm,minimum height=.85cm}}
 \node[timelinebox] (s1) at (0,0) {Commit};
 \node[timelinebox] (s2) at (2.05,0) {Private\\capabilities};
 \node[timelinebox] (s3) at (4.10,0) {Simultaneous\\reports};
