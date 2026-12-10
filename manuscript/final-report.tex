@@ -44,10 +44,15 @@ Inspection games study deterrence and inspection timing \cite{avenhaus,inspectio
 We connect these to strategic electricity reporting \cite{shan}, decentralized action-value learning \cite{watkins} and audit commitment.
 
 \section{Game formulation}\label{sec:course-game}
-There are $N$ owners $i\in\Set{N}:=\{1,\ldots,N\}$ and one monitor, with $H$ surveillance windows $k=1,\ldots,H$, each comprising $T$ one-hour intervals $t=1,\ldots,T$.
+\textbf{Players and time.}
+There are $N$ owners $i\in\Set{N}:=\{1,\ldots,N\}$ and one monitor, with $H$ surveillance windows $k=1,\ldots,H$, each comprising $T$ operating intervals $t=1,\ldots,T$.
+A window is the collection of intervals assessed jointly by the monitor; its duration need not be one hour or one day.
 Suppress $k$ within a window.
-Owner $i$ privately observes $\V{q}_i\in\mathbb R_+^T$ and reports $\V{\ell}_i=\V{q}_i+\V{\delta}_i$, with $\V{\delta}_i\in\Set{D}_i(\V{q}_i)$ permitting truth and nonnegative reports.
-Capacity $K>0$ and margins $M_t$ are public.
+
+\textbf{Reporting and clearing.}
+Owner $i$ privately observes $\V{q}_i\in\mathbb R_+^T$ and simultaneously with the other owners reports the entire vector $\V{\ell}_i=\V{q}_i+\V{\delta}_i$, with $\V{\delta}_i\in\Set{D}_i(\V{q}_i)$ permitting truth and nonnegative reports.
+Capabilities may be dependent across owners, intervals and windows.
+Capacity $K>0$ and interval-integrated operating margins $M_t$ (USD/MW) are public and may vary between windows.
 Given rival claims $S_{i,t}=\sum_{j\ne i}\ell_{j,t}$, the schedule and export are
 \begin{equation*}
 	k_{i,t}=\min\left\{\ell_{i,t},\frac{K\ell_{i,t}}{\ell_{i,t}+S_{i,t}}\right\},\qquad x_{i,t}=\min\{q_{i,t},k_{i,t}\}.
@@ -65,28 +70,30 @@ Suppressing $i$ and writing $M_t^\pm=\max\{\pm M_t,0\}$, the positive marginal g
 Overstatement exploits congestion at positive margins with positive rival claims, while withholding avoids negative margins.
 These are local, not finite-deviation gains.
 \ifdefined\CourseReportMainOnly\else See Appendix~\ref{app:course-proofs} for the derivation.\fi
-The stage payoff is $U_i=\sum_t M_t x_{i,t}-a_{i,k}\mathbf{1}_{\{\V{\delta}_i\ne\V{0}\}}(G_i^++f_0)$, where $G_i^+=[G_i]_+$, $a_{i,k}\in\{0,1\}$ indicates an audit and $f_0>0$ is the fine.
+\textbf{Observation and surveillance.}
+Given reports, the monitor receives residual evidence $\V{y}_i=\M{H}_i\V{\delta}_i+\V{e}_i$, where the given observation matrix $\M{H}_i$ specifies observable intervals or their linear combinations.
+Under full observation, $\M{H}_i=\M{I}_T$ and $\V{y}_i=\V{\ell}_i-\V{q}_i^{\mathrm{ref}}$, with reference error $\V{e}_i=\V{q}_i-\V{q}_i^{\mathrm{ref}}$.
+The surveillance test interprets available evidence; selecting observation time slots is outside our scope.
+
+\textbf{Verification and enforcement.}
+An audit $a_{i,k}\in\{0,1\}$ reveals owner $i$'s entire capability vector, not an individual interval.
+The stage payoff is $U_i=\sum_t M_t x_{i,t}-a_{i,k}\mathbf{1}_{\{\V{\delta}_i\ne\V{0}\}}(G_i^++f_0)$, where $G_i^+=[G_i]_+$ and $f_0>0$ is the fine.
 Owners maximize expected cumulative net settlement.
-The monitor observes $\V{q}_i^{\mathrm{ref}}=\V{q}_i+\V{e}_i$, with nominal $\V{e}_i\sim\mathcal N(\V{0},\M{\Sigma}_i)$; audits reveal true capability.
 Exposure $L_k$ (unrecovered positive gain), audit count $A_k$ and budget satisfy
 \begin{equation*}
 	L_k=\sum_i(1-a_{i,k})G_i^+,\quad A_k=\sum_i a_{i,k},\quad B_{k+1}=B_k-A_k,\quad A_k\le\min\{b_{\max},B_k\}.
 \end{equation*}
-Unused energy is $\sum_t[\min\{K,\sum_i q_{i,t}\}-\sum_i x_{i,t}]$ MWh; episode totals sum window metrics.
+Unused energy sums the unused power $\min\{K,\sum_i q_{i,t}\}-\sum_i x_{i,t}$ weighted by interval duration; episode totals sum window metrics.
 
-\textbf{Sequence of events.}
+\textbf{Information and adaptation.}
 The monitor commits to an audit policy before private capabilities are observed.
-Owners report simultaneously using private histories, without current rival reports or reference errors.
-Clearing and settlement follow, then noisy reference measurements, audits and sanctions; both sides update before the next window.
-
-\textbf{Running example.}
-Unless stated otherwise, $N=10$, $H=50$, $T=2$, $K=125$ MW, $\V{M}=(50,-15)$ USD/MWh, $\Set{D}_i=\{-5,0,5\}^2$, $B_1=50$, $b_{\max}=3$, $f_0=1200$ USD and independent reference errors with $\M{\Sigma}_i=25\M{I}_2$.
-Capability in interval $t$ is $10+5((i-1)\bmod 3)$ MW plus 5 MW with probability $0.25+0.5W_t$, independently conditional on fresh common weather $W_t\sim\mathrm{Unif}[0,1]$.
-Two intervals permit mixed-sign deviations and explicit enumeration.
-\ifdefined\CourseReportMainOnly\else Dimensions are detailed in Appendix~\ref{app:course-dimensions}.\fi
+Owners report using private histories, without current rival reports or reference errors.
+Clearing and operating settlement follow, then reference evidence, audit selection and sanctions.
+Owners retain clearing feedback, audit outcomes and net settlement; the monitor retains reports, references and verified capabilities.
+Both may adapt using completed windows before the next reporting decision.
 
 \textbf{Strategic incentives and commitment.}
-For a committed audit policy, truth is a Bayesian Nash equilibrium (BNE) if and only if, against truthful rivals, every owner of each positive-probability capability type satisfies
+In the finite-type stage benchmark, for a fixed public state and committed audit policy, truth is a Bayesian Nash equilibrium (BNE) if and only if, against truthful rivals, every owner of each positive-probability capability type satisfies
 \begin{equation*}
 	\E[G_i-\Lambda_i(G_i^++f_0)\mid\V{q}_i]\leq 0
 \end{equation*}
@@ -94,12 +101,14 @@ for every feasible nonzero deviation, where $\Lambda_i$ is the conditional audit
 We compare feasible commitments rather than optimize over equilibrium responses, and derive a stagewise deterrence guarantee in Section~\ref{sec:course-certified}.
 \ifdefined\CourseReportMainOnly\else See Appendix~\ref{app:course-equilibrium} for the formal equilibrium and commitment benchmarks.\fi
 
-\section{Statistical surveillance: optimality and limitations}\label{sec:course-benchmarks}
-\textbf{Economic incentives.}
-Without audits, maximal overstatement at positive margins and maximal withholding at negative margins are weakly dominant on the product action grid, giving a pure stage Nash benchmark.
+\section{Statistical surveillance of a single strategic owner}\label{sec:course-benchmarks}
+We isolate one strategic owner in a single window, holding rival reports fixed, and suppress owner indices.
+The monitor knows the gain direction in this oracle benchmark.
+On a product deviation grid, maximal overstatement at positive margins and maximal withholding at negative margins are weakly dominant without audits, giving a pure stage Nash benchmark.
 
 \textbf{Statistical limits.}
-For fixed rivals, approximate gain by $\V{c}^\top\V{\delta}$ and observe $\V{y}=\M{H}\V{\delta}+\V{e}$, with $\V{e}\sim\mathcal N(\V{0},\M{\Sigma}_y)$ and positive-definite covariance.
+Approximate gain in the deviation direction of interest by $\V{c}^\top\V{\delta}$, with economic weights from the directional gains above.
+For the given observation matrix $\M{H}$, assume $\V{y}=\M{H}\V{\delta}+\V{e}$ with $\V{e}\sim\mathcal N(\V{0},\M{\Sigma}_y)$ and positive-definite covariance.
 If $\V{c}\notin\operatorname{range}(\M{H}^\top)$, a direction $\V{d}\in\ker\M{H}$ has $\V{c}^\top\V{d}>0$, so feasible violations along it retain gain without changing the observation law.
 Otherwise, define $\M{F}=\M{H}^\top\M{\Sigma}_y^{-1}\M{H}$ and $\sigma_c=(\V{c}^\top\M{F}^+\V{c})^{1/2}$, with $\M{F}^+$ the pseudoinverse.
 For maximum compliant linear gain $g_0$, level $\alpha$, target power $\bar q>\alpha$ and normal quantiles $z_p$, the minimax evasion value (smallest worst-case gain at power at most $\bar q$ among level-$\alpha$ tests) is
@@ -108,21 +117,30 @@ For maximum compliant linear gain $g_0$, level $\alpha$, target power $\bar q>\a
 \end{equation*}
 when the least-favorable violation is feasible; otherwise this is an aligned-test upper bound.
 The aligned test rejects when $\V{c}^\top\M{F}^+\M{H}^\top\M{\Sigma}_y^{-1}\V{y}>g_0+\sigma_c z_{1-\alpha}$.
-Increasing Fisher information reduces or leaves unchanged $\sigma_c$.
+Increasing Fisher information reduces or leaves unchanged $\sigma_c$; alignment cannot recover gain information absent from the observations.
 Under full observation, zero tolerance, a nonnegative deviation box and $\M{\Sigma}\V{c}\ge\V{0}$, omnibus-to-aligned evasion grows as $T^{1/4}$ at fixed $\alpha,\bar q$ along feasible problems.
 \ifdefined\CourseReportMainOnly\else See Theorem~\ref{thm:course-minimax}, Proposition~\ref{prop:course-omnibus} and their proofs in Appendix~\ref{app:course-surveillance}.\fi
 
 \textbf{Statistical tests.}
 Under full observation and zero tolerance, $\V{y}=\V{\delta}+\V{e}$ with covariance $\M{\Sigma}$ and $\sigma_c^2=\V{c}^\top\M{\Sigma}\V{c}$.
-Gain alignment rejects when $\V{c}^\top\V{y}/\sigma_c>z_{1-\alpha}$; Bonferroni splits significance between overstatement and withholding, with the plotted overstatement tail using $z_{1-\alpha/2}$ rather than the union of alarms.
+Gain alignment aggregates residuals across intervals according to marginal economic significance and rejects when $\V{c}^\top\V{y}/\sigma_c>z_{1-\alpha}$.
+Bonferroni splits significance between overstatement and withholding; the plotted overstatement tail uses $z_{1-\alpha/2}$ rather than the union of alarms.
 Omnibus rejects when $\V{y}^\top\M{\Sigma}^{-1}\V{y}>\chi^2_{T,1-\alpha}$, without knowing the gain direction.
 \reportplot{58-canonical-monitor-comparison}{1.85in}{Statistical limits on profitable evasion. Left: rejection probability versus normalized gain $\V{c}^\top\V{\delta}/\sigma_c$; markers are Monte Carlo estimates. Center: omnibus-to-aligned evasion ratio versus monitoring dimension. Right: maximum linear gain at rejection probability at most $0.8$ versus reference noise.}{fig:course-detection}
 Alignment reaches target power at lower gain, with an increasing omnibus dimension penalty (Figure~\ref{fig:course-detection}, left and center).
-For a synthetic week ($T=168$, $K=40$ MW), oracle weights $c_t=g_t^+$, $0\le\delta_t\le60-q_t$ MW, AR(1) correlation $0.7$, reference SD 5 MW and $\alpha=0.05$, aligned and omnibus evasion values are 1564.82 and 4494.33 USD, linear in reference SD (right).
-Private capabilities and rival claims preclude oracle gain alignment in the fleet game; scarce audits also separate detection from enforcement.
-Section~\ref{sec:course-defense} develops practical policies using fixed or learned weights.
-
+In the single-owner weekly benchmark ($T=168$ one-hour intervals, $K=40$ MW), oracle weights $c_t=g_t^+$, $0\le\delta_t\le60-q_t$ MW, AR(1) correlation $0.7$, reference SD 5 MW and $\alpha=0.05$, aligned and omnibus evasion values are 1564.82 and 4494.33 USD, linear in reference SD (right).
 \section{Strategic learning and adaptive surveillance}\label{sec:course-learning}
+Private capabilities and strategic rival claims generally make oracle weights unavailable in the repeated fleet game.
+We use fixed or learned economic proxies to rank owners for scarce audits, separating statistical surveillance from enforcement.
+
+\textbf{Running fleet example.}
+Unless stated otherwise, $N=10$, $H=50$, $T=2$, $K=125$ MW, $\V{M}=(50,-15)$ USD/MWh, $\Set{D}_i=\{-5,0,5\}^2$ MW, $B_1=50$, $b_{\max}=3$ and $f_0=1200$ USD.
+Each interval lasts one hour, giving two-hour windows and 100 operating hours per nominal realization.
+Capability in interval $t$ is $10+5((i-1)\bmod 3)$ MW plus 5 MW with probability $0.25+0.5W_t$, independently across owners conditional on common weather $W_t\sim\mathrm{Unif}[0,1]$ drawn afresh in each interval and window.
+References cover both intervals with independent Gaussian errors of covariance $\M{\Sigma}_i=25\M{I}_2$.
+The repeating margins, discrete capabilities and two-interval reports form a stylized benchmark permitting mixed-sign deviations and exhaustive action evaluation.
+\ifdefined\CourseReportMainOnly\else Dimensions are detailed in Appendix~\ref{app:course-dimensions}.\fi
+
 \subsection{Owner learning}\label{sec:course-owner-learning}
 We compare belief-based and action-value learners with feedback from completed windows; reporting may be unrestricted, overstatement-only or withholding-only.
 
@@ -178,7 +196,7 @@ The omnibus and weighted statistics are
 	Z_{\mathrm{o}}=r_1^2+r_2^2,\qquad Z_{\mathrm{w}}=\frac{\max_{\pm}|wr_1\pm(1-w)r_2|}{\sqrt{w^2+(1-w)^2}},
 \end{equation*}
 where $w\in[0,1]$ is the normalized first-interval economic weight.
-The weighted test uses four signed projections for mixed-sign deviations, unlike the two-direction benchmark.
+The four signed projections accommodate mixed-sign deviations; this practical screening rule is motivated by oracle alignment, not established as minimax optimal.
 Thresholds $h_{\mathrm{o}}=\chi^2_{2,1-\alpha_{\mathrm{F}}/N}$ and $h_{\mathrm{w}}=z_{1-\alpha_{\mathrm{F}}/(4N)}$ bound the probability of any fleet false alarm by $\alpha_{\mathrm{F}}=0.05$ under nominal independent Gaussian noise and predictable weights.
 Audit-ranking scores are
 \begin{equation*}
@@ -192,7 +210,7 @@ Randomly round $b_k=\min\{b_{\max},B_k/(H-k+1)\}$ to quota $m_k$ with mean $b_k$
 With probability $\rho_k$, select a uniform subset of $m_k$ owners; otherwise, select the highest-risk eligible owners, breaking ties randomly.
 Quota distribution and mixture are fixed before reports.
 Forced policies fill the quota; optional policies restrict eligibility only in the ranked branch and may skip audits.
-Alarms need not produce audits and nonalarming owners can be audited; only audits verify capability and trigger sanctions.
+Alarms and audits are distinct: ranking selects owners, not intervals, and only audits verify capability and trigger sanctions.
 
 \textbf{Economic weight learning.}
 The fixed proxy $w^{\mathrm{fixed}}=|M_1|/(|M_1|+|M_2|)$ ignores congestion and rivals.
