@@ -1,0 +1,29 @@
+\documentclass[aspectratio=169,11pt,notheorems,xcolor=table]{beamer}
+\usepackage{booktabs,amsmath,amssymb,amsthm,graphicx,qrcode}
+\usepackage{pgfpages,pgfplots}
+\pgfplotsset{compat=1.18}
+\input{figure-colors}
+\input{learning-figure-data}
+\usetheme{leanmit}
+% Use the main serif font selected by leanmit.
+\usefonttheme{serif}
+\newcommand{\hi}[1]{\textcolor{coral}{\textbf{#1}}}
+\newcommand{\surprise}{\hspace{.35em}\textcolor{coral}{\(\bigstar\)}}
+\newcommand{\reportfig}[5][]{%
+  \par\begingroup\centering
+  \IfFileExists{../results/figures/#2.pdf}{%
+    \includegraphics[width=#5,height=#4,keepaspectratio,#1]{../results/figures/#2.pdf}%
+  }{\fbox{\parbox[c][#4][c]{.88\linewidth}{\centering\color{slate}#3\\[3pt]\scriptsize Original report figure unavailable}}}%
+  \par{\tiny\color{slate}#3}
+  \par\endgroup\vspace{-1mm}
+}
+% The same theorem statements used by the course report; no duplicated math.
+\input{../manuscript/course-theory.tex}
+\ifdefined\ShowNotes
+  \setbeameroption{show notes on second screen=right}
+\else
+  \setbeameroption{hide notes}
+\fi
+\begin{document}
+\input{strategic-learning-slides}
+\end{document}

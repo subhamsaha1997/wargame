@@ -4,6 +4,7 @@ Build the revised 25-frame main deck and 21 backup frames:
 
     make -C presentation
     make -C presentation notes
+    make -C presentation learning-preview  # only the seven new learning slides
 
 The deck retains the existing LeanMIT theme without overrides, the title and general system schematic (with optional local Flaticon icons), and the existing historical-input figures. It follows the revised report: general game, single-owner oracle, specialized fleet, learning, enforcement and window scaling.
 
@@ -19,3 +20,5 @@ The deck retains the existing LeanMIT theme without overrides, the title and gen
 Detailed speaker notes are embedded in the frames. The supplementary material preserves the shared theorem statements, finite-game and coordination results, calibration, regret, policy switches, storage, optional auditing and scalable optimizer. PR #3 pilot results are not included as confirmatory findings.
 
 The independent interactive HTML presentation is unchanged.
+
+The seven learning frames were checked in a local XeLaTeX preview with the Latin Modern fallback font loaded by file path (the repository theme is unchanged). The full 46-frame deck and presenter-notes build require a complete checkout and a working font database.

@@ -31,7 +31,7 @@
 	\note{Nominal episodes last 100 operating hours; the extended learning experiments use 400 hours. The margin pattern repeats and weather has no temporal persistence. Learning resets between independent Monte Carlo episodes. Source: report Section 5 running fleet example.}
 \end{frame}
 
-\begin{frame}[t]{Owners learn opportunities and enforcement from different feedback}
+\begin{frame}[t]{Owners learn opportunities and enforcement risk}
 	\begin{columns}[T,onlytextwidth]
 		\column{.48\textwidth}
 		\begin{highlightbox}
@@ -44,7 +44,7 @@
 			\[
 				S\leq K-\ell.
 			\]
-			Tracking, empirical counts or Bayesian likelihood.
+			Update tracking, empirical or Bayesian beliefs.
 		\end{highlightbox}
 		\column{.49\textwidth}
 		\begin{highlightbox}
@@ -53,17 +53,12 @@
 			\[
 				\widehat p^+=(1-\eta_{\mathrm e})\widehat p+\eta_{\mathrm e}a.
 			\]
-			From 10\% at $\eta_{\mathrm e}=0.2$:
-			\[
-				\begin{array}{ll}
-					\text{Audit:}&28\%,\\
-					\text{No audit:}&8\%.
-				\end{array}
-			\]
+			From 10\% at $\eta_{\mathrm e}=0.2$:\\
+			Audit $\to$ 28\%; no audit $\to$ 8\%.
 		\end{highlightbox}
 	\end{columns}
 	\begin{alertbox}[top=3pt,bottom=3pt]
-		Choose a report using estimated gain and audit risk, or learn action values directly from net settlement.
+		Use estimated gain and audit risk, or learn action values directly from settlement.
 	\end{alertbox}
 	\note{For example, at K=125 MW, a report of 20 MW with an award of 15 MW reveals S=146.67 MW in a continuous illustration. A full award instead gives S at most 105 MW. In the discrete benchmark exact and censored observations supply masses and cumulative likelihoods. The belief learner uses a plug-in net gain; the alternative learner uses contextual action values. Neither solves a dynamic equilibrium. Source: report Section 5.1.}
 \end{frame}
@@ -96,7 +91,7 @@
 	\begin{columns}[T,onlytextwidth]
 		\column{.49\textwidth}
 		\begin{tikzpicture}
-			\begin{axis}[deckaxis,title={Violation frequency},xlabel={Window},ylabel={Violations (\%)},xmin=0,xmax=200,ymin=0,ymax=105,legend style={at={(.97,.68)},anchor=east}]
+			\begin{axis}[deckaxis,title={Violation frequency},xlabel={Window},ylabel={Violations (\%)},xmin=0,xmax=200,ymin=0,ymax=105,legend style={at={(.97,.47)},anchor=east}]
 				\riskA \addlegendentry{Known}
 				\riskB \addlegendentry{Exponential}
 				\riskC \addlegendentry{Empirical}
@@ -123,12 +118,8 @@
 	\begin{columns}[T,onlytextwidth]
 		\column{.49\textwidth}
 		\begin{tikzpicture}
-			\begin{axis}[deckaxis,title={Prediction error},xlabel={Censored observations (\%)},ylabel={CRPS (MW)},xmin=0,xmax=100,ymin=0,ymax=42,legend pos=north west]
-				\crpsA \addlegendentry{Tracking}
-				\crpsB \addlegendentry{Empirical}
-				\crpsC \addlegendentry{Frozen prior}
-				\crpsE \addlegendentry{Private Bayesian}
-				\crpsF \addlegendentry{Public-wind Bayesian}
+			\begin{axis}[deckaxis,title={Prediction error},xlabel={Censored observations (\%)},ylabel={CRPS (MW)},xmin=0,xmax=100,ymin=0,ymax=42]
+				\crpsA \crpsB \crpsC \crpsE \crpsF
 			\end{axis}
 		\end{tikzpicture}
 		\column{.49\textwidth}
@@ -138,6 +129,7 @@
 			\end{axis}
 		\end{tikzpicture}
 	\end{columns}
+	{\scriptsize\textcolor{gray}{Tracking} \quad \textcolor{figUniform}{Empirical} \quad \textcolor{figDzero}{Frozen prior} \quad \textcolor{figDone}{Private Bayesian} \quad \textcolor{figDtwo}{Public-wind Bayesian}\par}
 	\begin{alertbox}[top=3pt,bottom=3pt]
 		At 97.64\% censoring: frozen prior and private Bayesian CRPS both 9.80 MW; posterior intervals are sharper (90 vs.\ 56 MW).
 	\end{alertbox}
@@ -171,10 +163,8 @@
 	\begin{columns}[T,onlytextwidth]
 		\column{.49\textwidth}
 		\begin{tikzpicture}
-			\begin{axis}[deckaxis,title={Focal owner},xlabel={Designated learning owners},ylabel={Settlement (USD/window)},xtick={1,3,5,7,10},xmin=.7,xmax=10.3,ymin=150,ymax=420,legend pos=north east]
-				\focalA \addlegendentry{Truthful rivals}
-				\focalB \addlegendentry{Random rivals}
-				\focalC \addlegendentry{Fixed strategic rivals}
+			\begin{axis}[deckaxis,title={Focal owner},xlabel={Designated learning owners},ylabel={Settlement (USD/window)},xtick={1,3,5,7,10},xmin=.7,xmax=10.3,ymin=150,ymax=420]
+				\focalA \focalB \focalC
 				\focalD \focalE \focalF
 			\end{axis}
 		\end{tikzpicture}
@@ -185,7 +175,7 @@
 			\end{axis}
 		\end{tikzpicture}
 	\end{columns}
-	{\scriptsize Solid: Bayesian focal learner; dashed: frozen focal control.}
+	{\scriptsize\textcolor{figUniform}{Truthful rivals} \quad \textcolor{figDzero}{Random rivals} \quad \textcolor{figDone}{Fixed strategic rivals}\par Solid: Bayesian focal learner; dashed: frozen focal control.}
 	\begin{alertbox}[top=3pt,bottom=3pt]
 		With random-reporting remaining rivals, focal earnings fall from \hi{367.14} to \hi{252.65} USD/window as learning spreads.
 	\end{alertbox}
