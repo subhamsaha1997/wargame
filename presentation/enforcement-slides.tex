@@ -38,12 +38,12 @@
 \begin{frame}[t]{Continuous prioritization captures much of the monitoring benefit}
 	\reportfig{report/04-resource-allocation}{Audit budget and ranking ablation, 100 paired episodes}{3.8cm}{\linewidth}
 	\begin{highlightbox}[top=3pt,bottom=3pt]
-		\small At 50 audits, adaptive weighted reduces exposure by 18.1\% vs.\ binary omnibus.
+		\small At 50 audits, continuous omnibus cuts exposure from 32.1 to 26.7 kUSD; learned weights reach 26.3 kUSD (difference not established).
 	\end{highlightbox}
 	\begin{alertbox}[top=3pt,bottom=3pt]
 		\small At 100 audits, \hi{continuous omnibus 1431 USD} beats adaptive 1517 and fixed 1521 USD (uniform 2164 USD).
 	\end{alertbox}
-	\note{At budget 50 adaptive weighted reduces exposure by 7727 USD versus uniform, paired interval [-8663,-6791]. At 100 audits continuous omnibus performs better than weighted policies in this benchmark. Adding monitor learning to joint owner learning changes exposure by -618 USD, interval [-1272,37]; midpoint activation is also inconclusive. Distinguish continuous ranking from parameter learning. Sources: report Section 5.3, Experiments 73, 76, 88--89.}
+	\note{Experiment 76 now compares seven rules at 25, 50 and 100 audits. At 50, continuous omnibus reduces exposure by 5382 USD vs binary alarms, paired interval [-6147,-4617]. Learned minus continuous is -422 USD [-931,87] at 50 and -76 USD [-395,242] at 25. At 100, continuous omnibus beats learned weights by 85 USD [22,149]. Adding monitor learning to joint owner learning changes exposure by -618 USD, interval [-1272,37]; midpoint activation is also inconclusive. Distinguish continuous ranking from parameter learning. Sources: report Section 5.3, Experiments 73, 76, 88--89.}
 \end{frame}
 
 \begin{frame}[t]{When can truthful reporting be guaranteed?}

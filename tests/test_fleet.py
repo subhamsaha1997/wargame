@@ -20,6 +20,13 @@ class FleetTests(unittest.TestCase):
                 before = output.read_text()
                 p = json.loads(output.with_suffix('.json').read_text())
                 self.assertEqual(p['runs'],2)
+                if script.name.startswith('76-'):
+                    self.assertEqual(len(p['summary']),21)
+                    self.assertEqual({(r['budget'],r['defense']) for r in p['summary']},
+                                     {(b,d) for b in (25,50,100) for d in
+                                      ('uniform','D0','omnibus-risk','weighted-uniform','D1','D2','D3')})
+                    self.assertEqual(len(p['ranking_contrasts']),12)
+                    self.assertEqual({r['budget'] for r in p['ranking_contrasts']},{25,50,100})
                 for row in p['summary']:
                     self.assertLessEqual(row['audits'],row['budget'])
                     if not row['defense'].startswith('optional-'):

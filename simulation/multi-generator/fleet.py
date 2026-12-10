@@ -53,7 +53,7 @@ def arms_for(number):
     if number == 75:
         return [('belief',d,'stationary',50,b,f) for f in (600,1200,2400) for b in (50,100,150) for d in ('D2','D3')]
     if number == 76:
-        return [('belief',d,'stationary',50,100,1200) for d in ('uniform','D0','omnibus-risk','weighted-uniform','D1','D2','D3')]
+        return [('belief',d,'stationary',50,b,1200) for b in (25,50,100) for d in ('uniform','D0','omnibus-risk','weighted-uniform','D1','D2','D3')]
     if number == 77:
         return [(p,'D0',s,50,50,1200) for p in ('fixed','belief','q','over','under') for s in ('stationary','defense-switch')]
     if number == 78:
@@ -204,4 +204,15 @@ def campaign(number,runs=100,seed=20261210):
     for i,a in enumerate(arms):
         j=next(j for j,b in enumerate(arms) if (b[0]==a[0] and b[2]=='stationary' if number==77 else b[2]==a[2]) and b[3:]==a[3:])
         contrasts.append(dict(id=i,reference=j,unrecovered=interval([x-y for x,y in zip(losses_by_arm[i],losses_by_arm[j])])))
-    return dict(summary=summary,contrasts=contrasts)
+    result = dict(summary=summary,contrasts=contrasts)
+    if number == 76:
+        # Within-budget paired differences, always treatment minus reference.
+        lookup = {(a[4], a[1]): i for i, a in enumerate(arms)}
+        pairs = (('omnibus-risk','D0'), ('D1','omnibus-risk'),
+                 ('D2','D1'), ('D2','omnibus-risk'))
+        result['ranking_contrasts'] = [
+            dict(budget=b, policy=d, reference=ref,
+                 difference=interval([x-y for x,y in zip(
+                     losses_by_arm[lookup[b,d]], losses_by_arm[lookup[b,ref]])]))
+            for b in (25,50,100) for d,ref in pairs]
+    return result
