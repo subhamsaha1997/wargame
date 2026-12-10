@@ -109,7 +109,7 @@
 \setbeamertemplate{footline}{%
 	\begin{tikzpicture}[remember picture,overlay]
 		\pgfmathsetlengthmacro{\progresswidth}{%
-			\paperwidth * \insertframenumber / \inserttotalframenumber}
+			\paperwidth * min(1,\insertframenumber / max(1,\inserttotalframenumber))}
 		\fill[linen] (current page.south west)
 		rectangle ([yshift=1.25pt]current page.south east);
 		\fill[coral] (current page.south west)
