@@ -1,0 +1,49 @@
+# script=50-unknown-gain-weights.py seed=20261207 draws=20000 runs=200
+# numpy=2.3.5 alpha=0.05 target_power=0.8
+# Panel 0: c=(1,.6,.25,0); Sigma=sigma^2 I, tau=0; deviation box [0,10]^4. LP solutions cross-checked by fractional knapsack.
+# Missed-coordinate proxy=(1,.2,0,0); envelope=c*(1,1.1,1.25,1). Theoretical comparison, not empirical calibration.
+# Panel 1: iid equally likely synthetic regimes, binary pre-report feature with 80% accuracy and independent audit probability 0.2.
+# Audits reveal true weights after each past window; feature-specific posterior mean uses one prior pseudocount; no current/future information.
+# Each checkpoint evaluates the exact expected future evasion ratio over independent regime/feature outcomes; 200 independent training histories.
+# Error bars are normal 95% intervals across training histories; --runs controls their number.
+# column 1: panel-0-controlled-1-learning
+# column 2: weight-method
+# column 3: sigma-or-past-windows
+# column 4: evasion-or-ratio
+# column 5: MC-mean-low95
+# column 6: MC-mean-high95
+# column 7: witness-delta1
+# column 8: witness-delta2
+# column 9: witness-delta3
+# column 10: witness-delta4
+0 0 0.1 0.296558386537 nan nan 0.296558386537 0 0 0
+0 0 0.25 0.741395966343 nan nan 0.741395966343 0 0 0
+0 0 0.5 1.48279193269 nan nan 1.48279193269 0 0 0
+0 0 1 2.96558386537 nan nan 2.96558386537 0 0 0
+0 0 2 5.93116773074 nan nan 5.93116773074 0 0 0
+0 1 0.1 0.30788706561 nan nan 0.30788706561 0 0 0
+0 1 0.25 0.769717664024 nan nan 0.769717664024 0 0 0
+0 1 0.5 1.53943532805 nan nan 1.53943532805 0 0 0
+0 1 1 3.0788706561 nan nan 3.0788706561 0 0 0
+0 1 2 6.15774131219 nan nan 6.15774131219 0 0 0
+0 2 0.1 3.26071503003 nan nan 0 1.26785838339 10 0
+0 2 0.25 4.40178757508 nan nan 0 3.16964595847 10 0
+0 2 0.5 6.30357515016 nan nan 0 6.33929191694 10 0
+0 2 1 9.03571676677 nan nan 0.535716766774 10 10 0
+0 2 2 11.5714335335 nan nan 3.07143353355 10 10 0
+1 0 0 1.46135829901 1.46135829901 1.46135829901 nan nan nan nan
+1 0 5 1.46135829901 1.46135829901 1.46135829901 nan nan nan nan
+1 0 10 1.46135829901 1.46135829901 1.46135829901 nan nan nan nan
+1 0 20 1.46135829901 1.46135829901 1.46135829901 nan nan nan nan
+1 0 50 1.46135829901 1.46135829901 1.46135829901 nan nan nan nan
+1 0 100 1.46135829901 1.46135829901 1.46135829901 nan nan nan nan
+1 0 200 1.46135829901 1.46135829901 1.46135829901 nan nan nan nan
+1 0 400 1.46135829901 1.46135829901 1.46135829901 nan nan nan nan
+1 1 0 1.46135829901 1.46135829901 1.46135829901 nan nan nan nan
+1 1 5 1.48445609021 1.46653047299 1.50238170743 nan nan nan nan
+1 1 10 1.49610752303 1.47547351956 1.51674152651 nan nan nan nan
+1 1 20 1.50854730947 1.48440323303 1.5326913859 nan nan nan nan
+1 1 50 1.48517667836 1.46375004147 1.50660331524 nan nan nan nan
+1 1 100 1.44048711816 1.43076339257 1.45021084375 nan nan nan nan
+1 1 200 1.42149931512 1.41402947114 1.4289691591 nan nan nan nan
+1 1 400 1.41614731852 1.41070926219 1.42158537485 nan nan nan nan

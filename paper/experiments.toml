@@ -1,0 +1,36 @@
+schema_version = 1
+
+[project]
+name = "Generator-monitor manuscript numerical experiments"
+
+[defaults]
+directory = "."
+partition = "mit_normal"
+nodes = 1
+tasks = 1
+cpus = 1
+memory = "2G"
+time = "01:00:00"
+requeue = false
+env_type = "module"
+env_module = "miniforge"
+
+[experiments.manuscript-reporting-incentives]
+description = "Exact, signed local, and truncated directional gains."
+command = "python paper/experiments/48-reporting-incentives.py --draws 20000 --runs 200 --seed 20261207 --output paper/results/48-reporting-incentives-${SLURM_JOB_ID}.dat --figure paper/figures/48-reporting-incentives-${SLURM_JOB_ID}.pdf"
+
+[experiments.manuscript-observability-frontier]
+description = "Aligned, cone and omnibus blind-set frontiers with Monte Carlo checks."
+command = "python paper/experiments/49-observability-frontier.py --draws 20000 --runs 200 --seed 20261207 --output paper/results/49-observability-frontier-${SLURM_JOB_ID}.dat --figure paper/figures/49-observability-frontier-${SLURM_JOB_ID}.pdf"
+
+[experiments.manuscript-unknown-weights]
+description = "Predictable-weight error and learning from previous randomized audits."
+command = "python paper/experiments/50-unknown-gain-weights.py --draws 20000 --runs 200 --seed 20261207 --output paper/results/50-unknown-gain-weights-${SLURM_JOB_ID}.dat --figure paper/figures/50-unknown-gain-weights-${SLURM_JOB_ID}.pdf"
+
+[experiments.manuscript-enforcement-game]
+description = "Deterrent fines and conditional stealth substitution."
+command = "python paper/experiments/51-enforcement-game.py --draws 20000 --runs 200 --seed 20261207 --output paper/results/51-enforcement-game-${SLURM_JOB_ID}.dat --figure paper/figures/51-enforcement-game-${SLURM_JOB_ID}.pdf"
+
+[experiments.manuscript-component-observability]
+description = "Aggregate and component monitoring for a feasible fixed-mode SOC trajectory."
+command = "python paper/experiments/52-feasible-component-observability.py --draws 20000 --runs 200 --seed 20261207 --output paper/results/52-feasible-component-observability-${SLURM_JOB_ID}.dat --figure paper/figures/52-feasible-component-observability-${SLURM_JOB_ID}.pdf"
