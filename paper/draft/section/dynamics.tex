@@ -1,0 +1,102 @@
+\section{Learning in the fleet}\label{sec:dynamics}
+At the beginning of each window, each owner forms a distribution over rival totals for each hour and an audit probability estimate $\hat p_i(d)$ for each feasible deviation.
+Let $\bar G_i(d)$ denote~\eqref{eq:gain} averaged under its forecast.
+The owner scores truth at zero and other actions by
+\begin{equation}\label{eq:score}
+ J_i(d)=\bar G_i(d)-\hat p_i(d)\big(F+\pos{\bar G_i(d)}\big).
+\end{equation}
+It maximizes this score, breaking ties in a fixed order with truth first, except for an independent probability $\epsilon=0.08$ of uniform exploration.
+This is a myopic approximation.
+Even for independent audits the expected clawback uses $\E[\pos{G_i}]$.
+We also integrate this term under the product of the two forecast marginals.
+Under ranked audits, gain and selection may covary, so the integrated version alone need not give the true expected payoff.
+
+\subsection{Updating rival forecasts}
+The synthetic grid $\mathcal S=\{0,5,\ldots,270\}$ MW covers every rival total.
+Let $C$ be the set consistent with the owner's report and award in Proposition~\ref{prop:award}.
+For a discrete distribution $b$, write $b_C$ for its conditional law on $C$.
+The \emph{tracker} starts uniformly and replaces $b$ by $(0.98b+0.02u)_C$, with $u$ uniform.
+Exact feedback concentrates this distribution on a single grid point.
+The \emph{empirical} estimator instead maintains counts initially equal to $u$, adds $b_C$ to them, and normalizes the cumulative counts.
+These are heuristics for changing and censored observations.
+A zero request leaves beliefs unchanged.
+
+The \emph{structured} forecast models each rival's deviation in the hour as an independent draw from $(-5,0,5)$ with probabilities $(\theta_-,1-\theta_--\theta_+,\theta_+)$.
+It places equal prior mass on the quarter-grid points of the probability simplex and the uniform triple.
+For each parameter it convolves the nine rival laws conditional on common weather and then integrates over weather conditional on own capability.
+Denote the resulting aggregate mass function by $f_\theta(s\mid q_i)$.
+After an award, the posterior update is
+\[
+ \pi'(\theta)\ \propto\ \pi(\theta)\sum_{s\in C}f_\theta(s\mid q_i).
+\]
+The prediction before each update mixes these laws using $\pi$.
+A frozen prior uses the same capability conditioning without updating $\pi$.
+A separate control updates the weights using a law marginalized over own capability.
+The model includes the exogenous uniform reporting process by construction.
+Endogenous reporting can violate its independence assumptions.
+
+\subsection{Audit learning and persistence}
+All synthetic estimates start at $p_0=0.1$.
+The exponential learner updates only its chosen action $d$ after observing its own selection indicator,
+\begin{equation}\label{eq:risk}
+ \hat p'_i(d)=0.8\hat p_i(d)+0.2 A_i .
+\end{equation}
+A large estimate can discourage the very action that would generate another observation.
+The following bound isolates the time scale of this effect.
+
+\begin{proposition}[Reconsidering a deviation]\label{prop:memory}
+Suppose $M=(50,-15)$, $F=1200$, all nine actions remain feasible, and the owner follows~\eqref{eq:score}--\eqref{eq:risk}.
+If a nonzero action with current estimate $0.1$ is audited, it cannot be chosen greedily until at least two further exploratory selections of that same action.
+The expected number of subsequent windows through the second such selection is $18/\epsilon$.
+\end{proposition}
+\begin{proof}
+For fixed $s$, the map $\ell\mapsto x(q,\ell,s)$ is nondecreasing and 1-Lipschitz.
+Its slope on the binding branch is $Ks/(\ell+s)^2\le1$, and clipping preserves the bound.
+Consequently $\bar G_i(d)\le5(50+15)=325$.
+Any estimate above $325/(1200+325)\approx0.2131$ gives a strictly negative score for every possible forecast.
+The audit raises the estimate to $0.28$.
+An unselected action retains this estimate, and even a subsequent unaudited selection leaves at least $0.224$.
+Both values exclude greedy choice.
+The probability of selecting this action by exploration is $\epsilon/9$ independently each window, so the sum of the first two waiting times has the claimed mean.
+\end{proof}
+
+At the nominal exploration rate this waiting time is 225 windows, longer than our main synthetic horizon.
+The result conditions on the pre-audit estimate and concerns a single action.
+Other profitable actions may still be selected.
+We test its relevance by letting each \emph{unused} estimate move toward its initial value by a fraction $\lambda$ per window,
+$\hat p'_i(d)=(1-\lambda)\hat p_i(d)+\lambda p_0$.
+This intervention changes how long evidence persists without supplying additional audit observations.
+
+\subsection{The monitor's update}
+A noisy reference gives standardized discrepancies $z_{it}=d_{it}/5+\xi_{it}$, where the $\xi_{it}$ are independent standard normals.
+The monitor draws a uniform ranking with probability $0.1$ and otherwise ranks by a chosen score with random ties.
+The binary rule ranks $\ind\{\|z_i\|_2^2>-2\log(0.05/N)\}$.
+The continuous norm rule ranks $\|z_i\|_2$.
+The weighted rule ranks
+\[
+ T_i(w)=\frac{w|z_{i1}|+(1-w)|z_{i2}|}{\sqrt{w^2+(1-w)^2}} .
+\]
+A common increasing transformation of this score in the implementation leaves the ranking unchanged.
+The threshold controls a reference alarm event under the assumed Gaussian model.
+A budgeted audit can occur without an alarm.
+
+The monitor can use equal weights, normalized absolute margins, or learn a sensitivity for each owner and hour.
+For a verified owner let $s=S_{it}$ and define the label
+\[
+ c_{it}=\begin{cases}
+ 0 & q_{it}=0,\\
+ |M_t|Ks/(q_{it}+s)^2 & q_{it}+s>K,\\
+ \max(-M_t,0) & \text{otherwise}.
+ \end{cases}
+\]
+This proxy measures a local gain opportunity and uses the uncongested convention at equality.
+With $\rho_i$ the conditional inclusion probability given ranks and pacing information, the monitor updates audited entries only,
+\[
+ u'_{it}=0.9u_{it}+0.1c_{it}/\rho_i,\qquad
+ v'_{it}=0.9v_{it}+0.1/\rho_i .
+\]
+Both start at one.
+The first hour's share of the two ratios $u_{it}/v_{it}$ sets the next weight, clipped to $[0.15,0.85]$.
+The margin rule uses the same clipping and defaults to equal weights when both margins vanish.
+The update is a discounted heuristic with selective observations.
+We assess its value against fixed rankings at the same audit budget.

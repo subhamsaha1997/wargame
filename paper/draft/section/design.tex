@@ -1,0 +1,53 @@
+\section{Experimental design}\label{sec:design}
+We run 100 paired Monte Carlo episodes per treatment.
+Within each experiment we reset common random streams across treatments, preserving the exogenous draws even when strategic histories diverge.
+Each reported interval uses the sample standard deviation of the 100 within-episode differences divided by $\sqrt{100}$ and multiplied by $1.96$ on either side of the mean.
+The intervals describe Monte Carlo error conditional on the specified model.
+They are pointwise, with no correction for multiple comparisons.
+We treat the episode as the sampling unit because owners interact within each window and carry estimates across time.
+
+\paragraph{Synthetic fleet.}
+There are ten owners, indexed here from $i=1$ to $10$.
+For each hour draw a common high-wind probability $W$ uniformly on $[0.25,0.75]$.
+Conditional on $W$, each owner independently adds 5 MW with probability $W$ to its base $10+5((i-1)\bmod 3)$ MW.
+Draws are independent across hours.
+The margins are $(50,-15)$ USD/MWh and the fine is USD 1200.
+Unless varied, $K=125$ MW and the monitor audits exactly one owner in each of 200 windows.
+Thus a uniform audit selects each owner with probability $0.1$.
+This probability is conditional on any action in the uniform experiment.
+Under ranking it is only a fleet average.
+
+\paragraph{Information and choice.}
+We first simulate the stationary example over 2000 rounds.
+In the fleet prediction experiment, all owners choose uniform random actions on the same exogenous paths for every forecast method and capacity.
+We evaluate the forecast before observing the current award using the continuous ranked probability score (CRPS)~\cite{gneiting}.
+For forecast CDF $B_i$ on our 5 MW grid, this equals
+\[
+ 5\sum_{s\in\mathcal S}\big(B_i(s)-\ind\{S_i\le s\}\big)^2 .
+\]
+Lower values indicate better distributional predictions.
+A separate experiment lets every owner act on its forecasts under known uniform audits.
+For each realized rival profile the evaluator computes
+\[
+ V_i(d)=G_i(d,S_i)-0.1\ind\{d\ne0\}\big(F+\pos{G_i(d,S_i)}\big)
+\]
+and records $\max_d V_i(d)-V_i(d_i^{\rm greedy})$ before exploration.
+This one-window regret uses an evaluator with access to rivals' current reports.
+It bounds the value of better contemporaneous decisions on the realized path.
+Changing all owners' forecasts can change that path, so the comparison is between populations of policies.
+
+\paragraph{Enforcement and adaptation.}
+We compare known risk with four estimators under the same uniform audit process.
+They use the chosen action's audit history through an exponential update, an empirical frequency, a Beta$(1,9)$ posterior mean, or a single Beta$(1,9)$ posterior mean pooled across actions.
+All use the tracker and~\eqref{eq:score}.
+A separate seed tests idle shrinkage with $\lambda\in\{0,0.01,0.05,0.20\}$.
+Finally, with weighted ranking we cross three binary switches for rival tracking, exponential enforcement learning and monitor weight learning.
+Disabled switches freeze the uniform grid prior, initial audit estimate and equal weights, respectively.
+Uniform exploration alone generates deviations with probability $0.08(8/9)=7.11\%$ when the greedy policy is always truthful.
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{figures/feedback.pdf}
+\caption{Learning under two observation mechanisms. Left, posterior mass on the incorrect stationary rival law in the two-owner example. Right, rival forecast scores for the ten-owner fleet under common random reports. The updated and frozen structured forecasts nearly coincide at 200 MW. Each curve averages 100 episodes.}
+\Description{Exploration moves posterior mass away from the incorrect law. Empirical prediction worsens with capacity. The structured forecasts stay near 9 to 10 MW.}
+\label{fig:information}
+\end{figure*}

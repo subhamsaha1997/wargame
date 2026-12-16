@@ -1,0 +1,50 @@
+# Uniform audit p=0.1. Rates averaged over owner-windows. Unrecovered gain per episode.
+# {"number": 90, "seed": 20261211, "runs": 100, "horizon": 200}
+# Episode means and paired differences (arm minus baseline).
+# Normal 95% Monte Carlo intervals over independent episodes. Short runs are diagnostic.
+# arm baseline metric estimate lower upper
+known - violation 0.986225 0.9857621058 0.9866878942
+known - greedy_violation 0.99494 0.9948672479 0.9950127521
+known - selected_risk 0.1 0.1 0.1
+known - avoided_risk 0.1 0.1 0.1
+known - unrecovered_usd 339924.1535 339488.9932 340359.3137
+ema - violation 0.233315 0.2283598042 0.2382701958
+ema known violation -0.75291 -0.7578641919 -0.7479558081
+ema - greedy_violation 0.17672 0.1718189841 0.1816210159
+ema known greedy_violation -0.81822 -0.8231138849 -0.8133261151
+ema - selected_risk 0.0917683996 0.09148760701 0.09204919218
+ema known selected_risk -0.008231600405 -0.008512392992 -0.007950807818
+ema - avoided_risk 0.1349951099 0.1341511486 0.1358390711
+ema known avoided_risk 0.03499510985 0.03415114859 0.03583907111
+ema - unrecovered_usd 52879.00347 51358.30998 54399.69696
+ema known unrecovered_usd -287045.15 -288633.1245 -285457.1755
+empirical - violation 0.675915 0.6629346726 0.6888953274
+empirical known violation -0.31031 -0.3233488762 -0.2972711238
+empirical - greedy_violation 0.65745 0.6433031182 0.6715968818
+empirical known greedy_violation -0.33749 -0.3516334011 -0.3233465989
+empirical - selected_risk 0.07645448553 0.07584021247 0.07706875859
+empirical known selected_risk -0.02354551447 -0.02415978753 -0.02293124141
+empirical - avoided_risk 0.1451456969 0.1419830888 0.148308305
+empirical known avoided_risk 0.04514569689 0.04198308877 0.04830830501
+empirical - unrecovered_usd 184142.5375 179702.0725 188583.0025
+empirical known unrecovered_usd -155781.616 -160233.5639 -151329.668
+beta - violation 0.749095 0.7359199973 0.7622700027
+beta known violation -0.23713 -0.2502904076 -0.2239695924
+beta - greedy_violation 0.737075 0.7228688108 0.7512811892
+beta known greedy_violation -0.257865 -0.2720662408 -0.2436637592
+beta - selected_risk 0.08737653703 0.0868447021 0.08790837197
+beta known selected_risk -0.01262346297 -0.0131552979 -0.01209162803
+beta - avoided_risk 0.1067395036 0.1063271162 0.107151891
+beta known avoided_risk 0.006739503614 0.006327116203 0.007151891025
+beta - unrecovered_usd 225849.2241 220924.2673 230774.1809
+beta known unrecovered_usd -114074.9293 -118949.2194 -109200.6393
+pooled - violation 0.915775 0.9103932157 0.9211567843
+pooled known violation -0.07045 -0.0757810759 -0.0651189241
+pooled - greedy_violation 0.91831 0.9124785774 0.9241414226
+pooled known greedy_violation -0.07663 -0.08246592653 -0.07079407347
+pooled - selected_risk 0.1 0.1 0.1
+pooled known selected_risk -2.775557562e-19 -8.215650382e-19 2.664535259e-19
+pooled - avoided_risk 0.1 0.1 0.1
+pooled known avoided_risk 2.02615702e-17 1.783422231e-17 2.268891809e-17
+pooled - unrecovered_usd 314846.0794 312924.4746 316767.6842
+pooled known unrecovered_usd -25078.07406 -26902.46569 -23253.68243

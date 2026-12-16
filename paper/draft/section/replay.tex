@@ -1,0 +1,42 @@
+\section{Five-farm historical-input replay}\label{sec:replay}
+We replay 480 hourly observations from April 11--30, 2025 for five wind facilities sharing a modeled 156.95 MW connection.
+The snapshot contains the five ANCHOR wind series extracted from the compliant hourly records of a wind--storage simulation. The accompanying data manifest identifies the source revision and checksum. We use high sustained limits as capability proxies and observed prices as zero-cost margins.
+The 240 consecutive two-hour windows include 42 negative-price hours, and aggregate capability exceeds the connection limit in 215 hours.
+We assume the two margins are known when reporting, an ex post information advantage.
+The replay preserves the chronology and simulates all reports, reference errors and audit outcomes.
+It provides a heterogeneous operating trajectory, with no observed labels for strategic behavior.
+
+The five owners use the tracker and exponential enforcement learning with feasible actions only.
+Exact rival observations are interpolated between adjacent 5 MW grid points on $[0,600]$.
+The monitor has 120 audits.
+It divides the remaining budget by the remaining number of windows and randomly rounds to an integer quota with this expectation.
+In the final window it spends the remaining budget.
+All five rules exhaust the same quota on each paired path.
+The random rule selects uniformly.
+The four ranked rules use the same 10\% mixture with uniform selection.
+
+\begin{figure}[t]
+\includegraphics[width=\linewidth]{figures/ranking.pdf}
+\caption{Differences in total unrecovered gain on the same five-farm trajectory. Negative values favor the first rule. Bars show 95\% paired Monte Carlo intervals across 100 episodes. Norm ranks by Euclidean discrepancy.}
+\Description{Continuous norm, margin and learned rankings have negative differences against binary screening. The learned comparisons against the other two continuous rankings straddle zero.}
+\label{fig:ranking}
+\end{figure}
+
+Random selection leaves mean exposure of USD 9976.
+The binary rule leaves USD 9072, compared with USD 7071 for the continuous norm, USD 7230 for margin weights and USD 7189 for adaptive weights.
+Relative to binary screening, adaptive ranking reduces exposure by USD 1883 with interval $[1541,2225]$.
+Raw gain falls from USD 10,157 to USD 8359 and the mean deviation rate falls from 16.01\% to 14.02\%.
+Thus most of the exposure difference coincides with a change in the gain generated before recovery.
+
+The norm comparison preserves the underlying discrepancy and changes how much of its ordering the monitor retains.
+When no report crosses a binary threshold, all ranks tie.
+A continuous score can still prioritize the largest discrepancy.
+Adaptive ranking leaves USD 119 more exposure than the norm rule, with interval $[-78,315]$, and USD 41 less than the margin rule, with signed interval $[-255,173]$ (Figure~\ref{fig:ranking}).
+Both comparisons are imprecise enough to include zero.
+The evidence supports retaining continuous information in this replay.
+It cannot distinguish a small benefit of learning weights from a small cost.
+
+The episodes reuse a single price and capability path.
+The intervals omit uncertainty across seasons, facilities, strategic populations and reference models.
+No storage schedule is reoptimized, and the simulated reports do not change prices.
+Consequently the dollar values describe the specified counterfactual game and cannot estimate the prevalence or cost of actual misconduct.

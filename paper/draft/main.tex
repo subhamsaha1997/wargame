@@ -1,0 +1,36 @@
+\documentclass[sigconf,anonymous,review]{acmart}
+% A minimal TeX installation may lack ACM's production fonts.
+\IfFileExists{libertine.sty}{}{\usepackage{lmodern}}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\setcopyright{none}
+\settopmatter{printacmref=true}
+\acmConference[ACM e-Energy]{ACM International Conference on Future and Sustainable Energy Systems}{2027}{Review draft}
+\acmYear{2027}
+\acmDOI{}
+\acmISBN{}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\pos}[1]{[#1]_{+}}
+\newcommand{\ind}{\mathbf{1}}
+\newtheorem{proposition}{Proposition}
+\begin{document}
+\title[Learning and Monitoring Strategic Availability Reports]{Learning and Monitoring Strategic Availability Reports in Shared-Capacity Generation}
+\author{Anonymous Author(s)}
+\input{section/abstract}
+\ccsdesc[500]{Theory of computation~Algorithmic game theory and mechanism design}
+\ccsdesc[300]{Computing methodologies~Multi-agent systems}
+\ccsdesc[300]{Applied computing~Economics}
+\keywords{renewable generation, curtailment, partial monitoring, audit allocation, adaptive behavior}
+\maketitle
+\input{section/introduction}
+\input{section/related}
+\input{section/game}
+\input{section/learnability}
+\input{section/dynamics}
+\input{section/design}
+\input{section/results}
+\input{section/replay}
+\input{section/conclusion}
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+\end{document}

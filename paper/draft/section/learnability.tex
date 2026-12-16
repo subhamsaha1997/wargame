@@ -1,0 +1,69 @@
+\section{What an owner can learn}\label{sec:learn}
+Fix an hour, suppress owner indices and suppose the owner observes its own schedule exactly.
+Its report determines which rival totals share an observation.
+
+\begin{proposition}[Information in an award]\label{prop:award}
+For $\ell>0$, a curtailed award $0<a<\ell$ identifies $S=K\ell/a-\ell$.
+A full award reveals $S\le K-\ell$.
+A zero request reveals nothing.
+For a finite set of positive reports with maximum $b$, two rival laws induce identical award distributions at every report if and only if they agree on $(K-b,\infty)$ and assign equal mass to $[0,K-b]$, interpreted as empty if $b>K$.
+\end{proposition}
+\begin{proof}
+On the binding branch of~\eqref{eq:award}, the award is strictly decreasing in $S$ and has the stated inverse.
+The remaining branch has constant award $\ell$.
+At $b$ the distribution of curtailed awards therefore determines the restriction of the law above $K-b$, and its atom at full acceptance gives the remaining mass.
+All smaller reports pool at least the same lower set.
+Hence any two laws with the stated agreement produce identical observations for every admissible report.
+\end{proof}
+
+This is an identification statement about a common law across reports.
+For instance, independent repetition of the largest feasible request estimates the probabilities of the identifiable cells on a finite grid under stationary independent rivals.
+Even a rich history of smaller reports cannot resolve how mass is distributed within the pooled cell.
+If owners see only delivered output, put $c=\min(q,\ell)$.
+For $c>0$, delivery $x<c$ gives the same inverse, whereas $x=c$ implies $S\le K\ell/c-\ell$.
+When $q<\ell$, metering alone can erase evidence that the schedule was curtailed.
+Our simulations give owners the accepted schedule.
+
+\subsection{An uninformative best response}
+Consider a one-hour benchmark with one stationary rival.
+We temporarily replace the audit penalty by a charge for aggregate requests above the limit to isolate the information problem.
+Let $K=30$, $q=20$ and $\ell\in\{10,15,\ldots,40\}$.
+The payoff in dollars is
+\[
+ P(\ell,s)=50x(20,\ell,s)-50\pos{\ell+s-30}.
+\]
+The true rival law gives probabilities $(0.9,0.1)$ to $(10,20)$ MW independently each round.
+The alternative exchanges the probabilities.
+Both laws and the payoff are known to the owner.
+
+\begin{proposition}[Greedy persistence]\label{prop:trap}
+With prior probability $0.95$ on the alternative, a myopic Bayesian owner always requests 10 MW and incurs expected regret of USD 425 per round.
+If it instead explores uniformly and independently with fixed probability $\epsilon>0$, its posterior probability of the true law tends to one almost surely.
+\end{proposition}
+\begin{proof}
+The initial predictive probability of 20 MW is $0.86$.
+Substitution gives the following expected payoffs, rounded to dollars.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Request & 10 & 15 & 20 & 25 & 30 & 35 & 40\\
+\midrule
+Prior & 500 & 443 & 355 & 177 & $-16$ & $-219$ & $-430$\\
+True & 500 & 714 & 925 & 683 & 440 & 195 & $-50$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both possible rivals yield full acceptance at 10 MW, the unique prior optimum.
+The likelihood ratio is one, so the same action remains optimal by induction.
+The true optimum earns $925$ dollars.
+Every request of at least 15 MW distinguishes the rival outcomes.
+Exploration generates infinitely many such rounds almost surely.
+Since the report is chosen before each independent draw, the log likelihood ratio in favor of truth on informative rounds has independent increments $\pm\log 9$ with mean $0.8\log 9$.
+Uninformative rounds add zero.
+The strong law gives the result.
+\end{proof}
+
+The proof relies on the informative reports being feasible and the rival law remaining fixed.
+Constant exploration incurs a continuing cost after the greedy action becomes optimal.
+In the fleet, rivals also update their behavior, so both the usefulness of yesterday's information and the payoff of exploring can change.

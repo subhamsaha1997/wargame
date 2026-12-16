@@ -1,0 +1,15 @@
+# e = uniform exploration probability. Identified if final wrong mass < .05. Gap per round.
+# {"number": 65, "seed": 20261208, "runs": 100, "horizon": 2000}
+# Episode means and paired differences (arm minus baseline).
+# Normal 95% Monte Carlo intervals over independent episodes. Short runs are diagnostic.
+# arm baseline metric estimate lower upper
+e0 - identified 0 0 0
+e0 - gap_usd 425 425 425
+e0.02 - identified 1 1 1
+e0.02 e0 identified 1 1 1
+e0.02 - gap_usd 25.67089827 22.04184437 29.29995217
+e0.02 e0 gap_usd -399.3291017 -402.9581556 -395.7000478
+e0.1 - identified 1 1 1
+e0.1 e0 identified 1 1 1
+e0.1 - gap_usd 47.67307468 46.62442338 48.72172597
+e0.1 e0 gap_usd -377.3269253 -378.3755766 -376.278274

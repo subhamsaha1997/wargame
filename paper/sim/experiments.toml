@@ -1,0 +1,44 @@
+schema_version = 1
+
+[project]
+name = "Shared-capacity generator and monitor learning"
+
+[defaults]
+directory = "."
+partition = "mit_normal"
+nodes = 1
+tasks = 1
+cpus = 1
+memory = "4G"
+time = "08:00:00"
+requeue = false
+env_type = "module"
+env_module = "miniforge"
+
+[experiments.65-discovery]
+description = "Stationary rival identification."
+command = "OPENBLAS_NUM_THREADS=1 python experiments/65-discovery.py --profile long --output-dir results/jobs/${SLURM_JOB_ID}"
+
+[experiments.83-replay]
+description = "Five-farm historical replay."
+command = "OPENBLAS_NUM_THREADS=1 python experiments/83-replay.py --profile long --output-dir results/jobs/${SLURM_JOB_ID}"
+
+[experiments.88-factorial]
+description = "Joint generator and monitor updates."
+command = "OPENBLAS_NUM_THREADS=1 python experiments/88-factorial.py --profile long --output-dir results/jobs/${SLURM_JOB_ID}"
+
+[experiments.90-enforcement]
+description = "Uniform audit estimators."
+command = "OPENBLAS_NUM_THREADS=1 python experiments/90-enforcement.py --profile long --output-dir results/jobs/${SLURM_JOB_ID}"
+
+[experiments.92-decisions]
+description = "Prediction and one-window regret."
+command = "OPENBLAS_NUM_THREADS=1 python experiments/92-decisions.py --profile long --output-dir results/jobs/${SLURM_JOB_ID}"
+
+[experiments.93-information]
+description = "Matched information controls."
+command = "OPENBLAS_NUM_THREADS=1 python experiments/93-information.py --profile long --output-dir results/jobs/${SLURM_JOB_ID}"
+
+[experiments.97-memory]
+description = "Persistence of idle estimates."
+command = "OPENBLAS_NUM_THREADS=1 python experiments/97-memory.py --profile long --output-dir results/jobs/${SLURM_JOB_ID}"

@@ -1,0 +1,80 @@
+\section{The generator--monitor game}\label{sec:game}
+A window contains two one-hour intervals indexed by $t$.
+We suppress the window index $k$ when describing one stage.
+Owner $i\in\{1,\ldots,N\}$ privately observes its capability vector $q_i$ and the common settlement margins $M_t$ in USD/MWh.
+It chooses a nonnegative report $\ell_i=q_i+d_i$ before observing its rivals' reports.
+The feasible action set consists of the pairs in $\{-5,0,5\}^2$ MW that preserve nonnegativity.
+The zero vector denotes truth.
+We call any other pair a deviation, including a change that leaves realized revenue unchanged.
+The game takes the capabilities and margins as exogenous.
+There is no state of charge or carryover of unused capability.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize,>=Stealth,
+ b/.style={draw=black!60,rounded corners=2pt,align=center,minimum height=8mm,text width=23mm,inner sep=2pt},
+ a/.style={->,semithick},every node/.style={align=center}]
+\node[b,fill=blue!6] (o) at (0,0) {Generators\\choose reports};
+\node[b,fill=black!4] (k) at (4.65,0) {Operator\\allocates $K$};
+\node[b,fill=teal!8] (m) at (0,-1.65) {Monitor\\ranks reports};
+\node[b,fill=teal!8] (a) at (4.65,-1.65) {Auditor\\verifies subset};
+\draw[a] (o.12) -- node[above]{requests} (k.168);
+\draw[a] (k.192) -- node[below]{awards} (o.348);
+\draw[a] (o.south) -- node[left]{reports} (m.north);
+\draw[a] (m.12) -- node[above]{selection} (a.168);
+\draw[a] (a.192) -- node[below]{labels} (m.348);
+\draw[a] (a.south) -- ++(0,-.42) -| (-1.74,-.1) |- (o.west);
+\node[below] at (1.65,-2.54) {Own audit outcome and settlement};
+\end{tikzpicture}
+\caption{Information flows within a window. Owners update rival forecasts from awards and enforcement beliefs from their own audit outcomes. The monitor also receives an independent noisy reference for each report.}
+\Description{Generators submit to the operator and monitor. The operator returns accepted quantities. The auditor verifies selected reports and returns labels to the monitor and outcomes to the owners.}
+\label{fig:game}
+\end{figure}
+
+\subsection{Allocation and delivery}
+Write $S_{it}=\sum_{j\ne i}\ell_{jt}$ for competing requests and $K>0$ for the shared export limit in MW.
+For an own request $\ell$ and rival total $s$, the accepted schedule $a$ and physical delivery $x$ are
+\begin{equation}\label{eq:award}
+ a(\ell,s)=\min\{\ell,K\ell/(\ell+s)\},\qquad
+ x(q,\ell,s)=\min\{q,a(\ell,s)\},
+\end{equation}
+with $a(0,0)=0$.
+The operator does not reassign undelivered awards within the interval.
+Thus total delivery is at most $K$ and can fall below available supply even under congestion.
+
+One interpretation is tie-breaking among offers with the same objective coefficient at a common bottleneck.
+For fixed throughput $\min\{K,\sum_i\ell_i\}$, every feasible split with this throughput has the same linear offer cost if all coefficients coincide.
+Equation~\eqref{eq:award} is one such split.
+Zero offers alone do not determine either this tie-break or the settlement margin.
+Australia's National Electricity Rules give a conditional pro rata provision for equal prices at the regional reference node~\cite{ner}.
+Network constraints, losses and other objectives can lead to different allocations.
+We use a stylized shared connection and make no claim about the clearing rule that produced the historical inputs.
+
+\subsection{Payoffs and monitoring}
+Define unilateral gain relative to truth at the \emph{same} rival reports by
+\begin{equation}\label{eq:gain}
+ G_i(d_i,S_i)=\sum_t M_t\big[x(q_{it},q_{it}+d_{it},S_{it})
+ -x(q_{it},q_{it},S_{it})\big].
+\end{equation}
+Increasing a request may protect output when the constraint binds and the margin is positive.
+Reducing a request may save a loss when the margin is negative.
+A common cap links all owners even though no owner moves the price.
+
+The monitor commits to a rule for allocating at most $B$ audits across $H$ windows.
+Let $A_{ik}$ indicate selection.
+We assume verification reveals capability and permits reconstruction of the gain using logged rival reports.
+An audited deviation forfeits positive gain and pays $F$ dollars.
+The owner's incremental payoff in a window is
+\begin{equation}\label{eq:payoff}
+ U_i=G_i-A_i\ind\{d_i\ne0\}\big(\pos{G_i}+F\big).
+\end{equation}
+The reference alone never triggers a fine.
+The monitor seeks to limit exposure, defined by
+\begin{equation}\label{eq:exposure}
+ L_H=\sum_{k=1}^{H}\sum_{i=1}^N(1-A_{ik})\pos{G_{ik}},
+ \qquad \sum_{k,i}A_{ik}\le B .
+\end{equation}
+Raw gain $R_H$ omits the factor $1-A_{ik}$.
+The difference $R_H-L_H$ measures recovery.
+Because each term holds a different set of rivals fixed, their sum measures exposure. A welfare calculation would require a common market counterfactual.
+\endinput

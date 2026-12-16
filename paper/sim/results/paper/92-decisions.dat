@@ -1,0 +1,53 @@
+# MW-objective-method. CRPS MW, greedy regret USD per owner-window, settlement USD per fleet-window.
+# {"number": 92, "seed": 20261211, "runs": 100, "horizon": 200}
+# Episode means and paired differences (arm minus baseline).
+# Normal 95% Monte Carlo intervals over independent episodes. Short runs are diagnostic.
+# arm baseline metric estimate lower upper
+125-plugin-empirical - crps 9.974913172 9.803804955 10.14602139
+125-plugin-empirical - greedy_regret 0.3073881355 0.3020349903 0.3127412807
+125-plugin-empirical - violation 0.986155 0.9856964602 0.9866135398
+125-plugin-empirical - settlement 3095.09061 3092.806902 3097.374317
+125-plugin-bayes - crps 7.485611326 7.439276218 7.531946434
+125-plugin-bayes 125-plugin-empirical crps -2.489301846 -2.664404678 -2.314199014
+125-plugin-bayes - greedy_regret 0 0 0
+125-plugin-bayes 125-plugin-empirical greedy_regret -0.3073881355 -0.3127412807 -0.3020349903
+125-plugin-bayes - violation 0.990865 0.9904079096 0.9913220904
+125-plugin-bayes 125-plugin-empirical violation 0.00471 0.004599283261 0.004820716739
+125-plugin-bayes - settlement 3089.012914 3086.749926 3091.275902
+125-plugin-bayes 125-plugin-empirical settlement -6.077695071 -6.551419108 -5.603971034
+125-integrated-empirical - crps 9.974913172 9.803804955 10.14602139
+125-integrated-empirical - greedy_regret 0.3073881355 0.3020349903 0.3127412807
+125-integrated-empirical - violation 0.986155 0.9856964602 0.9866135398
+125-integrated-empirical - settlement 3095.09061 3092.806902 3097.374317
+125-integrated-bayes - crps 7.485611326 7.439276218 7.531946434
+125-integrated-bayes 125-integrated-empirical crps -2.489301846 -2.664404678 -2.314199014
+125-integrated-bayes - greedy_regret 0 0 0
+125-integrated-bayes 125-integrated-empirical greedy_regret -0.3073881355 -0.3127412807 -0.3020349903
+125-integrated-bayes - violation 0.990865 0.9904079096 0.9913220904
+125-integrated-bayes 125-integrated-empirical violation 0.00471 0.004599283261 0.004820716739
+125-integrated-bayes - settlement 3089.012914 3086.749926 3091.275902
+125-integrated-bayes 125-integrated-empirical settlement -6.077695071 -6.551419108 -5.603971034
+175-plugin-empirical - crps 22.61770011 22.0750503 23.16034991
+175-plugin-empirical - greedy_regret 1.167359598 1.090515023 1.244204173
+175-plugin-empirical - violation 0.096835 0.06712703181 0.1265429682
+175-plugin-empirical - settlement 5717.166668 5692.18788 5742.145456
+175-plugin-bayes - crps 6.18411984 6.039294395 6.328945285
+175-plugin-bayes 175-plugin-empirical crps -16.43358027 -17.03971176 -15.82744877
+175-plugin-bayes - greedy_regret 1.730927647 1.264893164 2.19696213
+175-plugin-bayes 175-plugin-empirical greedy_regret 0.5635680492 0.1287143963 0.9984217022
+175-plugin-bayes - violation 0.104245 0.07727618411 0.1312138159
+175-plugin-bayes 175-plugin-empirical violation 0.00741 -0.009123038466 0.02394303847
+175-plugin-bayes - settlement 5705.497928 5679.552136 5731.44372
+175-plugin-bayes 175-plugin-empirical settlement -11.6687405 -28.14104545 4.803564453
+175-integrated-empirical - crps 22.61770011 22.0750503 23.16034991
+175-integrated-empirical - greedy_regret 1.167359598 1.090515023 1.244204173
+175-integrated-empirical - violation 0.096835 0.06712703181 0.1265429682
+175-integrated-empirical - settlement 5717.166668 5692.18788 5742.145456
+175-integrated-bayes - crps 6.18411984 6.039294395 6.328945285
+175-integrated-bayes 175-integrated-empirical crps -16.43358027 -17.03971176 -15.82744877
+175-integrated-bayes - greedy_regret 1.730927647 1.264893164 2.19696213
+175-integrated-bayes 175-integrated-empirical greedy_regret 0.5635680492 0.1287143963 0.9984217022
+175-integrated-bayes - violation 0.104245 0.07727618411 0.1312138159
+175-integrated-bayes 175-integrated-empirical violation 0.00741 -0.009123038466 0.02394303847
+175-integrated-bayes - settlement 5705.497928 5679.552136 5731.44372
+175-integrated-bayes 175-integrated-empirical settlement -11.6687405 -28.14104545 4.803564453
