@@ -18,6 +18,10 @@ SETTINGS = {
     101: (20261218, 50, 2000),
     102: (20261219, 50, 2000),
     103: (20261220, 24, 240),
+    107: (20261221, 20, 200),
+    110: (20261222, 24, 240),
+    111: (20261223, 50, 2000),
+    112: (20261224, 20, 2000),
 }
 
 
@@ -31,14 +35,14 @@ def arguments(number, name):
     p.add_argument('--output-dir', type=Path)
     args = p.parse_args()
     repeats = {'short': 5, 'paper': 100, 'long': 500}[args.profile]
-    windows = {'short': short, 'paper': full, 'long': full if number in (83, 103) else 5*full}[args.profile]
+    windows = {'short': short, 'paper': full, 'long': full if number in (83, 103, 110) else 5*full}[args.profile]
     if args.runs is None:
         args.runs = repeats
     if args.horizon is None:
         args.horizon = windows
     if args.runs < 2 or args.horizon < 1 or not 0 <= args.seed < 2**32:
         p.error('need >=2 runs, positive horizon and a uint32 seed')
-    if number in (83, 103) and (args.horizon > 240 or args.horizon % 2):
+    if number in (83, 103, 110) and (args.horizon > 240 or args.horizon % 2):
         p.error('historical replay needs an even number of windows from 2 to 240')
     if args.output_dir is None:
         tag = args.profile
@@ -91,7 +95,7 @@ def run(number, name, simulate, description):
         for key, values in path.items():
             if values.shape != (args.runs, args.horizon):
                 raise ValueError(f'invalid path {arm} {key}')
-            if number in (101, 102):
+            if number in (101, 102, 111):
                 if len(trace) == 3:
                     trace.append('# Step denotes the last window of each consecutive block (up to 50 blocks).')
                 blocks = np.array_split(values.mean(0), min(args.horizon, 50))

@@ -1,54 +1,37 @@
-\section{Experimental design}\label{sec:design}
-Except for the exact enumerations in experiments 99 and 100, we run 100 paired Monte Carlo episodes per treatment.
-Within each experiment we reset common random streams across treatments, preserving the exogenous draws even when strategic histories diverge.
-Each reported interval uses the sample standard deviation of the 100 within-episode differences divided by $\sqrt{100}$ and multiplied by $1.96$ on either side of the mean.
-The intervals describe Monte Carlo error conditional on the specified model.
-They are pointwise, with no correction for multiple comparisons.
-We treat the episode as the sampling unit because owners interact within each window and carry estimates across time.
-
-\paragraph{Synthetic fleet.}
-There are ten owners, indexed here from $i=1$ to $10$.
-For each hour draw a common high-wind probability $W$ uniformly on $[0.25,0.75]$.
-Conditional on $W$, each owner independently adds 5 MW with probability $W$ to its base $10+5((i-1)\bmod 3)$ MW.
-Draws are independent across hours.
-The margins are $(50,-15)$ USD/MWh and the fine is USD 1200.
-Unless varied, $K=125$ MW and the monitor audits exactly one owner in each of 200 windows.
-Thus a uniform audit selects each owner with probability $0.1$.
-This probability is conditional on any action in the uniform experiment.
-Under ranking it is only a fleet average.
+\section{Numerical design}
+The standalone package assigns a script to each numerical question.
+Experiments 104--106 enumerate one-hour examples, and 107 compares learning rules for the two rival laws.
+Experiments 108 and 109 compute the fleet quotas and the prevalence of ambiguous decisions.
+Experiment 112 independently checks the latter probabilities by sampling.
+Experiments 111 and 110 run the learning dynamics on synthetic and historical inputs, respectively.
 
 \begin{figure*}[t]
-\includegraphics[width=\textwidth]{figures/feedback.pdf}
-\caption{Learning under two observation mechanisms. Left, posterior mass on the incorrect stationary rival law in the two-owner example. Right, rival forecast scores for the ten-owner fleet under common random reports. The updated and frozen structured forecasts nearly coincide at 200 MW. Each curve averages 100 episodes.}
-\Description{Exploration moves posterior mass away from the incorrect law. Empirical prediction worsens with capacity. The structured forecasts stay near 9 to 10 MW.}
-\label{fig:information}
+\centering\includegraphics[width=\textwidth]{figures/compensation.pdf}
+\caption{One-hour incentives at USD 30/MWh. Left, a generator with 20 MW of capability faces a 10 MW rival and a 30 MW limit. Right, range of expected gains from reporting 25 MW after a full truthful award, for integer rival reports from 5 to 20 MW and a 5\% inspection probability.}
+\Description{Reported compensation increases the gain to 480 dollars at 40 MW. Verified compensation keeps it zero. The expected gain range crosses zero from 28 through 41 MW.}
+\label{fig:one}
 \end{figure*}
 
-\paragraph{Information and choice.}
-We first simulate the stationary example over 2000 rounds.
-In the fleet prediction experiment, all owners choose uniform random actions on the same exogenous paths for every forecast method and capacity.
-We evaluate the forecast before observing the current award using the continuous ranked probability score (CRPS)~\cite{gneiting}.
-For forecast CDF $B_i$ on our 5 MW grid, this equals
-\[
- 5\sum_{s\in\mathcal S}\big(B_i(s)-\ind\{S_i\le s\}\big)^2 .
-\]
-Lower values indicate better distributional predictions.
-A separate experiment lets every owner act on its forecasts under known uniform audits.
-For each realized rival profile the evaluator computes
-\[
- V_i(d)=G_i(d,S_i)-0.1\ind\{d\ne0\}\big(F+\pos{G_i(d,S_i)}\big)
-\]
-and records $\max_d V_i(d)-V_i(d_i^{\rm greedy})$ before exploration.
-This one-window regret uses an evaluator with access to rivals' current reports.
-It bounds the value of better contemporaneous decisions on the realized path.
-Changing all owners' forecasts can change that path, so the comparison is between populations of policies.
+\paragraph{Fleet.}
+The ten base capabilities in MW repeat $(10,15,20)$ three times and end with 10.
+Each hour draws a common probability uniformly on $[0.25,0.75]$.
+Conditional on that draw, each owner independently adds 5 MW to its base with that probability.
+Draws are independent across hours.
+The margins are $(50,-15)$ USD/MWh, so that a reduction in delivery can itself be valuable in the second hour.
+The menu is $\{-5,0,5\}^2$ MW, including truth.
+The fine is USD 1200. We vary $K$ over 125, 175 and 200 MW and $\kappa$ over 0, 30, 50, 60 and 100 USD/MWh.
 
-\paragraph{Enforcement and adaptation.}
-We compare known risk with four estimators under the same uniform audit process.
-They use the chosen action's audit history through an exponential update, an empirical frequency, a Beta$(1,9)$ posterior mean, or a single Beta$(1,9)$ posterior mean pooled across actions.
-All use the tracker and~\eqref{eq:score}.
-A separate seed tests idle shrinkage with $\lambda\in\{0,0.01,0.05,0.20\}$.
-Finally, with weighted ranking we cross three binary switches for rival tracking, exponential enforcement learning and monitor weight learning.
-Disabled switches freeze the uniform grid prior, initial audit estimate and equal weights, respectively.
-Uniform exploration alone generates deviations with probability $0.08(8/9)=7.11\%$ when the greedy policy is always truthful.
+\paragraph{Counting signals and weighting outcomes.}
+For each capability and truthful award, we enumerate compatible rival totals and compare the best alternative across them using rational arithmetic.
+The quota calculation uses every feasible state, regardless of probability.
+To measure prevalence, we instead select an owner uniformly, have that owner report truthfully and draw each rival deviation independently and uniformly from the menu.
+We integrate the hourly weather mixture by six-point Gauss--Legendre quadrature, exact in principle for the degree-ten probabilities, and multiply the two hourly probabilities.
+Floating-point weights affect reported frequencies only.
+The validation script draws 2000 independent owner-windows per episode and evaluates the two extreme feasible rival vectors for each observed signal under $C_R$.
 
+\paragraph{Uncertainty.}
+For stochastic comparisons we use 100 independent episodes and common random draws across treatments within an episode.
+Intervals are the mean plus or minus 1.96 episode standard errors, using within-episode differences for contrasts.
+They measure Monte Carlo variability under the specified inputs.
+Exact enumerations do not require sampling intervals.
+A deviation changes either component. Overstatement means at least one component is positive, including changes of opposite signs.

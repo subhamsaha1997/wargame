@@ -1,100 +1,30 @@
-\section{Learning in the fleet}\label{sec:dynamics}
-We next study heuristic learners that estimate enforcement from experience. At the beginning of each window, each such owner forms a distribution over rival totals for each hour and an audit probability estimate $\hat p_i(d)$ for each feasible deviation.
-Let $\bar G_i(d)$ denote~\eqref{eq:gain} averaged under its forecast.
-The owner scores truth at zero and other actions by
-\begin{equation}\label{eq:score}
- J_i(d)=\bar G_i(d)-\hat p_i(d)\big(F+\pos{\bar G_i(d)}\big).
-\end{equation}
-It maximizes this score, breaking ties in a fixed order with truth first, except for an independent probability $\epsilon=0.08$ of uniform exploration.
-This is a myopic approximation.
-Even for independent audits the expected clawback uses $\E[\pos{G_i}]$.
-We also integrate this term under the product of the two forecast marginals.
-Under ranked audits, gain and selection may covary, so the integrated version alone need not give the true expected payoff.
+\section{Learning dynamics}
+We next relax the assumption that owners evaluate all alternatives under a known risk.
+Each owner learns only from its own settlement, while the monitor can update a priority for each inspected owner.
+We use a simple repeated-game simulation to ask how the two updates interact.
 
-\subsection{Updating rival forecasts}
-The synthetic grid $\mathcal S=\{0,5,\ldots,270\}$ MW covers every rival total.
-Let $C$ be the set consistent with the owner's report and award under~\eqref{eq:award}.
-For a discrete distribution $b$, write $b_C$ for its conditional law on $C$.
-The \emph{tracker} starts uniformly and replaces $b$ by $(0.98b+0.02u)_C$, with $u$ uniform.
-Exact feedback concentrates this distribution on a single grid point.
-The \emph{empirical} estimator instead maintains counts initially equal to $u$, adds $b_C$ to them, and normalizes the cumulative counts.
-These are heuristics for changing and censored observations.
-A zero request leaves beliefs unchanged.
-
-The \emph{structured} forecast models each rival's deviation in the hour as an independent draw from $(-5,0,5)$ with probabilities $(\theta_-,1-\theta_--\theta_+,\theta_+)$.
-It places equal prior mass on the quarter-grid points of the probability simplex and the uniform triple.
-For each parameter it convolves the nine rival laws conditional on common weather and then integrates over weather conditional on own capability.
-Denote the resulting aggregate mass function by $f_\theta(s\mid q_i)$.
-After an award, the posterior update is
+\paragraph{Generators.}
+Each owner starts with zero scores $Q_i(c,d)$ indexed by the signs $c$ of the two hourly margins and a deviation vector $d$.
+With probability 0.08 it samples a feasible vector uniformly, including truth.
+Otherwise it takes the highest score among feasible vectors, using a fixed ordering with truth first to break ties.
+Let $W_i$ denote operating cash less any inspection bill.
+The owner updates only the selected score,
 \[
- \pi'(\theta)\ \propto\ \pi(\theta)\sum_{s\in C}f_\theta(s\mid q_i).
+ Q_i(c,d)\gets 0.9Q_i(c,d)+0.1\bigl(W_i-\sum_t M_{it}q_{it}\bigr).
 \]
-The prediction before each update mixes these laws using $\pi$.
-A frozen prior uses the same capability conditioning without updating $\pi$.
-A separate control updates the weights using a law marginalized over own capability.
-The model includes the exogenous uniform reporting process by construction.
-Endogenous reporting can violate its independence assumptions.
+The subtraction uses known inputs and centers cash around the value of delivering all capability.
+The update requires no estimate of the cash a truthful report would have earned in that window.
+The small state space pools windows with different capabilities and price magnitudes.
 
-\subsection{Audit learning and persistence}
-All synthetic estimates start at $p_0=0.1$.
-The exponential learner updates only its chosen action $d$ after observing its own selection indicator,
-\begin{equation}\label{eq:risk}
- \hat p'_i(d)=0.8\hat p_i(d)+0.2 A_i .
-\end{equation}
-A large estimate can discourage the very action that would generate another observation.
-The following bound isolates the time scale of this effect.
+\paragraph{Monitor.}
+The uniform policy selects $b$ distinct owners at random.
+The adaptive policy uses that same lottery with probability 0.2.
+Otherwise it selects the $b$ largest priorities, breaking ties uniformly.
+Priorities start at zero. For each inspected owner only, the monitor updates $P_i\gets0.8P_i+0.2\pos{G_i}$.
+Selection uses priorities from earlier windows. The owner has no direct access to those priorities.
 
-\begin{proposition}[Reconsidering a deviation]\label{prop:memory}
-Suppose $m$ actions stay feasible and uniform exploration occurs independently with probability $\epsilon>0$.
-The chosen estimate receives weight $\alpha\in(0,1)$ on its latest audit observation, and idle estimates remain fixed.
-Let $u$ be a deviation's estimate immediately after an audit and let $g>0$ bound its predicted gain in every window.
-Define
-\[
- r=\min\{j\ge0:(1-\alpha)^j u\le g/(F+g)\}.
-\]
-Under~\eqref{eq:score} this action cannot be chosen greedily until it has been selected at least $r$ more times.
-The mean waiting time through those $r$ exploratory selections is $rm/\epsilon$ windows.
-\end{proposition}
-
-For the nine-action grid with $M=(50,-15)$, a conservative bound is $g=325$ USD.
-With $F=1200$, $\alpha=0.2$ and a pre-audit estimate of $0.1$, we have $u=0.28$ and $r=2$.
-At the nominal exploration rate this waiting time is 225 windows, longer than our main synthetic horizon.
-The result conditions on the pre-audit estimate and concerns a single action.
-Other profitable actions may still be selected.
-We test its relevance by letting each \emph{unused} estimate move toward its initial value by a fraction $\lambda$ per window,
-$\hat p'_i(d)=(1-\lambda)\hat p_i(d)+\lambda p_0$.
-This intervention changes how long evidence persists without supplying additional audit observations.
-
-\subsection{The monitor's update}
-A noisy reference gives standardized discrepancies $z_{it}=d_{it}/5+\xi_{it}$, where the $\xi_{it}$ are independent standard normals.
-The monitor draws a uniform ranking with probability $0.1$ and otherwise ranks by a chosen score with random ties.
-The binary rule ranks $\ind\{\|z_i\|_2^2>-2\log(0.05/N)\}$.
-The continuous norm rule ranks $\|z_i\|_2$.
-The weighted rule ranks
-\[
- T_i(w)=\frac{w|z_{i1}|+(1-w)|z_{i2}|}{\sqrt{w^2+(1-w)^2}} .
-\]
-A common increasing transformation of this score in the implementation leaves the ranking unchanged.
-The threshold controls a reference alarm event under the assumed Gaussian model.
-A budgeted audit can occur without an alarm.
-
-The monitor can use equal weights, normalized absolute margins, or learn a sensitivity for each owner and hour.
-For a verified owner let $s=S_{it}$ and define the label
-\[
- c_{it}=\begin{cases}
- 0 & q_{it}=0,\\
- |M_t|Ks/(q_{it}+s)^2 & q_{it}+s>K,\\
- \max(-M_t,0) & \text{otherwise}.
- \end{cases}
-\]
-This proxy measures a local gain opportunity and uses the uncongested convention at equality.
-With $\rho_i$ the conditional inclusion probability given ranks and pacing information, the monitor updates audited entries only,
-\[
- u'_{it}=0.9u_{it}+0.1c_{it}/\rho_i,\qquad
- v'_{it}=0.9v_{it}+0.1/\rho_i .
-\]
-Both start at one.
-The first hour's share of the two ratios $u_{it}/v_{it}$ sets the next weight, clipped to $[0.15,0.85]$.
-The margin rule uses the same clipping and defaults to equal weights when both margins vanish.
-The update is a discounted heuristic with selective observations.
-We assess its value against fixed rankings at the same audit budget.
+\paragraph{Interpreting the trajectories.}
+The adaptive rule can concentrate inspections where earlier gains were high, but inspections also change which reports owners try next.
+The resulting exposure difference includes both behavioral change and recovery.
+The model uses constant step sizes and continued exploration. We make no convergence or equilibrium claim.
+With nine feasible actions, random exploration alone contributes $0.08(8/9)$, or about 7.11 percentage points, to the expected deviation rate.

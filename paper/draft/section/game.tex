@@ -1,80 +1,57 @@
-\section{The generator--monitor game}\label{sec:game}
-A window contains two one-hour intervals indexed by $t$.
-We suppress the window index $k$ when describing one stage.
-Owner $i\in\{1,\ldots,N\}$ privately observes its capability vector $q_i$ and the common settlement margins $M_t$ in USD/MWh.
-It chooses a nonnegative report $\ell_i=q_i+d_i$ before observing its rivals' reports.
-The feasible action set consists of the pairs in $\{-5,0,5\}^2$ MW that preserve nonnegativity.
-The zero vector denotes truth.
-We call any other pair a deviation, including a change that leaves realized revenue unchanged.
-The game takes the capabilities and margins as exogenous.
-There is no state of charge or carryover of unused capability.
+\section{The reporting and inspection game}\label{sec:game}
+Each of $n$ generators has one owner. A window contains one or more one-hour periods indexed by $t$.
+The owners simultaneously submit their reports for the window.
+Owner $i$ knows its capability $q_{it}\geq 0$, the shared limit $K>0$, its energy margins $M_{it}$ and the compensation rule.
+It submits $r_{it}=q_{it}+d_{it}\geq0$ from a finite menu of deviations $\mathcal D_i$ containing the zero vector.
+The owner cannot observe the rival total $s_{it}=\sum_{j\ne i}r_{jt}$ before choosing.
 
-\begin{figure}[t]
-\centering
-\begin{tikzpicture}[font=\footnotesize,>=Stealth,
- b/.style={draw=black!60,rounded corners=2pt,align=center,minimum height=8mm,text width=23mm,inner sep=2pt},
- a/.style={->,semithick},every node/.style={align=center}]
-\node[b,fill=blue!6] (o) at (0,0) {Generators\\choose reports};
-\node[b,fill=black!4] (k) at (4.65,0) {Operator\\allocates $K$};
-\node[b,fill=teal!8] (m) at (0,-1.65) {Monitor\\ranks reports};
-\node[b,fill=teal!8] (a) at (4.65,-1.65) {Auditor\\verifies subset};
-\draw[a] (o.12) -- node[above]{requests} (k.168);
-\draw[a] (k.192) -- node[below]{awards} (o.348);
-\draw[a] (o.south) -- node[left]{reports} (m.north);
-\draw[a] (m.12) -- node[above]{selection} (a.168);
-\draw[a] (a.192) -- node[below]{labels} (m.348);
-\draw[a] (a.south) -- ++(0,-.42) -| (-1.74,-.1) |- (o.west);
-\node[below] at (1.65,-2.54) {Own audit outcome and settlement};
-\end{tikzpicture}
-\caption{Information flows within a window. Owners update rival forecasts from awards and enforcement beliefs from their own audit outcomes. The monitor also receives an independent noisy reference for each report.}
-\Description{Generators submit to the operator and monitor. The operator returns accepted quantities. The auditor verifies selected reports and returns labels to the monitor and outcomes to the owners.}
-\label{fig:game}
-\end{figure}
+\subsection{Allocation and payment}
+Suppress owner and period indices. With reports tied on price, the operator divides available capacity in proportion to requests,
+\[
+ a(r,s)=\min\{r,Kr/(r+s)\},\qquad x(r,s)=\min\{q,a(r,s)\},
+\]
+with $a(0,0)=0$. Here $a$ is the award and $x$ the delivery.
+One MW sustained for the hour is one MWh.
+If a generator cannot deliver its award, the operator does not reallocate the unused portion within the hour.
 
-\subsection{Allocation and delivery}
-Write $S_{it}=\sum_{j\ne i}\ell_{jt}$ for competing requests and $K>0$ for the shared export limit in MW.
-For an own request $\ell$ and rival total $s$, the accepted schedule $a$ and physical delivery $x$ are
-\begin{equation}\label{eq:award}
- a(\ell,s)=\min\{\ell,K\ell/(\ell+s)\},\qquad
- x(q,\ell,s)=\min\{q,a(\ell,s)\},
-\end{equation}
-with $a(0,0)=0$.
-The operator does not reassign undelivered awards within the interval.
-Thus total delivery is at most $K$ and can fall below available supply even under congestion.
+Equal offers, including offers at zero, can leave multiple cost-minimizing allocations for a given total dispatch.
+With just the common limit and individual report bounds, proportional sharing is one feasible selection for dispatch $\min\{K,\sum_i r_i\}$.
+Equal-price dispatch rules have market precedents~\cite{ner}.
+Additional network constraints or distinct offers can change the allocation and the information conveyed by a cut.
 
-One interpretation is tie-breaking among offers with the same objective coefficient at a common bottleneck.
-For fixed throughput $\min\{K,\sum_i\ell_i\}$, every feasible split with this throughput has the same linear offer cost if all coefficients coincide.
-Equation~\eqref{eq:award} is one such split.
-Zero offers alone do not determine either this tie-break or the settlement margin.
-Australia's National Electricity Rules give a conditional pro rata provision for equal prices at the regional reference node~\cite{ner}.
-Network constraints, losses and other objectives can lead to different allocations.
-We use a stylized shared connection and make no claim about the clearing rule that produced the historical inputs.
+Let $\kappa\geq0$ be the posted compensation per MWh and $[z]_+=\max\{z,0\}$.
+Operating cash is $u=Mx+\kappa C$. We compare three definitions of eligible energy,
+\begin{align*}
+ C_E&=0 &&\text{energy only},\\
+ C_R&=r-a &&\text{reported baseline},\\
+ C_V&=\pos{\min\{q,r\}-a} &&\text{verified baseline}.
+\end{align*}
+The verified benchmark needs an independent capability measurement for every settlement.
+We assign it no measurement cost. It caps eligible energy without automatically penalizing a discrepancy.
+An enforcement audit is a separate action.
 
-\subsection{Payoffs and monitoring}
-Define unilateral gain relative to truth at the \emph{same} rival reports by
-\begin{equation}\label{eq:gain}
- G_i(d_i,S_i)=\sum_t M_t\big[x(q_{it},q_{it}+d_{it},S_{it})
- -x(q_{it},q_{it},S_{it})\big].
-\end{equation}
-Increasing a request may protect output when the constraint binds and the margin is positive.
-Reducing a request may save a loss when the margin is negative.
-A common cap links all owners even though no owner moves the price.
+\subsection{Inspection and information}
+Write $s$ for a vector of hourly rival totals. The gross gain from a unilateral change, holding those totals fixed, is
+\[
+ G_i(d,s)=\sum_t \bigl(u_{it}(q_{it}+d_t,s_t)-u_{it}(q_{it},s_t)\bigr).
+\]
+The monitor selects at most $b$ owners for inspection.
+An inspection reveals capability and permits the authority to calculate $G_i$.
+If $A_i$ indicates inspection, the owner's incremental payoff is
+\[
+ U_i=G_i-A_i\ind_{\{d\ne0\}}(F_i+\pos{G_i}),\qquad F_i>0.
+\]
+The authority charges one fine per deviating window and recovers the positive part of the window gain.
+A truthful report incurs no charge. For a known inspection probability $p_i$ independent of the current state and action, a nonzero deviation of gain $g$ has expected value
+\[
+ v_i(g,p_i)=g-p_i(F_i+\pos{g}).
+\]
+All strict profit comparisons use this expectation. Indifference counts as no strict profit.
 
-The monitor commits to a rule for allocating at most $B$ audits across $H$ windows.
-Let $A_{ik}$ indicate selection.
-We assume verification reveals capability and permits reconstruction of the gain using logged rival reports.
-An audited deviation forfeits positive gain and pays $F$ dollars.
-The owner's incremental payoff in a window is
-\begin{equation}\label{eq:payoff}
- U_i=G_i-A_i\ind\{d_i\ne0\}\big(\pos{G_i}+F\big).
-\end{equation}
-The reference alone never triggers a fine.
-The monitor seeks to limit exposure, defined by
-\begin{equation}\label{eq:exposure}
- L_H=\sum_{k=1}^{H}\sum_{i=1}^N(1-A_{ik})\pos{G_{ik}},
- \qquad \sum_{k,i}A_{ik}\le B .
-\end{equation}
-Raw gain $R_H$ omits the factor $1-A_{ik}$.
-The difference $R_H-L_H$ measures recovery.
-Because each term holds a different set of rivals fixed, their sum measures exposure. A welfare calculation would require a common market counterfactual.
-\endinput
+Each owner sees its own award, delivery and payment including any bill. The authority discloses neither spare capacity nor rival reports.
+Truthful feedback contains no additional state information beyond the award given the owner's inputs.
+The monitor observes the gains of inspected owners. Its objective in the simulations is to limit cumulative exposure,
+\[
+ \mathcal E=\sum_{\text{windows}}\sum_i(1-A_i)\pos{G_i}.
+\]
+Each gain uses a different unilateral counterfactual. Exposure measures unrecovered individual gains. A welfare calculation would also require the cost of replacing missing energy and the effect of simultaneous changes in reports.

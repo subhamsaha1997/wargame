@@ -1,0 +1,61 @@
+# Five-farm simulated reports. One uniform audit/window. Fleet episode totals except deviation, late (last decile) and overstatement (any positive component), which are owner-window fractions.
+# {"number": 110, "seed": 20261222, "runs": 100, "horizon": 240}
+# Episode means and paired differences (arm minus baseline).
+# Normal 95% Monte Carlo intervals over independent episodes. Short runs are diagnostic.
+# arm baseline metric estimate lower upper
+energy - exposure_usd 6080.919752 5905.316621 6256.522882
+energy - gain_usd 7608.529529 7420.513011 7796.546048
+energy - excess_mwh 0 0 0
+energy - delivery_gap_mwh 463.7717886 441.880591 485.6629862
+energy - overstatement 0.285 0.2777881799 0.2922118201
+energy - audits 240 240 240
+energy - deviation 0.383325 0.3752329331 0.3914170669
+energy - late 0.4529166667 0.435677337 0.4701559963
+reported30 - exposure_usd 13871.00466 12902.08399 14839.92532
+reported30 energy exposure_usd 7790.084904 6840.297076 8739.872732
+reported30 - gain_usd 17270.33797 16155.563 18385.11294
+reported30 energy gain_usd 9661.808442 8565.106992 10758.50989
+reported30 - excess_mwh 903.9464029 862.1750447 945.7177611
+reported30 energy excess_mwh 903.9464029 862.1750447 945.7177611
+reported30 - delivery_gap_mwh 368.0973471 355.7552753 380.439419
+reported30 energy delivery_gap_mwh -95.67444146 -116.7974269 -74.551456
+reported30 - overstatement 0.2243666667 0.2178640048 0.2308693286
+reported30 energy overstatement -0.06063333333 -0.06970382353 -0.05156284314
+reported30 - audits 240 240 240
+reported30 energy audits 0 0 0
+reported30 - deviation 0.2909333333 0.2845375896 0.2973290771
+reported30 energy deviation -0.09239166667 -0.1017006291 -0.08308270424
+reported30 - late 0.3120833333 0.3011490655 0.3230176011
+reported30 energy late -0.1408333333 -0.1592048959 -0.1224617708
+reported100 - exposure_usd 14386.77641 12823.20858 15950.34424
+reported100 energy exposure_usd 8305.85666 6729.158694 9882.554627
+reported100 - gain_usd 18004.6971 16057.11234 19952.28185
+reported100 energy gain_usd 10396.16757 8440.878988 12351.45615
+reported100 - excess_mwh 426.5408564 387.8363461 465.2453668
+reported100 energy excess_mwh 426.5408564 387.8363461 465.2453668
+reported100 - delivery_gap_mwh 423.5136436 395.7347077 451.2925794
+reported100 energy delivery_gap_mwh -40.25814504 -74.45398677 -6.062303321
+reported100 - overstatement 0.1634833333 0.1529674323 0.1739992344
+reported100 energy overstatement -0.1215166667 -0.1336216099 -0.1094117234
+reported100 - audits 240 240 240
+reported100 energy audits 0 0 0
+reported100 - deviation 0.215725 0.2038065685 0.2276434315
+reported100 energy deviation -0.1676 -0.1808262472 -0.1543737528
+reported100 - late 0.20025 0.1756731778 0.2248268222
+reported100 energy late -0.2526666667 -0.2828900256 -0.2224433078
+verified100 - exposure_usd 30.361375 22.80620462 37.91654538
+verified100 reported100 exposure_usd -14356.41504 -15918.53596 -12794.29412
+verified100 - gain_usd 38.400125 29.41064616 47.38960384
+verified100 reported100 gain_usd -17966.29697 -19911.85211 -16020.74183
+verified100 - excess_mwh 0 0 0
+verified100 reported100 excess_mwh -426.5408564 -465.2453668 -387.8363461
+verified100 - delivery_gap_mwh 363.6824447 340.9367528 386.4281367
+verified100 reported100 delivery_gap_mwh -59.83119885 -75.3454704 -44.31692729
+verified100 - overstatement 0.1170666667 0.1093160443 0.124817289
+verified100 reported100 overstatement -0.04641666667 -0.05370625453 -0.0391270788
+verified100 - audits 240 240 240
+verified100 reported100 audits 0 0 0
+verified100 - deviation 0.1730833333 0.163464944 0.1827017227
+verified100 reported100 deviation -0.04264166667 -0.05003966869 -0.03524366465
+verified100 - late 0.1353333333 0.115641269 0.1550253977
+verified100 reported100 late -0.06491666667 -0.09064816173 -0.0391851716

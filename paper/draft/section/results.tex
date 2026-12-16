@@ -1,97 +1,34 @@
-\section{What changes when generators learn?}
-\subsection{Prediction under censored awards}
-Without exploration the posterior remains fixed at 0.95 in every stationary episode.
-At both 2\% and 10\% exploration, all 100 episodes end with less than 0.05 posterior mass on the wrong law.
-Mean regret per round is USD 425.00, 25.67 and 47.67, respectively (Figure~\ref{fig:information}).
-More frequent exploration reveals the rival sooner but keeps generating suboptimal reports after identification.
+\section{How generators respond to monitoring}
 
-In the fleet under exogenous reports, the fraction of fully accepted owner-hours rises from 0 at 100 MW to 67.15\% at 175 MW and 97.64\% at 200 MW.
-At 175 MW the empirical estimator scores 20.78 MW and the structured posterior scores 8.87 MW.
-Most of this gap is present before the first update.
-The frozen structured prior scores 9.80 MW, leaving a paired change from updating of $-0.93$ MW with 95\% interval $[-0.95,-0.91]$.
-Removing conditioning on own capability gives 8.93 MW.
-At 200 MW, updating relative to the frozen prior changes the score by $0.002$ MW with interval $[-0.134,0.137]$.
-In this highly censored regime an accurate forecast can largely reflect the assumptions supplied to the learner.
 
-\subsection{Forecast accuracy and reporting quality}
+At 125 MW with one uniform inspection, overstatement rises from 15.42\% of owner-windows without compensation to 24.03\% at USD 60/MWh and 35.49\% at USD 100/MWh.
+At the highest rate the adaptive monitor reduces this share to 16.47\%.
+These percentages include the entire learning trajectory.
+
+Figure~\ref{fig:learn} asks whether the late behavior tracks the worst-case incentive guarantee.
+At USD 100/MWh, one through four uniform inspections yield late deviation rates of 72.37\%, 17.34\%, 8.57\% and 7.35\%.
+Three inspections bring the observed mean below 10\% even though four are required to deter every profitable deviation on the support.
+The 10\% benchmark describes behavior under a particular learner. Theorem~\ref{thm:quotas} covers even rarely visited states.
+
 \begin{table}[t]
-\caption{Endogenous reports under known uniform audits. Mean CRPS is in MW per owner-hour. Regret is in USD per owner-window for the greedy action. Both metrics favor smaller values.}
-\label{tab:quality}
+\caption{Adaptive minus uniform exposure, in thousands of USD per 2000 windows. Negative differences favor adaptive inspection.}
+\label{tab:adaptive}
 \centering
-\begin{tabular}{@{}rlrrr@{}}
+\begin{tabular}{rrrr}
 \toprule
-$K$ (MW)&Forecast&CRPS&Regret&Dev. (\%)\\
+$\kappa$ & Slots & Difference & 95\% paired interval\\
 \midrule
-125 & Empirical & 9.97 & 0.31 & 98.62\\
-125 & Structured & 7.49 & 0.00 & 99.09\\
-175 & Empirical & 22.62 & 1.17 & 9.68\\
-175 & Structured & 6.18 & 1.73 & 10.42\\
+0 & 1 & $189.5$ & $[177.8,201.3]$\\
+100 & 1 & $-1749.1$ & $[-1874.6,-1623.7]$\\
+100 & 2 & $-208.3$ & $[-270.2,-146.3]$\\
+100 & 3 & $0.5$ & $[-21.6,22.7]$\\
+100 & 4 & $9.4$ & $[-2.4,21.2]$\\
 \bottomrule
 \end{tabular}
 \end{table}
-At 125 MW the structured predictor improves both scores in Table~\ref{tab:quality}.
-At 175 MW its mean CRPS drops by 16.43 MW relative to the empirical estimator, yet greedy regret rises by USD 0.56 with paired interval $[0.13,1.00]$.
-Integrating the positive gain in the clawback under the product forecast yields the same reported scores and regrets in these runs.
 
-One reason the criteria can disagree follows from~\eqref{eq:score}.
-At a known audit probability of 0.1, a positive predicted gain must exceed $1200/9$ dollars for a deviation to beat truth.
-Errors far from this threshold can change CRPS substantially while leaving the reporting decision unchanged.
-A smaller error near the threshold can reverse the decision.
-The data show a reversal of the performance ordering across populations.
-They do not isolate a causal effect of forecast error holding all rival behavior fixed.
-
-\begin{figure*}[t]
-\includegraphics[width=\textwidth]{figures/dynamics.pdf}
-\caption{Share of nontruthful reports in consecutive ten-window blocks under uniform audits. Left, four ways to represent the same objective risk. Right, exponential updating with different shrinkage rates for unselected actions, using a fresh set of 100 episodes. Each owner has the same 10\% audit probability throughout.}
-\Description{Deviations stay high with known risk and fall under action-specific exponential updating. Allowing unplayed estimates to return to the initial probability increases deviations.}
-\label{fig:dynamics}
-\end{figure*}
-
-\subsection{Holding the audit process fixed}
-When owners know the uniform probability, they deviate in 98.62\% of owner-windows.
-The exponential estimator yields 23.33\%, a paired change of $-75.29$ percentage points with interval $[-75.79,-74.80]$.
-Even before exploration the corresponding greedy rates are 99.49\% and 17.67\%.
-The empirical, action-specific Beta and pooled Beta estimators yield realized rates of 67.59\%, 74.91\% and 91.58\%.
-The audit mechanism and the amount recovered conditional on any fixed action and rival profile are the same across these treatments.
-
-Under exponential updating the pre-decision estimates average 9.18\% on selected actions and 13.50\% on the eight alternatives.
-This comparison conditions on the decision.
-The score itself favors actions with low estimates, so the difference alone cannot establish the effect of retaining unused estimates.
-We therefore intervene on this retention directly (Figure~\ref{fig:dynamics}).
-
-On fresh paired paths, moving idle estimates toward $0.1$ by 0\%, 1\%, 5\% or 20\% per window gives deviation frequencies of 23.65\%, 33.51\%, 59.57\% and 84.79\%.
-At 5\% the increase over zero shrinkage is 35.92 percentage points with interval $[35.37,36.47]$.
-Mean exposure rises from USD 54,038 to USD 168,136 per episode.
-The initial value equals the correct probability in this control, so shrinkage both shortens memory and reintroduces a well-calibrated prior.
-The comparison demonstrates sensitivity to persistence under that prior.
-It does not show that actual generators use this estimator.
-
-\subsection{Coupled generator and monitor updates}
-\begin{table}[t]
-\caption{All eight learning configurations with weighted ranking. $R$, $E$ and $M$ enable rival, enforcement and monitor updates. Monetary columns give fleet totals in thousands of USD per episode.}
-\label{tab:factorial}
-\centering
-\begin{tabular}{@{}cccrrr@{}}
-\toprule
-$R$&$E$&$M$&Deviations (\%)&Raw gain&Exposure\\
-\midrule
-0&0&0&7.07&8.76&6.73\\
-0&0&1&7.07&8.76&6.87\\
-0&1&0&8.90&15.14&11.68\\
-0&1&1&9.04&15.43&12.06\\
-1&0&0&98.64&377.47&339.03\\
-1&0&1&98.64&377.47&339.09\\
-1&1&0&17.90&42.66&36.00\\
-1&1&1&17.68&41.93&35.38\\
-\bottomrule
-\end{tabular}
-\end{table}
-The direction of the enforcement effect depends on what owners believe about rivals (Table~\ref{tab:factorial}).
-With adaptive monitoring and frozen rival beliefs, enabling enforcement learning increases deviations from 7.07\% to 9.04\%.
-With rival tracking, the same switch reduces them by 80.96 percentage points, with paired interval $[-81.21,-80.71]$.
-The frozen uniform prior places mass on implausible totals.
-Its low rate is a consequence of the initialization and provides a weak benchmark for claims about informed owners.
-
-Holding both owner updates active, adapting the monitor weights changes exposure by USD $-618$ with interval $[-1272,37]$ relative to fixed equal weights.
-The interval includes zero.
-Under this budget the experiment gives much clearer evidence of sensitivity to the owners' updates than of a gain from adapting the monitor.
+The ranking of monitoring policies reverses with compensation (Table~\ref{tab:adaptive}).
+With one slot, adapting priorities increases exposure under energy-only settlement but lowers it by about USD 1.75 million at the highest rate.
+In the latter case late deviations fall from 72.37\% to 31.42\%.
+With three or four slots the exposure intervals include zero.
+These estimates compare complete feedback systems. Holding reports fixed while changing whom the monitor inspects would answer a different question.

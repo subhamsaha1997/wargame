@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent
 if __name__ == '__main__':
     for script in sorted((ROOT/'experiments').glob('*.py'), key=lambda p: int(p.name.split('-')[0])):
         args = sys.argv[1:]
-        if script.name.startswith(('99-', '100-')):
+        if script.name.startswith(('99-', '100-', '104-', '105-', '106-', '108-', '109-')):
             # Exact grids have no stochastic settings.
             import argparse
             grid = argparse.ArgumentParser(add_help=False)

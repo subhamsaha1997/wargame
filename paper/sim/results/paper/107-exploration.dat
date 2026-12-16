@@ -1,0 +1,45 @@
+# Paired i.i.d. rival draws. P(s=10) low=.25 high=.85, else s=5. p=.05 F=1200. Post-probe decision error and cumulative pseudo-regret vs best fixed report.
+# {"number": 107, "seed": 20261221, "runs": 100, "horizon": 200}
+# Episode means and paired differences (arm minus baseline).
+# Normal 95% Monte Carlo intervals over independent episodes. Short runs are diagnostic.
+# arm baseline metric estimate lower upper
+low-truth - probes 0 0 0
+low-truth - decision_error 0 0 0
+low-truth - deviation 0 0 0
+low-truth - regret_usd 0 0 0
+low-one - probes 1 1 1
+low-one low-truth probes 1 1 1
+low-one - decision_error 0.27 0.1825455755 0.3574544245
+low-one low-truth decision_error 0.27 0.1825455755 0.3574544245
+low-one - deviation 0.27365 0.1866328476 0.3606671524
+low-one low-truth deviation 0.27365 0.1866328476 0.3606671524
+low-one - regret_usd 1891.116964 1289.766286 2492.467642
+low-one low-truth regret_usd 1891.116964 1289.766286 2492.467642
+low-sqrt - probes 15 15 15
+low-sqrt low-truth probes 15 15 15
+low-sqrt - decision_error 0 0 0
+low-sqrt low-truth decision_error 0 0 0
+low-sqrt - deviation 0.075 0.075 0.075
+low-sqrt low-truth deviation 0.075 0.075 0.075
+low-sqrt - regret_usd 518.3035714 518.3035714 518.3035714
+low-sqrt low-truth regret_usd 518.3035714 518.3035714 518.3035714
+high-truth - probes 0 0 0
+high-truth - decision_error 1 1 1
+high-truth - deviation 0 0 0
+high-truth - regret_usd 5303.571429 5303.571429 5303.571429
+high-one - probes 1 1 1
+high-one high-truth probes 1 1 1
+high-one - decision_error 0.15 0.07966142487 0.2203385751
+high-one high-truth decision_error -0.85 -0.9203385751 -0.7796614249
+high-one - deviation 0.85075 0.7807631177 0.9207368823
+high-one high-truth deviation 0.85075 0.7807631177 0.9207368823
+high-one - regret_usd 791.5580357 420.3776066 1162.738465
+high-one high-truth regret_usd -4512.013393 -4883.193822 -4140.832964
+high-sqrt - probes 15 15 15
+high-sqrt high-truth probes 15 15 15
+high-sqrt - decision_error 0 0 0
+high-sqrt high-truth decision_error -1 -1 -1
+high-sqrt - deviation 1 1 1
+high-sqrt high-truth deviation 1 1 1
+high-sqrt - regret_usd 0 0 0
+high-sqrt high-truth regret_usd -5303.571429 -5303.571429 -5303.571429

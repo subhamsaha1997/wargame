@@ -106,5 +106,6 @@ if __name__ == '__main__':
     dest = args.output_dir or args.results/'figures'
     dest.mkdir(exist_ok=True, parents=True)
     from theory_plots import budgets, trajectories
-    for plot in (learning, dynamics, ranking, budgets, trajectories):
+    from paid_plots import compensation_plots
+    for plot in (learning, dynamics, ranking, budgets, trajectories, compensation_plots):
         plot(args.results, dest)

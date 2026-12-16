@@ -1,0 +1,35 @@
+# Uniform owner, random rivals. Ambiguity of any strict profit, and its joint probability with realized profitability. Reported basis, p=.1 F=1200.
+# {"number": 112, "seed": 20261224, "runs": 100, "horizon": 2000}
+# Episode means and paired differences (arm minus baseline).
+# Normal 95% Monte Carlo intervals over independent episodes. Short runs are diagnostic.
+# arm baseline metric estimate lower upper
+K125-c0 - ambiguous 0 0 0
+K125-c0 - ambiguous_positive 0 0 0
+K125-c30 - ambiguous 0 0 0
+K125-c30 - ambiguous_positive 0 0 0
+K125-c50 - ambiguous 5e-06 -4.8e-06 1.48e-05
+K125-c50 - ambiguous_positive 5e-06 -4.8e-06 1.48e-05
+K125-c60 - ambiguous 0.000445 0.0003466097668 0.0005433902332
+K125-c60 - ambiguous_positive 0.00032 0.0002405674061 0.0003994325939
+K125-c100 - ambiguous 0.00161 0.001428611065 0.001791388935
+K125-c100 - ambiguous_positive 0.00121 0.001059862506 0.001360137494
+K175-c0 - ambiguous 0 0 0
+K175-c0 - ambiguous_positive 0 0 0
+K175-c30 - ambiguous 0 0 0
+K175-c30 - ambiguous_positive 0 0 0
+K175-c50 - ambiguous 0 0 0
+K175-c50 - ambiguous_positive 0 0 0
+K175-c60 - ambiguous 0 0 0
+K175-c60 - ambiguous_positive 0 0 0
+K175-c100 - ambiguous 0.293005 0.2912250416 0.2947849584
+K175-c100 - ambiguous_positive 0.053455 0.0525137696 0.0543962304
+K200-c0 - ambiguous 0 0 0
+K200-c0 - ambiguous_positive 0 0 0
+K200-c30 - ambiguous 0 0 0
+K200-c30 - ambiguous_positive 0 0 0
+K200-c50 - ambiguous 0 0 0
+K200-c50 - ambiguous_positive 0 0 0
+K200-c60 - ambiguous 0 0 0
+K200-c60 - ambiguous_positive 0 0 0
+K200-c100 - ambiguous 0.436765 0.434456317 0.439073683
+K200-c100 - ambiguous_positive 0.012055 0.01158699526 0.01252300474

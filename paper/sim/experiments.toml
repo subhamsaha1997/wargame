@@ -1,7 +1,7 @@
 schema_version = 1
 
 [project]
-name = "Shared-capacity generator and monitor learning"
+name = "Learning and deterrence under curtailment compensation"
 
 [defaults]
 directory = "."
@@ -66,3 +66,39 @@ command = "OPENBLAS_NUM_THREADS=1 python experiments/102-below-threshold.py --pr
 [experiments.103-adaptive-budget]
 description = "Matched historical monitoring budgets."
 command = "OPENBLAS_NUM_THREADS=1 python experiments/103-adaptive-budget.py --profile long --output-dir results/jobs/${SLURM_JOB_ID}"
+
+[experiments.104-compensation]
+description = "Compensation under curtailment compensation."
+command = "OPENBLAS_NUM_THREADS=1 python experiments/104-compensation.py --profile long --output-dir results/jobs/${SLURM_JOB_ID}"
+
+[experiments.105-utilization]
+description = "Utilization under curtailment compensation."
+command = "OPENBLAS_NUM_THREADS=1 python experiments/105-utilization.py --profile long --output-dir results/jobs/${SLURM_JOB_ID}"
+
+[experiments.106-ambiguity]
+description = "Ambiguity under curtailment compensation."
+command = "OPENBLAS_NUM_THREADS=1 python experiments/106-ambiguity.py --profile long --output-dir results/jobs/${SLURM_JOB_ID}"
+
+[experiments.107-exploration]
+description = "Exploration under curtailment compensation."
+command = "OPENBLAS_NUM_THREADS=1 python experiments/107-exploration.py --profile long --output-dir results/jobs/${SLURM_JOB_ID}"
+
+[experiments.108-budget]
+description = "Budget under curtailment compensation."
+command = "OPENBLAS_NUM_THREADS=1 python experiments/108-budget.py --profile long --output-dir results/jobs/${SLURM_JOB_ID}"
+
+[experiments.109-settlement]
+description = "Settlement under curtailment compensation."
+command = "OPENBLAS_NUM_THREADS=1 python experiments/109-settlement.py --profile long --output-dir results/jobs/${SLURM_JOB_ID}"
+
+[experiments.110-paid-replay]
+description = "Paid replay under curtailment compensation."
+command = "OPENBLAS_NUM_THREADS=1 python experiments/110-paid-replay.py --profile long --output-dir results/jobs/${SLURM_JOB_ID}"
+
+[experiments.111-paid-learning]
+description = "Paid learning under curtailment compensation."
+command = "OPENBLAS_NUM_THREADS=1 python experiments/111-paid-learning.py --profile long --output-dir results/jobs/${SLURM_JOB_ID}"
+
+[experiments.112-validation]
+description = "Validation under curtailment compensation."
+command = "OPENBLAS_NUM_THREADS=1 python experiments/112-validation.py --profile long --output-dir results/jobs/${SLURM_JOB_ID}"

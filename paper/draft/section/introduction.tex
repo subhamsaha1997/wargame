@@ -1,35 +1,29 @@
 \section{Introduction}
-A wind generator can produce 20 MW, requests 20 MW, and receives the full amount.
-If the owners share a 30 MW connection proportionally, competing requests could total anywhere from zero to 10 MW.
-Can the generator still tell what it would have earned by requesting 15 or 25 MW?
-In this example the answer is yes.
-The smaller request would have been filled and the larger one could not increase delivery beyond 20 MW.
-The operator has concealed some information about competitors while revealing the financial consequences of either choice.
+A wind generator reports 20 MW and receives an award of 20 MW.
+Suppose it shares a 30 MW connection with a second generator.
+The second generator could have requested either 5 or 10 MW.
+In both cases the first generator delivers everything it can produce.
+Would reporting 25 MW have paid more?
 
-This distinction matters for monitoring.
-If compliant operation teaches generators which deviations pay, a monitor cannot rely on catching them while they experiment.
-An owner may identify profitable opportunities before taking one.
-Yet the same owner may know little about the chance of an audit.
-An audit followed by a long period of avoiding the same report can leave a high perceived risk unchallenged.
-Observed compliance can therefore coexist with profitable deviations.
+For delivered energy alone, the answer is no.
+Now suppose the settlement pays USD 30 per MWh of the request that the operator cuts.
+With a 5 MW rival the larger request fits and earns no compensation.
+With a 10 MW rival a proportional cut earns the first generator USD 107.14 in an hour, even though it delivers the same 20 MWh.
+A small probability of inspection makes the larger report costly in the first case and profitable in the second.
+The truthful settlement conceals precisely the difference the generator needs to evaluate.
 
-We study this interaction among generators competing for an export limit and a monitor that can verify only a subset of reports.
-A shared constraint makes one owner's award depend on competing requests even when all settlement margins are fixed.
-We use proportional sharing as the main case and compare it with alternative allocation rules.
-Three questions organize the analysis.
+Compensation for real curtailment can protect a generator from a network constraint outside its control.
+The difficulty is measuring how much energy it could have supplied.
+If the report sets the baseline for compensation, it affects both the allocation and the payment for a cut.
+If an independent capability measurement caps the baseline, the same allocation conveys different information about the incentive to deviate.
 
-\paragraph{What can a compliant generator learn?}
-We characterize when the truthful award identifies the entire vector of counterfactual physical gains.
-When it does not, we quantify the smallest possible worst-case reconstruction error.
-An example with two constrained lines demonstrates why the allocation rule matters.
+We study this distinction in a repeated game between generators sharing a connection and a monitor with a limited number of inspections.
+We ask what a generator can infer from truthful feedback, when learning a better report requires trying it, and how the monitor's budget changes both questions.
+We separate an ex post comparison on a given window from the ex ante problem of choosing a fixed report under an unknown rival distribution.
 
-\paragraph{How many audits guarantee deterrence?}
-For fixed report-independent audit probabilities we characterize the smallest feasible inspection quota and the best uniform payoff margin.
-We then connect the margin to compliance under learning.
-A generator can implement an exponential-weights rule using only selected truthful awards and the announced audit probability.
-
-\paragraph{What happens below the threshold?}
-We separate objective deterrence, the owner's perceived profitability of deviation, and the observed reporting frequency.
-We vary the treatment of unused actions while holding enforcement fixed.
-Finally, we compare targeted monitors under matched verification budgets on a five-farm operating trajectory.
-Our guarantees concern unilateral stage incentives. Our simulations allow all owners to adapt simultaneously.
+Our first contribution is a characterization of the information in a truthful award.
+It gives an exact compensation threshold and a range of connection limits over which the profit decision is ambiguous.
+Second, we construct two rival distributions under which truthful histories coincide but optimal reports differ.
+A change-of-measure bound quantifies the cost of resolving that uncertainty.
+Third, we derive the minimum inspection quotas for three objectives and compare them with the behavior of learning owners.
+In the five-farm replay, fewer deviations accompany an increase in the dollar value that escapes inspection.

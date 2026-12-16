@@ -1,20 +1,21 @@
 \section{Related work}
-Strategic wind bidding models study how uncertainty and access to competitors' forecasts affect offers and incentives.
-Kenis et al.~\cite{kenis} model wind producers sharing forecasts in an oligopolistic market.
-Multi-agent bidding simulations also study how adaptive generators compete in electricity markets~\cite{wang}. A separate empirical literature decomposes observed wholesale payments to assess market power~\cite{borenstein}.
-Our information channel is the owner's own accepted schedule.
-The owner observes a consequence of aggregate requests after reporting, and the information revealed depends on the report itself.
-We isolate this effect by holding the settlement margin fixed.
+\paragraph{Congestion and strategic reporting.}
+Intini and Waterson~\cite{intini} study strategic behavior by Scottish wind generators in a pay-as-bid balancing market.
+Ehrhart et al.~\cite{ehrhart} examine congestion management games across electricity market designs.
+Jahns et al.~\cite{jahns} study how monitoring can limit strategic behavior in flexibility markets.
+These studies motivate the incentive problem.
+We take the compensation rate as posted and ask how the choice of eligible quantity changes what a generator learns from its own award.
+Our proportional allocation is a stylized tie rule. The numerical examples do not estimate a balancing market's payment schedule.
 
-Action-dependent feedback is central to partial monitoring~\cite{bartok}.
-Self-confirming equilibrium explains how play can sustain incorrect beliefs about unobserved outcomes~\cite{fudenberg}.
-Experience can also discourage revisiting actions after an adverse outcome, as in the hot stove effect~\cite{stove}. We use these ideas to distinguish two sources of incomplete information.
-A fully accepted award pools multiple rival requests.
-Separately, an owner receives no direct audit outcome for actions it did not choose.
-Our stationary example gives a belief trap for a single decision maker.
-The adaptive fleet experiments do not presume that beliefs or strategies have converged.
+\paragraph{Learning with incomplete feedback.}
+Partial monitoring studies action-dependent information~\cite{bartok}.
+Auction feedback can also reveal payoffs for actions a bidder did not choose~\cite{karaca}.
+The distinction between observations on and off the chosen path arises in self-confirming equilibrium~\cite{fudenberg} and in models of experience-based learning~\cite{stove}.
+We use the standard change-of-measure argument for identifying a best arm~\cite{kaufmann}.
+The application here is the settlement-dependent change in which reports reveal the rival state.
 
-Audit games formalize commitment to inspection probabilities and sanctions under scarce resources~\cite{blocki}.
-Here the revenue from a deviation depends on simultaneous reports through a common physical constraint.
-We fix the sanction and compare feasible audit rules against generators that update their decisions.
-This allows us to evaluate recovery and behavioral response together, while a randomized control isolates the effect of the owner's beliefs.
+\paragraph{Inspection games.}
+Resource allocation across inspectees has a long history~\cite{pearl,blocki}.
+We use the elementary marginal feasibility region for identical inspections.
+The additional constraint arises on the generator's side. Some inspection probabilities leave the sign of its best deviation unresolved after truthful reporting.
+This constraint can exclude an intermediate range of probabilities while allowing both endpoints of the unit interval.

@@ -1,57 +1,64 @@
-\section{Testing identification and deterrence}\label{sec:frontier}
-\subsection{What an owner can reconstruct}
-In experiment 98 one owner always reports truthfully while the other nine draw uniformly from the action grid.
-Given only its capability and awards, the owner computes each of the nine gains.
-An evaluator separately uses the realized rival reports.
-Over 100 episodes of 200 windows at each of 125, 175 and 200 MW, the largest absolute discrepancy was below $10^{-10}$ USD.
-At 200 MW the owner received full awards in 97.95\% of hours.
-The best fixed deviation selected in sample still yielded a mean gross gain of USD 75.42 per window.
-The negative second-hour margin makes withholding valuable even with abundant capacity.
-This is an in-sample physical opportunity before sanctions.
+\section{When compensation changes the decision}
 
-Experiment 99 groups rival states by exact truthful awards using rational arithmetic.
-We consider one hour, two rivals with requests in $\{0,5,\dots,40\}$ MW, four own capabilities from 10 to 25 MW in 5 MW steps, limits of 20, 30, 40 and 50 MW, and margin 50 USD/MWh.
-For each observation we evaluate both feasible changes of $\pm5$ MW.
-Proportional sharing, equal awards capped by requests, priority with the owner second, and fixed merit order with both rivals cheaper all yield zero diameter on this grid.
-The two-line rule yields positive diameter for 15 of the 16 capacity--capability pairs.
-At $K=30$ and $q=20$, six of eleven distinct observations pool states with different gains.
-The largest diameter is USD 107.14 and the corresponding minimax error is USD 53.57.
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/budgets.pdf}
-\caption{Two roles of capacity. Left, the fixed-marginal requirement $P_*$ for ten generators at three fines. The vertical mark is 125 MW. Right, exposure under alternative allocations of a cumulative audit budget on the five-farm trajectory (Section~\ref{sec:replay}). The panels use different populations and budget constraints.}
-\Description{The sum of required audit probabilities peaks at intermediate capacities. Historical exposure decreases with budget for each ranking.}
-\label{fig:budgets}
-\end{figure*}
+\paragraph{A paid cut can coexist with unused capacity.}
+In the opening example take $M=50$ USD/MWh.
+At a report of 40 MW with a truthful 10 MW rival, the two awards are 24 and 6 MW.
+The first owner delivers 20 MWh and earns compensation on 16 MWh under $C_R$.
+Its gross gain is USD 480.
+Total delivery falls from 30 to 26 MWh.
+Under $C_V$ the same report earns no compensation because the award exceeds capability (Figure~\ref{fig:one}).
+The physical loss assumes no second allocation within the hour.
 
-\subsection{A change of one audit}
-Experiment 100 enumerates attainable rival totals for fleets of 5, 10 and 15 owners using the repeated base-capability pattern, capacities from 50 to 300 MW in 5 MW steps and three fines.
-At 125 MW with ten owners the largest gains by base capability of 10, 15 and 20 MW are USD 242.11, 245.11 and 247.41.
-With a USD 1200 fine, $P_*=1.6932$.
-One inspection cannot guarantee robust deterrence under fixed probabilities.
-With two, equal probabilities guarantee USD 42.07 per deviation, compared with a best attainable common margin of USD 44.32.
-Capacity has a nonmonotone effect (Figure~\ref{fig:budgets}).
-At 50, 175 and 250 MW the sums are 1.015, 1.745 and 0.588.
-Severe congestion limits what an extra request can secure, while slack capacity limits the benefit of overstating a positive-margin opportunity.
+For the smaller report of 25 MW, the expected gain at $K=30$ ranges from USD $-60$ to USD $41.79$ with $p=0.05$.
+At $p=0.10$ the maximum gross gain of USD 107.14 falls short of the USD 133.33 needed to break even.
+The owner still cannot reconstruct the exact gain but knows the report cannot pay.
+Across limits, enumeration gives the range in Proposition~\ref{prop:band}.
+
+\paragraph{Learning the rival law.}
+We take $(\theta_0,\theta_1)=(0.25,0.85)$, $H=200$, $\kappa=30$, $F=1200$ and $p=0.05$.
+The owner tries the larger report for $m$ rounds, then commits to it if the sample mean of the expected net gains inferred from those awards is positive.
+With $m=0$ the default is truth, optimal under equal prior weights before sampling.
+With one trial, 27 of 100 recommendations are wrong under the low law and 15 under the high law.
+With $m=\lceil\sqrt H\rceil=15$ we observe no recommendation errors in either sample.
+This finite observation gives no guarantee of zero error.
+Under the low law those trials cost USD 518.30 in mean cumulative regret.
+Under the high law always reporting truth costs USD 5303.57.
 
 \begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/compliance.pdf}
-\caption{Mean deviation frequency over consecutive 40-window blocks in 100 paired episodes. Left, truthful sampling with one, two or three uniform audits per window. Right, four representations of the same one-audit policy with 8\% uniform action exploration. The panels implement different decision rules.}
-\Description{With two or three audits the truthful sampling learner approaches compliance. With one audit, reported behavior varies strongly with the enforcement estimator.}
-\label{fig:compliance}
+\centering\includegraphics[width=\textwidth]{figures/identification.pdf}
+\caption{Information and inspection requirements. Left, shares of owner-windows at USD 100/MWh under reported compensation with $p=0.10$. The smallest bars count ambiguous windows where a profitable deviation actually exists. Right, sums of required marginal probabilities at 125 MW. Identification at all higher probabilities uses the reported baseline.}
+\Description{At 200 MW the best alternative gain is uncertain almost 98 percent of the time, but the decision is ambiguous about 44 percent of the time. Deterrence requires more inspections than identification under reported compensation.}
+\label{fig:id}
 \end{figure*}
 
-Experiment 101 runs all ten owners with the truthful sampling rule for $H=2000$ windows, $m=9$, $\delta=H^{-1/3}$ and $W=650+1200p_i$ USD.
-The width uses the conservative physical bound $|G_i|\le325$.
-The first and last 200 windows yield deviation rates of 78.53\% and 89.92\% with one audit, compared with 73.28\% and 1.27\% with two.
-The paired final difference is $-88.65$ percentage points with interval $[-88.80,-88.50]$.
-Three audits yield a final rate of 0.003\%.
-These finite trajectories illustrate the distinction between quotas. They do not estimate the asymptotic exponent in Corollary~\ref{cor:probe}.
+\subsection{How often is the decision ambiguous?}
+At $K=200$ MW and $\kappa=30$, the best gross gain varies across compatible states in 97.96\% of owner-windows.
+At $p=0.10$ the profit decision is nevertheless identified in every window.
+Raising $\kappa$ to 100 leaves the first percentage unchanged and makes the decision ambiguous in 43.50\% of windows (Figure~\ref{fig:id}).
+Only 1.18\% of all windows are both ambiguous and profitable in the realized state.
+At 175 MW these two shares are 29.26\% and 5.40\%.
+At 125 MW they are 0.155\% and 0.108\%.
+A higher frequency of ambiguity can therefore coexist with fewer profitable opportunities hidden by that ambiguity.
 
-\subsection{Behavior below the threshold}
-Experiment 102 keeps one uniform audit per window and extends the tracker-based comparison to 2000 windows on fresh draws.
-In the last 200 windows, known risk and the pooled Beta estimator both yield 99.11\% deviations, action-specific Beta yields 87.24\%, and exponential updating yields 13.14\% (Figure~\ref{fig:compliance}).
-The divergence persists over this horizon despite identical objective audit probabilities.
-Whether it survives indefinitely is open.
+The independent simulation estimates ambiguity at 0.161\% for 125 MW, with a 95\% interval of $[0.143,0.179]$ in percent. At 175 MW we obtain 29.30\% with interval $[29.12,29.48]$. At 200 MW the estimate is 43.68\% with interval $[43.45,43.91]$.
+The enumerated values lie inside those intervals.
+Under verified compensation every tested window identifies the gain vector.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{figures/paid-learning.pdf}
+\caption{Learning at 125 MW under reported compensation. Left, mean deviation frequency over the last 200 of 2000 windows with 95\% Monte Carlo intervals. Right, averages over consecutive 40-window blocks at USD 100/MWh. The legend gives the number and selection method of inspections in each window.}
+\Description{Uniform monitoring reduces late deviations as inspection slots increase. With one slot adaptive monitoring reduces deviations at the highest rate. With four slots the rates are similar.}
+\label{fig:learn}
+\end{figure*}
+
+\subsection{Why three budgets differ}
+At 125 MW and USD 60/MWh on the reported baseline, every feasible state has a best gross gain above USD 40.
+At zero inspections the owner therefore knows that a profitable deviation exists.
+One uniform inspection makes the decision ambiguous in 0.044\% of windows.
+Two uniform inspections restore identification for every owner, including at all higher marginal probabilities.
+The sums of required marginals for the three objectives are 0, 1.308 and 2.504, yielding quotas of zero, two and three.
+
+At USD 100/MWh these sums become 0, 2.844 and 3.382.
+The verified benchmark requires just 0.588 expected inspections for deterrence at this rate, compared with 1.693 for energy alone.
+Changing eligibility can alter the inspection requirement substantially, but the comparison excludes verification costs.
