@@ -1,0 +1,14 @@
+# Owner 1 always truthful. Peak reconstruction error USD, full award share, in-sample best fixed gain USD/window.
+# {"number": 98, "seed": 20261217, "runs": 100, "horizon": 200}
+# Episode means and paired differences (arm minus baseline).
+# Normal 95% Monte Carlo intervals over independent episodes. Short runs are diagnostic.
+# arm baseline metric estimate lower upper
+K125 - max_error_usd 1.790567694e-14 1.106446387e-14 2.474689001e-14
+K125 - full 0.0027 0.002199326353 0.003200673647
+K125 - best_fixed_sample_usd 186.9656507 186.524566 187.4067353
+K175 - max_error_usd 3.836930773e-14 3.569888897e-14 4.103972649e-14
+K175 - full 0.675475 0.6706034456 0.6803465544
+K175 - best_fixed_sample_usd 87.11818971 86.77938931 87.4569901
+K200 - max_error_usd 0 0 0
+K200 - full 0.979525 0.9779665958 0.9810834042
+K200 - best_fixed_sample_usd 75.42117625 75.35127345 75.49107904

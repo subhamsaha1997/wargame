@@ -36,6 +36,16 @@ Both comparisons are imprecise enough to include zero.
 The evidence supports retaining continuous information in this replay.
 It cannot distinguish a small benefit of learning weights from a small cost.
 
+\paragraph{Does adaptation save audits?}
+Experiment 103 repeats the replay with independent random draws from the earlier comparison.
+We vary the cumulative quota over 60, 90, 120, 180 and 240 audits, holding the realized pacing draws fixed across policies at each quota.
+An equal-weight score uses exactly the adaptive rule's ranking formula with $w=0.5$ throughout.
+Mean exposure with adaptive weights exceeds this matched control by USD 269, 445, 241, 97 and 28 respectively.
+At 120 audits the paired interval for the excess is USD $[69,413]$.
+At 180 and 240 the intervals include zero.
+We find no budget saving from adapting these weights on the tested grid.
+Owners initialize their audit estimates at the budget's average coverage, so changes across quotas include a behavioral response to that information.
+
 The episodes reuse a single price and capability path.
 The intervals omit uncertainty across seasons, facilities, strategic populations and reference models.
 No storage schedule is reoptimized, and the simulated reports do not change prices.

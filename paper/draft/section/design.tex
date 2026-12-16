@@ -1,5 +1,5 @@
 \section{Experimental design}\label{sec:design}
-We run 100 paired Monte Carlo episodes per treatment.
+Except for the exact enumerations in experiments 99 and 100, we run 100 paired Monte Carlo episodes per treatment.
 Within each experiment we reset common random streams across treatments, preserving the exogenous draws even when strategic histories diverge.
 Each reported interval uses the sample standard deviation of the 100 within-episode differences divided by $\sqrt{100}$ and multiplied by $1.96$ on either side of the mean.
 The intervals describe Monte Carlo error conditional on the specified model.
@@ -16,6 +16,13 @@ Unless varied, $K=125$ MW and the monitor audits exactly one owner in each of 20
 Thus a uniform audit selects each owner with probability $0.1$.
 This probability is conditional on any action in the uniform experiment.
 Under ranking it is only a fleet average.
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{figures/feedback.pdf}
+\caption{Learning under two observation mechanisms. Left, posterior mass on the incorrect stationary rival law in the two-owner example. Right, rival forecast scores for the ten-owner fleet under common random reports. The updated and frozen structured forecasts nearly coincide at 200 MW. Each curve averages 100 episodes.}
+\Description{Exploration moves posterior mass away from the incorrect law. Empirical prediction worsens with capacity. The structured forecasts stay near 9 to 10 MW.}
+\label{fig:information}
+\end{figure*}
 
 \paragraph{Information and choice.}
 We first simulate the stationary example over 2000 rounds.
@@ -45,9 +52,3 @@ Finally, with weighted ranking we cross three binary switches for rival tracking
 Disabled switches freeze the uniform grid prior, initial audit estimate and equal weights, respectively.
 Uniform exploration alone generates deviations with probability $0.08(8/9)=7.11\%$ when the greedy policy is always truthful.
 
-\begin{figure*}[t]
-\includegraphics[width=\textwidth]{figures/feedback.pdf}
-\caption{Learning under two observation mechanisms. Left, posterior mass on the incorrect stationary rival law in the two-owner example. Right, rival forecast scores for the ten-owner fleet under common random reports. The updated and frozen structured forecasts nearly coincide at 200 MW. Each curve averages 100 episodes.}
-\Description{Exploration moves posterior mass away from the incorrect law. Empirical prediction worsens with capacity. The structured forecasts stay near 9 to 10 MW.}
-\label{fig:information}
-\end{figure*}

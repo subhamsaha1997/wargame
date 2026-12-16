@@ -74,11 +74,13 @@ class GameTests(unittest.TestCase):
                 cmd = jobs[script.stem]['command']
                 self.assertIn(f'experiments/{script.name} --profile long', cmd)
                 self.assertIn('${SLURM_JOB_ID}', cmd)
-                n = int(script.name[:2])
+                n = int(script.name.split('-')[0])
+                if n in (99, 100):
+                    continue
                 with patch.object(sys, 'argv', ['exp', '--profile', 'long', '--output-dir', out]):
                     args = runner.arguments(n, script.stem)
                 self.assertEqual(args.runs, 500)
-                self.assertEqual(args.horizon, {65: 10000, 83: 240}.get(n, 1000))
+                self.assertEqual(args.horizon, {65: 10000, 83: 240, 101: 10000, 102: 10000, 103: 240}.get(n, 1000))
 
     def test_paper_summaries(self):
         for n, (seed, _, horizon) in runner.SETTINGS.items():

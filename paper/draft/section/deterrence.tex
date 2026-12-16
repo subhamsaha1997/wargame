@@ -1,0 +1,72 @@
+\section{Audit capacity and learning}\label{sec:deterrence}
+\subsection{A sharp budget for fixed probabilities}
+We distinguish an integer quota $b$ in \emph{each} window from the cumulative budget $B$ in~\eqref{eq:exposure}.
+Take $0\le b\le N$ and $B=bH$ here.
+The monitor may randomize over any subsets of at most $b$ owners, with fixed marginal probabilities $p_i$ independent of the current reports, capabilities and past outcomes.
+Selection across owners can be dependent.
+Let $F_i>0$ and let $g_i\ge0$ be the finite supremum of $G_i$ over nonzero feasible actions and all admissible states, including strategic rival reports.
+The expected incremental payoff, conditional on the current state and reports, is
+\[
+ V_i(d)=G_i(d)-p_i\ind\{d\ne0\}\big(F_i+\pos{G_i(d)}\big).
+\]
+We call truth robustly optimal if $V_i(d)\le0$ everywhere.
+A strict uniform margin $\gamma>0$ requires $V_i(d)\le-\gamma$ for every deviation.
+These are stage incentives. A report could also change what competitors learn in subsequent windows.
+
+\begin{theorem}[Minimum audit capacity]\label{thm:budget}
+Write $c_i=F_i+g_i$ and $P_*=\sum_i g_i/c_i$.
+A policy in the stated class makes truth robustly optimal for all owners if and only if $b\ge P_*$.
+The smallest integer quota is $\lceil P_*\rceil$.
+With $b\ge P_*$, the largest common nonnegative margin is
+\[
+ \gamma^*(b)=\min\left\{\min_i F_i,\,
+            \frac{b-P_*}{\sum_i 1/c_i}\right\}.
+\]
+In particular, a strictly positive uniform margin exists precisely when $b>P_*$.
+\end{theorem}
+
+Each owner faces the same marginal in all states, even if different owners attain their largest gains in different states.
+For equal probabilities $p_i=b/N$, the guaranteed margin is $\min_i\{p_i c_i-g_i\}$.
+A negative value indicates that at least one state admits a profitable deviation.
+It says little about its frequency.
+A monitor that ranks contemporaneous signals has different conditional probabilities and falls outside this characterization.
+
+\subsection{From incentives to behavior}
+Let $V_{ik}$ denote the conditional expected payoff vector against the actual reports of rivals in window $k$.
+Let $D_{ik}$ be the action taken and $C_i(H)=\sum_{k=1}^H\ind\{D_{ik}\ne0\}$.
+An owner can compare its choices to truth along the realized sequence of rival reports.
+This comparison holds rival behavior fixed at each date, even if different past reports could have altered subsequent play.
+
+\begin{theorem}[Compliance under learning]\label{thm:compliance}
+Suppose every deviation has conditional expected incremental payoff at most $-\gamma$ for $\gamma>0$ at every window.
+If the learner's expected regret against truth satisfies
+\[
+ \E\sum_{k=1}^H\big(V_{ik}(0)-V_{ik}(D_{ik})\big)\le R_i(H),
+\]
+then $\E C_i(H)\le R_i(H)/\gamma$.
+In particular, sublinear expected external regret with truth available as a fixed comparator implies a vanishing expected deviation frequency.
+The conclusion allows rivals to adapt to prior play.
+\end{theorem}
+
+\subsection{Learning through truthful observations}
+Theorem~\ref{thm:truth} supplies a way to obtain the payoff vector without seeing rival reports.
+We adapt the idea of randomly requesting feedback in label-efficient prediction~\cite{label}.
+Use $m\ge2$ fixed feasible actions including truth, known $p_i$ and a common bound $W>0$ on the range of each $V_{ik}$.
+In each window an independent private coin with probability $\delta$ designates a truthful observation.
+On such a window the owner reports truth, reconstructs $V_{ik}$ and multiplies each initially unit weight by $\exp(\eta V_{ik}(d))$.
+Otherwise it samples proportionally to current weights and leaves them unchanged, even if it happened to choose truth.
+The probe coin is independent of current capabilities and simultaneous rival decisions conditional on history.
+No owner sees the others' current coins.
+
+\begin{corollary}[Truthful sampling]\label{cor:probe}
+For $0<\delta<1$ and $\eta=W^{-1}\sqrt{8\log(m)/(H\delta)}$, the expected regret against any fixed action chosen in advance is bounded by
+\[
+ (1-\delta)W\sqrt{\frac{H\log m}{2\delta}}+\delta HW.
+\]
+For the truthful comparator the last term can be omitted.
+With a strict margin $\gamma$ and $\delta=H^{-1/3}$ for $H>1$, the expected deviation frequency is $O((W/\gamma)\sqrt{\log m}\,H^{-1/3})$.
+\end{corollary}
+
+The comparator is fixed before the random play, and the expectation includes the private coins.
+The statement gives a sufficient rate without claiming optimality or a guarantee against counterfactual histories.
+It is distinct from the constant-exploration heuristics below.

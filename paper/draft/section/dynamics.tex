@@ -1,5 +1,5 @@
 \section{Learning in the fleet}\label{sec:dynamics}
-At the beginning of each window, each owner forms a distribution over rival totals for each hour and an audit probability estimate $\hat p_i(d)$ for each feasible deviation.
+We next study heuristic learners that estimate enforcement from experience. At the beginning of each window, each such owner forms a distribution over rival totals for each hour and an audit probability estimate $\hat p_i(d)$ for each feasible deviation.
 Let $\bar G_i(d)$ denote~\eqref{eq:gain} averaged under its forecast.
 The owner scores truth at zero and other actions by
 \begin{equation}\label{eq:score}
@@ -13,7 +13,7 @@ Under ranked audits, gain and selection may covary, so the integrated version al
 
 \subsection{Updating rival forecasts}
 The synthetic grid $\mathcal S=\{0,5,\ldots,270\}$ MW covers every rival total.
-Let $C$ be the set consistent with the owner's report and award in Proposition~\ref{prop:award}.
+Let $C$ be the set consistent with the owner's report and award under~\eqref{eq:award}.
 For a discrete distribution $b$, write $b_C$ for its conditional law on $C$.
 The \emph{tracker} starts uniformly and replaces $b$ by $(0.98b+0.02u)_C$, with $u$ uniform.
 Exact feedback concentrates this distribution on a single grid point.
@@ -45,21 +45,19 @@ A large estimate can discourage the very action that would generate another obse
 The following bound isolates the time scale of this effect.
 
 \begin{proposition}[Reconsidering a deviation]\label{prop:memory}
-Suppose $M=(50,-15)$, $F=1200$, all nine actions remain feasible, and the owner follows~\eqref{eq:score}--\eqref{eq:risk}.
-If a nonzero action with current estimate $0.1$ is audited, it cannot be chosen greedily until at least two further exploratory selections of that same action.
-The expected number of subsequent windows through the second such selection is $18/\epsilon$.
+Suppose $m$ actions stay feasible and uniform exploration occurs independently with probability $\epsilon>0$.
+The chosen estimate receives weight $\alpha\in(0,1)$ on its latest audit observation, and idle estimates remain fixed.
+Let $u$ be a deviation's estimate immediately after an audit and let $g>0$ bound its predicted gain in every window.
+Define
+\[
+ r=\min\{j\ge0:(1-\alpha)^j u\le g/(F+g)\}.
+\]
+Under~\eqref{eq:score} this action cannot be chosen greedily until it has been selected at least $r$ more times.
+The mean waiting time through those $r$ exploratory selections is $rm/\epsilon$ windows.
 \end{proposition}
-\begin{proof}
-For fixed $s$, the map $\ell\mapsto x(q,\ell,s)$ is nondecreasing and 1-Lipschitz.
-Its slope on the binding branch is $Ks/(\ell+s)^2\le1$, and clipping preserves the bound.
-Consequently $\bar G_i(d)\le5(50+15)=325$.
-Any estimate above $325/(1200+325)\approx0.2131$ gives a strictly negative score for every possible forecast.
-The audit raises the estimate to $0.28$.
-An unselected action retains this estimate, and even a subsequent unaudited selection leaves at least $0.224$.
-Both values exclude greedy choice.
-The probability of selecting this action by exploration is $\epsilon/9$ independently each window, so the sum of the first two waiting times has the claimed mean.
-\end{proof}
 
+For the nine-action grid with $M=(50,-15)$, a conservative bound is $g=325$ USD.
+With $F=1200$, $\alpha=0.2$ and a pre-audit estimate of $0.1$, we have $u=0.28$ and $r=2$.
 At the nominal exploration rate this waiting time is 225 windows, longer than our main synthetic horizon.
 The result conditions on the pre-audit estimate and concerns a single action.
 Other profitable actions may still be selected.

@@ -42,3 +42,27 @@ command = "OPENBLAS_NUM_THREADS=1 python experiments/93-information.py --profile
 [experiments.97-memory]
 description = "Persistence of idle estimates."
 command = "OPENBLAS_NUM_THREADS=1 python experiments/97-memory.py --profile long --output-dir results/jobs/${SLURM_JOB_ID}"
+
+[experiments.98-truthful-learning]
+description = "Reconstruct gains from truthful awards."
+command = "OPENBLAS_NUM_THREADS=1 python experiments/98-truthful-learning.py --profile long --output-dir results/jobs/${SLURM_JOB_ID}"
+
+[experiments.99-mechanisms]
+description = "Exact payoff ambiguity by allocation rule."
+command = "OPENBLAS_NUM_THREADS=1 python experiments/99-mechanisms.py --profile long --output-dir results/jobs/${SLURM_JOB_ID}"
+
+[experiments.100-deterrence]
+description = "Exact audit thresholds by capacity and fine."
+command = "OPENBLAS_NUM_THREADS=1 python experiments/100-deterrence.py --profile long --output-dir results/jobs/${SLURM_JOB_ID}"
+
+[experiments.101-compliance]
+description = "Truthful probes and exponential weights."
+command = "OPENBLAS_NUM_THREADS=1 python experiments/101-compliance.py --profile long --output-dir results/jobs/${SLURM_JOB_ID}"
+
+[experiments.102-below-threshold]
+description = "Longer learning below the threshold."
+command = "OPENBLAS_NUM_THREADS=1 python experiments/102-below-threshold.py --profile long --output-dir results/jobs/${SLURM_JOB_ID}"
+
+[experiments.103-adaptive-budget]
+description = "Matched historical monitoring budgets."
+command = "OPENBLAS_NUM_THREADS=1 python experiments/103-adaptive-budget.py --profile long --output-dir results/jobs/${SLURM_JOB_ID}"

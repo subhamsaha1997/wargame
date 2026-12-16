@@ -105,5 +105,6 @@ if __name__ == '__main__':
     args = p.parse_args()
     dest = args.output_dir or args.results/'figures'
     dest.mkdir(exist_ok=True, parents=True)
-    for plot in (learning, dynamics, ranking):
+    from theory_plots import budgets, trajectories
+    for plot in (learning, dynamics, ranking, budgets, trajectories):
         plot(args.results, dest)

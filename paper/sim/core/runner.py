@@ -14,6 +14,10 @@ SETTINGS = {
     92: (20261211, 20, 200),
     93: (20261212, 20, 200),
     97: (20261216, 20, 200),
+    98: (20261217, 20, 200),
+    101: (20261218, 50, 2000),
+    102: (20261219, 50, 2000),
+    103: (20261220, 24, 240),
 }
 
 
@@ -27,14 +31,14 @@ def arguments(number, name):
     p.add_argument('--output-dir', type=Path)
     args = p.parse_args()
     repeats = {'short': 5, 'paper': 100, 'long': 500}[args.profile]
-    windows = {'short': short, 'paper': full, 'long': full if number == 83 else 5*full}[args.profile]
+    windows = {'short': short, 'paper': full, 'long': full if number in (83, 103) else 5*full}[args.profile]
     if args.runs is None:
         args.runs = repeats
     if args.horizon is None:
         args.horizon = windows
     if args.runs < 2 or args.horizon < 1 or not 0 <= args.seed < 2**32:
         p.error('need >=2 runs, positive horizon and a uint32 seed')
-    if number == 83 and (args.horizon > 240 or args.horizon % 2):
+    if number in (83, 103) and (args.horizon > 240 or args.horizon % 2):
         p.error('historical replay needs an even number of windows from 2 to 240')
     if args.output_dir is None:
         tag = args.profile
@@ -73,6 +77,8 @@ def run(number, name, simulate, description):
             references.extend(['omnibus-risk', 'D1'])
         if number == 88 and arm == '111':
             references.append('101')
+        if number == 103 and arm.endswith('-adaptive'):
+            references.append(arm.replace('-adaptive', '-equal'))
         for key, values in metrics.items():
             x = np.asarray(values, dtype=float)
             if x.shape != (args.runs,) or not np.isfinite(x).all():
@@ -85,6 +91,13 @@ def run(number, name, simulate, description):
         for key, values in path.items():
             if values.shape != (args.runs, args.horizon):
                 raise ValueError(f'invalid path {arm} {key}')
+            if number in (101, 102):
+                if len(trace) == 3:
+                    trace.append('# Step denotes the last window of each consecutive block (up to 50 blocks).')
+                blocks = np.array_split(values.mean(0), min(args.horizon, 50))
+                for end, block in zip(np.cumsum([len(b) for b in blocks]), blocks):
+                    trace.append(f'{arm} {end} {key} {block.mean():.9g}')
+                continue
             for i, value in enumerate(values.mean(axis=0), 1):
                 trace.append(f'{arm} {i} {key} {value:.9g}')
     prefix.with_suffix('.dat').write_text('\n'.join(lines) + '\n')

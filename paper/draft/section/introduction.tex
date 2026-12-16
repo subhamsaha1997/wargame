@@ -1,32 +1,35 @@
 \section{Introduction}
-A generator that can produce 20 MW requests 20 MW and receives the entire amount.
-What did its competitors request?
-If a 30 MW connection is shared proportionally, any aggregate request up to 10 MW would explain the award.
-Had the generator received 15 MW instead, it could have inferred a rival request of exactly 20 MW.
-The generator controls part of the observation process through the quantity it reports.
-This matters when tomorrow's report depends on what the owner learned today.
+A wind generator can produce 20 MW, requests 20 MW, and receives the full amount.
+If the owners share a 30 MW connection proportionally, competing requests could total anywhere from zero to 10 MW.
+Can the generator still tell what it would have earned by requesting 15 or 25 MW?
+In this example the answer is yes.
+The smaller request would have been filled and the larger one could not increase delivery beyond 20 MW.
+The operator has concealed some information about competitors while revealing the financial consequences of either choice.
 
-A monitor encounters a related problem.
-It can screen all reports against noisy estimates of capability, but a limited staff can investigate only some discrepancies.
-An investigation can recover an improper gain and reveal information about which discrepancies were costly.
-It also tells the generator that a particular action was audited.
-If the generator subsequently avoids that action, its estimate of enforcement risk may survive for many windows without another observation.
-A decline in observed deviations is therefore compatible with substantially different underlying incentives.
+This distinction matters for monitoring.
+If compliant operation teaches generators which deviations pay, a monitor cannot rely on catching them while they experiment.
+An owner may identify profitable opportunities before taking one.
+Yet the same owner may know little about the chance of an audit.
+An audit followed by a long period of avoiding the same report can leave a high perceived risk unchallenged.
+Observed compliance can therefore coexist with profitable deviations.
 
-We ask three questions.
-What can a generator learn about competitors from its own awards?
-How does learning about audit risk change the reports that competing generators submit?
-How much of the reduction in unrecovered gain under adaptive monitoring can a simpler ranking achieve at the same budget?
+We study this interaction among generators competing for an export limit and a monitor that can verify only a subset of reports.
+A shared constraint makes one owner's award depend on competing requests even when all settlement margins are fixed.
+We use proportional sharing as the main case and compare it with alternative allocation rules.
+Three questions organize the analysis.
 
-We study a repeated game in which a monitor commits to a selection rule and generators simultaneously choose reports in each window.
-Our first contribution is an identification result for award feedback, together with a counterexample to learning through greedy play.
-Our second is a bound on how an audit affects the time to reconsider a report under a specified update rule.
-We test the mechanism by changing the treatment of unused actions while keeping the audit process fixed.
-Our third is a set of paired comparisons separating rival prediction, reporting quality and audit allocation.
-A chronological replay places the same interaction on a heterogeneous wind and price trajectory.
+\paragraph{What can a compliant generator learn?}
+We characterize when the truthful award identifies the entire vector of counterfactual physical gains.
+When it does not, we quantify the smallest possible worst-case reconstruction error.
+An example with two constrained lines demonstrates why the allocation rule matters.
 
-The distinction between these questions changes what constitutes evidence.
-An accurate prediction of aggregate requests need not identify the best report near a capacity boundary.
-A low violation frequency can arise from the owner's estimator even under random audits.
-Finally, retaining the magnitude of a discrepancy can account for much of the apparent advantage of a learned ranking.
-We evaluate finite-horizon policies and specify separately the stationary environment in which a learning guarantee applies.
+\paragraph{How many audits guarantee deterrence?}
+For fixed report-independent audit probabilities we characterize the smallest feasible inspection quota and the best uniform payoff margin.
+We then connect the margin to compliance under learning.
+A generator can implement an exponential-weights rule using only selected truthful awards and the announced audit probability.
+
+\paragraph{What happens below the threshold?}
+We separate objective deterrence, the owner's perceived profitability of deviation, and the observed reporting frequency.
+We vary the treatment of unused actions while holding enforcement fixed.
+Finally, we compare targeted monitors under matched verification budgets on a five-farm operating trajectory.
+Our guarantees concern unilateral stage incentives. Our simulations allow all owners to adapt simultaneously.

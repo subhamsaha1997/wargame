@@ -1,12 +1,12 @@
 # ACM e-Energy working draft
 
-Open `main.pdf` for the anonymous review preview. The source is `main.tex`, with one input per section under `section/` and BibTeX entries in `references.bib`. The main text focuses on the multi-generator game, learnability, memory and monitor allocation. Detailed statistical test design remains outside this draft.
+Open `main.pdf` for the anonymous review preview. The source is `main.tex`, with one input per section under `section/` and BibTeX entries in `references.bib`. The draft states four theorems, one corollary and two propositions without proofs. It connects payoff identification from truthful awards to the audit capacity needed for deterrence and the behavior of learning generators. Detailed statistical test design remains outside this draft.
 
 ## Build
 
 Run `make` here with TeX Live, latexmk, BibTeX, the ACM acmart class and ACM-Reference-Format bibliography style, TikZ and the ACM font packages installed. The checked-in preview was compiled with acmart 2.22 and a Latin Modern fallback. Pagination may change with the ACM fonts. Check the venue's current review options, metadata and bibliography before submission. This draft has no assigned DOI, ISBN or publication rights.
 
-The three data figures are generated from the companion simulation summaries. The feedback diagram is drawn in LaTeX. To refresh the figures with the reference data, run these commands from this directory.
+The five data figures are generated from the companion simulation summaries. The feedback diagram is drawn in LaTeX. To refresh the figures with the reference data, run these commands from this directory.
 
 ```sh
 python ../sim/plot.py --results ../sim/results/paper --output-dir figures

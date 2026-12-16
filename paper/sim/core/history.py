@@ -58,6 +58,8 @@ def simulate(qdata,prices,arm,random):
         cert = (coverage*rho>need) if design=='D3' else np.zeros(R,dtype=bool)
         c = num/den
         w = c[:,:,0]/c.sum(axis=2) if design in ('D2','D3') else np.full((R,N),abs(M[0])/np.abs(M).sum() if np.abs(M).sum() else .5)
+        if design == 'equal':
+            w.fill(.5)
         w = np.clip(w,.36 if design=='D3' else .15,.64 if design=='D3' else .85)
         feasible = ((q[:,None,:]+A[None,:,:])>=0).all(axis=2)
         # Sample uniformly among feasible actions (truth always available).

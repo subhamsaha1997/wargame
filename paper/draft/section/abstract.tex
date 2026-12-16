@@ -1,13 +1,12 @@
 \begin{abstract}
-When generators compete for a shared export limit, an availability report affects both the award and what its owner learns about competing requests.
-A monitor faces a second information constraint because only a subset of reports can be verified.
-We study these two feedback channels in a repeated game with proportional allocation, private capabilities and a finite audit budget.
-We characterize the rival information identified by an award and construct a stationary example in which a greedy generator repeatedly selects an uninformative report.
-For a generator that estimates audit probabilities separately by action, we bound how long a single audit can exclude a deviation from greedy play.
-In a ten-owner simulation with a known, report-independent audit probability of 10\%, owners deviate in 98.62\% of decisions.
-Estimating this same probability with an action-specific exponential update yields 23.33\%.
-A separate experiment shows that allowing estimates of unused actions to drift toward the initial probability substantially weakens this effect.
-In a five-farm replay, ranking continuous discrepancies reduces unrecovered gain relative to binary alarms.
-We find no clear additional reduction from adaptive weights.
-These results distinguish inference, behavioral response and recovery in the evaluation of monitoring policies.
+Can a generator learn which availability reports would have been profitable while always reporting truthfully?
+For generators sharing an export limit, a fully accepted request can conceal competing requests.
+We show that the truthful award nevertheless identifies every unilateral physical gain under proportional allocation and capability-limited delivery.
+We characterize when this identification extends to other allocation rules and quantify the error when it fails.
+For a monitor with a hard inspection quota, we derive the minimum budget for robust deterrence under fixed audit probabilities.
+We connect the resulting payoff margin to a bound on deviations and construct a learning rule that obtains feedback through occasional truthful reports.
+In a ten-generator simulation the minimum quota is two audits per window.
+Across 100 episodes the learning rule yields 1.27\% deviations in the final 200 windows with two audits and 89.92\% with one.
+Below the threshold, beliefs about audit risk can sustain substantial compliance even when deviations remain profitable.
+A five-farm replay illustrates the difference between retaining continuous evidence and learning how to weight it.
 \end{abstract}

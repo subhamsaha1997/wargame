@@ -1,0 +1,26 @@
+# One uniform audit. Mean deviation rates over all windows and first/last deciles. Batches of at most 100.
+# {"number": 102, "seed": 20261219, "runs": 100, "horizon": 2000}
+# Episode means and paired differences (arm minus baseline).
+# Normal 95% Monte Carlo intervals over independent episodes. Short runs are diagnostic.
+# arm baseline metric estimate lower upper
+known - violation 0.9906 0.9904664765 0.9907335235
+known - first 0.98649 0.9860588765 0.9869211235
+known - last 0.99111 0.9907235882 0.9914964118
+ema - violation 0.142955 0.1415099657 0.1444000343
+ema known violation -0.847645 -0.8490898718 -0.8462001282
+ema - first 0.235825 0.2312756915 0.2403743085
+ema known first -0.750665 -0.7552670715 -0.7460629285
+ema - last 0.131405 0.1269205891 0.1358894109
+ema known last -0.859705 -0.8641396914 -0.8552703086
+beta - violation 0.8198625 0.8081833786 0.8315416214
+beta known violation -0.1707375 -0.1824165606 -0.1590584394
+beta - first 0.743795 0.7330761956 0.7545138044
+beta known first -0.242695 -0.2534632038 -0.2319267962
+beta - last 0.87243 0.857930609 0.886929391
+beta known last -0.11868 -0.1332376331 -0.1041223669
+pooled - violation 0.982546 0.9818170991 0.9832749009
+pooled known violation -0.008054 -0.008773529628 -0.007334470372
+pooled - first 0.914635 0.909011124 0.920258876
+pooled known first -0.071855 -0.07742753843 -0.06628246157
+pooled - last 0.99111 0.9907235882 0.9914964118
+pooled known last 0 0 0
