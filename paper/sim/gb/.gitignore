@@ -1,0 +1,8 @@
+raw/
+!results/
+results/*
+!results/*.dat
+!results/*.npz
+
+data/*.csv.xz
+scottish-wind-results.pdf

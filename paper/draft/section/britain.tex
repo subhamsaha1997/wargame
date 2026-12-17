@@ -1,0 +1,70 @@
+\section{Evidence from Great Britain}\label{sec:gb}
+In the British Balancing Mechanism, a generator can receive money when the operator accepts a negative bid to reduce output.
+The final physical notification affects the volume of an accepted action~\cite{nesopn,intini}.
+This gives the baseline economic significance. It does not guarantee that an incremental notification earns payment.
+We use three distinct comparisons to connect the model to the market.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.92\textwidth]{../sim/gb/figures/market.pdf}
+\caption{British wind records. Left, share of observed positive schedule gaps weighted by historical rates and captured by a daily review budget. Hindsight uses the realized gaps. Right, sum of absolute unit-level errors divided by total accepted reductions. With a known total, assigning one MWh to the wrong unit contributes two MWh of error.}
+\Description{Review based on recent gaps and rates beats uniform selection. Bid order reduces allocation error substantially relative to proportional sharing.}
+\label{fig:market}
+\end{figure*}
+
+\subsection{Can the monitor prioritize reviews?}
+We join archived physical notifications and metered generation for Scottish wind units by settlement date and half-hour~\cite{catapult,maldonado}.
+Let $P$ denote integrated scheduled MWh, $Y$ metered MWh, and $C$ registered MW.
+We retain 318,676 of 342,835 matched observations from January--May 2024 after excluding recorded actions, missing or insufficient export limits and implausible readings.
+Weather, outages and incomplete action records can all produce a gap $P-Y$. Metered output does not reveal capability.
+
+Each morning the monitor ranks a fixed set of 79 units with at least 500 eligible January--February observations.
+For each unit, we sum $\pos{P-Y}$ over the preceding 28 days, leaving a seven-day gap.
+We compare this volume score with one that halves the weight every seven days and multiplies by a lagged rate.
+The rate divides signed indicative bid cash by accepted reduction MWh over 30 days with the same delay, pooling units for missing histories and flooring at zero.
+The target is the day's observed positive gap times that rate. A missing observation contributes no measured mass.
+
+Across 42 observed dates in April and May, five daily reviews capture 23.37\% of this target under the recency and price score, 18.90\% under volume and 6.33\% under uniform selection (Figure~\ref{fig:market}).
+The paired difference from volume is 4.47 percentage points, with a 95\% interval of $[1.90,6.54]$ resampling calendar weeks 2,000 times.
+Price weighting alone raises the volume policy's share to 22.30\%.
+On unweighted gaps the recency and price score and the volume score capture 17.87\% and 17.77\%, respectively.
+The target explicitly rewards price information. The exercise measures review coverage with fixed reports and observable histories, whereas a strategic audit changes future behavior.
+
+\paragraph{Is the signed gap larger when reductions pay more?}
+We regress $200(P-Y)/C$ on the lagged rate, the prior week's frequency of reductions among other units in the same loss-factor group, and their interaction.
+Both histories end eight days before the target.
+With unit and settlement-time effects, the interaction is $0.076$ percentage points per \pounds10/MWh and ten percentage points of peer frequency (two-way unit and date clustered standard error $0.052$, 243,041 observations).
+It becomes $-0.013$ (standard error $0.073$) when we require own price history.
+This provides little evidence for a directional response.
+The errors are nevertheless predictable. A 56-day mean by unit and schedule band, shrunk toward the pooled band mean, reduces squared error by 15.43\% relative to predicting zero on 114,139 held-out observations. A unit mean alone reduces it by 3.85\%.
+National mean absolute wind notification errors fell from 14.03\% in 2023 to 9.10\% in 2025~\cite{nesotrend}. Our linked meter observations end before the guidance changes and we lack contact dates. We cannot attribute this trend to monitoring.
+
+\subsection{Does the allocation rule matter?}
+We use the first downward bid when it covers the schedule and the absolute price is at most \pounds500/MWh~\cite{maldonado}.
+We fit aggregate limits on 27 archived dates in 2024 and evaluate 235 half-hours on five dates in 2025.
+Given the observed total reduction in the subset, we divide it proportionally or exhaust bids in increasing order of cost to the operator.
+A third rule first meets a minimum reduction in one loss-factor group, subject to the observed total, then fills the balance in bid order.
+With the total withheld, predicted reduction is the largest of zero, aggregate scheduled excess and, for the third rule, local excess.
+The limits minimize absolute training error in total MWh.
+
+Bid order reduces normalized allocation error from 1.28 to 0.34 given the total. With fitted totals the two-limit model performs best, but error remains 0.77.
+Only three test dates have positive reductions. These selected dates support a comparison of mechanisms, with little basis for estimating actual network limits.
+
+\paragraph{Recomputing the truthful signal.}
+Consider four 20 MW owners reporting 15, 20 or 25 MW, with a 75 MW shared limit and, in the third rule, a 35 MW limit on the first pair.
+We assign the four interior quintiles of eligible negative bid magnitudes in 2024 as fixed individual rates, a \pounds50/MWh margin, \pounds1200 fine and $p=0.10$.
+For each owner and each of 27 rival profiles, we rerun dispatch under all three reports.
+Under $C_R$ the profit decision is ambiguous in 30 of 108 cases with proportional allocation, 10 with bid order and zero with two limits.
+Adding a \pounds100/MWh charge on awards above capability changes these counts to 0, 10 and 0.
+Thus ambiguity can survive distinct bids, while the numerical threshold in Theorem~\ref{thm:rate} depends on the mechanism.
+
+\subsection{Learning under historical payment rates}
+Experiments 113--120 use a Scottish extract of indicative bid cash and reductions~\cite{scotdata,nesowind}.
+On 257,956 positive-volume records in 2025, a rolling unit forecast has volume-weighted absolute error of \pounds9.43/MWh against \pounds26.00 for a common forecast.
+Both use three months of history with one month withheld. This tests rate prediction conditional on acceptance. It leaves the counterfactual award unknown.
+
+For the ten-owner model we retain positive payments with matching operator volumes and aggregate to hourly rates.
+There are 2,392 complete two-hour blocks in 2024 and 2,421 in 2025.
+With $K=125$ MW, margins of \pounds50 and $-\pounds15$/MWh, a \pounds1200 fine and one uniform inspection, overstatement averages 14.81\% in both years under $C_E$.
+Across 100 paired runs it rises to 39.31\% and 34.45\% under $C_R$ and falls to 9.80\% and 12.32\% under $C_V$.
+Under $C_R$, switching from uniform to adaptive inspection reduces mean cumulative exposure on the 2025 path by \pounds356,173 with one slot (paired 95\% interval for the reduction of \pounds319,153 to \pounds393,193). With two slots it raises exposure by \pounds164,793. The 2024 path also favors targeting with one slot and uniform inspection with two.
+Only the rates and their ordering come from market records. These are simulated responses to three hypothetical settlements.

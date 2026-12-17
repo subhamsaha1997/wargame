@@ -1,0 +1,73 @@
+schema_version = 1
+
+[project]
+name = "GB wind reporting and review"
+
+[defaults]
+directory = "."
+partition = "mit_normal"
+nodes = 1
+tasks = 1
+cpus = 1
+memory = "4G"
+time = "08:00:00"
+requeue = false
+env_type = "module"
+env_module = "miniforge"
+
+[experiments.113-payments]
+description = "Reconstruct annual and hourly payment rates."
+command = "python job.py 113 --output-dir results/jobs/${SLURM_JOB_ID}-113"
+
+[experiments.114-threshold]
+description = "Evaluate thresholds at historical prices."
+command = "python job.py 114 --output-dir results/jobs/${SLURM_JOB_ID}-114"
+
+[experiments.115-quotas]
+description = "Enumerate fixed-price quotas."
+command = "python job.py 115 --output-dir results/jobs/${SLURM_JOB_ID}-115"
+
+[experiments.116-learning]
+description = "Run paired generator and monitor learning."
+command = "python job.py 116 --runs 500 --output-dir results/jobs/${SLURM_JOB_ID}-116"
+
+[experiments.117-robustness]
+description = "Test sensitivity to prices and penalties."
+command = "python job.py 117 --runs 500 --output-dir results/jobs/${SLURM_JOB_ID}-117"
+
+[experiments.118-exploration]
+description = "Compute information from larger reports."
+command = "python job.py 118 --output-dir results/jobs/${SLURM_JOB_ID}-118"
+
+[experiments.119-varying-rates]
+description = "Enumerate changing-price quotas."
+command = "python job.py 119 --output-dir results/jobs/${SLURM_JOB_ID}-119"
+
+[experiments.120-rates]
+description = "Forecast accepted payment rates."
+command = "python job.py 120 --output-dir results/jobs/${SLURM_JOB_ID}-120"
+
+[experiments.121-discrepancy]
+description = "Estimate schedule discrepancy associations."
+command = "python job.py 121 --output-dir results/jobs/${SLURM_JOB_ID}-121"
+
+[experiments.122-learning]
+description = "Forecast notification errors."
+command = "python job.py 122 --output-dir results/jobs/${SLURM_JOB_ID}-122"
+
+[experiments.123-monitoring]
+description = "Compare descriptive guidance trends."
+command = "python job.py 123 --output-dir results/jobs/${SLURM_JOB_ID}-123"
+
+[experiments.124-review]
+description = "Evaluate daily review budgets."
+command = "python job.py 124 --runs 10000 --output-dir results/jobs/${SLURM_JOB_ID}-124"
+
+[experiments.125-dispatch]
+description = "Compare dispatch on held-out dates."
+command = "python job.py 125 --output-dir results/jobs/${SLURM_JOB_ID}-125"
+
+[experiments.126-signals]
+description = "Enumerate feedback under three allocation rules."
+command = "python job.py 126 --output-dir results/jobs/${SLURM_JOB_ID}-126"
+

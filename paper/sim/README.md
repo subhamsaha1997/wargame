@@ -1,6 +1,6 @@
 # Learning and Deterrence under Curtailment Compensation
 
-This directory is self-contained. Copy it anywhere and run from its root. It includes all inputs, code and reference results for the conference draft. The original project, the upstream optimizer, a Git checkout and TeX are unnecessary for running the simulations.
+This directory is self-contained. Copy it anywhere and run from its root. It includes the original simulation inputs, code and reference results. The [British market experiments 113–126](gb/README.md) have their own runner, Slurm configuration, plots and data instructions. The GitHub checkout requires one preparation step for unit-level market records. The offline GB bundle includes those panels. The original project, the upstream optimizer, a Git checkout and TeX are unnecessary for running the simulations.
 
 ## Local runs
 

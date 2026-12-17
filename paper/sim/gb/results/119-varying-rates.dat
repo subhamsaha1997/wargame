@@ -1,0 +1,11 @@
+# Reported basis. Uniform p=.10 for prevalence. Uniform rivals, owners and retained windows.
+# Exact state enumeration in floating point, 1e-8 GBP tolerance, fixed known hourly rates.
+# Worst-case quotas use a single marginal vector covering every retained price pair.
+# Extreme prices can dominate worst-case budgets. No frequencies inferred from actual generators.
+# year k_mw windows ambiguous uncertain_best sum_safe sum_deter b_safe b_deter
+2024 125 2392 0.000294939714706 0.00314759538165 2.91685244365 3.45084557133 3 4
+2024 175 2392 0.0134866582284 0.676961448247 1.74730248906 2.81803170338 2 3
+2024 200 2392 0.0117478846638 0.979639651937 1.47073959623 2.34059468998 2 3
+2025 125 2421 9.27996570568e-05 0.00309792521525 2.92560985203 3.4851291171 3 4
+2025 175 2421 0.00614177016505 0.676746711692 1.76910197371 2.84474192613 2 3
+2025 200 2421 0.00663340075733 0.979644257076 1.49089423275 2.36267523269 2 3

@@ -1,0 +1,46 @@
+# year=2025 runs=100 seed=20261227. One uniform inspection. Fractions and fleet GBP totals.
+# Paired contrasts. Calendar_zero assumes no compensation outside retained blocks.
+# Order preserves hourly pairs but permutes whole windows independently in each episode.
+# scenario arm reference metric windows mean low high
+positive_margins energy - overstatement 2421 0.2840503924 0.278777308017 0.289323476783
+positive_margins energy - deviation 2421 0.32309913259 0.317832145154 0.328366120026
+positive_margins energy - exposure_gbp 2421 1285089.07312 1252295.36709 1317882.77916
+positive_margins reported - overstatement 2421 0.625615035109 0.615814810649 0.63541525957
+positive_margins reported - deviation 2421 0.663380834366 0.653595776624 0.673165892108
+positive_margins reported - exposure_gbp 2421 4426563.34294 4335894.12586 4517232.56003
+positive_margins reported energy overstatement 2421 0.34156464271 0.33138448731 0.351744798109
+positive_margins reported energy deviation 2421 0.340281701776 0.330104805468 0.350458598084
+positive_margins reported energy exposure_gbp 2421 3141474.26982 3052208.16078 3230740.37886
+double_fine energy - overstatement 2421 0.0827344072697 0.0819248179106 0.0835439966288
+double_fine energy - deviation 2421 0.12060677406 0.119709469822 0.121504078298
+double_fine energy - exposure_gbp 2421 218012.055795 214786.208682 221237.902908
+double_fine reported - overstatement 2421 0.105850888063 0.104304190235 0.107397585891
+double_fine reported - deviation 2421 0.144033457249 0.142428818723 0.145638095775
+double_fine reported - exposure_gbp 2421 357690.852512 350320.068424 365061.636601
+double_fine reported energy overstatement 2421 0.0231164807931 0.021580285425 0.0246526761611
+double_fine reported energy deviation 2421 0.0234266831888 0.0218928697324 0.0249604966451
+double_fine reported energy exposure_gbp 2421 139678.796717 132484.522434 146873.071
+calendar_zero energy - overstatement 4380 0.13338630137 0.13179710987 0.134975492869
+calendar_zero energy - deviation 4380 0.172888584475 0.171296404936 0.174480764014
+calendar_zero energy - exposure_gbp 4380 750962.898124 739152.739601 762773.056647
+calendar_zero reported - overstatement 4380 0.27950456621 0.275182587736 0.283826544684
+calendar_zero reported - deviation 4380 0.332175570776 0.327767833651 0.336583307901
+calendar_zero reported - exposure_gbp 4380 1880305.9592 1845637.36265 1914974.55576
+calendar_zero reported energy overstatement 4380 0.14611826484 0.141558996231 0.15067753345
+calendar_zero reported energy deviation 4380 0.159286986301 0.154691622714 0.163882349889
+calendar_zero reported energy exposure_gbp 4380 1129343.06108 1092642.62787 1166043.49429
+order energy - overstatement 2421 0.148079719124 0.146078616848 0.1500808214
+order energy - deviation 2421 0.192848409748 0.190785012696 0.1949118068
+order energy - exposure_gbp 2421 457757.155214 449591.010135 465923.300292
+order reported - overstatement 2421 0.344546468401 0.337286468503 0.3518064683
+order reported - deviation 2421 0.391245766212 0.383862075222 0.398629457202
+order reported - exposure_gbp 2421 1461411.60113 1426611.0179 1496212.18435
+order reported energy overstatement 2421 0.196466749277 0.188844633104 0.20408886545
+order reported energy deviation 2421 0.198397356464 0.190700386256 0.206094326673
+order reported energy exposure_gbp 2421 1003654.44591 967525.132694 1039783.75913
+order shuffled - overstatement 2421 0.336576621231 0.330064361332 0.34308888113
+order shuffled - deviation 2421 0.374659231722 0.368163101248 0.381155362197
+order shuffled - exposure_gbp 2421 1443653.92807 1413257.49954 1474050.35659
+order shuffled reported overstatement 2421 -0.00796984717059 -0.0173710270037 0.00143133266251
+order shuffled reported deviation 2421 -0.0165865344899 -0.0261426926882 -0.00703037629156
+order shuffled reported exposure_gbp 2421 -17757.6730612 -62305.1889075 26789.8427851

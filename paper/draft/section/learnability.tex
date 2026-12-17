@@ -1,7 +1,11 @@
 \section{What does a truthful award reveal?}
 Fix one owner, its capability vector, margins, menu and settlement rule. Omit the owner subscript.
 The truthful signal $y$ includes these inputs and the vector of awards $a(q,s)$.
-Write $S_y$ for all feasible rival totals consistent with $y$.
+Write $S_y$ for the set of hidden states consistent with $y$.
+In the proportional model a state is a vector of rival totals.
+For dispatch with different bids it can include the entire rival profile and binding limits.
+Fix a deterministic tie rule and recompute dispatch and operating cash at every alternative report with that state held fixed.
+Include any additional truthful feedback in $y$.
 A quantity is identified if the owner can recover it from $y$ for every state in $S_y$.
 
 We distinguish three targets. The owner might want to infer the rival total, to reconstruct the gain of every alternative report, or simply to decide whether some deviation would have yielded a strict expected profit.
@@ -16,8 +20,8 @@ The best alternative excludes truth. Hence $B$ can be negative.
 We require a nonempty set of alternatives and known fixed inspection probability $p$.
 
 \begin{theorem}[Three identification targets]\label{thm:class}
-Suppose $S_y$ is nonempty and compact and the gains are continuous on it.
-The rival total is identified exactly when $S_y$ is a singleton.
+Suppose $S_y$ is nonempty and finite, or compact with continuous gains.
+The hidden state is identified exactly when $S_y$ is a singleton.
 The gain vector is identified exactly when every $G(d,\cdot)$ is constant on $S_y$.
 The existence of a strictly profitable deviation is identified exactly when
 \[
@@ -31,7 +35,7 @@ A positive answer to the existence question need not tell the owner which action
 This distinction is especially relevant for reports covering several hours.
 
 \subsection{The value of unobserved spare capacity}
-Consider one hour and a fully accepted truthful report $0<q<K$. The hidden spare capacity is $z=K-q-s$.
+Return to proportional sharing. Consider one hour and a fully accepted truthful report $0<q<K$. The hidden spare capacity is $z=K-q-s$.
 Under reported compensation a generator that asks for more can be paid for a cut even if the award covers its entire capability.
 
 \begin{theorem}[Range of overstatement gains]\label{thm:range}
