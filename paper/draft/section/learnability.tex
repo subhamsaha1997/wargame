@@ -20,7 +20,7 @@ The best alternative excludes truth. Hence $B$ can be negative.
 We require a nonempty set of alternatives and known fixed inspection probability $p$.
 
 \begin{theorem}[Three identification targets]\label{thm:class}
-Suppose $S_y$ is nonempty and finite, or compact with continuous gains.
+Let $S_y$ be nonempty. Assume it is finite or that it is compact and every gain is continuous.
 The hidden state is identified exactly when $S_y$ is a singleton.
 The gain vector is identified exactly when every $G(d,\cdot)$ is constant on $S_y$.
 The existence of a strictly profitable deviation is identified exactly when
@@ -30,9 +30,26 @@ The existence of a strictly profitable deviation is identified exactly when
 Each successive identification requirement can be strictly weaker than its predecessor.
 \end{theorem}
 
-The interval includes its left endpoint when nonempty. At a tie with truth, the owner has no strict reason to deviate.
-A positive answer to the existence question need not tell the owner which action achieves a profit.
-This distinction is especially relevant for reports covering several hours.
+\begin{proof}
+Any function of $y$ takes the same value in all states in $S_y$.
+Conversely, a quantity constant on each such set can be read off from the signal by choosing any compatible state.
+Applying this observation to the state itself and then to each gain gives the first two claims.
+
+For a nonzero deviation, $v(g,p)>0$ exactly when $p<f(g)$.
+Indeed, a nonpositive gain cannot yield strict profit, and for $g>0$ we solve $g>p(F+g)$.
+Since $f$ is nondecreasing, the answer in state $s$ is yes exactly when $p<f(B(s))$.
+The extrema of $B$ are attained by the assumptions and the finite menu.
+The answers at a minimizing and a maximizing state differ exactly when $f(L_y)\le p<f(H_y)$.
+Outside this interval every state gives the same answer.
+
+For strictness, take the two rival requests in the introduction and allow only reports of 20 and 25 MW.
+Under $C_E$ both states give zero incremental gain and the same truthful award.
+Under $C_R$ with $\kappa=30$, the two gains are $0$ and $750/7$.
+With $F=1200$ and $p=0.10$, neither is strictly profitable.
+Thus the signal can identify all gains while hiding the state, or identify the decision while hiding a gain.
+\end{proof}
+
+Knowing that some deviation pays can still leave the owner unsure which report to choose.
 
 \subsection{The value of unobserved spare capacity}
 Return to proportional sharing. Consider one hour and a fully accepted truthful report $0<q<K$. The hidden spare capacity is $z=K-q-s$.
@@ -51,7 +68,25 @@ The smallest worst-case absolute error of any scalar estimate based on $y$ is $D
 On a nonempty compact subset of this support, the minimum and maximum gains occur at its smallest and largest rival totals, respectively. The minimax error is half their difference.
 \end{theorem}
 
-The size of this range measures uncertainty in money. Whether it matters to the reporting decision depends on the inspection terms.
+\begin{proof}
+For $r>0$, both $r$ and $Kr/(r+s)$ are nondecreasing in $r$, so their minimum is too.
+Thus $a(q+d,s)\ge a(q,s)=q$ and delivery remains $q$.
+Only compensation changes. Since $q+d+s=K+d-z>0$,
+\[
+ G(d,s)=\kappa\bigl(q+d-a(q+d,s)\bigr)
+       =\kappa(q+d)\frac{\pos{d-z}}{K+d-z}.
+\]
+This expression is continuous and nondecreasing in $s$.
+At $s=0$ the larger report fits when $q+d\le K$, and at $s=K-q$ the gain is $D$.
+Continuity gives the full interval.
+
+On any compact support, let $m$ and $h$ be the gains at its smallest and largest rival totals.
+A single estimate $w$ must serve both endpoints, so
+$\max\{|w-m|,|w-h|\}\ge(h-m)/2$.
+The midpoint attains that error even if intermediate gains are missing.
+\end{proof}
+
+Inspection terms determine when this range straddles the break-even gain.
 
 \begin{theorem}[Critical compensation]\label{thm:rate}
 Under the full interval and report bound of Theorem~\ref{thm:range}, let $0<p<1$.
@@ -62,8 +97,19 @@ Whether this overstatement earns a strict expected profit is ambiguous exactly w
 If $M\ge0$ and $d$ is the largest feasible overstatement in the one-hour menu, the same condition characterizes ambiguity about the existence of any strictly profitable deviation.
 \end{theorem}
 
-A limited support for rival totals changes both ends of the gain range.
-When even the smallest rival makes the larger report profitable, the decision is identified again.
+\begin{proof}
+At the zero-gain endpoint the expected payoff is $-pF<0$.
+At the other endpoint it is $(1-p)D-pF$.
+The latter is positive exactly for $\kappa>\kappa^\star$ after substituting $D$.
+Equality gives a tie at best.
+
+For any smaller report $r<q$, full truthful acceptance implies $a(r,s)=r$.
+Its gain is $M(r-q)\le0$ when $M\ge0$.
+For $r\ge q$ the gain is $\kappa r\pos{1-K/(r+s)}$, nondecreasing in $r$ since both factors are nonnegative and nondecreasing.
+The largest overstatement therefore maximizes gross gain among alternatives and hence also expected payoff.
+\end{proof}
+
+On restricted support, even the smallest rival can make a larger report profitable. The decision is then identified.
 
 \begin{proposition}[An intermediate capacity range]\label{prop:band}
 Fix $q=20$ MW and allow reports of 20 or 25 MW. Rival totals range from 5 to 20 MW and limits from 25 to 50 MW, both in integer steps.
@@ -71,10 +117,43 @@ Under $C_R$ take $\kappa=30$, $p=0.05$ and $F=1200$.
 Conditional on full truthful acceptance, the decision is ambiguous precisely for integer limits $28\le K\le41$.
 \end{proposition}
 
+\begin{proof}
+Full acceptance restricts the integer rival total to
+$5\le s\le\min\{20,K-20\}$.
+The gain for the 25 MW report is $750\pos{1-K/(25+s)}$.
+Evaluating it at the two endpoints gives
+\begin{align*}
+ L_y&=25\pos{30-K},\\
+ H_y&=\begin{cases}
+ 3750/(K+5), & K\le40,\\
+ 750\pos{45-K}/45, & K>40.
+ \end{cases}
+\end{align*}
+Ambiguity requires $L_y\le pF/(1-p)<H_y$.
+The threshold is $1200/19$.
+The lower endpoint drops from 75 to 50 as $K$ goes from 27 to 28.
+The upper endpoint drops from $200/3$ to 50 as $K$ goes from 41 to 42.
+Both are nonincreasing, giving exactly the stated integer range.
+\end{proof}
+
 \begin{proposition}[Verified eligibility]\label{prop:verified}
 For proportional sharing with $K>0$, under $C_E$ or $C_V$ the truthful signal determines every unilateral gross gain, for any vector of margins and any feasible reporting menu, including hours with $q=0$.
 It also determines each expected net gain under known fixed inspection probabilities.
 \end{proposition}
+
+\begin{proof}
+Work one hour at a time and let $a_0$ be the truthful award.
+If $q=0$, delivery and verified eligibility vanish for every report.
+If $q>0$ and $a_0<q$, then $a_0>0$ and proportional sharing gives $s=Kq/a_0-q$.
+The owner can recompute the entire settlement for each report.
+
+It remains to consider $a_0=q>0$.
+Every $r\le q$ is fully awarded, and every $r>q$ receives at least $q$ by monotonicity.
+In both cases delivery equals $\min\{q,r\}$ and verified eligibility is zero.
+Cash under either rule is therefore $M\min\{q,r\}$, independent of the unknown rival total.
+Summing the hourly cash differences determines $G$.
+Applying $v$ once to the window gain for each nonzero deviation gives its expected payoff. Truth has incremental payoff zero.
+\end{proof}
 
 Verification changes the information needed to value an alternative report. The owner can still be uncertain about rival reports.
 The conclusion relies on proportional sharing and the specific cap $\min\{q,r\}$. A network dispatch with several binding constraints need not reveal the same information.

@@ -1,6 +1,6 @@
 # ACM e-Energy working draft
 
-Open `main.pdf` for the anonymous review preview. The source is `main.tex`, with one input per section under `section/` and BibTeX entries in `references.bib`. The draft states five theorems and two propositions without proofs. It connects payoff identification from truthful awards to the audit capacity needed for deterrence and the behavior of learning generators. Detailed statistical test design remains outside this draft.
+Open `main.pdf` for the anonymous review preview. The source is `main.tex`, with one input per section under `section/` and BibTeX entries in `references.bib`. Each of the five theorems and two propositions is followed by its proof. The identification and compensation arguments are in [learnability.tex](section/learnability.tex). The learning bound and quota construction are in [deterrence.tex](section/deterrence.tex). It connects payoff identification from truthful awards to the audit capacity needed for deterrence and the behavior of learning generators. Detailed statistical test design remains outside this draft.
 
 ## Build
 
