@@ -2,6 +2,12 @@
 
 This directory is self-contained. Copy it anywhere and run from its root. It includes the original simulation inputs, code and reference results. The [British market experiments 113–126](gb/README.md) have their own runner, Slurm configuration, plots and data instructions. The GitHub checkout requires one preparation step for unit-level market records. The offline GB bundle includes those panels. The original project, the upstream optimizer, a Git checkout and TeX are unnecessary for running the simulations.
 
+## Manuscript figures
+
+Run `python paper_figures.py --output-dir ../draft/figures` here to refresh the four paper PDFs, or run `make figures` in the draft directory. This uses [the shared report style](plots/style.gp) and one gnuplot script per figure. The builder uses the Python standard library, gnuplot with Lua TikZ and pdfLaTeX with TikZ, preview, ucs and Latin Modern. It selects the archived rows and writes temporary plot tables. It preserves the experiment estimates, interval endpoints and time grid.
+
+For a separate rendering from a new run, supply `--results results/replication --gb-results gb/results --output-dir figures`. The manuscript defaults use `results/paper` and `gb/results`. No individual market records are needed for plotting. The Matplotlib commands below generate exploratory plots in the results directory.
+
 ## Local runs
 
 Use Python 3.12. The version pins match the tested numerical environment.
